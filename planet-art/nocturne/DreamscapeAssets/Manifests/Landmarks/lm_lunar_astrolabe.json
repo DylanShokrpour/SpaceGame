@@ -1,0 +1,151 @@
+{
+  "id": "lm_lunar_astrolabe",
+  "name": "Selene, the Broken Astrolabe",
+  "category": "Landmarks",
+  "worker": "dream_landmarks",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Landmarks/lm_lunar_astrolabe.blend",
+    "glb": "GLB/Landmarks/lm_lunar_astrolabe.glb",
+    "preview": "Previews/Landmarks/lm_lunar_astrolabe.png",
+    "manifest": "Manifests/Landmarks/lm_lunar_astrolabe.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.18223,
+      7.29556,
+      9.6524
+    ],
+    "gltf_xyz": [
+      8.18223,
+      9.6524,
+      7.29556
+    ]
+  },
+  "triangle_count": 27376,
+  "material_names": [
+    "Nocturne \u2022 aged brass",
+    "Nocturne \u2022 bone porcelain",
+    "Nocturne \u2022 lavender stone",
+    "Nocturne \u2022 moonline",
+    "Nocturne \u2022 plum basalt",
+    "Selene \u2022 mineral pigments"
+  ],
+  "procedural_use": "Distant hovering skyline landmark. Parent root to a sky anchor; spin the body slowly, counter-rotate the rings independently. Preserve original center when scaling.",
+  "colliders": {
+    "description": "Decorative floating landmark. No default collider. Optional sphere radius 3.22 m on lunar body only."
+  },
+  "sockets": [],
+  "pivot_names": [
+    "lm_lunar_astrolabe",
+    "PIVOT_lunar_body",
+    "PIVOT_celestial_limb",
+    "PIVOT_equatorial_rule"
+  ],
+  "qa": {
+    "actual_blender_glb_reimport": true,
+    "roundtrip_triangles": 27376,
+    "all_meshes_have_uvs": true,
+    "model_only": true,
+    "glb_bytes": 1025560,
+    "no_external_textures": true,
+    "all_pivots_have_geometry": true,
+    "triangle_degeneracy_count": 0
+  },
+  "bounds_m": {
+    "blender_xyz": {
+      "min": [
+        -4.05491,
+        -3.65045,
+        -5.01
+      ],
+      "max": [
+        4.12732,
+        3.64511,
+        4.6424
+      ]
+    },
+    "gltf_xyz": {
+      "min": [
+        -4.05491,
+        -5.01,
+        -3.64511
+      ],
+      "max": [
+        4.12732,
+        4.6424,
+        3.65045
+      ]
+    }
+  },
+  "sockets_local_m": {},
+  "pivot_details": {
+    "PIVOT_lunar_body": {
+      "parent": "lm_lunar_astrolabe",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gltf_xyz": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "motion": "centered moon sphere; any axis"
+    },
+    "PIVOT_celestial_limb": {
+      "parent": "lm_lunar_astrolabe",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gltf_xyz": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "motion": "broken measuring frame; any axis"
+    },
+    "PIVOT_equatorial_rule": {
+      "parent": "lm_lunar_astrolabe",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gltf_xyz": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "motion": "calibration band; any axis"
+    }
+  },
+  "lod": {
+    "level": 0,
+    "alternatives": [
+      {
+        "asset_id": "lm_lunar_astrolabe_lod1",
+        "level": 1,
+        "suggested_max_projected_diameter_px": 190
+      }
+    ]
+  }
+}

@@ -1,0 +1,3328 @@
+{
+  "schemaVersion": 1,
+  "description": "Rare space event assemblies and reusable parts",
+  "coordinateSystem": {
+    "units": "meters",
+    "gltf": "+X right, +Y up, -Z forward",
+    "blender": "+X right, +Y forward, +Z up"
+  },
+  "assetIds": [
+    "event-accretion-braid",
+    "event-arclight-mineral-field",
+    "event-crystal-ice",
+    "event-crystal-iris",
+    "event-crystal-rose",
+    "event-empyreal-sepals",
+    "event-empyreal-stellar-bloom",
+    "event-folded-photon-arc",
+    "event-hazard-bearing",
+    "event-heliograph-ion-storm",
+    "event-ibis-broken-rings",
+    "event-ibis-compass-artifact",
+    "event-ibis-lock-anomaly",
+    "event-ion-lightning",
+    "event-ion-veil-ribbons",
+    "event-ivory-rim-singularity",
+    "event-meteor-brass-iron",
+    "event-meteor-cinder-glass",
+    "event-meteor-debris",
+    "event-meteor-pale-pumice",
+    "event-meteor-rupture",
+    "event-meteor-wake",
+    "event-orbit-debris",
+    "event-saffron-meteor-front",
+    "event-stellar-mote-halo"
+  ],
+  "assets": [
+    {
+      "id": "event-accretion-braid",
+      "displayName": "Braided Accretion Disc",
+      "glb": "events/event-accretion-braid/event-accretion-braid.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ACCRETION_PLANE": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0.1146951,
+            0.0034419,
+            0.0297974,
+            0.9929478
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "AccretionOrbit",
+          "seconds": 15,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-arclight-mineral-field",
+      "displayName": "Arclight Mineral Field",
+      "glb": "events/event-arclight-mineral-field/event-arclight-mineral-field.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ANALYSIS": {
+          "translation": [
+            0,
+            4.5500002,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SlowDrift",
+          "seconds": 17.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 4.902,
+          "purpose": "central mineral body, choose gameplay extent separately"
+        },
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            14,
+            -6,
+            -17
+          ],
+          "radiusMeters": 3.225,
+          "purpose": "central mineral body, choose gameplay extent separately"
+        },
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            -16,
+            7,
+            6
+          ],
+          "radiusMeters": 2.7348000000000003,
+          "purpose": "central mineral body, choose gameplay extent separately"
+        },
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            18,
+            11,
+            17
+          ],
+          "radiusMeters": 2.064,
+          "purpose": "central mineral body, choose gameplay extent separately"
+        },
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            -13,
+            -17,
+            -17
+          ],
+          "radiusMeters": 2.1414,
+          "purpose": "central mineral body, choose gameplay extent separately"
+        },
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            -26,
+            2,
+            -25
+          ],
+          "radiusMeters": 1.5996000000000001,
+          "purpose": "central mineral body, choose gameplay extent separately"
+        }
+      ]
+    },
+    {
+      "id": "event-crystal-ice",
+      "displayName": "Ice Ore Cluster",
+      "glb": "events/event-crystal-ice/event-crystal-ice.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ANALYSIS": {
+          "translation": [
+            0,
+            2.9000001,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SlowDrift",
+          "seconds": 15,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 2.61,
+          "purpose": "interior rocky body only"
+        }
+      ]
+    },
+    {
+      "id": "event-crystal-iris",
+      "displayName": "Iris Ore Cluster",
+      "glb": "events/event-crystal-iris/event-crystal-iris.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ANALYSIS": {
+          "translation": [
+            0,
+            2.9000001,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SlowDrift",
+          "seconds": 15,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 2.61,
+          "purpose": "interior rocky body only"
+        }
+      ]
+    },
+    {
+      "id": "event-crystal-rose",
+      "displayName": "Rose Ore Cluster",
+      "glb": "events/event-crystal-rose/event-crystal-rose.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ANALYSIS": {
+          "translation": [
+            0,
+            2.9000001,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SlowDrift",
+          "seconds": 15,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 2.61,
+          "purpose": "interior rocky body only"
+        }
+      ]
+    },
+    {
+      "id": "event-empyreal-sepals",
+      "displayName": "Empyreal Light Sepals",
+      "glb": "events/event-empyreal-sepals/event-empyreal-sepals.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_OBSERVATION_CENTER": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_SAFE_VIEWING_REFERENCE": {
+          "translation": [
+            0,
+            21,
+            112
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "BloomRespire",
+          "seconds": 7,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-empyreal-stellar-bloom",
+      "displayName": "Empyreal Stellar Bloom",
+      "glb": "events/event-empyreal-stellar-bloom/event-empyreal-stellar-bloom.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_OBSERVATION_CENTER": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_SAFE_VIEWING_REFERENCE": {
+          "translation": [
+            0,
+            21,
+            112
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "BloomRespire",
+          "seconds": 7,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "FilamentDrift",
+          "seconds": 37.0833321,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-folded-photon-arc",
+      "displayName": "Folded Photon Arc",
+      "glb": "events/event-folded-photon-arc/event-folded-photon-arc.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_OPTICAL_CENTER": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [],
+      "localColliders": []
+    },
+    {
+      "id": "event-hazard-bearing",
+      "displayName": "Hazard Bearing Brackets",
+      "glb": "events/event-hazard-bearing/event-hazard-bearing.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_BEARING_CENTER": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "WarningBreathe",
+          "seconds": 3,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-heliograph-ion-storm",
+      "displayName": "Heliograph Ion Storm",
+      "glb": "events/event-heliograph-ion-storm/event-heliograph-ion-storm.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_AVOIDANCE_HINT": {
+          "translation": [
+            0,
+            -4,
+            38
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "ArcSpread",
+          "seconds": 5.0833335,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "StormCoil",
+          "seconds": 16.25,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-ibis-broken-rings",
+      "displayName": "Broken Ibis Catenaries",
+      "glb": "events/event-ibis-broken-rings/event-ibis-broken-rings.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ANALYSIS": {
+          "translation": [
+            0,
+            0.1,
+            8.6999998
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_RELIC_DISPLAY": {
+          "translation": [
+            0,
+            0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "RingDrift",
+          "seconds": 31.666666,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-ibis-compass-artifact",
+      "displayName": "Ibis Compass Artifact",
+      "glb": "events/event-ibis-compass-artifact/event-ibis-compass-artifact.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ANALYSIS": {
+          "translation": [
+            0,
+            0.1,
+            8.6999998
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_RELIC_DISPLAY": {
+          "translation": [
+            0,
+            0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "DiscoveryAcknowledge",
+          "seconds": 1.625,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "RelicTurn",
+          "seconds": 17.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 1.75,
+          "purpose": "inner wayfinding seed reference"
+        }
+      ]
+    },
+    {
+      "id": "event-ibis-lock-anomaly",
+      "displayName": "Ibis Lock Anomaly",
+      "glb": "events/event-ibis-lock-anomaly/event-ibis-lock-anomaly.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ANALYSIS": {
+          "translation": [
+            0,
+            0.1,
+            8.6999998
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_RELIC_DISPLAY": {
+          "translation": [
+            0,
+            0.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "DiscoveryAcknowledge",
+          "seconds": 1.625,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "RelicTurn",
+          "seconds": 17.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "RingDrift",
+          "seconds": 31.666666,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 1.75,
+          "purpose": "inner wayfinding seed reference"
+        }
+      ]
+    },
+    {
+      "id": "event-ion-lightning",
+      "displayName": "Ion Lightning Branches",
+      "glb": "events/event-ion-lightning/event-ion-lightning.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_AVOIDANCE_HINT": {
+          "translation": [
+            0,
+            -4,
+            38
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "ArcSpread",
+          "seconds": 5.0833335,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-ion-veil-ribbons",
+      "displayName": "Filament Cloud Veils",
+      "glb": "events/event-ion-veil-ribbons/event-ion-veil-ribbons.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_AVOIDANCE_HINT": {
+          "translation": [
+            0,
+            -4,
+            38
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "StormCoil",
+          "seconds": 16.25,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-ivory-rim-singularity",
+      "displayName": "Ivory Rim Singularity",
+      "glb": "events/event-ivory-rim-singularity/event-ivory-rim-singularity.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ACCRETION_PLANE": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0.1146951,
+            0.0034419,
+            0.0297974,
+            0.9929478
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_DISTANCE_WARNING": {
+          "translation": [
+            0,
+            0,
+            73
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_OPTICAL_CENTER": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "AccretionOrbit",
+          "seconds": 15,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "DebrisOrbit",
+          "seconds": 23.333334,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 27.5,
+          "purpose": "optional core proximity reference; game controls actual gravity/horizon"
+        }
+      ]
+    },
+    {
+      "id": "event-meteor-brass-iron",
+      "displayName": "Brass-Iron Nucleus",
+      "glb": "events/event-meteor-brass-iron/event-meteor-brass-iron.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Tumble",
+          "seconds": 6.4166665,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 1.862,
+          "purpose": "solid inner core"
+        }
+      ]
+    },
+    {
+      "id": "event-meteor-cinder-glass",
+      "displayName": "Cinder Glass Core",
+      "glb": "events/event-meteor-cinder-glass/event-meteor-cinder-glass.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Tumble",
+          "seconds": 6.4166665,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 2.7664,
+          "purpose": "solid inner core"
+        }
+      ]
+    },
+    {
+      "id": "event-meteor-debris",
+      "displayName": "Drifting Meteor Fragment",
+      "glb": "events/event-meteor-debris/event-meteor-debris.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [],
+      "localColliders": []
+    },
+    {
+      "id": "event-meteor-pale-pumice",
+      "displayName": "Pale Pumice Subcrust",
+      "glb": "events/event-meteor-pale-pumice/event-meteor-pale-pumice.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Tumble",
+          "seconds": 6.4166665,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 2.736,
+          "purpose": "solid inner core"
+        }
+      ]
+    },
+    {
+      "id": "event-meteor-rupture",
+      "displayName": "Meteor Fragment Rupture",
+      "glb": "events/event-meteor-rupture/event-meteor-rupture.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_IMPACT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Rupture",
+          "seconds": 1.75,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-meteor-wake",
+      "displayName": "Meteor Plasma Wake",
+      "glb": "events/event-meteor-wake/event-meteor-wake.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "WakeBreath",
+          "seconds": 3.75,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-orbit-debris",
+      "displayName": "Loose Debris Orbit",
+      "glb": "events/event-orbit-debris/event-orbit-debris.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "DebrisOrbit",
+          "seconds": 23.333334,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "event-saffron-meteor-front",
+      "displayName": "Saffron Meteor Front",
+      "glb": "events/event-saffron-meteor-front/event-saffron-meteor-front.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EVENT_ORIGIN": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_WARNING_BEARING": {
+          "translation": [
+            0,
+            0,
+            -14
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ROOT__VISUALS": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "WakeBreath",
+          "seconds": 4.3333335,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "sphere",
+          "centerGLTF": [
+            0,
+            0,
+            0
+          ],
+          "radiusMeters": 3.1,
+          "purpose": "central solid approximation; each satellite is visual only"
+        }
+      ]
+    },
+    {
+      "id": "event-stellar-mote-halo",
+      "displayName": "Pollen Light-Drift Halo",
+      "glb": "events/event-stellar-mote-halo/event-stellar-mote-halo.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_OBSERVATION_CENTER": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_SAFE_VIEWING_REFERENCE": {
+          "translation": [
+            0,
+            21,
+            112
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "FilamentDrift",
+          "seconds": 37.0833321,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    }
+  ],
+  "authoredGroups": {
+    "events": {
+      "category": "space-events",
+      "coordinateSystem": "+X right, +Y up, −Z forward in glTF metric space",
+      "assets": [
+        {
+          "id": "event-saffron-meteor-front",
+          "displayName": "Saffron Meteor Front",
+          "description": "Five artist-placed incandescent comet cores with branching orange wakes, for an authored specimen or display. For independent gameplay trajectories instantiate the component meteor and trail assets.",
+          "glb": "events/event-saffron-meteor-front/event-saffron-meteor-front.glb",
+          "blend": "../source/events/event-saffron-meteor-front/event-saffron-meteor-front.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 3.1,
+              "purpose": "central solid approximation; each satellite is visual only"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "forwardGLTF": [
+              0,
+              0,
+              -1
+            ],
+            "units": "m; do not use wake outer extent for damage"
+          },
+          "animations": [
+            {
+              "name": "WakeBreath",
+              "durationSeconds": 4.333333333333333,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "EMITTER_WAKE_ROOT": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                4.0
+              ]
+            },
+            "ANCHOR_WARNING_BEARING": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -14.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive",
+            "ROCK_ACCENT__Rust",
+            "EMISSIVE__StarLine",
+            "EMISSIVE__RustWake",
+            "ENERGY_VEIL__PlasmaVeil",
+            "EMISSIVE__IncandescentCore"
+          ],
+          "components": [
+            "event-meteor-brass-iron",
+            "event-meteor-cinder-glass",
+            "event-meteor-pale-pumice",
+            "event-meteor-wake",
+            "event-meteor-debris",
+            "event-meteor-rupture",
+            "event-hazard-bearing"
+          ],
+          "radiusPolicy": "Run separate game-owned projectile collisions on meteor cores, no full-group hazard sphere."
+        },
+        {
+          "id": "event-meteor-brass-iron",
+          "displayName": "Brass-Iron Nucleus",
+          "description": "Meteorite or asteroid with asymmetric fracture planes, palette strata, and optional separate wake. Direction is authored −Z runtime.",
+          "glb": "events/event-meteor-brass-iron/event-meteor-brass-iron.glb",
+          "blend": "../source/events/event-meteor-brass-iron/event-meteor-brass-iron.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 1.862,
+              "purpose": "solid inner core"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "forwardGLTF": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "animations": [
+            {
+              "name": "Tumble",
+              "durationSeconds": 6.416666666666667,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "EMITTER_WAKE_ROOT": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                3.9935998916625977
+              ]
+            },
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive",
+            "ROCK_ACCENT__Rust"
+          ]
+        },
+        {
+          "id": "event-meteor-cinder-glass",
+          "displayName": "Cinder Glass Core",
+          "description": "Meteorite or asteroid with asymmetric fracture planes, palette strata, and optional separate wake. Direction is authored −Z runtime.",
+          "glb": "events/event-meteor-cinder-glass/event-meteor-cinder-glass.glb",
+          "blend": "../source/events/event-meteor-cinder-glass/event-meteor-cinder-glass.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 2.7664,
+              "purpose": "solid inner core"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "forwardGLTF": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "animations": [
+            {
+              "name": "Tumble",
+              "durationSeconds": 6.416666666666667,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "EMITTER_WAKE_ROOT": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                4.422599792480469
+              ]
+            },
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ROCK_SECONDARY__FerroOlive",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Rust",
+            "EMISSIVE__IncandescentCore",
+            "EMISSIVE__RustWake"
+          ]
+        },
+        {
+          "id": "event-meteor-pale-pumice",
+          "displayName": "Pale Pumice Subcrust",
+          "description": "Meteorite or asteroid with asymmetric fracture planes, palette strata, and optional separate wake. Direction is authored −Z runtime.",
+          "glb": "events/event-meteor-pale-pumice/event-meteor-pale-pumice.glb",
+          "blend": "../source/events/event-meteor-pale-pumice/event-meteor-pale-pumice.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 2.736,
+              "purpose": "solid inner core"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "forwardGLTF": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "animations": [
+            {
+              "name": "Tumble",
+              "durationSeconds": 6.416666666666667,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "EMITTER_WAKE_ROOT": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                2.885999917984009
+              ]
+            },
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive"
+          ]
+        },
+        {
+          "id": "event-meteor-wake",
+          "displayName": "Meteor Plasma Wake",
+          "description": "Tapering layered stylized trail, aligned behind its attachment. Local -Y Blender (glTF +Z). Does not translate in world space.",
+          "glb": "events/event-meteor-wake/event-meteor-wake.glb",
+          "blend": "../source/events/event-meteor-wake/event-meteor-wake.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "behind moving meteor",
+            "collision": "none"
+          },
+          "animations": [
+            {
+              "name": "WakeBreath",
+              "durationSeconds": 3.75,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "EMITTER_ATTACH": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__StarLine",
+            "EMISSIVE__IncandescentCore",
+            "ENERGY_VEIL__PlasmaVeil",
+            "EMISSIVE__RustWake"
+          ]
+        },
+        {
+          "id": "event-meteor-debris",
+          "displayName": "Drifting Meteor Fragment",
+          "description": "Single instancing-friendly shard. Runtime can reuse shared geometry at multiple scales and speeds.",
+          "glb": "events/event-meteor-debris/event-meteor-debris.glb",
+          "blend": "../source/events/event-meteor-debris/event-meteor-debris.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "collision": "none"
+          },
+          "animations": [],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive"
+          ]
+        },
+        {
+          "id": "event-meteor-rupture",
+          "displayName": "Meteor Fragment Rupture",
+          "description": "A single gentle radial record of 14 modeled fragments and a compression ring. Play once; despawn after clip, no motion blur, camera shake or lighting.",
+          "glb": "events/event-meteor-rupture/event-meteor-rupture.glb",
+          "blend": "../source/events/event-meteor-rupture/event-meteor-rupture.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "collision": "none; art only",
+            "maxArtExtentMetersApprox": 17
+          },
+          "animations": [
+            {
+              "name": "Rupture",
+              "durationSeconds": 1.75,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_IMPACT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__RustWake",
+            "EMISSIVE__StarLine",
+            "EMISSIVE__IncandescentCore",
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive",
+            "ROCK_ACCENT__Rust"
+          ]
+        },
+        {
+          "id": "event-hazard-bearing",
+          "displayName": "Hazard Bearing Brackets",
+          "description": "Open orange orientation marker with slow scale breathing. Attach to a world-space event anchor, not to the player camera. Art only.",
+          "glb": "events/event-hazard-bearing/event-hazard-bearing.glb",
+          "blend": "../source/events/event-hazard-bearing/event-hazard-bearing.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "world-space warning",
+            "collision": "none"
+          },
+          "animations": [
+            {
+              "name": "WarningBreathe",
+              "durationSeconds": 3,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_BEARING_CENTER": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__RustWake",
+            "EMISSIVE__StarLine"
+          ]
+        },
+        {
+          "id": "event-ivory-rim-singularity",
+          "displayName": "Ivory Rim Singularity",
+          "description": "Geometry-only black-hole approximation with a dark silt core, independent braided accretion and orbiting meteor animation, and two folded visual photon arcs. Geometry moves, not the screen or viewer.",
+          "glb": "events/event-ivory-rim-singularity/event-ivory-rim-singularity.glb",
+          "blend": "../source/events/event-ivory-rim-singularity/event-ivory-rim-singularity.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 27.5,
+              "purpose": "optional core proximity reference; game controls actual gravity/horizon"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "composeUpGLTF": [
+              0,
+              1,
+              0
+            ],
+            "scaleAdvice": "Use whole-event uniform radius scaling; retain visual/physics separation."
+          },
+          "animations": [
+            {
+              "name": "AccretionOrbit",
+              "durationSeconds": 15,
+              "loop": true
+            },
+            {
+              "name": "DebrisOrbit",
+              "durationSeconds": 23.333333333333332,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_ACCRETION_PLANE": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_OPTICAL_CENTER": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_DISTANCE_WARNING": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                73.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__StarLine",
+            "EMISSIVE__IncandescentCore",
+            "EMISSIVE__RustWake",
+            "ENERGY_VEIL__PlasmaVeil",
+            "CRYSTAL_SECONDARY__Lavender",
+            "ENERGY_VEIL__MistViolet",
+            "EMISSIVE__Orchid",
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive",
+            "ROCK_ACCENT__Rust",
+            "EMISSIVE__CoralJet",
+            "SINGULARITY__MatteUmbra"
+          ],
+          "components": [
+            "event-accretion-braid",
+            "event-orbit-debris",
+            "event-folded-photon-arc",
+            "event-hazard-bearing"
+          ]
+        },
+        {
+          "id": "event-accretion-braid",
+          "displayName": "Braided Accretion Disc",
+          "description": "Isolated reattachable black-hole stage art; no screen/camera manipulation and no mesh collision by default.",
+          "glb": "events/event-accretion-braid/event-accretion-braid.glb",
+          "blend": "../source/events/event-accretion-braid/event-accretion-braid.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "composeUpGLTF": [
+              0,
+              1,
+              0
+            ],
+            "scaleAdvice": "Use whole-event uniform radius scaling; retain visual/physics separation."
+          },
+          "animations": [
+            {
+              "name": "AccretionOrbit",
+              "durationSeconds": 15,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_ACCRETION_PLANE": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__StarLine",
+            "EMISSIVE__IncandescentCore",
+            "EMISSIVE__RustWake",
+            "ENERGY_VEIL__PlasmaVeil",
+            "CRYSTAL_SECONDARY__Lavender",
+            "ENERGY_VEIL__MistViolet",
+            "EMISSIVE__Orchid"
+          ]
+        },
+        {
+          "id": "event-orbit-debris",
+          "displayName": "Loose Debris Orbit",
+          "description": "Isolated reattachable black-hole stage art; no screen/camera manipulation and no mesh collision by default.",
+          "glb": "events/event-orbit-debris/event-orbit-debris.glb",
+          "blend": "../source/events/event-orbit-debris/event-orbit-debris.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "composeUpGLTF": [
+              0,
+              1,
+              0
+            ],
+            "scaleAdvice": "Use whole-event uniform radius scaling; retain visual/physics separation."
+          },
+          "animations": [
+            {
+              "name": "DebrisOrbit",
+              "durationSeconds": 23.333333333333332,
+              "loop": true
+            }
+          ],
+          "anchors": {},
+          "materialRegions": [
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive",
+            "ROCK_ACCENT__Rust"
+          ]
+        },
+        {
+          "id": "event-folded-photon-arc",
+          "displayName": "Folded Photon Arc",
+          "description": "Isolated reattachable black-hole stage art; no screen/camera manipulation and no mesh collision by default.",
+          "glb": "events/event-folded-photon-arc/event-folded-photon-arc.glb",
+          "blend": "../source/events/event-folded-photon-arc/event-folded-photon-arc.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "composeUpGLTF": [
+              0,
+              1,
+              0
+            ],
+            "scaleAdvice": "Use whole-event uniform radius scaling; retain visual/physics separation."
+          },
+          "animations": [],
+          "anchors": {
+            "ANCHOR_OPTICAL_CENTER": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__CoralJet",
+            "EMISSIVE__StarLine",
+            "CRYSTAL_SECONDARY__Lavender",
+            "ENERGY_VEIL__MistViolet"
+          ]
+        },
+        {
+          "id": "event-heliograph-ion-storm",
+          "displayName": "Heliograph Ion Storm",
+          "description": "Slow sculptural nebula ribbons and branching ripple traces. Can combine or reuse layer components. No camera flash or intrinsic collider.",
+          "glb": "events/event-heliograph-ion-storm/event-heliograph-ion-storm.glb",
+          "blend": "../source/events/event-heliograph-ion-storm/event-heliograph-ion-storm.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "collision": "none intrinsic; game may define a trigger region"
+          },
+          "animations": [
+            {
+              "name": "ArcSpread",
+              "durationSeconds": 5.083333333333333,
+              "loop": true
+            },
+            {
+              "name": "StormCoil",
+              "durationSeconds": 16.25,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_AVOIDANCE_HINT": {
+              "glTFPositionMeters": [
+                0.0,
+                -4.0,
+                38.0
+              ]
+            },
+            "EMITTER_STREAK_CLUSTER": {
+              "glTFPositionMeters": [
+                0.0,
+                12.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__LagoonSignal",
+            "EMISSIVE__LightningBlue",
+            "ENERGY_VEIL__MistViolet",
+            "ENERGY_VEIL__AzureVeil",
+            "ENERGY_VOLUME__Cobalt",
+            "EMISSIVE__Orchid"
+          ],
+          "components": [
+            "event-ion-veil-ribbons",
+            "event-ion-lightning",
+            "event-hazard-bearing"
+          ],
+          "performance": "14 modeled filaments and 22 attached highlights share meshes; six separate pose channels. Reuse optional geometry streak parts rather than spawning thousands of particles."
+        },
+        {
+          "id": "event-ion-veil-ribbons",
+          "displayName": "Filament Cloud Veils",
+          "description": "Slow sculptural nebula ribbons and branching ripple traces. Can combine or reuse layer components. No camera flash or intrinsic collider.",
+          "glb": "events/event-ion-veil-ribbons/event-ion-veil-ribbons.glb",
+          "blend": "../source/events/event-ion-veil-ribbons/event-ion-veil-ribbons.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "collision": "none intrinsic; game may define a trigger region"
+          },
+          "animations": [
+            {
+              "name": "StormCoil",
+              "durationSeconds": 16.25,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_AVOIDANCE_HINT": {
+              "glTFPositionMeters": [
+                0.0,
+                -4.0,
+                38.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ENERGY_VEIL__MistViolet",
+            "ENERGY_VEIL__AzureVeil",
+            "ENERGY_VOLUME__Cobalt",
+            "EMISSIVE__LagoonSignal",
+            "EMISSIVE__LightningBlue",
+            "EMISSIVE__Orchid"
+          ]
+        },
+        {
+          "id": "event-ion-lightning",
+          "displayName": "Ion Lightning Branches",
+          "description": "Slow sculptural nebula ribbons and branching ripple traces. Can combine or reuse layer components. No camera flash or intrinsic collider.",
+          "glb": "events/event-ion-lightning/event-ion-lightning.glb",
+          "blend": "../source/events/event-ion-lightning/event-ion-lightning.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "collision": "none intrinsic; game may define a trigger region"
+          },
+          "animations": [
+            {
+              "name": "ArcSpread",
+              "durationSeconds": 5.083333333333333,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_AVOIDANCE_HINT": {
+              "glTFPositionMeters": [
+                0.0,
+                -4.0,
+                38.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__LagoonSignal",
+            "EMISSIVE__LightningBlue"
+          ]
+        },
+        {
+          "id": "event-arclight-mineral-field",
+          "displayName": "Arclight Mineral Field",
+          "description": "Angular mineral jaws surround a cratered rock host; outward-growth shapes, bright saturated selectable palettes, slow gravity-free rotation.",
+          "glb": "events/event-arclight-mineral-field/event-arclight-mineral-field.glb",
+          "blend": "../source/events/event-arclight-mineral-field/event-arclight-mineral-field.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 4.902,
+              "purpose": "central mineral body, choose gameplay extent separately"
+            },
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                14,
+                -6,
+                -17
+              ],
+              "radiusMeters": 3.225,
+              "purpose": "central mineral body, choose gameplay extent separately"
+            },
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                -16,
+                7,
+                6
+              ],
+              "radiusMeters": 2.7348000000000003,
+              "purpose": "central mineral body, choose gameplay extent separately"
+            },
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                18,
+                11,
+                17
+              ],
+              "radiusMeters": 2.064,
+              "purpose": "central mineral body, choose gameplay extent separately"
+            },
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                -13,
+                -17,
+                -17
+              ],
+              "radiusMeters": 2.1414,
+              "purpose": "central mineral body, choose gameplay extent separately"
+            },
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                -26,
+                2,
+                -25
+              ],
+              "radiusMeters": 1.5996000000000001,
+              "purpose": "central mineral body, choose gameplay extent separately"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "compatibleMaterialRoles": [
+              "CRYSTAL_PRIMARY",
+              "CRYSTAL_SECONDARY",
+              "CRYSTAL_HIGHLIGHT"
+            ]
+          },
+          "animations": [
+            {
+              "name": "SlowDrift",
+              "durationSeconds": 17.5,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_ANALYSIS": {
+              "glTFPositionMeters": [
+                0.0,
+                4.550000190734863,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive",
+            "EMISSIVE__Orchid",
+            "CRYSTAL_SECONDARY__Lavender",
+            "CRYSTAL_HIGHLIGHT__Ice",
+            "EMISSIVE__CoralJet",
+            "CRYSTAL_PRIMARY__Rose",
+            "STRUCTURE_ACCENT__HoneyAlloy",
+            "EMISSIVE__LagoonSignal",
+            "ENERGY_VOLUME__Cobalt"
+          ],
+          "components": [
+            "event-crystal-iris",
+            "event-crystal-rose",
+            "event-crystal-ice"
+          ]
+        },
+        {
+          "id": "event-crystal-iris",
+          "displayName": "Iris Ore Cluster",
+          "description": "Angular mineral jaws surround a cratered rock host; outward-growth shapes, bright saturated selectable palettes, slow gravity-free rotation.",
+          "glb": "events/event-crystal-iris/event-crystal-iris.glb",
+          "blend": "../source/events/event-crystal-iris/event-crystal-iris.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 2.61,
+              "purpose": "interior rocky body only"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "compatibleMaterialRoles": [
+              "CRYSTAL_PRIMARY",
+              "CRYSTAL_SECONDARY",
+              "CRYSTAL_HIGHLIGHT"
+            ]
+          },
+          "animations": [
+            {
+              "name": "SlowDrift",
+              "durationSeconds": 15,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_ANALYSIS": {
+              "glTFPositionMeters": [
+                0.0,
+                2.9000000953674316,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive",
+            "EMISSIVE__Orchid",
+            "CRYSTAL_SECONDARY__Lavender",
+            "CRYSTAL_HIGHLIGHT__Ice",
+            "EMISSIVE__CoralJet",
+            "CRYSTAL_PRIMARY__Rose",
+            "STRUCTURE_ACCENT__HoneyAlloy"
+          ]
+        },
+        {
+          "id": "event-crystal-rose",
+          "displayName": "Rose Ore Cluster",
+          "description": "Angular mineral jaws surround a cratered rock host; outward-growth shapes, bright saturated selectable palettes, slow gravity-free rotation.",
+          "glb": "events/event-crystal-rose/event-crystal-rose.glb",
+          "blend": "../source/events/event-crystal-rose/event-crystal-rose.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 2.61,
+              "purpose": "interior rocky body only"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "compatibleMaterialRoles": [
+              "CRYSTAL_PRIMARY",
+              "CRYSTAL_SECONDARY",
+              "CRYSTAL_HIGHLIGHT"
+            ]
+          },
+          "animations": [
+            {
+              "name": "SlowDrift",
+              "durationSeconds": 15,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_ANALYSIS": {
+              "glTFPositionMeters": [
+                0.0,
+                2.9000000953674316,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive",
+            "EMISSIVE__CoralJet",
+            "CRYSTAL_PRIMARY__Rose",
+            "STRUCTURE_ACCENT__HoneyAlloy",
+            "EMISSIVE__LagoonSignal",
+            "ENERGY_VOLUME__Cobalt",
+            "CRYSTAL_HIGHLIGHT__Ice"
+          ]
+        },
+        {
+          "id": "event-crystal-ice",
+          "displayName": "Ice Ore Cluster",
+          "description": "Angular mineral jaws surround a cratered rock host; outward-growth shapes, bright saturated selectable palettes, slow gravity-free rotation.",
+          "glb": "events/event-crystal-ice/event-crystal-ice.glb",
+          "blend": "../source/events/event-crystal-ice/event-crystal-ice.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 2.61,
+              "purpose": "interior rocky body only"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "compatibleMaterialRoles": [
+              "CRYSTAL_PRIMARY",
+              "CRYSTAL_SECONDARY",
+              "CRYSTAL_HIGHLIGHT"
+            ]
+          },
+          "animations": [
+            {
+              "name": "SlowDrift",
+              "durationSeconds": 15,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_ANALYSIS": {
+              "glTFPositionMeters": [
+                0.0,
+                2.9000000953674316,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ROCK_PRIMARY__DuskSlate",
+            "ROCK_ACCENT__Obsidian",
+            "ROCK_HIGHLIGHT__LunarBeige",
+            "ROCK_SECONDARY__FerroOlive",
+            "EMISSIVE__LagoonSignal",
+            "ENERGY_VOLUME__Cobalt",
+            "CRYSTAL_HIGHLIGHT__Ice",
+            "EMISSIVE__Orchid",
+            "CRYSTAL_SECONDARY__Lavender"
+          ]
+        },
+        {
+          "id": "event-empyreal-stellar-bloom",
+          "displayName": "Empyreal Stellar Bloom",
+          "description": "Luminous semi-transparent forms rise like a deep-space flower. Uses only physical depth-tested mesh, small pooled shapes and gentle motion. No event gameplay baked in.",
+          "glb": "events/event-empyreal-stellar-bloom/event-empyreal-stellar-bloom.glb",
+          "blend": "../source/events/event-empyreal-stellar-bloom/event-empyreal-stellar-bloom.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "damage": "none intended",
+            "camera": "none"
+          },
+          "animations": [
+            {
+              "name": "BloomRespire",
+              "durationSeconds": 7,
+              "loop": true
+            },
+            {
+              "name": "FilamentDrift",
+              "durationSeconds": 37.083333333333336,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_OBSERVATION_CENTER": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_SAFE_VIEWING_REFERENCE": {
+              "glTFPositionMeters": [
+                0.0,
+                21.0,
+                112.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__LagoonSignal",
+            "ENERGY_VOLUME__Cobalt",
+            "CRYSTAL_HIGHLIGHT__Ice",
+            "EMISSIVE__StarLine",
+            "EMISSIVE__Orchid",
+            "ENERGY_VEIL__MistViolet",
+            "ENERGY_VEIL__AzureVeil",
+            "ENERGY_VEIL__PlasmaVeil",
+            "EMISSIVE__CoralJet",
+            "CRYSTAL_SECONDARY__Lavender",
+            "CRYSTAL_PRIMARY__Rose",
+            "STRUCTURE_ACCENT__HoneyAlloy"
+          ],
+          "components": [
+            "event-empyreal-sepals",
+            "event-stellar-mote-halo"
+          ]
+        },
+        {
+          "id": "event-empyreal-sepals",
+          "displayName": "Empyreal Light Sepals",
+          "description": "Luminous semi-transparent forms rise like a deep-space flower. Uses only physical depth-tested mesh, small pooled shapes and gentle motion. No event gameplay baked in.",
+          "glb": "events/event-empyreal-sepals/event-empyreal-sepals.glb",
+          "blend": "../source/events/event-empyreal-sepals/event-empyreal-sepals.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "damage": "none intended",
+            "camera": "none"
+          },
+          "animations": [
+            {
+              "name": "BloomRespire",
+              "durationSeconds": 7,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_OBSERVATION_CENTER": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_SAFE_VIEWING_REFERENCE": {
+              "glTFPositionMeters": [
+                0.0,
+                21.0,
+                112.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "ENERGY_VEIL__AzureVeil",
+            "EMISSIVE__LagoonSignal",
+            "ENERGY_VEIL__MistViolet",
+            "EMISSIVE__Orchid",
+            "ENERGY_VEIL__PlasmaVeil",
+            "EMISSIVE__CoralJet"
+          ]
+        },
+        {
+          "id": "event-stellar-mote-halo",
+          "displayName": "Pollen Light-Drift Halo",
+          "description": "Luminous semi-transparent forms rise like a deep-space flower. Uses only physical depth-tested mesh, small pooled shapes and gentle motion. No event gameplay baked in.",
+          "glb": "events/event-stellar-mote-halo/event-stellar-mote-halo.glb",
+          "blend": "../source/events/event-stellar-mote-halo/event-stellar-mote-halo.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "damage": "none intended",
+            "camera": "none"
+          },
+          "animations": [
+            {
+              "name": "FilamentDrift",
+              "durationSeconds": 37.083333333333336,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_OBSERVATION_CENTER": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_SAFE_VIEWING_REFERENCE": {
+              "glTFPositionMeters": [
+                0.0,
+                21.0,
+                112.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__Orchid",
+            "CRYSTAL_SECONDARY__Lavender",
+            "CRYSTAL_HIGHLIGHT__Ice",
+            "EMISSIVE__CoralJet",
+            "CRYSTAL_PRIMARY__Rose",
+            "STRUCTURE_ACCENT__HoneyAlloy",
+            "EMISSIVE__LagoonSignal",
+            "ENERGY_VOLUME__Cobalt"
+          ]
+        },
+        {
+          "id": "event-ibis-lock-anomaly",
+          "displayName": "Ibis Lock Anomaly",
+          "description": "Patinated ancient machinery with broken orbit fans and the split eight-point compass motif. Provides a scan point and separate recognition cue without baked wording or discover/unlock logic.",
+          "glb": "events/event-ibis-lock-anomaly/event-ibis-lock-anomaly.glb",
+          "blend": "../source/events/event-ibis-lock-anomaly/event-ibis-lock-anomaly.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 1.75,
+              "purpose": "inner wayfinding seed reference"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "scanTrigger": "game owned"
+          },
+          "animations": [
+            {
+              "name": "DiscoveryAcknowledge",
+              "durationSeconds": 1.625,
+              "loop": false,
+              "clampEnd": true
+            },
+            {
+              "name": "RelicTurn",
+              "durationSeconds": 17.5,
+              "loop": true
+            },
+            {
+              "name": "RingDrift",
+              "durationSeconds": 31.666666666666668,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_ANALYSIS": {
+              "glTFPositionMeters": [
+                0.0,
+                0.10000000149011612,
+                8.699999809265137
+              ]
+            },
+            "ANCHOR_RELIC_DISPLAY": {
+              "glTFPositionMeters": [
+                0.0,
+                0.20000000298023224,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__LagoonSignal",
+            "STRUCTURE_NAVY__Nocturne",
+            "STRUCTURE_ACCENT__HoneyAlloy",
+            "STRUCTURE_SECONDARY__PatinatedStone",
+            "EMISSIVE__Orchid",
+            "CRYSTAL_SECONDARY__Lavender",
+            "CRYSTAL_HIGHLIGHT__Ice",
+            "ENERGY_VOLUME__Cobalt"
+          ],
+          "components": [
+            "event-ibis-broken-rings",
+            "event-ibis-compass-artifact"
+          ]
+        },
+        {
+          "id": "event-ibis-broken-rings",
+          "displayName": "Broken Ibis Catenaries",
+          "description": "Patinated ancient machinery with broken orbit fans and the split eight-point compass motif. Provides a scan point and separate recognition cue without baked wording or discover/unlock logic.",
+          "glb": "events/event-ibis-broken-rings/event-ibis-broken-rings.glb",
+          "blend": "../source/events/event-ibis-broken-rings/event-ibis-broken-rings.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "space",
+            "scanTrigger": "game owned"
+          },
+          "animations": [
+            {
+              "name": "RingDrift",
+              "durationSeconds": 31.666666666666668,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_ANALYSIS": {
+              "glTFPositionMeters": [
+                0.0,
+                0.10000000149011612,
+                8.699999809265137
+              ]
+            },
+            "ANCHOR_RELIC_DISPLAY": {
+              "glTFPositionMeters": [
+                0.0,
+                0.20000000298023224,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "STRUCTURE_NAVY__Nocturne",
+            "STRUCTURE_ACCENT__HoneyAlloy",
+            "EMISSIVE__LagoonSignal",
+            "STRUCTURE_SECONDARY__PatinatedStone"
+          ]
+        },
+        {
+          "id": "event-ibis-compass-artifact",
+          "displayName": "Ibis Compass Artifact",
+          "description": "Patinated ancient machinery with broken orbit fans and the split eight-point compass motif. Provides a scan point and separate recognition cue without baked wording or discover/unlock logic.",
+          "glb": "events/event-ibis-compass-artifact/event-ibis-compass-artifact.glb",
+          "blend": "../source/events/event-ibis-compass-artifact/event-ibis-compass-artifact.blend",
+          "colliders": [
+            {
+              "shape": "sphere",
+              "centerGLTF": [
+                0,
+                0,
+                0
+              ],
+              "radiusMeters": 1.75,
+              "purpose": "inner wayfinding seed reference"
+            }
+          ],
+          "environment": {
+            "placement": "space",
+            "scanTrigger": "game owned"
+          },
+          "animations": [
+            {
+              "name": "DiscoveryAcknowledge",
+              "durationSeconds": 1.625,
+              "loop": false,
+              "clampEnd": true
+            },
+            {
+              "name": "RelicTurn",
+              "durationSeconds": 17.5,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_EVENT_ORIGIN": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_ANALYSIS": {
+              "glTFPositionMeters": [
+                0.0,
+                0.10000000149011612,
+                8.699999809265137
+              ]
+            },
+            "ANCHOR_RELIC_DISPLAY": {
+              "glTFPositionMeters": [
+                0.0,
+                0.20000000298023224,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__LagoonSignal",
+            "STRUCTURE_NAVY__Nocturne",
+            "STRUCTURE_ACCENT__HoneyAlloy",
+            "STRUCTURE_SECONDARY__PatinatedStone",
+            "EMISSIVE__Orchid",
+            "CRYSTAL_SECONDARY__Lavender",
+            "CRYSTAL_HIGHLIGHT__Ice",
+            "ENERGY_VOLUME__Cobalt"
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "groupId": "meteor-shower",
+          "hero": "event-saffron-meteor-front",
+          "orientation": "native −Z travel; mount wake at EMITTER_WAKE_ROOT; trail extends native +Z",
+          "role": "kinetic hazards",
+          "components": [
+            "event-meteor-brass-iron",
+            "event-meteor-cinder-glass",
+            "event-meteor-pale-pumice",
+            "event-meteor-wake",
+            "event-meteor-debris",
+            "event-meteor-rupture",
+            "event-hazard-bearing"
+          ]
+        },
+        {
+          "groupId": "black-hole",
+          "hero": "event-ivory-rim-singularity",
+          "orientation": "geometry only; align up +Y, use scale at anchorcenter",
+          "role": "anomaly reference, no force mounted",
+          "components": [
+            "event-accretion-braid",
+            "event-orbit-debris",
+            "event-folded-photon-arc",
+            "event-hazard-bearing"
+          ]
+        },
+        {
+          "groupId": "energy-storm",
+          "hero": "event-heliograph-ion-storm",
+          "orientation": "center event on root; insert world-space warning where needed",
+          "role": "optional hazard field",
+          "components": [
+            "event-ion-veil-ribbons",
+            "event-ion-lightning",
+            "event-hazard-bearing"
+          ]
+        },
+        {
+          "groupId": "crystal-meteor-field",
+          "hero": "event-arclight-mineral-field",
+          "orientation": "instantiate clusters individually when placement must avoid player routes",
+          "role": "mineral survey",
+          "components": [
+            "event-crystal-iris",
+            "event-crystal-rose",
+            "event-crystal-ice"
+          ]
+        },
+        {
+          "groupId": "stellar-bloom",
+          "hero": "event-empyreal-stellar-bloom",
+          "orientation": "center on authored bloom, allow safe oblique observation",
+          "role": "non-hazardous astronomical sight",
+          "components": [
+            "event-empyreal-sepals",
+            "event-stellar-mote-halo"
+          ]
+        },
+        {
+          "groupId": "strange-anomaly",
+          "hero": "event-ibis-lock-anomaly",
+          "orientation": "world anchor; optional approach target ANCHOR_ANALYSIS",
+          "role": "discoverable author space relic",
+          "components": [
+            "event-ibis-broken-rings",
+            "event-ibis-compass-artifact"
+          ]
+        }
+      ],
+      "eventBehavior": "Existing game schedules, spawns and simulates every event. Use baked transform clips for slow visual motion only. Composition never depends on shaders, timed flashes, full-screen distortion, or camera objects."
+    }
+  },
+  "pathPolicy": "Asset paths and category manifest paths are relative to runtime/. Blender paths begin ../source/. Use the global asset catalog for exact measured bounds and full material definitions."
+}

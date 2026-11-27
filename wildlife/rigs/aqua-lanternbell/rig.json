@@ -1,0 +1,535 @@
+{
+  "id": "aqua-lanternbell",
+  "displayName": "Lanternbell",
+  "family": "aquatic",
+  "archetype": "Six-tendril pelagic medusa with contracting bell",
+  "glb": "rigs/aqua-lanternbell/aqua-lanternbell.glb",
+  "blend": "../source/rigs/aqua-lanternbell/aqua-lanternbell.blend",
+  "skeletonId": "aqua-lanternbell-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.2800000011920929,
+        0.0
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        0.0,
+        -0.11999999731779099,
+        1.1299999952316284
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.15000000596046448,
+        1.1299999952316284
+      ]
+    },
+    {
+      "name": "bell",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        1.059999942779541
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.0,
+        1.4199999570846558
+      ]
+    },
+    {
+      "name": "oral",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        1.0800000429153442
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.0,
+        0.7099999785423279
+      ]
+    },
+    {
+      "name": "filamentA.00",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.33000001311302185,
+        0.0,
+        1.1039999723434448
+      ],
+      "tailBlenderMeters": [
+        0.32899999618530273,
+        0.0,
+        0.7300000190734863
+      ]
+    },
+    {
+      "name": "filamentB.00",
+      "parent": "filamentA.00",
+      "headBlenderMeters": [
+        0.32899999618530273,
+        0.0,
+        0.7300000190734863
+      ],
+      "tailBlenderMeters": [
+        0.36000001430511475,
+        0.0,
+        0.30000001192092896
+      ]
+    },
+    {
+      "name": "filamentA.01",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.16500000655651093,
+        0.2857883870601654,
+        1.1039999723434448
+      ],
+      "tailBlenderMeters": [
+        0.16449999809265137,
+        0.28492236137390137,
+        0.7300000190734863
+      ]
+    },
+    {
+      "name": "filamentB.01",
+      "parent": "filamentA.01",
+      "headBlenderMeters": [
+        0.16449999809265137,
+        0.28492236137390137,
+        0.7300000190734863
+      ],
+      "tailBlenderMeters": [
+        0.18000000715255737,
+        0.31176915764808655,
+        0.30000001192092896
+      ]
+    },
+    {
+      "name": "filamentA.02",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.16500000655651093,
+        0.2857883870601654,
+        1.1039999723434448
+      ],
+      "tailBlenderMeters": [
+        -0.16449999809265137,
+        0.28492236137390137,
+        0.7300000190734863
+      ]
+    },
+    {
+      "name": "filamentB.02",
+      "parent": "filamentA.02",
+      "headBlenderMeters": [
+        -0.16449999809265137,
+        0.28492236137390137,
+        0.7300000190734863
+      ],
+      "tailBlenderMeters": [
+        -0.18000000715255737,
+        0.31176915764808655,
+        0.30000001192092896
+      ]
+    },
+    {
+      "name": "filamentA.03",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.33000001311302185,
+        4.041334481182156e-17,
+        1.1039999723434448
+      ],
+      "tailBlenderMeters": [
+        -0.32899999618530273,
+        4.029087906777186e-17,
+        0.7300000190734863
+      ]
+    },
+    {
+      "name": "filamentB.03",
+      "parent": "filamentA.03",
+      "headBlenderMeters": [
+        -0.32899999618530273,
+        4.029087906777186e-17,
+        0.7300000190734863
+      ],
+      "tailBlenderMeters": [
+        -0.36000001430511475,
+        4.408728404608808e-17,
+        0.30000001192092896
+      ]
+    },
+    {
+      "name": "filamentA.04",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.16500000655651093,
+        -0.2857883870601654,
+        1.1039999723434448
+      ],
+      "tailBlenderMeters": [
+        -0.16449999809265137,
+        -0.28492236137390137,
+        0.7300000190734863
+      ]
+    },
+    {
+      "name": "filamentB.04",
+      "parent": "filamentA.04",
+      "headBlenderMeters": [
+        -0.16449999809265137,
+        -0.28492236137390137,
+        0.7300000190734863
+      ],
+      "tailBlenderMeters": [
+        -0.18000000715255737,
+        -0.31176915764808655,
+        0.30000001192092896
+      ]
+    },
+    {
+      "name": "filamentA.05",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.16500000655651093,
+        -0.2857883870601654,
+        1.1039999723434448
+      ],
+      "tailBlenderMeters": [
+        0.16449999809265137,
+        -0.28492236137390137,
+        0.7300000190734863
+      ]
+    },
+    {
+      "name": "filamentB.05",
+      "parent": "filamentA.05",
+      "headBlenderMeters": [
+        0.16449999809265137,
+        -0.28492236137390137,
+        0.7300000190734863
+      ],
+      "tailBlenderMeters": [
+        0.18000000715255737,
+        -0.31176915764808655,
+        0.30000001192092896
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_Bell",
+    "SOCKET_Mouth",
+    "SOCKET_Skirt",
+    "SOCKET_Tip00",
+    "SOCKET_Tip01",
+    "SOCKET_Tip02",
+    "SOCKET_Tip03",
+    "SOCKET_Tip04",
+    "SOCKET_Tip05",
+    "SOCKET_Body",
+    "SOCKET_Tentacles"
+  ],
+  "slots": {
+    "bell": {
+      "crown-dome": {
+        "nodes": [
+          "PART__bell__crown-dome__Lanternbell_crown-dome"
+        ],
+        "default": true
+      },
+      "turban": {
+        "nodes": [
+          "PART__bell__turban__Lanternbell_turban"
+        ],
+        "default": false
+      }
+    },
+    "oral": {
+      "corolla": {
+        "nodes": [
+          "PART__oral__corolla__Lanternbell_corolla"
+        ],
+        "default": false
+      },
+      "frill": {
+        "nodes": [
+          "PART__oral__frill__Lanternbell_frill"
+        ],
+        "default": true
+      }
+    },
+    "tentacles": {
+      "ribbon": {
+        "nodes": [
+          "PART__tentacles__ribbon__Lanternbell_ribbon"
+        ],
+        "default": true
+      },
+      "thread": {
+        "nodes": [
+          "PART__tentacles__thread__Lanternbell_thread"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "bell": {
+      "socket": "SOCKET_Bell",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "tentacles": {
+      "socket": "SOCKET_Tentacles",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "oral": {
+      "socket": "SOCKET_Skirt",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    }
+  },
+  "habitats": [
+    "deep ocean",
+    "shallow water",
+    "underground caves"
+  ],
+  "ecologicalRole": "peaceful drifting plankton feeder",
+  "animations": [
+    "Idle",
+    "Pulse",
+    "Jet",
+    "TurnLeft",
+    "TurnRight",
+    "Feed",
+    "Alert",
+    "Hit"
+  ],
+  "locomotionSpeedsMps": {
+    "Idle": 0,
+    "Pulse": 0.48,
+    "Jet": 1.68,
+    "TurnLeft": 0.32,
+    "TurnRight": 0.32,
+    "Feed": 0.16,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.89,
+      1.12
+    ]
+  },
+  "collision": [
+    {
+      "type": "ellipsoid",
+      "node": "SOCKET_Body",
+      "radiiXYZMeters": [
+        0.45,
+        0.26,
+        0.45
+      ],
+      "space": "glTF axes local to profile (before any actor yaw); center follows socket, radii scale uniformly with actor"
+    }
+  ],
+  "materials": [
+    "SKIN_SECONDARY",
+    "ARMOR",
+    "BIOLUMINESCENT",
+    "MEMBRANE",
+    "SKIN_PRIMARY",
+    "MARKING",
+    "BELLY"
+  ],
+  "description": "A bell contracts radially about a fixed oral collar; six individual two-bone tentacles respond out of phase. Suspended ribbons and lantern organs remain attached through the pulse.",
+  "clipData": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 3.6666666666666665,
+      "intendedSpeedMps": 0
+    },
+    "Pulse": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.0833333333333335,
+      "intendedSpeedMps": 0.48
+    },
+    "Jet": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.1666666666666667,
+      "intendedSpeedMps": 1.68
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.1666666666666665,
+      "intendedSpeedMps": 0.32
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.1666666666666665,
+      "intendedSpeedMps": 0.32
+    },
+    "Feed": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.5833333333333335,
+      "intendedSpeedMps": 0.16
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.9166666666666667,
+      "intendedSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.1666666666666667,
+      "intendedSpeedMps": 0
+    }
+  },
+  "restPose": "mid-stroke, hovering vertically at datum; not a planted terrestrial rig",
+  "locomotionStyle": "Six-tendril pelagic medusa with contracting bell",
+  "movementSpace": "in-place; animation moves body bones only; set entity translation and yaw in game",
+  "groundContactReferences": [],
+  "hoverDatumBlenderZ": 1.13,
+  "moduleOrientation": "Shared bind space; do not reparent mesh or scale bones. The two side meshes in a paired option are joined into the same skin.",
+  "individualVariation": {
+    "uniformScale": [
+      0.96,
+      1.04
+    ],
+    "recommendedHueJitterDegrees": 4
+  },
+  "includesTrueTransparency": true,
+  "sampledMotionEnvelope": {
+    "coordinateSpace": "metres in exported glTF model axes before actor placement",
+    "method": "all supported optional meshes; 9 equispaced poses/clip including endpoints; not a continuous-motion guarantee; add gameplay margin; scale by actor scale",
+    "clips": {
+      "Idle": {
+        "min": [
+          -0.5987,
+          0.1071,
+          -0.5557
+        ],
+        "max": [
+          0.5978,
+          1.6267,
+          0.5537
+        ]
+      },
+      "Pulse": {
+        "min": [
+          -0.6422,
+          0.0705,
+          -0.5965
+        ],
+        "max": [
+          0.6402,
+          1.672,
+          0.5919
+        ]
+      },
+      "Jet": {
+        "min": [
+          -0.6498,
+          0.0638,
+          -0.6036
+        ],
+        "max": [
+          0.6645,
+          1.6808,
+          0.5986
+        ]
+      },
+      "TurnLeft": {
+        "min": [
+          -0.6054,
+          0.085,
+          -0.5893
+        ],
+        "max": [
+          0.6335,
+          1.65,
+          0.5877
+        ]
+      },
+      "TurnRight": {
+        "min": [
+          -0.6335,
+          0.085,
+          -0.5893
+        ],
+        "max": [
+          0.7414,
+          1.65,
+          0.5877
+        ]
+      },
+      "Feed": {
+        "min": [
+          -0.6412,
+          0.0705,
+          -0.5956
+        ],
+        "max": [
+          0.6391,
+          1.672,
+          0.591
+        ]
+      },
+      "Alert": {
+        "min": [
+          -0.5923,
+          0.1127,
+          -0.5497
+        ],
+        "max": [
+          0.5916,
+          1.6202,
+          0.5481
+        ]
+      },
+      "Hit": {
+        "min": [
+          -0.5976,
+          0.1105,
+          -0.592
+        ],
+        "max": [
+          0.586,
+          1.6258,
+          0.5888
+        ]
+      }
+    }
+  }
+}

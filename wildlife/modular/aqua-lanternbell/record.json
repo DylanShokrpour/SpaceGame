@@ -1,0 +1,260 @@
+{
+  "profileId": "aqua-lanternbell",
+  "legacyProfileId": "aqua-lanternbell",
+  "family": "aquatic",
+  "skeletonId": "aqua-lanternbell-bind-v1",
+  "near": "modular/aqua-lanternbell/near.glb",
+  "far": "modular/aqua-lanternbell/far.glb",
+  "source": "../source/modular/aqua-lanternbell/rig.blend",
+  "slots": {
+    "bell": {
+      "default": "crown-dome",
+      "options": [
+        {
+          "id": "crown-dome",
+          "nodes": [
+            "PART__bell__crown-dome__retained"
+          ],
+          "socket": "SOCKET_Bell",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "low-lagoon-canopy",
+          "nodes": [
+            "PART__bell__low-lagoon-canopy__current"
+          ],
+          "socket": "SOCKET_Bell",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "spire-cathedral",
+          "nodes": [
+            "PART__bell__spire-cathedral__current"
+          ],
+          "socket": "SOCKET_Bell",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "turban",
+          "nodes": [
+            "PART__bell__turban__retained"
+          ],
+          "socket": "SOCKET_Bell",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "bellBody": {
+      "default": "legacy-muscle",
+      "options": [
+        {
+          "id": "deep-lens-muscle",
+          "nodes": [
+            "PART__bellBody__deep-lens-muscle__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "fused-lantern-muscle",
+          "nodes": [
+            "PART__bellBody__fused-lantern-muscle__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "legacy-muscle",
+          "nodes": [
+            "PART__bellBody__legacy-muscle__retained"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "oral": {
+      "default": "frill",
+      "options": [
+        {
+          "id": "corolla",
+          "nodes": [
+            "PART__oral__corolla__retained"
+          ],
+          "socket": "SOCKET_Skirt",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "frill",
+          "nodes": [
+            "PART__oral__frill__retained"
+          ],
+          "socket": "SOCKET_Skirt",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "open-crown-filter",
+          "nodes": [
+            "PART__oral__open-crown-filter__current"
+          ],
+          "socket": "SOCKET_Skirt",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "six-broad-feed-lobes",
+          "nodes": [
+            "PART__oral__six-broad-feed-lobes__current"
+          ],
+          "socket": "SOCKET_Skirt",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "tentacles": {
+      "default": "ribbon",
+      "options": [
+        {
+          "id": "banner-stingers",
+          "nodes": [
+            "PART__tentacles__banner-stingers__current"
+          ],
+          "socket": "SOCKET_Tentacles",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "paddle-ribbons",
+          "nodes": [
+            "PART__tentacles__paddle-ribbons__current"
+          ],
+          "socket": "SOCKET_Tentacles",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "ribbon",
+          "nodes": [
+            "PART__tentacles__ribbon__retained"
+          ],
+          "socket": "SOCKET_Tentacles",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "thread",
+          "nodes": [
+            "PART__tentacles__thread__retained"
+          ],
+          "socket": "SOCKET_Tentacles",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    }
+  },
+  "animations": [
+    "Idle",
+    "Pulse",
+    "Jet",
+    "TurnLeft",
+    "TurnRight",
+    "Feed",
+    "Alert",
+    "Hit"
+  ],
+  "locomotion": {
+    "Idle": 0,
+    "Pulse": 0.48,
+    "Jet": 1.68,
+    "TurnLeft": 0.32,
+    "TurnRight": 0.32,
+    "Feed": 0.16,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "clipPolicy": {},
+  "nativeMotionProfile": "Six-tendril pelagic medusa with contracting bell",
+  "sockets": [
+    "SOCKET_Bell",
+    "SOCKET_Body",
+    "SOCKET_Mouth",
+    "SOCKET_Skirt",
+    "SOCKET_Tentacles",
+    "SOCKET_Tip00",
+    "SOCKET_Tip01",
+    "SOCKET_Tip02",
+    "SOCKET_Tip03",
+    "SOCKET_Tip04",
+    "SOCKET_Tip05"
+  ],
+  "materialRegions": {
+    "SKIN_PRIMARY": [
+      "SKIN_PRIMARY",
+      "SKIN_PRIMARY__MODULAR_CURRENT"
+    ],
+    "SKIN_SECONDARY": [
+      "SKIN_SECONDARY",
+      "SKIN_SECONDARY__MODULAR_CURRENT"
+    ],
+    "ARMOR": [
+      "ARMOR",
+      "ARMOR__MODULAR_CURRENT"
+    ],
+    "BIOLUMINESCENT": [
+      "BIOLUMINESCENT",
+      "BIOLUMINESCENT__MODULAR_CURRENT"
+    ],
+    "MEMBRANE": [
+      "MEMBRANE",
+      "MEMBRANE__MODULAR_CURRENT"
+    ],
+    "MARKING": [
+      "MARKING"
+    ],
+    "BELLY": [
+      "BELLY__MODULAR_CURRENT",
+      "BELLY"
+    ],
+    "EYE": [
+      "EYE__MODULAR_CURRENT"
+    ],
+    "PUPIL": [
+      "PUPIL__MODULAR_CURRENT"
+    ]
+  },
+  "testedConfigurations": [
+    {
+      "bell": "crown-dome",
+      "bellBody": "legacy-muscle",
+      "oral": "frill",
+      "tentacles": "ribbon"
+    }
+  ],
+  "compatibility": {
+    "requires": [],
+    "excludes": [],
+    "mode": "tested-only"
+  },
+  "description": "Complete anatomy overlays with exact legacy bind and timing; older geometry retained as selectable variants. All part IDs refer to complete validated assemblies on this rig; individual wings/fins are not standalone swappable bones.",
+  "notes": {
+    "lodTrianglesNearAllChoices": 16876,
+    "lodTrianglesFarAllChoices": 9776,
+    "regionalUV": "All new material slots have model-local UV0. Old materials and vertex indices retained in default LOD0; semantic eye and pupil colors remain protected."
+  },
+  "authoredHabitat": [
+    "deep ocean",
+    "shallow water",
+    "underground caves"
+  ]
+}

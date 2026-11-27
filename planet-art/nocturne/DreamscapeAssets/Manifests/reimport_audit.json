@@ -1,0 +1,3145 @@
+[
+  {
+    "asset": "elsewhere_window",
+    "category": "Architecture",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 1016,
+    "source_bounds_blender_m": [
+      [
+        -1.065000057220459,
+        -0.3779999911785126,
+        0.0
+      ],
+      [
+        1.065000057220459,
+        0.1550000011920929,
+        2.180000066757202
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.065000057220459,
+        -0.3779999911785126,
+        0.0
+      ],
+      [
+        1.065000057220459,
+        0.1550000011920929,
+        2.180000066757202
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Glazing \u2022 perpetual dusk",
+      "Window \u2022 copper casement"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "gallery_of_sleep",
+    "category": "Architecture",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 5652,
+    "source_bounds_blender_m": [
+      [
+        -2.0,
+        -2.0,
+        -0.2800000011920929
+      ],
+      [
+        2.0,
+        2.0,
+        3.7899999618530273
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.0,
+        -2.0,
+        -0.2800000011920929
+      ],
+      [
+        2.0,
+        2.0,
+        3.7899999618530273
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Floor \u2022 transit compass",
+      "Gallery \u2022 fluted shell"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "inverted_matinee",
+    "category": "Architecture",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 1232,
+    "source_bounds_blender_m": [
+      [
+        -1.8700000047683716,
+        -0.9794999957084656,
+        0.5
+      ],
+      [
+        1.8700000047683716,
+        0.5299999713897705,
+        5.710000038146973
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.8700000047683716,
+        -0.9794999957084656,
+        0.5
+      ],
+      [
+        1.8700000047683716,
+        0.5299999713897705,
+        5.710000038146973
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Ledger \u2022 inverted cinema",
+      "Tethers \u2022 dislocated double"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lunar_latch",
+    "category": "Architecture",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 4724,
+    "source_bounds_blender_m": [
+      [
+        -1.6699999570846558,
+        -0.2160000056028366,
+        0.0
+      ],
+      [
+        1.6699999570846558,
+        0.2160000056028366,
+        3.569999933242798
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.6699999570846558,
+        -0.2160000056028366,
+        0.0
+      ],
+      [
+        1.6699999570846558,
+        0.2160000056028366,
+        3.569999933242798
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "DoorLeaf \u2022 HINGE",
+      "Gate \u2022 stepped archivolt"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "mansard_house",
+    "category": "Architecture",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 5000,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.2800000011920929
+      ],
+      [
+        4.0,
+        4.0,
+        5.942999839782715
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.2800000011920929
+      ],
+      [
+        4.0,
+        4.0,
+        5.942999839782715
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Home \u2022 masonry shell",
+      "Home \u2022 threshold and plankwork",
+      "Home \u2022 weathered mansard"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "meridian_turn",
+    "category": "Architecture",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 5008,
+    "source_bounds_blender_m": [
+      [
+        -2.0,
+        -2.0,
+        -0.2800000011920929
+      ],
+      [
+        2.0,
+        2.0,
+        3.809999942779541
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.0,
+        -2.0,
+        -0.2800000011920929
+      ],
+      [
+        2.0,
+        2.0,
+        3.809999942779541
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Plaza \u2022 elbow pavements",
+      "Walls \u2022 compass elbow"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "moth_house",
+    "category": "Architecture",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 2012,
+    "source_bounds_blender_m": [
+      [
+        -2.0,
+        -0.5960000157356262,
+        0.0
+      ],
+      [
+        2.0,
+        0.5199999809265137,
+        5.102499961853027
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.0,
+        -0.5960000157356262,
+        0.0
+      ],
+      [
+        2.0,
+        0.5199999809265137,
+        5.102499961853027
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Dwelling \u2022 masonry"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "observatory_court",
+    "category": "Architecture",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 4472,
+    "source_bounds_blender_m": [
+      [
+        -2.0,
+        -2.0,
+        -0.2800000011920929
+      ],
+      [
+        2.0,
+        2.0,
+        3.25
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.0,
+        -2.0,
+        -0.2800000011920929
+      ],
+      [
+        2.0,
+        2.0,
+        3.25
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Apse \u2022 tilted star atlas",
+      "Court \u2022 four observatory piers",
+      "Court \u2022 star pavement"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "orphaned_flight",
+    "category": "Architecture",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 2296,
+    "source_bounds_blender_m": [
+      [
+        -1.6453278064727783,
+        -1.8246232271194458,
+        0.0
+      ],
+      [
+        1.7757500410079956,
+        1.5741091966629028,
+        3.532419443130493
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.6453278064727783,
+        -1.8246232271194458,
+        0.0
+      ],
+      [
+        1.7757500410079956,
+        1.5741091966629028,
+        3.532419443130493
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Fragments \u2022 clockwise flight",
+      "Pendulum \u2022 lost axis"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "parallax_arch",
+    "category": "Architecture",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 3200,
+    "source_bounds_blender_m": [
+      [
+        -1.8829584121704102,
+        -0.9106050133705139,
+        0.0
+      ],
+      [
+        1.8829584121704102,
+        0.9106050133705139,
+        4.610000133514404
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.8829584121704102,
+        -0.9106050133705139,
+        0.0
+      ],
+      [
+        1.8829584121704102,
+        0.9106050133705139,
+        4.610000133514404
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Archivolt \u2022 parallax voussoirs",
+      "Twin piers \u2022 contrary planes"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "selenic_bridge",
+    "category": "Architecture",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 6424,
+    "source_bounds_blender_m": [
+      [
+        -1.5360000133514404,
+        -4.0,
+        -1.2400000095367432
+      ],
+      [
+        1.5360000133514404,
+        4.0,
+        1.3700000047683716
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.5360000133514404,
+        -4.0,
+        -1.2400000095367432
+      ],
+      [
+        1.5360000133514404,
+        4.0,
+        1.3700000047683716
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Rails \u2022 moon tide",
+      "Spine \u2022 suspended cantilever"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "tidal_stair",
+    "category": "Architecture",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 6032,
+    "source_bounds_blender_m": [
+      [
+        -1.600000023841858,
+        -4.0,
+        -0.36399999260902405
+      ],
+      [
+        1.600000023841858,
+        4.0,
+        5.295000076293945
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.600000023841858,
+        -4.0,
+        -0.36399999260902405
+      ],
+      [
+        1.600000023841858,
+        4.0,
+        5.295000076293945
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Rails \u2022 astronomical balustrades",
+      "Stair \u2022 ribbon and treads"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "tide_oratory",
+    "category": "Architecture",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 2464,
+    "source_bounds_blender_m": [
+      [
+        -2.0,
+        -2.0,
+        -0.2800000011920929
+      ],
+      [
+        2.0,
+        2.0,
+        4.829999923706055
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.0,
+        -2.0,
+        -0.2800000011920929
+      ],
+      [
+        2.0,
+        2.0,
+        4.829999923706055
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Altar \u2022 inverse chalice",
+      "Dome \u2022 oxidized drum",
+      "Oratory \u2022 four flared buttresses"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "waking_spindle",
+    "category": "Architecture",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 3456,
+    "source_bounds_blender_m": [
+      [
+        -1.6399999856948853,
+        -1.6399999856948853,
+        0.0
+      ],
+      [
+        1.6399999856948853,
+        1.6399999856948853,
+        7.869999885559082
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.6399999856948853,
+        -1.6399999856948853,
+        0.0
+      ],
+      [
+        1.6399999856948853,
+        1.6399999856948853,
+        7.869999885559082
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Tower \u2022 corkscrew galleries"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_clock_melting_mantel",
+    "category": "DreamObjects",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 5548,
+    "source_bounds_blender_m": [
+      [
+        -0.6349999904632568,
+        -0.2930000126361847,
+        0.0
+      ],
+      [
+        0.6349999904632568,
+        0.2160000056028366,
+        0.8799999952316284
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.6349999904632568,
+        -0.2930000126361847,
+        0.0
+      ],
+      [
+        0.6349999904632568,
+        0.2160000056028366,
+        0.8799999952316284
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Hour_Hand",
+      "Mantel_Frame",
+      "Minute_Hand"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_clock_split_ring",
+    "category": "DreamObjects",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 4744,
+    "source_bounds_blender_m": [
+      [
+        -0.4087035357952118,
+        -0.17299999296665192,
+        0.0
+      ],
+      [
+        0.40857994556427,
+        0.17299999296665192,
+        1.2494163513183594
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.4087035357952118,
+        -0.17299999296665192,
+        0.0
+      ],
+      [
+        0.40857994556427,
+        0.17299999296665192,
+        1.2494163513183594
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Hour_Hand",
+      "Minute_Hand",
+      "Orrery_Frame"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_floating_candle",
+    "category": "DreamObjects",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 1694,
+    "source_bounds_blender_m": [
+      [
+        -0.1120000034570694,
+        -0.1120000034570694,
+        0.054999999701976776
+      ],
+      [
+        0.1120000034570694,
+        0.1120000034570694,
+        0.7929999828338623
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.1120000034570694,
+        -0.1120000034570694,
+        0.054999999701976776
+      ],
+      [
+        0.1120000034570694,
+        0.1120000034570694,
+        0.7929999828338623
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Floating_Tallow",
+      "Hover_Flame"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_floating_candle_inverted",
+    "category": "DreamObjects",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 1694,
+    "source_bounds_blender_m": [
+      [
+        -0.11199995130300522,
+        -0.1120000034570694,
+        0.09600001573562622
+      ],
+      [
+        0.11200004816055298,
+        0.1120000034570694,
+        0.8339999914169312
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.11199995130300522,
+        -0.1120000034570694,
+        0.09600001573562622
+      ],
+      [
+        0.11200004816055298,
+        0.1120000034570694,
+        0.8339999914169312
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Floating_Tallow",
+      "Hover_Flame"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_fractured_mirror",
+    "category": "DreamObjects",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 1472,
+    "source_bounds_blender_m": [
+      [
+        -0.6119999885559082,
+        -0.2750000059604645,
+        0.0
+      ],
+      [
+        0.6119999885559082,
+        0.2750000059604645,
+        2.2709999084472656
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.6119999885559082,
+        -0.2750000059604645,
+        0.0
+      ],
+      [
+        0.6119999885559082,
+        0.2750000059604645,
+        2.2709999084472656
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Mirror_Assembly"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_giant_eye_sculpture",
+    "category": "DreamObjects",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 3944,
+    "source_bounds_blender_m": [
+      [
+        -1.325659990310669,
+        -0.3190000057220459,
+        0.0
+      ],
+      [
+        1.325659990310669,
+        0.27399998903274536,
+        2.0980353355407715
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.325659990310669,
+        -0.3190000057220459,
+        0.0
+      ],
+      [
+        1.325659990310669,
+        0.27399998903274536,
+        2.0980353355407715
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Witness_Assembly"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_giant_key",
+    "category": "DreamObjects",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 3384,
+    "source_bounds_blender_m": [
+      [
+        -0.18490687012672424,
+        -0.10100000351667404,
+        0.0
+      ],
+      [
+        0.6924535036087036,
+        0.0949999988079071,
+        2.4107234477996826
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.18490687012672424,
+        -0.10100000351667404,
+        0.0
+      ],
+      [
+        0.6924535036087036,
+        0.0949999988079071,
+        2.4107234477996826
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Key_Forging"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_gravity_sculpture",
+    "category": "DreamObjects",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 3564,
+    "source_bounds_blender_m": [
+      [
+        -0.2750000059604645,
+        -0.2877080738544464,
+        0.0
+      ],
+      [
+        0.31429770588874817,
+        0.29228782653808594,
+        0.8465999960899353
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.2750000059604645,
+        -0.2877080738544464,
+        0.0
+      ],
+      [
+        0.31429770588874817,
+        0.29228782653808594,
+        0.8465999960899353
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Ascending_Stair",
+      "Updraft_and_Plinth"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_impossible_picture_frame",
+    "category": "DreamObjects",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 1908,
+    "source_bounds_blender_m": [
+      [
+        -0.35899999737739563,
+        -0.1289999932050705,
+        0.0
+      ],
+      [
+        0.3279999792575836,
+        0.20100000500679016,
+        0.6769999861717224
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.35899999737739563,
+        -0.1289999932050705,
+        0.0
+      ],
+      [
+        0.3279999792575836,
+        0.20100000500679016,
+        0.6769999861717224
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Through_Frame"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_levitating_mirror",
+    "category": "DreamObjects",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 4524,
+    "source_bounds_blender_m": [
+      [
+        -0.44414442777633667,
+        -0.2210596650838852,
+        0.12552016973495483
+      ],
+      [
+        0.4459106922149658,
+        0.22926826775074005,
+        1.1829248666763306
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.44414442777633667,
+        -0.2210596650838852,
+        0.12552016973495483
+      ],
+      [
+        0.4459106922149658,
+        0.22926826775074005,
+        1.1829248666763306
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Moon_Orbit",
+      "Reflector"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_nocturne_harp",
+    "category": "DreamObjects",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 1984,
+    "source_bounds_blender_m": [
+      [
+        -0.38999998569488525,
+        -0.12999999523162842,
+        0.0
+      ],
+      [
+        0.27253061532974243,
+        0.13500000536441803,
+        0.8907715082168579
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.38999998569488525,
+        -0.12999999523162842,
+        0.0
+      ],
+      [
+        0.27253061532974243,
+        0.13500000536441803,
+        0.8907715082168579
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Nocturne_Soundbox"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_original_painting",
+    "category": "DreamObjects",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 1776,
+    "source_bounds_blender_m": [
+      [
+        -0.45500001311302185,
+        -0.09099999815225601,
+        0.0
+      ],
+      [
+        0.45500001311302185,
+        0.032999999821186066,
+        0.699999988079071
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.45500001311302185,
+        -0.09099999815225601,
+        0.0
+      ],
+      [
+        0.45500001311302185,
+        0.032999999821186066,
+        0.699999988079071
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Dream_Painting_and_Frame"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_oversized_book",
+    "category": "DreamObjects",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 2952,
+    "source_bounds_blender_m": [
+      [
+        -0.8765599727630615,
+        -0.2800000011920929,
+        0.0
+      ],
+      [
+        0.7990000247955322,
+        0.26515141129493713,
+        2.1019999980926514
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.8765599727630615,
+        -0.2800000011920929,
+        0.0
+      ],
+      [
+        0.7990000247955322,
+        0.26515141129493713,
+        2.1019999980926514
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Atlas_Binding"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_oversized_book_open",
+    "category": "DreamObjects",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 1865,
+    "source_bounds_blender_m": [
+      [
+        -1.3574999570846558,
+        -0.9409999847412109,
+        0.0
+      ],
+      [
+        1.3574999570846558,
+        0.8610000014305115,
+        0.29853498935699463
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.3574999570846558,
+        -0.9409999847412109,
+        0.0
+      ],
+      [
+        1.3574999570846558,
+        0.8610000014305115,
+        0.29853498935699463
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Open_Atlas"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_suspended_chair",
+    "category": "DreamObjects",
+    "source_mesh_count": 1,
+    "imported_mesh_count": 1,
+    "imported_polygons": 2044,
+    "source_bounds_blender_m": [
+      [
+        -0.3474155068397522,
+        -0.30559882521629333,
+        0.3149721026420593
+      ],
+      [
+        0.3490000069141388,
+        0.30559882521629333,
+        2.074584484100342
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.3474155068397522,
+        -0.30559882521629333,
+        0.3149721026420593
+      ],
+      [
+        0.3490000069141388,
+        0.30559882521629333,
+        2.074584484100342
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Chair_and_Rigging"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "dream_unusual_handle",
+    "category": "DreamObjects",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 1476,
+    "source_bounds_blender_m": [
+      [
+        -0.09200000017881393,
+        -0.1340000033378601,
+        0.0
+      ],
+      [
+        0.2918182611465454,
+        0.0,
+        0.3050000071525574
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.09200000017881393,
+        -0.1340000033378601,
+        0.0
+      ],
+      [
+        0.2918182611465454,
+        0.0,
+        0.3050000071525574
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Handle_Backplate",
+      "Latch_Lever"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_asleep_avenue_01",
+    "category": "Environments",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 2038,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.33000001311302185
+      ],
+      [
+        4.0,
+        4.0,
+        3.6038870811462402
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.33000001311302185
+      ],
+      [
+        4.0,
+        4.0,
+        3.6038870811462402
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Asleep avenue",
+      "02 \u2022 Foundry grates and lamps",
+      "03 \u2022 Seamgrass"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_eclipse_chart_01",
+    "category": "Environments",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 3600,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.36000001430511475
+      ],
+      [
+        4.0,
+        4.0,
+        2.8139660358428955
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.36000001430511475
+      ],
+      [
+        4.0,
+        4.0,
+        2.8139660358428955
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Obsidian chart table",
+      "02 \u2022 Inlaid star map",
+      "03 \u2022 Silenced orrery",
+      "04 \u2022 Broken planetarium key"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_flooded_vestibule_01",
+    "category": "Environments",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 2061,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.4399999976158142
+      ],
+      [
+        4.0,
+        4.0,
+        2.9299368858337402
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.4399999976158142
+      ],
+      [
+        4.0,
+        4.0,
+        2.9299368858337402
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Silted vestibule",
+      "02 \u2022 Gate of the former tide",
+      "03 \u2022 Broken reliquary",
+      "04 \u2022 Kelp and sea fans",
+      "05 \u2022 Current rose"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_hollow_exchange_01",
+    "category": "Environments",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 2954,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.46000000834465027
+      ],
+      [
+        4.0,
+        4.0,
+        3.940000057220459
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.46000000834465027
+      ],
+      [
+        4.0,
+        4.0,
+        3.940000057220459
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Cinder plaza",
+      "02 \u2022 Hollow exchange frame",
+      "03 \u2022 Empty terminus",
+      "04 \u2022 Windblown fragments",
+      "05 \u2022 Tram turntable scar"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_listening_glade_01",
+    "category": "Environments",
+    "source_mesh_count": 7,
+    "imported_mesh_count": 7,
+    "imported_polygons": 3130,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.4699999988079071
+      ],
+      [
+        4.0,
+        4.0,
+        0.6669719815254211
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.4699999988079071
+      ],
+      [
+        4.0,
+        4.0,
+        0.6669719815254211
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Du\ufb00 and exposed roots",
+      "02 \u2022 Root hummocks",
+      "03 \u2022 Root braids",
+      "04 \u2022 Underleaf mosaic",
+      "05 \u2022 Moonferns",
+      "06 \u2022 Ghostcap clusters",
+      "07 \u2022 Listening ring"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_lodestar_island_01",
+    "category": "Environments",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 2552,
+    "source_bounds_blender_m": [
+      [
+        -4.205076217651367,
+        -4.286341190338135,
+        -4.329607009887695
+      ],
+      [
+        4.196737766265869,
+        4.287089824676514,
+        1.7699999809265137
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.205076217651367,
+        -4.286341190338135,
+        -4.329607009887695
+      ],
+      [
+        4.196737766265869,
+        4.287089824676514,
+        1.7699999809265137
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Upturned archipelago",
+      "02 \u2022 Hanging basalt splinters",
+      "03 \u2022 Meridian needles",
+      "04 \u2022 Frost sedges",
+      "05 \u2022 Lodestar inlays"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_longwind_field_01",
+    "category": "Environments",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 6512,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.41999998688697815
+      ],
+      [
+        4.0,
+        4.0,
+        1.2034449577331543
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.41999998688697815
+      ],
+      [
+        4.0,
+        4.0,
+        1.2034449577331543
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Sea of grass loam",
+      "02 \u2022 Silver windrows",
+      "03 \u2022 Drift fence",
+      "04 \u2022 Lichen and low stones"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_moons_shoulder_01",
+    "category": "Environments",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 1874,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.5899999737739563
+      ],
+      [
+        4.0,
+        4.0,
+        3.3273909091949463
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.5899999737739563
+      ],
+      [
+        4.0,
+        4.0,
+        3.3273909091949463
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Basalt shoulder",
+      "02 \u2022 Ice-bound cyclopean ridge",
+      "03 \u2022 Hanging permafrost",
+      "04 \u2022 Treeline trail marks",
+      "05 \u2022 Scree crystals"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_saltglass_skyline_01",
+    "category": "Environments",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 1966,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.5
+      ],
+      [
+        4.0,
+        4.0,
+        4.340000152587891
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.5
+      ],
+      [
+        4.0,
+        4.0,
+        4.340000152587891
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Salt pan bed",
+      "02 \u2022 Upper salt span",
+      "03 \u2022 Salt span abutments",
+      "04 \u2022 Saltscale remnants",
+      "05 \u2022 Wind serif traces"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_somnolent_garden_01",
+    "category": "Environments",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 5264,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.4099999964237213
+      ],
+      [
+        4.0,
+        4.0,
+        2.347198963165283
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.4099999964237213
+      ],
+      [
+        4.0,
+        4.0,
+        2.347198963165283
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Garden court",
+      "02 \u2022 Five-lobed somnolent irises",
+      "03 \u2022 Fringed leaves",
+      "04 \u2022 Armillary seed trellis",
+      "05 \u2022 Brass pollen waymarks"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_tideplain_tile_01",
+    "category": "Environments",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 2802,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.699999988079071
+      ],
+      [
+        4.0,
+        4.0,
+        0.664825975894928
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.699999988079071
+      ],
+      [
+        4.0,
+        4.0,
+        0.664825975894928
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Tide-stone cutaway",
+      "02 \u2022 Ammonite survey",
+      "03 \u2022 Wind-cut cairns",
+      "04 \u2022 Frost sedges"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "env_vesper_salt_dunes_01",
+    "category": "Environments",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 2280,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.4399999976158142
+      ],
+      [
+        4.0,
+        4.0,
+        1.8200000524520874
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.4399999976158142
+      ],
+      [
+        4.0,
+        4.0,
+        1.8200000524520874
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "01 \u2022 Drifting salt floor",
+      "02 \u2022 Curved salt ridges",
+      "03 \u2022 The buried sundial",
+      "04 \u2022 Salt-worn gnomons",
+      "05 \u2022 Salt roses"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "bed_fancrest",
+    "category": "Interiors",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 5252,
+    "source_bounds_blender_m": [
+      [
+        -0.9430000185966492,
+        -1.1399999856948853,
+        0.0
+      ],
+      [
+        0.9430000185966492,
+        1.1399999856948853,
+        1.5399999618530273
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.9430000185966492,
+        -1.1399999856948853,
+        0.0
+      ],
+      [
+        0.9430000185966492,
+        1.1399999856948853,
+        1.5399999618530273
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Fan headboard",
+      "Mattress and welt",
+      "Plumwood frame",
+      "Quilt \u00b7 stitched waterfall",
+      "Turned pillows"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "bedroom_tidechamber",
+    "category": "Interiors",
+    "source_mesh_count": 7,
+    "imported_mesh_count": 7,
+    "imported_polygons": 7184,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.1899999976158142
+      ],
+      [
+        4.0,
+        4.0,
+        3.490000009536743
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.1899999976158142
+      ],
+      [
+        4.0,
+        4.0,
+        3.490000009536743
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Ceiling \u00b7 removable",
+      "East \u00b7 lunar oriel",
+      "North \u00b7 passage",
+      "Parquet and threshold",
+      "South \u00b7 passage",
+      "Tide chart floor inlay",
+      "West \u00b7 paneling"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "bookshelf_folio",
+    "category": "Interiors",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 5996,
+    "source_bounds_blender_m": [
+      [
+        -0.9150000214576721,
+        -0.2574999928474426,
+        0.0
+      ],
+      [
+        0.9150000214576721,
+        0.24799999594688416,
+        2.4100000858306885
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.9150000214576721,
+        -0.2574999928474426,
+        0.0
+      ],
+      [
+        0.9150000214576721,
+        0.24799999594688416,
+        2.4100000858306885
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Bound volumes",
+      "Cabinet \u00b7 carcass",
+      "Crown \u00b7 open folio"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "cabinet_specimen",
+    "category": "Interiors",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 2,
+    "imported_polygons": 2600,
+    "source_bounds_blender_m": [
+      [
+        -0.8100000023841858,
+        -0.3827994167804718,
+        0.0
+      ],
+      [
+        0.8100000023841858,
+        0.3140000104904175,
+        0.8575000166893005
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.8100000023841858,
+        -0.3827994167804718,
+        0.0
+      ],
+      [
+        0.8100000023841858,
+        0.3140000104904175,
+        0.8575000166893005
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Plumwood cabinet",
+      "Specimen card drawers"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "chair_tidefan",
+    "category": "Interiors",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 3784,
+    "source_bounds_blender_m": [
+      [
+        -0.4480000138282776,
+        -0.37450000643730164,
+        0.0
+      ],
+      [
+        0.4480000138282776,
+        0.36500000953674316,
+        1.1339999437332153
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.4480000138282776,
+        -0.37450000643730164,
+        0.0
+      ],
+      [
+        0.4480000138282776,
+        0.36500000953674316,
+        1.1339999437332153
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Arms \u00b7 wood and upholstery",
+      "Four turned feet",
+      "Tufted seat",
+      "Wingback \u00b7 scallop"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "chandelier_petals",
+    "category": "Interiors",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 3488,
+    "source_bounds_blender_m": [
+      [
+        -0.46347466111183167,
+        -0.5237194895744324,
+        0.0
+      ],
+      [
+        0.46622997522354126,
+        0.5262851119041443,
+        1.2400000095367432
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.46347466111183167,
+        -0.5237194895744324,
+        0.0
+      ],
+      [
+        0.46622997522354126,
+        0.5262851119041443,
+        1.2400000095367432
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Crown and link",
+      "Lower pendant",
+      "Petal lamps",
+      "Swan-neck arms"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "curtains_gathered_dusk",
+    "category": "Interiors",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 5300,
+    "source_bounds_blender_m": [
+      [
+        -1.0750000476837158,
+        -0.20900000631809235,
+        0.010236657224595547
+      ],
+      [
+        1.0750000476837158,
+        0.044615019112825394,
+        2.574615240097046
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.0750000476837158,
+        -0.20900000631809235,
+        0.010236657224595547
+      ],
+      [
+        1.0750000476837158,
+        0.044615019112825394,
+        2.574615240097046
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Left \u00b7 gathered dusk silk",
+      "Rail and studs",
+      "Right \u00b7 gathered dusk silk",
+      "Tiebacks and tassels"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "desk_cartographer",
+    "category": "Interiors",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 1108,
+    "source_bounds_blender_m": [
+      [
+        -0.9835000038146973,
+        -0.47600001096725464,
+        0.0
+      ],
+      [
+        0.9835000038146973,
+        0.453000009059906,
+        1.100000023841858
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.9835000038146973,
+        -0.47600001096725464,
+        0.0
+      ],
+      [
+        0.9835000038146973,
+        0.453000009059906,
+        1.100000023841858
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Architectural base",
+      "Stationery gallery",
+      "Writing surface"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lamp_pleated_urn",
+    "category": "Interiors",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 1316,
+    "source_bounds_blender_m": [
+      [
+        -0.17800000309944153,
+        -0.17800000309944153,
+        0.0
+      ],
+      [
+        0.17800000309944153,
+        0.17800000309944153,
+        0.5210000276565552
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.17800000309944153,
+        -0.17800000309944153,
+        0.0
+      ],
+      [
+        0.17800000309944153,
+        0.17800000309944153,
+        0.5210000276565552
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Finial and tassel",
+      "Pleated lantern silk",
+      "Sea-glass urn",
+      "Stepped brass footing"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "library_foliovault",
+    "category": "Interiors",
+    "source_mesh_count": 6,
+    "imported_mesh_count": 6,
+    "imported_polygons": 9940,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.1899999976158142
+      ],
+      [
+        4.0,
+        4.0,
+        5.360000133514404
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.1899999976158142
+      ],
+      [
+        4.0,
+        4.0,
+        5.360000133514404
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Barrel vault \u00b7 removable",
+      "East \u00b7 reading bays",
+      "Inkstone paving",
+      "North \u00b7 folio portal",
+      "South \u00b7 folio portal",
+      "West \u00b7 reading bays"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "nightstand_brassline",
+    "category": "Interiors",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 716,
+    "source_bounds_blender_m": [
+      [
+        -0.38199999928474426,
+        -0.3684999942779541,
+        0.0
+      ],
+      [
+        0.38199999928474426,
+        0.29899999499320984,
+        0.6050000190734863
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.38199999928474426,
+        -0.3684999942779541,
+        0.0
+      ],
+      [
+        0.38199999928474426,
+        0.29899999499320984,
+        0.6050000190734863
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Cabinet and feet",
+      "Side fluting",
+      "Twin drawer faces"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "rug_inkcompass",
+    "category": "Interiors",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 2544,
+    "source_bounds_blender_m": [
+      [
+        -0.8899999856948853,
+        -1.3508158922195435,
+        0.0
+      ],
+      [
+        0.8899999856948853,
+        1.3508158922195435,
+        0.03849999979138374
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.8899999856948853,
+        -1.3508158922195435,
+        0.0
+      ],
+      [
+        0.8899999856948853,
+        1.3508158922195435,
+        0.03849999979138374
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Compass rose embroidery",
+      "Octagonal field",
+      "Woven borders"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "schoolroom_afterbell",
+    "category": "Interiors",
+    "source_mesh_count": 7,
+    "imported_mesh_count": 7,
+    "imported_polygons": 8044,
+    "source_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.20000000298023224
+      ],
+      [
+        4.0,
+        4.0,
+        3.438999891281128
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.0,
+        -4.0,
+        -0.20000000298023224
+      ],
+      [
+        4.0,
+        4.0,
+        3.438999891281128
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Ceiling \u00b7 removable",
+      "East \u00b7 lesson wall",
+      "Linoleum tile floor",
+      "North \u00b7 entry",
+      "Pupil desks \u00b7 optional",
+      "South \u00b7 entry",
+      "West \u00b7 sash windows"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "table_meridian",
+    "category": "Interiors",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 2200,
+    "source_bounds_blender_m": [
+      [
+        -0.6976245045661926,
+        -0.6976245045661926,
+        0.0
+      ],
+      [
+        0.6976245045661926,
+        0.6976245045661926,
+        0.7689999938011169
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.6976245045661926,
+        -0.6976245045661926,
+        0.0
+      ],
+      [
+        0.6976245045661926,
+        0.6976245045661926,
+        0.7689999938011169
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Ogee rim and polished top",
+      "Pedestal \u00b7 twelve flutes",
+      "Spreading feet"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "wardrobe_vesper",
+    "category": "Interiors",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 1400,
+    "source_bounds_blender_m": [
+      [
+        -0.800000011920929,
+        -0.4440000057220459,
+        0.0
+      ],
+      [
+        0.800000011920929,
+        0.35749998688697815,
+        2.2639999389648438
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.800000011920929,
+        -0.4440000057220459,
+        0.0
+      ],
+      [
+        0.800000011920929,
+        0.35749998688697815,
+        2.2639999389648438
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Cabinet framework",
+      "Inner shelf and hanging rail",
+      "Left Door Hinge",
+      "Right Door Hinge",
+      "Stepped crest"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_fractured_witness",
+    "category": "Landmarks",
+    "source_mesh_count": 9,
+    "imported_mesh_count": 9,
+    "imported_polygons": 11788,
+    "source_bounds_blender_m": [
+      [
+        -1.8617007732391357,
+        -1.2200000286102295,
+        0.0
+      ],
+      [
+        1.8258819580078125,
+        1.2200000286102295,
+        5.585253715515137
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.8617007732391357,
+        -1.2200000286102295,
+        0.0
+      ],
+      [
+        1.8258819580078125,
+        1.2200000286102295,
+        5.585253715515137
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Closed_Lid_Inlays",
+      "Effigy_Face",
+      "Effigy_Jaw",
+      "Effigy_Upper_Crown",
+      "Floating_Marble_Fallout_L",
+      "Floating_Marble_Fallout_R",
+      "Isolated_Mineral_Sparks",
+      "Sundered_Diadem",
+      "The_Draped_Pedestal"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_hour_of_suspension",
+    "category": "Landmarks",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 24664,
+    "source_bounds_blender_m": [
+      [
+        -3.5,
+        -0.6200000047683716,
+        -8.910784721374512
+      ],
+      [
+        3.5,
+        0.6200000047683716,
+        0.0
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -3.5,
+        -0.6200000047683716,
+        -8.910784721374512
+      ],
+      [
+        3.5,
+        0.6200000047683716,
+        0.0
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Caged_Pendulum_Bob",
+      "Gallows_Chain_and_Dial",
+      "Hour_hands",
+      "Minute_hands"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_key_of_oblivion",
+    "category": "Landmarks",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 5816,
+    "source_bounds_blender_m": [
+      [
+        -1.03550386428833,
+        -0.5445998907089233,
+        -8.941909790039062
+      ],
+      [
+        2.603344678878784,
+        0.4889373779296875,
+        0.0
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.03550386428833,
+        -0.5445998907089233,
+        -8.941909790039062
+      ],
+      [
+        2.6033449172973633,
+        0.4889373779296875,
+        0.0
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 2.384185791015625e-07,
+    "imported_mesh_names": [
+      "Cipher_Bow_with_Gilt_Fretwork",
+      "Independently_Spinning_Vault_Seal",
+      "Stepped_Asymmetric_Wards_and_Shaft",
+      "Vault_Suspension_Socket"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_lunar_astrolabe",
+    "category": "Landmarks",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 27376,
+    "source_bounds_blender_m": [
+      [
+        -4.054910182952881,
+        -3.650447368621826,
+        -5.010000228881836
+      ],
+      [
+        4.127315044403076,
+        3.6451146602630615,
+        4.642399787902832
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.054910182952881,
+        -3.650447368621826,
+        -5.010000228881836
+      ],
+      [
+        4.127315044403076,
+        3.6451146602630615,
+        4.642399787902832
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Equatorial_scale",
+      "Excavated_selene",
+      "Graduations_of_the_broken_limb",
+      "Poles_and_plummets"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_lunar_astrolabe_lod1",
+    "category": "Landmarks",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 4832,
+    "source_bounds_blender_m": [
+      [
+        -4.05624532699585,
+        -3.650447368621826,
+        -5.010000228881836
+      ],
+      [
+        4.127315044403076,
+        3.6449458599090576,
+        4.642399787902832
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -4.05624532699585,
+        -3.650447368621826,
+        -5.010000228881836
+      ],
+      [
+        4.127315044403076,
+        3.6449458599090576,
+        4.642399787902832
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Equatorial_scale",
+      "Excavated_selene",
+      "Graduations_of_the_broken_limb",
+      "Poles_and_plummets"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_mnemonic_iris",
+    "category": "Landmarks",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 17180,
+    "source_bounds_blender_m": [
+      [
+        -1.7100000381469727,
+        -1.0299999713897705,
+        0.0
+      ],
+      [
+        1.7100000381469727,
+        1.0299999713897705,
+        3.630000114440918
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.7100000381469727,
+        -1.0299999713897705,
+        0.0
+      ],
+      [
+        1.7100000381469727,
+        1.0299999713897705,
+        3.630000114440918
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Eccentric_Slotted_Plate_Front",
+      "Eccentric_Slotted_Plate_Middle",
+      "Eccentric_Slotted_Plate_Rear",
+      "Rotating_Release_Tongue",
+      "Twin_Sightlines_Instrument_Housing"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_noctograph",
+    "category": "Landmarks",
+    "source_mesh_count": 6,
+    "imported_mesh_count": 6,
+    "imported_polygons": 16196,
+    "source_bounds_blender_m": [
+      [
+        -2.359999895095825,
+        -1.3259999752044678,
+        0.0
+      ],
+      [
+        2.359999895095825,
+        1.090000033378601,
+        5.9137797355651855
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.359999895095825,
+        -1.3259999752044678,
+        0.0
+      ],
+      [
+        2.359999895095825,
+        1.090000033378601,
+        5.9137797355651855
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Drive_Wheel_Eccentric",
+      "Independently_Rolling_Crank_Grip",
+      "Noctograph_Cast_Iron_Chassis",
+      "Perforated_Reel_and_Rim",
+      "Pivoted_Reader_Latch",
+      "Reader_Carriage_with_Index_Lights"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_parallax_reliquary",
+    "category": "Landmarks",
+    "source_mesh_count": 5,
+    "imported_mesh_count": 5,
+    "imported_polygons": 8300,
+    "source_bounds_blender_m": [
+      [
+        -2.4461934566497803,
+        -1.7400000095367432,
+        0.0
+      ],
+      [
+        2.4461934566497803,
+        1.7400000095367432,
+        6.110316276550293
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.446193218231201,
+        -1.7400000095367432,
+        0.0
+      ],
+      [
+        2.446193218231201,
+        1.7400000095367432,
+        6.110316276550293
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 2.384185791015625e-07,
+    "imported_mesh_names": [
+      "Reliquary_Plinth",
+      "Rule_III_The_Escaped",
+      "Rule_II_The_Inverted",
+      "Rule_I_The_Bound",
+      "The_Dream_Seed"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_prismatic_vigil",
+    "category": "Landmarks",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 3,
+    "imported_polygons": 2940,
+    "source_bounds_blender_m": [
+      [
+        -1.850000023841858,
+        -1.4800000190734863,
+        0.0
+      ],
+      [
+        1.850000023841858,
+        1.4800000190734863,
+        6.305000305175781
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.850000023841858,
+        -1.4800000190734863,
+        0.0
+      ],
+      [
+        1.850000023841858,
+        1.4800000190734863,
+        6.305000305175781
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Conductive_Ceremonial_Binding",
+      "Monolithic_Planar_Prism",
+      "Vigil_Raised_Processional_Podium"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "lm_unwound_threshold",
+    "category": "Landmarks",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 4,
+    "imported_polygons": 7404,
+    "source_bounds_blender_m": [
+      [
+        -2.4800000190734863,
+        -0.6600000262260437,
+        0.0
+      ],
+      [
+        2.4800000190734863,
+        0.6600000262260437,
+        5.340000152587891
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.4800000190734863,
+        -0.6600000262260437,
+        0.0
+      ],
+      [
+        2.4800000190734863,
+        0.6600000262260437,
+        5.340000152587891
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "Chiming_vane_L",
+      "Chiming_vane_R",
+      "Crown_escapement",
+      "Stationary_arch_masonry"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "glass_scribe_fern",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 1328,
+    "source_bounds_blender_m": [
+      [
+        -0.5798274278640747,
+        -0.6360934376716614,
+        0.0
+      ],
+      [
+        0.6678637266159058,
+        0.6024763584136963,
+        1.4019739627838135
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.5798274278640747,
+        -0.6360934376716614,
+        0.0
+      ],
+      [
+        0.6678637266159058,
+        0.6024763584136963,
+        1.4019739627838135
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "glass_scribe_fern"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "hanging_veil_vines",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 1884,
+    "source_bounds_blender_m": [
+      [
+        -1.6719661951065063,
+        -0.21625691652297974,
+        0.0
+      ],
+      [
+        1.5571167469024658,
+        0.29518917202949524,
+        3.2683496475219727
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.6719661951065063,
+        -0.21625691652297974,
+        0.0
+      ],
+      [
+        1.5571167469024658,
+        0.29518917202949524,
+        3.2683496475219727
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "hanging_veil_vines"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "hollow_ring_trunk",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 2008,
+    "source_bounds_blender_m": [
+      [
+        -1.1548033952713013,
+        -2.165208578109741,
+        0.0
+      ],
+      [
+        1.4115543365478516,
+        1.883793830871582,
+        2.412097215652466
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.1548033952713013,
+        -2.165208578109741,
+        0.0
+      ],
+      [
+        1.4115543365478516,
+        1.883793830871582,
+        2.412097215652466
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "hollow_ring_trunk"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "hushbell_flora",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 1232,
+    "source_bounds_blender_m": [
+      [
+        -0.36624929308891296,
+        -0.3794981837272644,
+        0.0
+      ],
+      [
+        0.45141470432281494,
+        0.4487811326980591,
+        1.3487451076507568
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.36624929308891296,
+        -0.3794981837272644,
+        0.0
+      ],
+      [
+        0.45141470432281494,
+        0.4487811326980591,
+        1.3487451076507568
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "hushbell_flora"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "inward_prism_cluster",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 976,
+    "source_bounds_blender_m": [
+      [
+        -0.8546538352966309,
+        -0.6035136580467224,
+        0.0
+      ],
+      [
+        0.8236487507820129,
+        0.8500797748565674,
+        1.9075872898101807
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.8546538352966309,
+        -0.6035136580467224,
+        0.0
+      ],
+      [
+        0.8236487507820129,
+        0.8500797748565674,
+        1.9075872898101807
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "inward_prism_cluster"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "levitating_kite_stones",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 496,
+    "source_bounds_blender_m": [
+      [
+        -0.9390063881874084,
+        -0.5100345015525818,
+        0.0
+      ],
+      [
+        1.0098471641540527,
+        0.4851292669773102,
+        2.105830430984497
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.9390063881874084,
+        -0.5100345015525818,
+        0.0
+      ],
+      [
+        1.0098471641540527,
+        0.4851292669773102,
+        2.105830430984497
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "levitating_kite_stones"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "plaited_root_arch",
+    "category": "Nature",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 1,
+    "imported_polygons": 2038,
+    "source_bounds_blender_m": [
+      [
+        -2.9711809158325195,
+        -0.6876085996627808,
+        0.0
+      ],
+      [
+        2.9080493450164795,
+        0.6734485626220703,
+        4.018006324768066
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.9711809158325195,
+        -0.6876085996627808,
+        0.0
+      ],
+      [
+        2.9080493450164795,
+        0.6734485626220703,
+        4.018006324768066
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "plaited_root_arch"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "ribboncap_elder",
+    "category": "Nature",
+    "source_mesh_count": 4,
+    "imported_mesh_count": 1,
+    "imported_polygons": 3684,
+    "source_bounds_blender_m": [
+      [
+        -1.584214687347412,
+        -1.2910922765731812,
+        0.0
+      ],
+      [
+        1.805227518081665,
+        1.2052990198135376,
+        3.6172475814819336
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.584214687347412,
+        -1.2910922765731812,
+        0.0
+      ],
+      [
+        1.805227518081665,
+        1.2052990198135376,
+        3.6172475814819336
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "ribboncap_elder"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "silver_tongue_groundcover",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 3870,
+    "source_bounds_blender_m": [
+      [
+        -0.9641775488853455,
+        -0.8404797315597534,
+        0.0
+      ],
+      [
+        0.832517683506012,
+        0.773518443107605,
+        0.631138265132904
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.9641775488853455,
+        -0.8404797315597534,
+        0.0
+      ],
+      [
+        0.832517683506012,
+        0.773518443107605,
+        0.631138265132904
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "silver_tongue_groundcover"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "spiral_shelf_cypress",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 2970,
+    "source_bounds_blender_m": [
+      [
+        -2.3119444847106934,
+        -1.7717955112457275,
+        0.0
+      ],
+      [
+        1.9419796466827393,
+        2.298295021057129,
+        5.536438941955566
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.3119444847106934,
+        -1.7717955112457275,
+        0.0
+      ],
+      [
+        1.9419796466827393,
+        2.298295021057129,
+        5.536438941955566
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "spiral_shelf_cypress"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "tidewritten_stones",
+    "category": "Nature",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 1,
+    "imported_polygons": 636,
+    "source_bounds_blender_m": [
+      [
+        -1.2031350135803223,
+        -0.6816414594650269,
+        0.0
+      ],
+      [
+        1.0472651720046997,
+        0.7103759050369263,
+        1.3085676431655884
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -1.2031350135803223,
+        -0.6816414594650269,
+        0.0
+      ],
+      [
+        1.0472651720046997,
+        0.7103759050369263,
+        1.3085676431655884
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "tidewritten_stones"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "vesper_fan_tree",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 2952,
+    "source_bounds_blender_m": [
+      [
+        -2.4930458068847656,
+        -1.3001161813735962,
+        0.0
+      ],
+      [
+        2.5578439235687256,
+        2.0029091835021973,
+        5.707211971282959
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.4930458068847656,
+        -1.3001161813735962,
+        0.0
+      ],
+      [
+        2.5578439235687256,
+        2.0029091835021973,
+        5.707211971282959
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "vesper_fan_tree"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "vesper_fan_tree_lod1",
+    "category": "Nature",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 1,
+    "imported_polygons": 776,
+    "source_bounds_blender_m": [
+      [
+        -2.445643424987793,
+        -1.2927751541137695,
+        0.0
+      ],
+      [
+        2.5474367141723633,
+        2.003894090652466,
+        5.698408126831055
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -2.445643424987793,
+        -1.2927751541137695,
+        0.0
+      ],
+      [
+        2.5474367141723633,
+        2.003894090652466,
+        5.698408126831055
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "vesper_fan_tree_lod1"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "wanderbough_tree",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 3212,
+    "source_bounds_blender_m": [
+      [
+        -3.456709384918213,
+        -1.7616846561431885,
+        0.0
+      ],
+      [
+        3.690488338470459,
+        2.122307538986206,
+        4.147198677062988
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -3.456709384918213,
+        -1.7616846561431885,
+        0.0
+      ],
+      [
+        3.690488338470459,
+        2.122307538986206,
+        4.147198677062988
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "wanderbough_tree"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "whisper_sedge_patch",
+    "category": "Nature",
+    "source_mesh_count": 2,
+    "imported_mesh_count": 1,
+    "imported_polygons": 1972,
+    "source_bounds_blender_m": [
+      [
+        -0.6816293597221375,
+        -0.6199019551277161,
+        0.0
+      ],
+      [
+        0.7277782559394836,
+        0.6470681428909302,
+        1.016812801361084
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.6816293597221375,
+        -0.6199019551277161,
+        0.0
+      ],
+      [
+        0.7277782559394836,
+        0.6470681428909302,
+        1.016812801361084
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "whisper_sedge_patch"
+    ],
+    "passed": true
+  },
+  {
+    "asset": "wickcup_clump",
+    "category": "Nature",
+    "source_mesh_count": 3,
+    "imported_mesh_count": 1,
+    "imported_polygons": 426,
+    "source_bounds_blender_m": [
+      [
+        -0.23873642086982727,
+        -0.19175028800964355,
+        0.0
+      ],
+      [
+        0.2760941982269287,
+        0.25921839475631714,
+        0.44127771258354187
+      ]
+    ],
+    "imported_bounds_blender_m": [
+      [
+        -0.23873642086982727,
+        -0.19175028800964355,
+        0.0
+      ],
+      [
+        0.2760941982269287,
+        0.25921839475631714,
+        0.44127771258354187
+      ]
+    ],
+    "max_source_to_glb_bounds_delta_m": 0.0,
+    "imported_mesh_names": [
+      "wickcup_clump"
+    ],
+    "passed": true
+  }
+]

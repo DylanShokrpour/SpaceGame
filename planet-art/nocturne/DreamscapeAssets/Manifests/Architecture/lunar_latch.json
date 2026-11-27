@@ -1,0 +1,174 @@
+{
+  "id": "lunar_latch",
+  "name": "The Lunar Latch",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/lunar_latch.blend",
+    "glb": "GLB/Architecture/lunar_latch.glb",
+    "preview": "Previews/Architecture/lunar_latch.png"
+  },
+  "dimensions_m": {
+    "x": 3.34,
+    "y": 0.432,
+    "z": 3.57
+  },
+  "triangle_count": 4724,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Deep plum velvet",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "Place at the common socket of two galleries. Turn DoorLeaf • HINGE about its local vertical axis to +95 degrees. Keep 2.2 m clear on the receiving (+Y Blender / -Z glTF) side. The leaf collider follows the hinge, not the frame. Open passage is 2.13 m wide and 2.74 m high.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [
+    {
+      "name": "threshold_south",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        0
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "threshold_north",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "outward": [
+        0,
+        1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        0
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "west jamb",
+      "type": "box",
+      "center": [
+        -1.365,
+        0,
+        1.38
+      ],
+      "size": [
+        0.585,
+        0.42,
+        2.76
+      ]
+    },
+    {
+      "name": "east jamb",
+      "type": "box",
+      "center": [
+        1.365,
+        0,
+        1.38
+      ],
+      "size": [
+        0.585,
+        0.42,
+        2.76
+      ]
+    },
+    {
+      "name": "head",
+      "type": "box",
+      "center": [
+        0,
+        0,
+        3.15
+      ],
+      "size": [
+        3.34,
+        0.36,
+        0.79
+      ]
+    },
+    {
+      "name": "moving leaf",
+      "type": "box",
+      "node": "DoorLeaf • HINGE",
+      "space": "node-local Blender XYZ",
+      "center": [
+        1.068,
+        0,
+        1.373
+      ],
+      "size": [
+        2.127,
+        0.0672,
+        2.73
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 4724,
+    "round_trip_bounds_m": [
+      3.34,
+      0.432,
+      3.57
+    ],
+    "meshes": 2,
+    "door_hinge_verified": true,
+    "closed_threshold_blocked_rays": "25/25",
+    "hinge_open_degrees": 95,
+    "open_leaf_x_range_m": [
+      -1.362,
+      -1.009
+    ],
+    "sampled_2x2_5m_aperture": "25/25 forward rays clear"
+  },
+  "interaction": {
+    "node": "DoorLeaf • HINGE",
+    "gltf_vertical_axis": [
+      0,
+      1,
+      0
+    ],
+    "positive_open_degrees": 95,
+    "gltf_hinge_position": [
+      -1.068,
+      0,
+      0
+    ],
+    "threejs_lookup": "Find node.userData.interactive === \"hinge\" rather than relying on name sanitization."
+  }
+}

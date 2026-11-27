@@ -1,0 +1,27 @@
+{
+  "id": "silver_tongue_groundcover",
+  "name": "Silver Tongue Groundcover",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/silver_tongue_groundcover.blend",
+    "glb": "GLB/Nature/silver_tongue_groundcover.glb",
+    "preview": "Previews/Nature/silver_tongue_groundcover.png"
+  },
+  "dimensions_m": {
+    "width_x": 1.7967,
+    "depth_y_blender": 1.614,
+    "height_z_blender": 0.6311
+  },
+  "triangles": 3870,
+  "materials": [
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Fifteen scalloped, ribbed carpet leaves spread flat beneath a canopy; visually distinct from vertical fern and lantern plants.",
+  "collision_notes": "Decorative; no collision. Use sparingly on tight steps so their boundaries stay readable.",
+  "placement_clearance": "Allow about 0.9 m patch radius; align it to the local ground plane.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source."
+}

@@ -1,0 +1,258 @@
+{
+  "profileId": "fly-auroray",
+  "legacyProfileId": "fly-auroray",
+  "family": "flying",
+  "skeletonId": "fly-auroray-bind-v1",
+  "near": "modular/fly-auroray/near.glb",
+  "far": "modular/fly-auroray/far.glb",
+  "source": "../source/modular/fly-auroray/rig.blend",
+  "slots": {
+    "face": {
+      "default": "reef-scoop",
+      "options": [
+        {
+          "id": "crowded-filter-scoop",
+          "nodes": [
+            "PART__face__crowded-filter-scoop__current"
+          ],
+          "socket": "SOCKET_Face",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "double-lobe",
+          "nodes": [
+            "PART__face__double-lobe__retained"
+          ],
+          "socket": "SOCKET_Face",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "reef-scoop",
+          "nodes": [
+            "PART__face__reef-scoop__retained"
+          ],
+          "socket": "SOCKET_Face",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "ridge-hood",
+          "nodes": [
+            "PART__face__ridge-hood__current"
+          ],
+          "socket": "SOCKET_Face",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "sails": {
+      "default": "crescent",
+      "options": [
+        {
+          "id": "crescent",
+          "nodes": [
+            "PART__sails__crescent__retained"
+          ],
+          "socket": "SOCKET_Sail",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "long-spade-wing",
+          "nodes": [
+            "PART__sails__long-spade-wing__current"
+          ],
+          "socket": "SOCKET_Sail",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "scalloped-delta",
+          "nodes": [
+            "PART__sails__scalloped-delta__retained"
+          ],
+          "socket": "SOCKET_Sail",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "sweeping-curtain-wing",
+          "nodes": [
+            "PART__sails__sweeping-curtain-wing__current"
+          ],
+          "socket": "SOCKET_Sail",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "tail": {
+      "default": "pennant",
+      "options": [
+        {
+          "id": "lash",
+          "nodes": [
+            "PART__tail__lash__retained"
+          ],
+          "socket": "SOCKET_Tail",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "pennant",
+          "nodes": [
+            "PART__tail__pennant__retained"
+          ],
+          "socket": "SOCKET_Tail",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "split-indigo-tail",
+          "nodes": [
+            "PART__tail__split-indigo-tail__current"
+          ],
+          "socket": "SOCKET_Tail",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "split-manta-tail",
+          "nodes": [
+            "PART__tail__split-manta-tail__current"
+          ],
+          "socket": "SOCKET_Tail",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "torso": {
+      "default": "legacy-ray-keel",
+      "options": [
+        {
+          "id": "broad-pelagic-body",
+          "nodes": [
+            "PART__torso__broad-pelagic-body__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "legacy-ray-keel",
+          "nodes": [
+            "PART__torso__legacy-ray-keel__retained"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "raised-veiled-keel",
+          "nodes": [
+            "PART__torso__raised-veiled-keel__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    }
+  },
+  "animations": [
+    "Idle",
+    "Soar",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "FilterFeed",
+    "Alert",
+    "Hit"
+  ],
+  "locomotion": {
+    "Idle": 0,
+    "Soar": 2.4,
+    "Flee": 5.2,
+    "TurnLeft": 1.7,
+    "TurnRight": 1.7,
+    "FilterFeed": 0.45,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "clipPolicy": {},
+  "nativeMotionProfile": "Schooling pelagic sky-ray with undulating lateral sails",
+  "sockets": [
+    "SOCKET_Body",
+    "SOCKET_Face",
+    "SOCKET_Mouth",
+    "SOCKET_Sail",
+    "SOCKET_Tail",
+    "SOCKET_Wingtip.L",
+    "SOCKET_Wingtip.R"
+  ],
+  "materialRegions": {
+    "BELLY": [
+      "BELLY__MODULAR_CURRENT",
+      "BELLY"
+    ],
+    "SKIN_PRIMARY": [
+      "SKIN_PRIMARY__MODULAR_CURRENT",
+      "SKIN_PRIMARY"
+    ],
+    "SKIN_SECONDARY": [
+      "SKIN_SECONDARY__MODULAR_CURRENT",
+      "SKIN_SECONDARY"
+    ],
+    "BIOLUMINESCENT": [
+      "BIOLUMINESCENT__MODULAR_CURRENT",
+      "BIOLUMINESCENT"
+    ],
+    "ARMOR": [
+      "ARMOR__MODULAR_CURRENT",
+      "ARMOR"
+    ],
+    "EYE": [
+      "EYE__MODULAR_CURRENT",
+      "EYE"
+    ],
+    "PUPIL": [
+      "PUPIL__MODULAR_CURRENT",
+      "PUPIL"
+    ],
+    "MEMBRANE": [
+      "MEMBRANE",
+      "MEMBRANE__MODULAR_CURRENT"
+    ],
+    "MARKING": [
+      "MARKING"
+    ]
+  },
+  "testedConfigurations": [
+    {
+      "face": "reef-scoop",
+      "sails": "crescent",
+      "tail": "pennant",
+      "torso": "legacy-ray-keel"
+    }
+  ],
+  "compatibility": {
+    "requires": [],
+    "excludes": [],
+    "mode": "tested-only"
+  },
+  "description": "Complete anatomy overlays with exact legacy bind and timing; older geometry retained as selectable variants. All part IDs refer to complete validated assemblies on this rig; individual wings/fins are not standalone swappable bones.",
+  "notes": {
+    "lodTrianglesNearAllChoices": 11352,
+    "lodTrianglesFarAllChoices": 6574,
+    "regionalUV": "All new material slots have model-local UV0. Old materials and vertex indices retained in default LOD0; semantic eye and pupil colors remain protected."
+  },
+  "authoredHabitat": [
+    "open sky",
+    "coastline",
+    "mountain cliffs"
+  ]
+}

@@ -1,0 +1,3905 @@
+{
+  "schemaVersion": 1,
+  "description": "Bind-compatible special actions for selected existing wildlife",
+  "coordinateSystem": {
+    "units": "meters",
+    "gltf": "+X right, +Y up, -Z forward",
+    "blender": "+X right, +Y forward, +Z up"
+  },
+  "assetIds": [
+    "eco-cathedralback",
+    "eco-prism-skipper",
+    "eco-skimmer-cradle",
+    "eco-threadweaver",
+    "eco-tideglass-limpet",
+    "eco-tumblecus"
+  ],
+  "assets": [
+    {
+      "id": "eco-cathedralback",
+      "displayName": "Cathedralback · Ecosystem motion",
+      "glb": "ecosystem/eco-cathedralback/eco-cathedralback.glb",
+      "anchors": {
+        "root": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            -0.7071068,
+            0,
+            0,
+            0.7071068
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_ECO_INTAKE": {
+          "translation": [
+            0,
+            2.4600002,
+            -4.6600001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_CRANIUM": {
+          "translation": [
+            0,
+            2.9099999,
+            -3.7199991
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1.0000001
+          ]
+        },
+        "SOCKET_HEAD_INTERACTION": {
+          "translation": [
+            0,
+            2.9100003,
+            -5.0959996
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1.0000001
+          ]
+        },
+        "SOCKET_ECO_HEAD_GUIDE": {
+          "translation": [
+            0,
+            2.4600002,
+            -4.6599993
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1.0000001
+          ]
+        },
+        "SOCKET_TAIL_TIP": {
+          "translation": [
+            0,
+            1.5200002,
+            6.8000002
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999997
+          ]
+        },
+        "SOCKET_FOOT_HR": {
+          "translation": [
+            1.13,
+            2e-07,
+            2.9800001
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999998,
+            0.9999999
+          ]
+        },
+        "SOCKET_FOOT_HL": {
+          "translation": [
+            -1.13,
+            2e-07,
+            2.9800001
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999998,
+            0.9999999
+          ]
+        },
+        "SOCKET_FOOT_FR": {
+          "translation": [
+            2.29,
+            -2e-07,
+            -1.3100004
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            1.0000001,
+            1.0000002
+          ]
+        },
+        "SOCKET_FOOT_FL": {
+          "translation": [
+            -2.29,
+            -2e-07,
+            -1.3100004
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            1.0000001,
+            1.0000002
+          ]
+        },
+        "SOCKET_TRUNK": {
+          "translation": [
+            0,
+            3.39,
+            1.1000001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_TRUNK_FORE": {
+          "translation": [
+            0,
+            4.4899997,
+            -0.9999997
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_FEET": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 4,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Walk",
+          "seconds": 3.7083333,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Run",
+          "seconds": 2.7083333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Flee",
+          "seconds": 2.375,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 3.7083333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 3.7083333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.75,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Hit",
+          "seconds": 1.3333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Defeat",
+          "seconds": 3.375,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Graze",
+          "seconds": 2.8333333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Attack",
+          "seconds": 1.8333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoFeed",
+          "seconds": 3.75,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoLookAround",
+          "seconds": 3.2916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoInvestigate",
+          "seconds": 3.0833333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSocialObserve",
+          "seconds": 3.7083333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSettle",
+          "seconds": 2.9166667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSleep",
+          "seconds": 5.25,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "EcoRise",
+          "seconds": 2.7083333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "ellipsoid",
+          "anchor": "SOCKET_TRUNK",
+          "radiiGLTFMeters": [
+            2.1,
+            1.9,
+            2.2
+          ],
+          "usage": "simplified body only; inspect allowed alternate anatomy"
+        },
+        {
+          "shape": "ellipsoid",
+          "anchor": "SOCKET_TRUNK_FORE",
+          "radiiGLTFMeters": [
+            2.75,
+            2.48,
+            1.48
+          ],
+          "usage": "forward shoulder mass; combine with rear trunk envelope"
+        },
+        {
+          "shape": "ellipsoid",
+          "anchor": "SOCKET_CRANIUM",
+          "radiiGLTFMeters": [
+            1.1397,
+            0.9044,
+            1.1008
+          ],
+          "usage": "head reach reference; gameplay remains external"
+        },
+        {
+          "shape": "sphere",
+          "anchor": "SOCKET_FOOT_HR",
+          "radius": 0.43,
+          "usage": "large contact only; use for footstep or terrain probe; not per-triangle physical blocking"
+        },
+        {
+          "shape": "sphere",
+          "anchor": "SOCKET_FOOT_HL",
+          "radius": 0.43,
+          "usage": "large contact only; use for footstep or terrain probe; not per-triangle physical blocking"
+        },
+        {
+          "shape": "sphere",
+          "anchor": "SOCKET_FOOT_FR",
+          "radius": 0.58,
+          "usage": "large contact only; use for footstep or terrain probe; not per-triangle physical blocking"
+        },
+        {
+          "shape": "sphere",
+          "anchor": "SOCKET_FOOT_FL",
+          "radius": 0.58,
+          "usage": "large contact only; use for footstep or terrain probe; not per-triangle physical blocking"
+        }
+      ]
+    },
+    {
+      "id": "eco-prism-skipper",
+      "displayName": "Prism Skipper · Ecosystem motion",
+      "glb": "ecosystem/eco-prism-skipper/eco-prism-skipper.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            1.05,
+            0
+          ],
+          "rotation": [
+            -0.7071068,
+            0,
+            0,
+            0.7071068
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_attack": {
+          "translation": [
+            0,
+            1.076,
+            -0.8
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_face": {
+          "translation": [
+            0,
+            1.11,
+            -0.65
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_ECO_HEAD_GUIDE": {
+          "translation": [
+            0,
+            1.076,
+            -0.71
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_ECO_INTAKE": {
+          "translation": [
+            0,
+            1.076,
+            -0.71
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_body": {
+          "translation": [
+            0,
+            1.05,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_ECO_VENTRAL_PERCH": {
+          "translation": [
+            0,
+            0.879,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_tail": {
+          "translation": [
+            0,
+            1.0499999,
+            2.0999998
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999999,
+            0.9999999
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Fly",
+          "seconds": 1.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "FastFly",
+          "seconds": 1.0416666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Glide",
+          "seconds": 2.2916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.4583334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Attack",
+          "seconds": 1.1666666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Hit",
+          "seconds": 1.0416666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Flee",
+          "seconds": 0.9583333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Defeat",
+          "seconds": 2.5,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoFeed",
+          "seconds": 2.5,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoLookAround",
+          "seconds": 2.9166667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoInvestigate",
+          "seconds": 2.7083333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSocialObserve",
+          "seconds": 3.2083333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoLand",
+          "seconds": 2.5416667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoPerch",
+          "seconds": 4.5833335,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "EcoLaunch",
+          "seconds": 2.4583333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "type": "sphere",
+          "center": [
+            0,
+            1.05,
+            0
+          ],
+          "radius": 0.31
+        }
+      ]
+    },
+    {
+      "id": "eco-skimmer-cradle",
+      "displayName": "Skimmer cradle",
+      "glb": "ecosystem/eco-skimmer-cradle/eco-skimmer-cradle.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_GROUND": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_PERCH_PHYSICAL_FAR": {
+          "translation": [
+            0,
+            1.465,
+            0.09
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_PERCH_PHYSICAL_NEAR": {
+          "translation": [
+            0,
+            1.465,
+            -0.09
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_PRISM_APPROACH": {
+          "translation": [
+            0,
+            2.0150001,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_PRISM_PERCH": {
+          "translation": [
+            0,
+            1.465,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [],
+      "localColliders": [
+        {
+          "shape": "capsule",
+          "rootLocalCenterMeters": [
+            0,
+            0.66,
+            0.08
+          ],
+          "axis": "Y",
+          "radius": 0.17,
+          "height": 1.32,
+          "purpose": "Simple plant post proxy; not a creature landing volume"
+        }
+      ]
+    },
+    {
+      "id": "eco-threadweaver",
+      "displayName": "Threadweaver · Ecosystem motion",
+      "glb": "ecosystem/eco-threadweaver/eco-threadweaver.glb",
+      "anchors": {
+        "Contact_shanks_and_antennae": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "Contact_shanks_and_antennae_1": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "Contact_shanks_and_antennae_2": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "Contact_shanks_and_antennae_3": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "Contact_shanks_and_antennae_4": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "Contact_shanks_and_antennae_5": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "Contact_shanks_and_antennae_6": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "Root": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_ECO_INTAKE": {
+          "translation": [
+            0,
+            2.0929999,
+            -0.5249998
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999999
+          ]
+        },
+        "SOCKET_Face": {
+          "translation": [
+            0,
+            2.1699999,
+            -0.35
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_ECO_HEAD_GUIDE": {
+          "translation": [
+            0,
+            2.0929999,
+            -0.5249999
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_AttackOrigin": {
+          "translation": [
+            0.5389998,
+            1.2549999,
+            -0.7790001
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999998,
+            0.9999998,
+            1
+          ]
+        },
+        "SOCKET_Body": {
+          "translation": [
+            0,
+            1.9400002,
+            -0.14
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_Petiole_0_L": {
+          "translation": [
+            -0.177,
+            1.9599998,
+            -0.1650001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_Petiole_0_R": {
+          "translation": [
+            0.177,
+            1.9599998,
+            -0.1650001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_Petiole_1_L": {
+          "translation": [
+            -0.218,
+            1.7800001,
+            -0.1200001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_Petiole_1_R": {
+          "translation": [
+            0.218,
+            1.7800001,
+            -0.1200001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_Contact_L": {
+          "translation": [
+            -0.25,
+            0.0010005,
+            0.0750001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999999,
+            1.0000001
+          ]
+        },
+        "SOCKET_Contact_R": {
+          "translation": [
+            0.25,
+            0.0010005,
+            0.0750001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999999,
+            1.0000001
+          ]
+        },
+        "SOCKET_Hip_L": {
+          "translation": [
+            -0.155,
+            1.6,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_Hip_R": {
+          "translation": [
+            0.155,
+            1.6,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.6666667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.7083334,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Run",
+          "seconds": 1.0833334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Flee",
+          "seconds": 1.0833334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.7083334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.7083334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.2916666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Hit",
+          "seconds": 0.75,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Defeat",
+          "seconds": 1.9166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "SeamSpin",
+          "seconds": 2.5,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Attack",
+          "seconds": 1.2083334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoFeed",
+          "seconds": 2.4166667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoLookAround",
+          "seconds": 2.6666667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoInvestigate",
+          "seconds": 3.0833333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSocialObserve",
+          "seconds": 2.9166667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSettle",
+          "seconds": 1.75,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSleep",
+          "seconds": 4.75,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "EcoRise",
+          "seconds": 2.0833333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "ellipsoid",
+          "socket": "SOCKET_Body",
+          "radiiGLTF": [
+            0.37,
+            0.49,
+            0.48
+          ],
+          "scaleWith": "uniformScale"
+        }
+      ]
+    },
+    {
+      "id": "eco-tideglass-limpet",
+      "displayName": "Tideglass Limpet · Ecosystem motion",
+      "glb": "ecosystem/eco-tideglass-limpet/eco-tideglass-limpet.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            -0.7071068,
+            0,
+            0,
+            0.7071068
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_SOLE_L0": {
+          "translation": [
+            -0.31775,
+            0,
+            -0.29479
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_SOLE_L1": {
+          "translation": [
+            -0.4018,
+            0,
+            -0.15129
+          ],
+          "rotation": [
+            1e-07,
+            -1e-07,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999999,
+            1
+          ]
+        },
+        "SOCKET_SOLE_L2": {
+          "translation": [
+            -0.4304999,
+            0,
+            0.00451
+          ],
+          "rotation": [
+            -1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999998,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_SOLE_L3": {
+          "translation": [
+            -0.4059,
+            0,
+            0.16031
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_SOLE_L4": {
+          "translation": [
+            -0.3362001,
+            0,
+            0.3079099
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.0000001,
+            1,
+            1.0000001
+          ]
+        },
+        "SOCKET_SOLE_R0": {
+          "translation": [
+            0.31775,
+            0,
+            -0.29479
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_SOLE_R1": {
+          "translation": [
+            0.4018,
+            0,
+            -0.15129
+          ],
+          "rotation": [
+            1e-07,
+            1e-07,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999999,
+            1
+          ]
+        },
+        "SOCKET_SOLE_R2": {
+          "translation": [
+            0.4304999,
+            0,
+            0.00451
+          ],
+          "rotation": [
+            -1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999998,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_SOLE_R3": {
+          "translation": [
+            0.4059,
+            0,
+            0.16031
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_SOLE_R4": {
+          "translation": [
+            0.3362001,
+            0,
+            0.3079099
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.0000001,
+            1,
+            1.0000001
+          ]
+        },
+        "SOCKET_SENSOR_FORWARD": {
+          "translation": [
+            0,
+            0.0943,
+            -0.5084
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_ECO_HEAD_GUIDE": {
+          "translation": [
+            0,
+            0.126,
+            -0.492
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_ECO_INTAKE": {
+          "translation": [
+            0,
+            0.1259999,
+            -0.492
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_SPAWN_GROUND": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.25,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Hit",
+          "seconds": 0.9583333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Defeat",
+          "seconds": 1.5833334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Crawl",
+          "seconds": 2,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Walk",
+          "seconds": 2,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Run",
+          "seconds": 1.3333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Flee",
+          "seconds": 1.1666666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.8333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.8333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Clamp",
+          "seconds": 1.1666666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Unclamp",
+          "seconds": 1.2916666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoFeed",
+          "seconds": 3.0833333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoLookAround",
+          "seconds": 2.3333333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoInvestigate",
+          "seconds": 2.7083333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSocialObserve",
+          "seconds": 3.0416667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSettle",
+          "seconds": 1.5833334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSleep",
+          "seconds": 4.2916665,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "EcoRise",
+          "seconds": 2,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.15,
+            0
+          ],
+          "halfExtents": [
+            0.43,
+            0.147,
+            0.51
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            0.1,
+            -0.454
+          ],
+          "halfExtents": [
+            0.19,
+            0.066,
+            0.098
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eco-tumblecus",
+      "displayName": "Tumblecus · Ecosystem motion",
+      "glb": "ecosystem/eco-tumblecus/eco-tumblecus.glb",
+      "anchors": {
+        "root": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "rootleg_00_upper": {
+          "translation": [
+            -0.065,
+            0.193,
+            -0.067
+          ],
+          "rotation": [
+            -0.7720801,
+            0.2552679,
+            0.255268,
+            0.5230382
+          ],
+          "scale": [
+            1.0000001,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "rootleg_00_mid": {
+          "translation": [
+            -0.188,
+            0.133,
+            -0.193
+          ],
+          "rotation": [
+            0.945041,
+            0.2087568,
+            0.2087568,
+            0.1404943
+          ],
+          "scale": [
+            1.0000002,
+            1.0000001,
+            1.0000002
+          ]
+        },
+        "rootleg_00_sole": {
+          "translation": [
+            -0.148,
+            0.029,
+            -0.1510001
+          ],
+          "rotation": [
+            -0.7044666,
+            0.0610475,
+            0.0610475,
+            0.7044667
+          ],
+          "scale": [
+            1.0000002,
+            1.0000004,
+            1.0000003
+          ]
+        },
+        "SOCKET_ground_00": {
+          "translation": [
+            -0.148,
+            0,
+            -0.1510001
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999998,
+            1,
+            0.9999999
+          ]
+        },
+        "rootleg_01_upper": {
+          "translation": [
+            0.065,
+            0.193,
+            -0.067
+          ],
+          "rotation": [
+            -0.7656926,
+            -0.2375827,
+            -0.2375826,
+            0.5484741
+          ],
+          "scale": [
+            0.9999999,
+            1,
+            1
+          ]
+        },
+        "rootleg_01_mid": {
+          "translation": [
+            0.205,
+            0.129,
+            -0.23
+          ],
+          "rotation": [
+            0.9234787,
+            -0.2202277,
+            -0.2202276,
+            0.2240236
+          ],
+          "scale": [
+            0.9999999,
+            1.0000001,
+            0.9999999
+          ]
+        },
+        "rootleg_01_sole": {
+          "translation": [
+            0.167,
+            0.03,
+            -0.1669999
+          ],
+          "rotation": [
+            -0.7044667,
+            -0.0610474,
+            -0.0610475,
+            0.7044665
+          ],
+          "scale": [
+            0.9999998,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "SOCKET_ground_01": {
+          "translation": [
+            0.167,
+            0,
+            -0.1669999
+          ],
+          "rotation": [
+            -1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.0000001,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "rootleg_02_upper": {
+          "translation": [
+            0,
+            0.191,
+            0.07
+          ],
+          "rotation": [
+            0.6024761,
+            0.5505576,
+            0.5505576,
+            0.1754857
+          ],
+          "scale": [
+            1.0000001,
+            1.0000004,
+            1.0000001
+          ]
+        },
+        "rootleg_02_mid": {
+          "translation": [
+            0.0920001,
+            0.1259999,
+            0.2300001
+          ],
+          "rotation": [
+            0.9317279,
+            -0.2272244,
+            -0.2272245,
+            -0.1691781
+          ],
+          "scale": [
+            1.0000004,
+            1.0000003,
+            1.0000005
+          ]
+        },
+        "rootleg_02_sole": {
+          "translation": [
+            0.033,
+            0.0269999,
+            0.205
+          ],
+          "rotation": [
+            0,
+            0.7071068,
+            0.7071068,
+            0
+          ],
+          "scale": [
+            1.0000004,
+            1.0000002,
+            1.0000003
+          ]
+        },
+        "SOCKET_ground_02": {
+          "translation": [
+            0.0330001,
+            -1e-07,
+            0.205
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.0000002,
+            1.0000002,
+            1.0000003
+          ]
+        },
+        "SOCKET_body": {
+          "translation": [
+            0,
+            0.19,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_body_col_0": {
+          "translation": [
+            0,
+            0.26,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_foraging": {
+          "translation": [
+            0,
+            0.228,
+            -0.218
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_mod_cotyledon": {
+          "translation": [
+            0,
+            0.19,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_mod_root_pack": {
+          "translation": [
+            0,
+            0.19,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_sense": {
+          "translation": [
+            0,
+            0.257,
+            -0.184
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_ECO_HEAD_GUIDE": {
+          "translation": [
+            0,
+            0.119,
+            -0.18
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_ECO_INTAKE": {
+          "translation": [
+            0,
+            0.119,
+            -0.18
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.5833333,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.3333334,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Run",
+          "seconds": 0.7916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.3333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.3333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.3333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Graze",
+          "seconds": 2.5833333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Hit",
+          "seconds": 1.3333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Flee",
+          "seconds": 0.7916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Defeat",
+          "seconds": 1.3333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoBrowse",
+          "seconds": 3.2916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoLookAround",
+          "seconds": 2.7083333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoInvestigate",
+          "seconds": 2.5416667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSocialObserve",
+          "seconds": 3,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSettle",
+          "seconds": 1.5833334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "EcoSleep",
+          "seconds": 4.2916665,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "EcoRise",
+          "seconds": 1.9166666,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "ellipsoid",
+          "attachment": "SOCKET_body_col_0",
+          "centerGLTFLocal": [
+            0,
+            0,
+            0
+          ],
+          "radiiGLTF": [
+            0.149,
+            0.104,
+            0.17
+          ],
+          "rule": "Scale dimensions and local reference with uniform instance scale; visual hull may extend beyond conservative collision approximation."
+        }
+      ]
+    }
+  ],
+  "authoredGroups": {
+    "ecosystem": {
+      "category": "ecosystem",
+      "assets": [
+        {
+          "id": "eco-cathedralback",
+          "profileId": "rad-cathedralback",
+          "skeletonId": "rad-cathedralback-bind-v1",
+          "displayName": "Cathedralback · Ecosystem motion",
+          "category": "ecosystem",
+          "glb": "ecosystem/eco-cathedralback/eco-cathedralback.glb",
+          "blend": "../source/ecosystem/eco-cathedralback/eco-cathedralback.blend",
+          "provenance": {
+            "outsideThisArchive": "Planet Parade Procedural Wildlife V2",
+            "profileId": "rad-cathedralback",
+            "manifestFieldsToResolve": [
+              "rigProfiles",
+              "glb"
+            ],
+            "originalAssetSha256": "32fcc975a8c6b400b4e8881018100c9fa6bb60bdb24b868032af64f3ddd423f0",
+            "requiredForModelPlayback": false
+          },
+          "sourceBaseGLBSHA256": "32fcc975a8c6b400b4e8881018100c9fa6bb60bdb24b868032af64f3ddd423f0",
+          "description": "Very large herbivore: settle gradually on four planted supports. Prefer mid-height seed pods on level terrain over ground crops.",
+          "retainedClips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Flee",
+            "TurnLeft",
+            "TurnRight",
+            "Alert",
+            "Hit",
+            "Defeat",
+            "Graze",
+            "Attack"
+          ],
+          "additionalClips": [
+            {
+              "name": "EcoFeed",
+              "loop": false,
+              "durationSeconds": 3.75,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "feed",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Stage the food at animation-specific intake reference; no actual prop or detach logic."
+            },
+            {
+              "name": "EcoLookAround",
+              "loop": false,
+              "durationSeconds": 3.2916666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "look-around",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Brief attentional biome scan; no turn-in-place game motion."
+            },
+            {
+              "name": "EcoInvestigate",
+              "loop": false,
+              "durationSeconds": 3.0833333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "investigate",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Face the target using the outer actor, then play one approach gesture."
+            },
+            {
+              "name": "EcoSocialObserve",
+              "loop": false,
+              "durationSeconds": 3.7083333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "observe-conspecific",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Stagger and offset two actors with comfortable spacing; avoid collider overlap. No gameplay affinity baked."
+            },
+            {
+              "name": "EcoSettle",
+              "loop": false,
+              "durationSeconds": 2.9166666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "settle",
+              "startState": "neutral",
+              "endState": "rest",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Keep level fixed foot-contact plane; clamp final pose before rest."
+            },
+            {
+              "name": "EcoSleep",
+              "loop": true,
+              "durationSeconds": 5.25,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "sleep",
+              "startState": "rest",
+              "endState": "rest",
+              "playback": "repeat",
+              "clampWhenFinished": false,
+              "usage": "Loop subtle body relaxation and breath; tail, tassels or wings barely move."
+            },
+            {
+              "name": "EcoRise",
+              "loop": false,
+              "durationSeconds": 2.7083333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "wake",
+              "startState": "rest",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Wake before starting the original locomotion clip."
+            }
+          ],
+          "existingBehaviorMap": {
+            "graze": "Graze",
+            "alert": "Alert",
+            "flee": "Flee",
+            "approach": "Walk",
+            "depart": "Walk"
+          },
+          "retainSlotSelection": true,
+          "modelVariantScheme": "Exact original Wildlife V2 slot IDs, attributes and retained poses. Use as opt-in near model for this exact profile, not a replacement catalog.",
+          "distancePolicy": "Original far GLB only knows original clips. Defer swap while an Eco clip is visible, or return to a recorded original idle reference before changing detail.",
+          "attachmentReferences": [
+            {
+              "node": "SOCKET_ECO_HEAD_GUIDE",
+              "attachedBone": "head",
+              "description": "Lead/head orientation. Use local −Z direction where supported; face selected target along creature heading.",
+              "parentNode": "head",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  1.0136151313781738,
+                  -0.24224936962127686
+                ],
+                "rotation": [
+                  0.7779156565666199,
+                  0,
+                  0,
+                  0.6283687353134155
+                ],
+                "scale": [
+                  1,
+                  1.0000001192092896,
+                  1.000000238418579
+                ]
+              }
+            },
+            {
+              "node": "SOCKET_ECO_INTAKE",
+              "attachedBone": "jaw",
+              "description": "Nominal interaction aimpoint on the fixed bone; options can shift the exterior rim. Game handles proximity and consumable.",
+              "parentNode": "jaw",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  0.5813012719154358,
+                  -0.1497594118118286
+                ],
+                "rotation": [
+                  0.744511604309082,
+                  0,
+                  0,
+                  0.6676095128059387
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1.0000001192092896
+                ]
+              }
+            }
+          ],
+          "footContacts": [
+            "SOCKET_FOOT_HR",
+            "SOCKET_FOOT_HL",
+            "SOCKET_FOOT_FR",
+            "SOCKET_FOOT_FL"
+          ],
+          "stockSockets": [
+            "SOCKET_CRANIUM",
+            "SOCKET_HEAD_INTERACTION",
+            "SOCKET_TAIL_TIP",
+            "SOCKET_FOOT_HR",
+            "SOCKET_FOOT_HL",
+            "SOCKET_FOOT_FR",
+            "SOCKET_FOOT_FL",
+            "SOCKET_TRUNK",
+            "SOCKET_TRUNK_FORE",
+            "SOCKET_FEET"
+          ],
+          "orientation": "+X right, +Y up, -Z forward in GLB meters",
+          "interactionRangeScale": "Uniform species scale × authored meters; resolve head socket after current clip pose. Range is approach guidance, not hitbox.",
+          "interactionRangeMeters": 4.3,
+          "habitats": [
+            "open grassland",
+            "lowland scrub",
+            "basalt valleys"
+          ],
+          "collision": [
+            {
+              "shape": "ellipsoid",
+              "anchor": "SOCKET_TRUNK",
+              "radiiGLTFMeters": [
+                2.1,
+                1.9,
+                2.2
+              ],
+              "usage": "simplified body only; inspect allowed alternate anatomy"
+            },
+            {
+              "shape": "ellipsoid",
+              "anchor": "SOCKET_TRUNK_FORE",
+              "radiiGLTFMeters": [
+                2.75,
+                2.48,
+                1.48
+              ],
+              "usage": "forward shoulder mass; combine with rear trunk envelope"
+            },
+            {
+              "shape": "ellipsoid",
+              "anchor": "SOCKET_CRANIUM",
+              "radiiGLTFMeters": [
+                1.1397,
+                0.9044,
+                1.1008
+              ],
+              "usage": "head reach reference; gameplay remains external"
+            },
+            {
+              "shape": "sphere",
+              "anchor": "SOCKET_FOOT_HR",
+              "radius": 0.43,
+              "usage": "large contact only; use for footstep or terrain probe; not per-triangle physical blocking"
+            },
+            {
+              "shape": "sphere",
+              "anchor": "SOCKET_FOOT_HL",
+              "radius": 0.43,
+              "usage": "large contact only; use for footstep or terrain probe; not per-triangle physical blocking"
+            },
+            {
+              "shape": "sphere",
+              "anchor": "SOCKET_FOOT_FR",
+              "radius": 0.58,
+              "usage": "large contact only; use for footstep or terrain probe; not per-triangle physical blocking"
+            },
+            {
+              "shape": "sphere",
+              "anchor": "SOCKET_FOOT_FL",
+              "radius": 0.58,
+              "usage": "large contact only; use for footstep or terrain probe; not per-triangle physical blocking"
+            }
+          ],
+          "anatomySlots": {
+            "feet": {
+              "splitPillars": {
+                "nodes": [
+                  "PART__feet__splitPillars__Support pads and digits"
+                ],
+                "default": true
+              },
+              "threeHooves": {
+                "nodes": [
+                  "PART__feet__threeHooves__Support pads and digits"
+                ],
+                "default": false
+              }
+            },
+            "head": {
+              "shovelFace": {
+                "nodes": [
+                  "PART__head__shovelFace__Cranium and articulation"
+                ],
+                "default": true
+              },
+              "wedgeBrow": {
+                "nodes": [
+                  "PART__head__wedgeBrow__Cranium and articulation"
+                ],
+                "default": false
+              }
+            },
+            "trunk": {
+              "broadSaddle": {
+                "nodes": [
+                  "PART__trunk__broadSaddle__Structural trunk"
+                ],
+                "default": false
+              },
+              "highFrontTower": {
+                "nodes": [
+                  "PART__trunk__highFrontTower__Structural trunk"
+                ],
+                "default": false
+              },
+              "slopeChest": {
+                "nodes": [
+                  "PART__trunk__slopeChest__Structural trunk"
+                ],
+                "default": true
+              }
+            }
+          },
+          "originalGeneration": {
+            "geometryKind": "baked-parametric-mesh-options",
+            "kinematicPolicy": "immutable bind and clip-specific locomotion; do not scale single bones or change limb count",
+            "selection": "use one complete legal morphology record",
+            "placementMedium": "ground",
+            "encounter": "landmark",
+            "primaryLocomotion": "Walk",
+            "minClearanceDiameterMeters": 19.9775,
+            "requireVerifiedClearance": true,
+            "maxSlopeDegrees": 7,
+            "rangePolicy": "Dimensions are rest-mesh envelopes across exported options, not absolute bounds during special actions. Runtime path clearance must be checked.",
+            "minOverheadClearanceMeters": 9.16908,
+            "maxAllowedShallowsMeters": 0.04,
+            "populationCapPerPlanet": 1,
+            "requireVerifiedSlope": true,
+            "minimumInteractionDistanceMeters": 4.7,
+            "newPrimaryClipNeedsIntegration": false
+          },
+          "addedClipBufferBytes": 196960,
+          "publishedFileSHA256": "35249a6de1c040f6d3c0d50e1e0bf06f6b51de9a7602600b9fc791a2328fd8ba",
+          "exactBaseRetention": {
+            "meshMaterialExtrasAndOriginalAnimationSamplersPreserved": true,
+            "originalBufferPrefixBytes": 686336,
+            "retainedJointInverseBindInOriginalBinary": true,
+            "editableReexportBoneMaxMatrixDiff": 0.0
+          }
+        },
+        {
+          "id": "eco-prism-skipper",
+          "profileId": "rad-prism-skipper",
+          "skeletonId": "rad-prism-skipper-bind-v1",
+          "displayName": "Prism Skipper · Ecosystem motion",
+          "category": "ecosystem",
+          "glb": "ecosystem/eco-prism-skipper/eco-prism-skipper.glb",
+          "blend": "../source/ecosystem/eco-prism-skipper/eco-prism-skipper.blend",
+          "provenance": {
+            "outsideThisArchive": "Planet Parade Procedural Wildlife V2",
+            "profileId": "rad-prism-skipper",
+            "manifestFieldsToResolve": [
+              "rigProfiles",
+              "glb"
+            ],
+            "originalAssetSha256": "94036b1a316a9b2f5ef1222165462c5df16478629a7c446c7add829335b09567",
+            "requiredForModelPlayback": false
+          },
+          "sourceBaseGLBSHA256": "94036b1a316a9b2f5ef1222165462c5df16478629a7c446c7add829335b09567",
+          "description": "Ventral cradle percher, not a bird: no claws, no fabricated feet. Use only an open broad padded fork or branching cradle with clear space for all four folding wings.",
+          "retainedClips": [
+            "Idle",
+            "Fly",
+            "FastFly",
+            "Glide",
+            "TurnLeft",
+            "TurnRight",
+            "Alert",
+            "Attack",
+            "Hit",
+            "Flee",
+            "Defeat"
+          ],
+          "additionalClips": [
+            {
+              "name": "EcoFeed",
+              "loop": false,
+              "durationSeconds": 2.5,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "feed",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Stage the food at animation-specific intake reference; no actual prop or detach logic."
+            },
+            {
+              "name": "EcoLookAround",
+              "loop": false,
+              "durationSeconds": 2.9166666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "look-around",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Brief attentional biome scan; no turn-in-place game motion."
+            },
+            {
+              "name": "EcoInvestigate",
+              "loop": false,
+              "durationSeconds": 2.7083333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "investigate",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Face the target using the outer actor, then play one approach gesture."
+            },
+            {
+              "name": "EcoSocialObserve",
+              "loop": false,
+              "durationSeconds": 3.2083333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "observe-conspecific",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Stagger and offset two actors with comfortable spacing; avoid collider overlap. No gameplay affinity baked."
+            },
+            {
+              "name": "EcoLand",
+              "loop": false,
+              "durationSeconds": 2.5416666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "ventral-berth-approach",
+              "startState": "neutral",
+              "endState": "perched",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Actor stages the empty cradle first, then stays stationary; clip owns local visual descent, not controller position."
+            },
+            {
+              "name": "EcoPerch",
+              "loop": true,
+              "durationSeconds": 4.583333333333333,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "ventral-berth-rest",
+              "startState": "perched",
+              "endState": "perched",
+              "playback": "repeat",
+              "clampWhenFinished": false,
+              "usage": "No claw grip. Lightweight sleeping alula movement over fixed body mount."
+            },
+            {
+              "name": "EcoLaunch",
+              "loop": false,
+              "durationSeconds": 2.4583333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "ventral-berth-departure",
+              "startState": "perched",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Once up and opened, blend into stock Fly for flight trajectory."
+            }
+          ],
+          "existingBehaviorMap": {
+            "alert": "Alert",
+            "flee": "Flee",
+            "approach": "Glide",
+            "depart": "Fly"
+          },
+          "retainSlotSelection": true,
+          "modelVariantScheme": "Exact original Wildlife V2 slot IDs, attributes and retained poses. Use as opt-in near model for this exact profile, not a replacement catalog.",
+          "distancePolicy": "Original far GLB only knows original clips. Defer swap while an Eco clip is visible, or return to a recorded original idle reference before changing detail.",
+          "attachmentReferences": [
+            {
+              "node": "SOCKET_ECO_HEAD_GUIDE",
+              "attachedBone": "head",
+              "description": "Lead/head orientation. Use local −Z direction where supported; face selected target along creature heading.",
+              "parentNode": "head",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  0.2799999713897705,
+                  0.016000032424926758
+                ],
+                "rotation": [
+                  0.7071067690849304,
+                  0,
+                  0,
+                  0.7071067690849304
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "node": "SOCKET_ECO_INTAKE",
+              "attachedBone": "head",
+              "description": "Nominal interaction aimpoint on the fixed bone; options can shift the exterior rim. Game handles proximity and consumable.",
+              "parentNode": "head",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  0.2799999713897705,
+                  0.016000032424926758
+                ],
+                "rotation": [
+                  0.7071067690849304,
+                  0,
+                  0,
+                  0.7071067690849304
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "node": "SOCKET_ECO_VENTRAL_PERCH",
+              "attachedBone": "thorax",
+              "description": "Contact-only. Use broad open cradle, align animal +Y Blender vertical projection. Do not parent model to moving part during local land animation.",
+              "parentNode": "thorax",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  0,
+                  -0.1709999442100525
+                ],
+                "rotation": [
+                  0.7071067690849304,
+                  0,
+                  0,
+                  0.7071067690849304
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ],
+          "footContacts": [],
+          "stockSockets": [
+            "SOCKET_attack",
+            "SOCKET_face",
+            "SOCKET_body",
+            "SOCKET_tail"
+          ],
+          "orientation": "+X right, +Y up, -Z forward in GLB meters",
+          "interactionRangeScale": "Uniform species scale × authored meters; resolve head socket after current clip pose. Range is approach guidance, not hitbox.",
+          "interactionRangeMeters": 1.95,
+          "habitats": [
+            "open sky",
+            "coastline",
+            "bioluminescent forest",
+            "open grassland"
+          ],
+          "collision": [
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                1.05,
+                0
+              ],
+              "radius": 0.31
+            }
+          ],
+          "anatomySlots": {
+            "cephalon": {
+              "hammer": {
+                "nodes": [
+                  "PART__cephalon__hammer__Cephalon · hammer"
+                ],
+                "default": true
+              },
+              "needle": {
+                "nodes": [
+                  "PART__cephalon__needle__Cephalon · needle"
+                ],
+                "default": false
+              }
+            },
+            "counterbalance": {
+              "ribbon": {
+                "nodes": [
+                  "PART__counterbalance__ribbon__Counterbalance shape · ribbon"
+                ],
+                "default": true
+              },
+              "rudder": {
+                "nodes": [
+                  "PART__counterbalance__rudder__Counterbalance shape · rudder"
+                ],
+                "default": false
+              }
+            },
+            "tandemWings": {
+              "gossamer": {
+                "nodes": [
+                  "PART__tandemWings__gossamer__All four lifting vanes · gossamer"
+                ],
+                "default": false
+              },
+              "spear": {
+                "nodes": [
+                  "PART__tandemWings__spear__All four lifting vanes · spear"
+                ],
+                "default": true
+              }
+            }
+          },
+          "originalGeneration": {
+            "geometryKind": "baked-parametric-mesh-options",
+            "kinematicPolicy": "immutable bind and clip-specific locomotion; do not scale single bones or change limb count",
+            "selection": "use one complete legal morphology record",
+            "placementMedium": "air",
+            "encounter": "wildlife",
+            "primaryLocomotion": "Fly",
+            "minClearanceDiameterMeters": 4.96268,
+            "requireVerifiedClearance": false,
+            "rangePolicy": "Dimensions are rest-mesh envelopes across exported options, not absolute bounds during special actions. Runtime path clearance must be checked.",
+            "minOverheadClearanceMeters": 2.1,
+            "minTerrainClearanceMeters": 1.35,
+            "newPrimaryClipNeedsIntegration": true
+          },
+          "perch": {
+            "node": "SOCKET_ECO_VENTRAL_PERCH",
+            "style": "broad ventral cradle; no narrow twig and no talon grips",
+            "minRadialWingClearanceMeters": 1.75,
+            "stagedHoverToPerchLocalDeltaY": -0.55,
+            "runtime": "Match cradle surface to final contact in EcoLand/config. Read the calibrated perch staging values in QA. Local model root never translated.",
+            "compatibleAssetId": "eco-skimmer-cradle",
+            "cradleSurfaceAnchor": "ANCHOR_PRISM_PERCH",
+            "stagedActorTranslationGLTFMetersAtFixtureIdentity": [
+              0,
+              1.13796581359618,
+              0.0034197930996853368
+            ],
+            "minimumSurfaceClearanceTestedMeters": 0.0019999999999997797,
+            "testDefaultOrientation": "actor and cradle share +Y up and -Z forward; external root matched to final local ventral contact before playing EcoLand"
+          },
+          "addedClipBufferBytes": 98000,
+          "publishedFileSHA256": "547e6bb4657765d1aec84f75807995b83c411e1d568bcca1b35dfce55373844d",
+          "exactBaseRetention": {
+            "meshMaterialExtrasAndOriginalAnimationSamplersPreserved": true,
+            "originalBufferPrefixBytes": 611256,
+            "retainedJointInverseBindInOriginalBinary": true,
+            "editableReexportBoneMaxMatrixDiff": 0.0
+          }
+        },
+        {
+          "id": "eco-threadweaver",
+          "profileId": "rad-threadweaver",
+          "skeletonId": "rad-threadweaver-bind-v1",
+          "displayName": "Threadweaver · Ecosystem motion",
+          "category": "ecosystem",
+          "glb": "ecosystem/eco-threadweaver/eco-threadweaver.glb",
+          "blend": "../source/ecosystem/eco-threadweaver/eco-threadweaver.blend",
+          "provenance": {
+            "outsideThisArchive": "Planet Parade Procedural Wildlife V2",
+            "profileId": "rad-threadweaver",
+            "manifestFieldsToResolve": [
+              "rigProfiles",
+              "glb"
+            ],
+            "originalAssetSha256": "45dca7df647c0a6a07125eb5959b608e3aed208a0cd2e293dde99f8616b12273",
+            "requiredForModelPlayback": false
+          },
+          "sourceBaseGLBSHA256": "45dca7df647c0a6a07125eb5959b608e3aed208a0cd2e293dde99f8616b12273",
+          "description": "Four graspers stay articulated; the lower pair stabilizes before near-field inspection. Do not enter attack clips for social inspection.",
+          "retainedClips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "Flee",
+            "TurnLeft",
+            "TurnRight",
+            "Alert",
+            "Hit",
+            "Defeat",
+            "SeamSpin",
+            "Attack"
+          ],
+          "additionalClips": [
+            {
+              "name": "EcoFeed",
+              "loop": false,
+              "durationSeconds": 2.4166666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "feed",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Stage the food at animation-specific intake reference; no actual prop or detach logic."
+            },
+            {
+              "name": "EcoLookAround",
+              "loop": false,
+              "durationSeconds": 2.6666666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "look-around",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Brief attentional biome scan; no turn-in-place game motion."
+            },
+            {
+              "name": "EcoInvestigate",
+              "loop": false,
+              "durationSeconds": 3.0833333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "investigate",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Face the target using the outer actor, then play one approach gesture."
+            },
+            {
+              "name": "EcoSocialObserve",
+              "loop": false,
+              "durationSeconds": 2.9166666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "observe-conspecific",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Stagger and offset two actors with comfortable spacing; avoid collider overlap. No gameplay affinity baked."
+            },
+            {
+              "name": "EcoSettle",
+              "loop": false,
+              "durationSeconds": 1.75,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "settle",
+              "startState": "neutral",
+              "endState": "rest",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Keep level fixed foot-contact plane; clamp final pose before rest."
+            },
+            {
+              "name": "EcoSleep",
+              "loop": true,
+              "durationSeconds": 4.75,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "sleep",
+              "startState": "rest",
+              "endState": "rest",
+              "playback": "repeat",
+              "clampWhenFinished": false,
+              "usage": "Loop subtle body relaxation and breath; tail, tassels or wings barely move."
+            },
+            {
+              "name": "EcoRise",
+              "loop": false,
+              "durationSeconds": 2.0833333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "wake",
+              "startState": "rest",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Wake before starting the original locomotion clip."
+            }
+          ],
+          "existingBehaviorMap": {
+            "alert": "Alert",
+            "flee": "Flee",
+            "approach": "Walk",
+            "depart": "Walk"
+          },
+          "retainSlotSelection": true,
+          "modelVariantScheme": "Exact original Wildlife V2 slot IDs, attributes and retained poses. Use as opt-in near model for this exact profile, not a replacement catalog.",
+          "distancePolicy": "Original far GLB only knows original clips. Defer swap while an Eco clip is visible, or return to a recorded original idle reference before changing detail.",
+          "attachmentReferences": [
+            {
+              "node": "SOCKET_ECO_HEAD_GUIDE",
+              "attachedBone": "Mask",
+              "description": "Lead/head orientation. Use local −Z direction where supported; face selected target along creature heading.",
+              "parentNode": "Mask",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  0.16537731885910034,
+                  -0.09593906998634338
+                ],
+                "rotation": [
+                  0.6667314171791077,
+                  0,
+                  0,
+                  0.7452980875968933
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "node": "SOCKET_ECO_INTAKE",
+              "attachedBone": "Mandible",
+              "description": "Nominal interaction aimpoint on the fixed bone; options can shift the exterior rim. Game handles proximity and consumable.",
+              "parentNode": "Mandible",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  0.10133388638496399,
+                  0.004516899585723877
+                ],
+                "rotation": [
+                  0.7782456278800964,
+                  0,
+                  0,
+                  0.6279599666595459
+                ],
+                "scale": [
+                  1,
+                  0.9999999403953552,
+                  1.0000001192092896
+                ]
+              }
+            }
+          ],
+          "footContacts": [
+            "SOCKET_Contact_L",
+            "SOCKET_Contact_R"
+          ],
+          "stockSockets": [
+            "SOCKET_Face",
+            "SOCKET_AttackOrigin",
+            "SOCKET_Body",
+            "SOCKET_Petiole_0_L",
+            "SOCKET_Petiole_0_R",
+            "SOCKET_Petiole_1_L",
+            "SOCKET_Petiole_1_R",
+            "SOCKET_Contact_L",
+            "SOCKET_Contact_R",
+            "SOCKET_Hip_L",
+            "SOCKET_Hip_R"
+          ],
+          "orientation": "+X right, +Y up, -Z forward in GLB meters",
+          "interactionRangeScale": "Uniform species scale × authored meters; resolve head socket after current clip pose. Range is approach guidance, not hitbox.",
+          "interactionRangeMeters": 1.2,
+          "habitats": [
+            "dense vegetation",
+            "forest floor",
+            "mountain cliffs",
+            "open grassland"
+          ],
+          "collision": [
+            {
+              "shape": "ellipsoid",
+              "socket": "SOCKET_Body",
+              "radiiGLTF": [
+                0.37,
+                0.49,
+                0.48
+              ],
+              "scaleWith": "uniformScale"
+            }
+          ],
+          "anatomySlots": {
+            "chassis": {
+              "ribbon-chest": {
+                "nodes": [
+                  "PART__chassis__ribbon-chest__chassis_ribbon-chest"
+                ],
+                "default": false
+              },
+              "shutter-bell": {
+                "nodes": [
+                  "PART__chassis__shutter-bell__chassis_shutter-bell"
+                ],
+                "default": false
+              },
+              "wasp-waist": {
+                "nodes": [
+                  "PART__chassis__wasp-waist__chassis_wasp-waist"
+                ],
+                "default": true
+              }
+            },
+            "graspers": {
+              "mason-clamps": {
+                "nodes": [
+                  "PART__graspers__mason-clamps__graspers_mason-clamps"
+                ],
+                "default": false
+              },
+              "needle-hands": {
+                "nodes": [
+                  "PART__graspers__needle-hands__graspers_needle-hands"
+                ],
+                "default": true
+              },
+              "scoop-palms": {
+                "nodes": [
+                  "PART__graspers__scoop-palms__graspers_scoop-palms"
+                ],
+                "default": false
+              }
+            },
+            "mask": {
+              "fork-lantern": {
+                "nodes": [
+                  "PART__mask__fork-lantern__mask_fork-lantern"
+                ],
+                "default": false
+              },
+              "saucer-jaw": {
+                "nodes": [
+                  "PART__mask__saucer-jaw__mask_saucer-jaw"
+                ],
+                "default": false
+              },
+              "sickle-mask": {
+                "nodes": [
+                  "PART__mask__sickle-mask__mask_sickle-mask"
+                ],
+                "default": true
+              }
+            }
+          },
+          "originalGeneration": {
+            "geometryKind": "baked-parametric-mesh-options",
+            "kinematicPolicy": "immutable bind and clip-specific locomotion; do not scale single bones or change limb count",
+            "selection": "use one complete legal morphology record",
+            "placementMedium": "ground",
+            "encounter": "wildlife",
+            "primaryLocomotion": "Walk",
+            "minClearanceDiameterMeters": 3.23325,
+            "requireVerifiedClearance": false,
+            "maxSlopeDegrees": 16,
+            "rangePolicy": "Dimensions are rest-mesh envelopes across exported options, not absolute bounds during special actions. Runtime path clearance must be checked.",
+            "newPrimaryClipNeedsIntegration": false
+          },
+          "addedClipBufferBytes": 157172,
+          "publishedFileSHA256": "2eb1164e573ec94249485beb8c883fc3c7abd9243bd9e6cd653b648c47248bb0",
+          "exactBaseRetention": {
+            "meshMaterialExtrasAndOriginalAnimationSamplersPreserved": true,
+            "originalBufferPrefixBytes": 1344380,
+            "retainedJointInverseBindInOriginalBinary": true,
+            "editableReexportBoneMaxMatrixDiff": 0.0
+          }
+        },
+        {
+          "id": "eco-tideglass-limpet",
+          "profileId": "rad-tideglass-limpet",
+          "skeletonId": "rad-tideglass-limpet-bind-v1",
+          "displayName": "Tideglass Limpet · Ecosystem motion",
+          "category": "ecosystem",
+          "glb": "ecosystem/eco-tideglass-limpet/eco-tideglass-limpet.glb",
+          "blend": "../source/ecosystem/eco-tideglass-limpet/eco-tideglass-limpet.blend",
+          "provenance": {
+            "outsideThisArchive": "Planet Parade Procedural Wildlife V2",
+            "profileId": "rad-tideglass-limpet",
+            "manifestFieldsToResolve": [
+              "rigProfiles",
+              "glb"
+            ],
+            "originalAssetSha256": "18d1dc89de06a066cb00ca757835b6336bc074ccafc1ffc94ad0e6bf86844a6b",
+            "requiredForModelPlayback": false
+          },
+          "sourceBaseGLBSHA256": "18d1dc89de06a066cb00ca757835b6336bc074ccafc1ffc94ad0e6bf86844a6b",
+          "description": "Use flat, damp rock or actual submerged seabed. Filter-feed by ventral mantle pulse, never use swimming or upright motions.",
+          "retainedClips": [
+            "Idle",
+            "Alert",
+            "Hit",
+            "Defeat",
+            "Crawl",
+            "Walk",
+            "Run",
+            "Flee",
+            "TurnLeft",
+            "TurnRight",
+            "Clamp",
+            "Unclamp"
+          ],
+          "additionalClips": [
+            {
+              "name": "EcoFeed",
+              "loop": false,
+              "durationSeconds": 3.0833333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "feed",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Stage the food at animation-specific intake reference; no actual prop or detach logic."
+            },
+            {
+              "name": "EcoLookAround",
+              "loop": false,
+              "durationSeconds": 2.3333333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "look-around",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Brief attentional biome scan; no turn-in-place game motion."
+            },
+            {
+              "name": "EcoInvestigate",
+              "loop": false,
+              "durationSeconds": 2.7083333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "investigate",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Face the target using the outer actor, then play one approach gesture."
+            },
+            {
+              "name": "EcoSocialObserve",
+              "loop": false,
+              "durationSeconds": 3.0416666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "observe-conspecific",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Stagger and offset two actors with comfortable spacing; avoid collider overlap. No gameplay affinity baked."
+            },
+            {
+              "name": "EcoSettle",
+              "loop": false,
+              "durationSeconds": 1.5833333333333333,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "settle",
+              "startState": "neutral",
+              "endState": "rest",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Keep level fixed foot-contact plane; clamp final pose before rest."
+            },
+            {
+              "name": "EcoSleep",
+              "loop": true,
+              "durationSeconds": 4.291666666666667,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "sleep",
+              "startState": "rest",
+              "endState": "rest",
+              "playback": "repeat",
+              "clampWhenFinished": false,
+              "usage": "Loop subtle body relaxation and breath; tail, tassels or wings barely move."
+            },
+            {
+              "name": "EcoRise",
+              "loop": false,
+              "durationSeconds": 2.0,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "wake",
+              "startState": "rest",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Wake before starting the original locomotion clip."
+            }
+          ],
+          "existingBehaviorMap": {
+            "alert": "Alert",
+            "flee": "Flee",
+            "approach": "Crawl",
+            "depart": "Crawl",
+            "shellBrace": "Clamp",
+            "shellRelease": "Unclamp"
+          },
+          "retainSlotSelection": true,
+          "modelVariantScheme": "Exact original Wildlife V2 slot IDs, attributes and retained poses. Use as opt-in near model for this exact profile, not a replacement catalog.",
+          "distancePolicy": "Original far GLB only knows original clips. Defer swap while an Eco clip is visible, or return to a recorded original idle reference before changing detail.",
+          "attachmentReferences": [
+            {
+              "node": "SOCKET_ECO_HEAD_GUIDE",
+              "attachedBone": "antenna_hub",
+              "description": "Lead/head orientation. Use local −Z direction where supported; face selected target along creature heading.",
+              "parentNode": "antenna_hub",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  0.22864964604377747,
+                  0.036257993429899216
+                ],
+                "rotation": [
+                  0.7172287106513977,
+                  0,
+                  0,
+                  0.696837842464447
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "node": "SOCKET_ECO_INTAKE",
+              "attachedBone": "mantle_lip",
+              "description": "Nominal interaction aimpoint on the fixed bone; options can shift the exterior rim. Game handles proximity and consumable.",
+              "parentNode": "mantle_lip",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  -0.7675209045410156,
+                  0.009039672091603279
+                ],
+                "rotation": [
+                  -0.7278285622596741,
+                  0,
+                  0,
+                  0.6857591271400452
+                ],
+                "scale": [
+                  1,
+                  0.9999969601631165,
+                  1
+                ]
+              }
+            }
+          ],
+          "footContacts": [
+            "SOCKET_SOLE_L0",
+            "SOCKET_SOLE_L1",
+            "SOCKET_SOLE_L2",
+            "SOCKET_SOLE_L3",
+            "SOCKET_SOLE_L4",
+            "SOCKET_SOLE_R0",
+            "SOCKET_SOLE_R1",
+            "SOCKET_SOLE_R2",
+            "SOCKET_SOLE_R3",
+            "SOCKET_SOLE_R4"
+          ],
+          "stockSockets": [
+            "SOCKET_SOLE_L0",
+            "SOCKET_SOLE_L1",
+            "SOCKET_SOLE_L2",
+            "SOCKET_SOLE_L3",
+            "SOCKET_SOLE_L4",
+            "SOCKET_SOLE_R0",
+            "SOCKET_SOLE_R1",
+            "SOCKET_SOLE_R2",
+            "SOCKET_SOLE_R3",
+            "SOCKET_SOLE_R4",
+            "SOCKET_SENSOR_FORWARD",
+            "SOCKET_SPAWN_GROUND"
+          ],
+          "orientation": "+X right, +Y up, -Z forward in GLB meters",
+          "interactionRangeScale": "Uniform species scale × authored meters; resolve head socket after current clip pose. Range is approach guidance, not hitbox.",
+          "interactionRangeMeters": 0.54,
+          "habitats": [
+            "coastline",
+            "shallow water",
+            "underground caves"
+          ],
+          "collision": [
+            {
+              "type": "box",
+              "center": [
+                0,
+                0.15,
+                0
+              ],
+              "halfExtents": [
+                0.43,
+                0.147,
+                0.51
+              ]
+            },
+            {
+              "type": "box",
+              "center": [
+                0,
+                0.1,
+                -0.454
+              ],
+              "halfExtents": [
+                0.19,
+                0.066,
+                0.098
+              ]
+            }
+          ],
+          "anatomySlots": {
+            "dorsal-shell": {
+              "kite-laminate": {
+                "nodes": [
+                  "PART__dorsal-shell__kite-laminate"
+                ],
+                "default": true
+              },
+              "seal-shell": {
+                "nodes": [
+                  "PART__dorsal-shell__seal-shell"
+                ],
+                "default": false
+              }
+            },
+            "tread-paddles": {
+              "long-hydrofoil": {
+                "nodes": [
+                  "PART__tread-paddles__long-hydrofoil"
+                ],
+                "default": true
+              },
+              "notched-fan": {
+                "nodes": [
+                  "PART__tread-paddles__notched-fan"
+                ],
+                "default": false
+              }
+            }
+          },
+          "originalGeneration": {
+            "geometryKind": "baked-parametric-mesh-options",
+            "kinematicPolicy": "immutable bind and clip-specific locomotion; do not scale single bones or change limb count",
+            "selection": "use one complete legal morphology record",
+            "placementMedium": "ground",
+            "encounter": "wildlife",
+            "primaryLocomotion": "Crawl",
+            "minClearanceDiameterMeters": 1.64498,
+            "requireVerifiedClearance": false,
+            "maxSlopeDegrees": 7,
+            "rangePolicy": "Dimensions are rest-mesh envelopes across exported options, not absolute bounds during special actions. Runtime path clearance must be checked.",
+            "newPrimaryClipNeedsIntegration": false
+          },
+          "addedClipBufferBytes": 270080,
+          "publishedFileSHA256": "35447f598fb9b0065389e8e1ae84cadb6b45baedbe4582bd1a1dd41e15c1954d",
+          "exactBaseRetention": {
+            "meshMaterialExtrasAndOriginalAnimationSamplersPreserved": true,
+            "originalBufferPrefixBytes": 942860,
+            "retainedJointInverseBindInOriginalBinary": true,
+            "editableReexportBoneMaxMatrixDiff": 0.0
+          }
+        },
+        {
+          "id": "eco-tumblecus",
+          "profileId": "rad-tumblecus",
+          "skeletonId": "rad-tumblecus-bind-v1",
+          "displayName": "Tumblecus · Ecosystem motion",
+          "category": "ecosystem",
+          "glb": "ecosystem/eco-tumblecus/eco-tumblecus.glb",
+          "blend": "../source/ecosystem/eco-tumblecus/eco-tumblecus.blend",
+          "provenance": {
+            "outsideThisArchive": "Planet Parade Procedural Wildlife V2",
+            "profileId": "rad-tumblecus",
+            "manifestFieldsToResolve": [
+              "rigProfiles",
+              "glb"
+            ],
+            "originalAssetSha256": "8f3cdb45f8cc679c81d462a94f443c4115b1246e03f6b283dac6d00cc4bdfe4d",
+            "requiredForModelPlayback": false
+          },
+          "sourceBaseGLBSHA256": "8f3cdb45f8cc679c81d462a94f443c4115b1246e03f6b283dac6d00cc4bdfe4d",
+          "description": "Mobile seed folds toward damp fungal litter. Nursery cluster interactions use side by side facing offsets, not direct overlapping mouths.",
+          "retainedClips": [
+            "Idle",
+            "Walk",
+            "Run",
+            "TurnLeft",
+            "TurnRight",
+            "Alert",
+            "Graze",
+            "Hit",
+            "Flee",
+            "Defeat"
+          ],
+          "additionalClips": [
+            {
+              "name": "EcoBrowse",
+              "loop": false,
+              "durationSeconds": 3.2916666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "browse-leaf-litter",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Target selected damp litter at the living seed intake."
+            },
+            {
+              "name": "EcoLookAround",
+              "loop": false,
+              "durationSeconds": 2.7083333333333335,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "look-around",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Brief attentional biome scan; no turn-in-place game motion."
+            },
+            {
+              "name": "EcoInvestigate",
+              "loop": false,
+              "durationSeconds": 2.5416666666666665,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "investigate",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Face the target using the outer actor, then play one approach gesture."
+            },
+            {
+              "name": "EcoSocialObserve",
+              "loop": false,
+              "durationSeconds": 3.0,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "observe-conspecific",
+              "startState": "neutral",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Stagger and offset two actors with comfortable spacing; avoid collider overlap. No gameplay affinity baked."
+            },
+            {
+              "name": "EcoSettle",
+              "loop": false,
+              "durationSeconds": 1.5833333333333333,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "settle",
+              "startState": "neutral",
+              "endState": "rest",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Keep level fixed foot-contact plane; clamp final pose before rest."
+            },
+            {
+              "name": "EcoSleep",
+              "loop": true,
+              "durationSeconds": 4.291666666666667,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "sleep",
+              "startState": "rest",
+              "endState": "rest",
+              "playback": "repeat",
+              "clampWhenFinished": false,
+              "usage": "Loop subtle body relaxation and breath; tail, tassels or wings barely move."
+            },
+            {
+              "name": "EcoRise",
+              "loop": false,
+              "durationSeconds": 1.9166666666666667,
+              "maximumIkReachCorrectionMeters": 0,
+              "rootMotion": false,
+              "note": "Stationary object root. Gameplay handles movement, ecology and reward.",
+              "semantic": "wake",
+              "startState": "rest",
+              "endState": "neutral",
+              "playback": "once",
+              "clampWhenFinished": true,
+              "usage": "Wake before starting the original locomotion clip."
+            }
+          ],
+          "existingBehaviorMap": {
+            "graze": "Graze",
+            "alert": "Alert",
+            "flee": "Flee",
+            "approach": "Walk",
+            "depart": "Walk"
+          },
+          "retainSlotSelection": true,
+          "modelVariantScheme": "Exact original Wildlife V2 slot IDs, attributes and retained poses. Use as opt-in near model for this exact profile, not a replacement catalog.",
+          "distancePolicy": "Original far GLB only knows original clips. Defer swap while an Eco clip is visible, or return to a recorded original idle reference before changing detail.",
+          "attachmentReferences": [
+            {
+              "node": "SOCKET_ECO_HEAD_GUIDE",
+              "attachedBone": "mantle",
+              "description": "Lead/head orientation. Use local −Z direction where supported; face selected target along creature heading.",
+              "parentNode": "mantle",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  -0.07099997997283936,
+                  -0.18000000715255737
+                ],
+                "rotation": [
+                  3.774895063202166e-08,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "node": "SOCKET_ECO_INTAKE",
+              "attachedBone": "mantle",
+              "description": "Nominal interaction aimpoint on the fixed bone; options can shift the exterior rim. Game handles proximity and consumable.",
+              "parentNode": "mantle",
+              "localTransformGLTF": {
+                "translation": [
+                  0,
+                  -0.07099997997283936,
+                  -0.18000000715255737
+                ],
+                "rotation": [
+                  3.774895063202166e-08,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ],
+          "footContacts": [
+            "SOCKET_ground_00",
+            "SOCKET_ground_01",
+            "SOCKET_ground_02"
+          ],
+          "stockSockets": [
+            "SOCKET_ground_00",
+            "SOCKET_ground_01",
+            "SOCKET_ground_02",
+            "SOCKET_body",
+            "SOCKET_body_col_0",
+            "SOCKET_foraging",
+            "SOCKET_mod_cotyledon",
+            "SOCKET_mod_root_pack",
+            "SOCKET_sense"
+          ],
+          "orientation": "+X right, +Y up, -Z forward in GLB meters",
+          "interactionRangeScale": "Uniform species scale × authored meters; resolve head socket after current clip pose. Range is approach guidance, not hitbox.",
+          "interactionRangeMeters": 0.4,
+          "habitats": [
+            "forest floor",
+            "dense vegetation",
+            "wetland",
+            "open grassland"
+          ],
+          "collision": [
+            {
+              "shape": "ellipsoid",
+              "attachment": "SOCKET_body_col_0",
+              "centerGLTFLocal": [
+                0,
+                0,
+                0
+              ],
+              "radiiGLTF": [
+                0.149,
+                0.104,
+                0.17
+              ],
+              "rule": "Scale dimensions and local reference with uniform instance scale; visual hull may extend beyond conservative collision approximation."
+            }
+          ],
+          "anatomySlots": {
+            "cotyledon": {
+              "plumshield": {
+                "nodes": [
+                  "PART__cotyledon__plumshield__rad-tumblecus_cotyledon_plumshield"
+                ],
+                "default": false
+              },
+              "samarafold": {
+                "nodes": [
+                  "PART__cotyledon__samarafold__rad-tumblecus_cotyledon_samarafold"
+                ],
+                "default": true
+              }
+            },
+            "root_pack": {
+              "forklets": {
+                "nodes": [
+                  "PART__root_pack__forklets__rad-tumblecus_root_pack_forklets"
+                ],
+                "default": true
+              },
+              "paddles": {
+                "nodes": [
+                  "PART__root_pack__paddles__rad-tumblecus_root_pack_paddles"
+                ],
+                "default": false
+              }
+            }
+          },
+          "originalGeneration": {
+            "geometryKind": "baked-parametric-mesh-options",
+            "kinematicPolicy": "immutable bind and clip-specific locomotion; do not scale single bones or change limb count",
+            "selection": "use one complete legal morphology record",
+            "placementMedium": "ground",
+            "encounter": "wildlife",
+            "primaryLocomotion": "Walk",
+            "minClearanceDiameterMeters": 0.8227,
+            "requireVerifiedClearance": false,
+            "maxSlopeDegrees": 15,
+            "rangePolicy": "Dimensions are rest-mesh envelopes across exported options, not absolute bounds during special actions. Runtime path clearance must be checked.",
+            "newPrimaryClipNeedsIntegration": false
+          },
+          "addedClipBufferBytes": 86704,
+          "publishedFileSHA256": "c3af6ee530085a3ea34497e39972c9c230d82c4d345d916226ffc3c8c44d8a11",
+          "exactBaseRetention": {
+            "meshMaterialExtrasAndOriginalAnimationSamplersPreserved": true,
+            "originalBufferPrefixBytes": 518064,
+            "retainedJointInverseBindInOriginalBinary": true,
+            "editableReexportBoneMaxMatrixDiff": 0.0
+          }
+        },
+        {
+          "id": "eco-skimmer-cradle",
+          "displayName": "Skimmer cradle",
+          "category": "ecosystem-perch",
+          "description": "Fixed ventral berth tailored to the Prism Skipper, sculpted as a fluted wetland plant fork with a smooth living saddle and open nose/tail relief.",
+          "glb": "ecosystem/eco-skimmer-cradle/eco-skimmer-cradle.glb",
+          "blend": "../source/ecosystem/eco-skimmer-cradle/eco-skimmer-cradle.blend",
+          "compatibleCreatureProfile": "rad-prism-skipper",
+          "orientation": "+X right, +Y up, -Z forward in GLB meters",
+          "anchors": {
+            "ground": "ANCHOR_GROUND",
+            "perchSurface": "ANCHOR_PRISM_PERCH",
+            "approach": "ANCHOR_PRISM_APPROACH"
+          },
+          "interactionRangeMeters": 1.95,
+          "collision": [
+            {
+              "shape": "capsule",
+              "rootLocalCenterMeters": [
+                0,
+                0.66,
+                0.08
+              ],
+              "axis": "Y",
+              "radius": 0.17,
+              "height": 1.32,
+              "purpose": "Simple plant post proxy; not a creature landing volume"
+            }
+          ],
+          "placement": "Use at original size on stable level ground with unobstructed wing clearance for 1.75m on either side; existing trigger logic decides rarity. At nondefault species scale, scale both fixture and actor consistently for authored fit, or derive a verified matching saddle offset. Codex controls landing/launch wrapper and look.",
+          "materialRegions": [
+            "BARK__crest",
+            "BARK__lichen",
+            "BARK__ocean",
+            "BARK__petrol",
+            "BARK__storm",
+            "BIOLUMINESCENT__seed tip",
+            "MEMBRANE__cushioned split",
+            "SHELL__seed amber"
+          ],
+          "animations": [],
+          "relationships": {
+            "prismCompanionFile": "eco-prism-skipper",
+            "launch": "EcoLaunch",
+            "land": "EcoLand",
+            "loop": "EcoPerch"
+          }
+        }
+      ]
+    }
+  },
+  "pathPolicy": "Asset paths and category manifest paths are relative to runtime/. Blender paths begin ../source/. Use the global asset catalog for exact measured bounds and full material definitions."
+}

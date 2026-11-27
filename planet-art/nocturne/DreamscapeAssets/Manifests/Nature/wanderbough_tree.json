@@ -1,0 +1,27 @@
+{
+  "id": "wanderbough_tree",
+  "name": "Wanderbough Tree",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/wanderbough_tree.blend",
+    "glb": "GLB/Nature/wanderbough_tree.glb",
+    "preview": "Previews/Nature/wanderbough_tree.png"
+  },
+  "dimensions_m": {
+    "width_x": 7.1472,
+    "depth_y_blender": 3.884,
+    "height_z_blender": 4.1472
+  },
+  "triangles": 3212,
+  "materials": [
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "A dramatically wider forest canopy hangs over a trail, with two ground anchors and sparse tassels. Select for lone silhouettes and readable long sightlines.",
+  "collision_notes": "Two trunk capsules (base centers Blender 0,0 and 1.44,0.12), starting radii 0.37 m and 0.21 m. Leaves and root tassels are noncolliding.",
+  "placement_clearance": "Keep the dense ground anchors off trails and reserve 7.2 m of canopy width. Canopy-only routes should avoid the two trunks and roots.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source."
+}

@@ -1,0 +1,684 @@
+{
+  "id": "rad-splitlever-borer",
+  "displayName": "Splitlever Borer",
+  "family": "crawlers",
+  "archetype": "Asymmetric opposed-spade tunnel arthropod",
+  "glb": "rigs/rad-splitlever-borer/rad-splitlever-borer.glb",
+  "blend": "../source/rigs/rad-splitlever-borer/rad-splitlever-borer.blend",
+  "skeletonId": "rad-splitlever-borer-bind-v1",
+  "bones": [
+    {
+      "name": "ROOT",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.1631999909877777,
+        0.0
+      ]
+    },
+    {
+      "name": "trunk",
+      "parent": "ROOT",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.3569999933242798,
+        0.0
+      ]
+    },
+    {
+      "name": "L0_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.3059999942779541,
+        0.19379998743534088,
+        0.24479998648166656
+      ],
+      "tailBlenderMeters": [
+        -0.555899977684021,
+        0.2498999983072281,
+        0.22949999570846558
+      ]
+    },
+    {
+      "name": "L0_lower",
+      "parent": "L0_upper",
+      "headBlenderMeters": [
+        -0.555899977684021,
+        0.2498999983072281,
+        0.22949999570846558
+      ],
+      "tailBlenderMeters": [
+        -0.6533100008964539,
+        0.36720001697540283,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "L0_sole",
+      "parent": "L0_lower",
+      "headBlenderMeters": [
+        -0.6533100008964539,
+        0.36720001697540283,
+        0.020910000428557396
+      ],
+      "tailBlenderMeters": [
+        -0.6533100008964539,
+        0.453900009393692,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "L1_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.3059999942779541,
+        -0.13770000636577606,
+        0.24479998648166656
+      ],
+      "tailBlenderMeters": [
+        -0.5813999772071838,
+        -0.18360000848770142,
+        0.1988999843597412
+      ]
+    },
+    {
+      "name": "L1_lower",
+      "parent": "L1_upper",
+      "headBlenderMeters": [
+        -0.5813999772071838,
+        -0.18360000848770142,
+        0.1988999843597412
+      ],
+      "tailBlenderMeters": [
+        -0.6788100004196167,
+        -0.10199999809265137,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "L1_sole",
+      "parent": "L1_lower",
+      "headBlenderMeters": [
+        -0.6788100004196167,
+        -0.10199999809265137,
+        0.020910000428557396
+      ],
+      "tailBlenderMeters": [
+        -0.6788100004196167,
+        -0.015300000086426735,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "L2_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.3059999942779541,
+        -0.4691999852657318,
+        0.24479998648166656
+      ],
+      "tailBlenderMeters": [
+        -0.48959997296333313,
+        -0.5457000136375427,
+        0.22439999878406525
+      ]
+    },
+    {
+      "name": "L2_lower",
+      "parent": "L2_upper",
+      "headBlenderMeters": [
+        -0.48959997296333313,
+        -0.5457000136375427,
+        0.22439999878406525
+      ],
+      "tailBlenderMeters": [
+        -0.5870100259780884,
+        -0.5813999772071838,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "L2_sole",
+      "parent": "L2_lower",
+      "headBlenderMeters": [
+        -0.5870100259780884,
+        -0.5813999772071838,
+        0.020910000428557396
+      ],
+      "tailBlenderMeters": [
+        -0.5870100259780884,
+        -0.49469998478889465,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "R0_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.3059999942779541,
+        0.19379998743534088,
+        0.24479998648166656
+      ],
+      "tailBlenderMeters": [
+        0.555899977684021,
+        0.2498999983072281,
+        0.22949999570846558
+      ]
+    },
+    {
+      "name": "R0_lower",
+      "parent": "R0_upper",
+      "headBlenderMeters": [
+        0.555899977684021,
+        0.2498999983072281,
+        0.22949999570846558
+      ],
+      "tailBlenderMeters": [
+        0.6533100008964539,
+        0.36720001697540283,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "R0_sole",
+      "parent": "R0_lower",
+      "headBlenderMeters": [
+        0.6533100008964539,
+        0.36720001697540283,
+        0.020910000428557396
+      ],
+      "tailBlenderMeters": [
+        0.6533100008964539,
+        0.453900009393692,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "R1_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.3059999942779541,
+        -0.13770000636577606,
+        0.24479998648166656
+      ],
+      "tailBlenderMeters": [
+        0.5813999772071838,
+        -0.18360000848770142,
+        0.1988999843597412
+      ]
+    },
+    {
+      "name": "R1_lower",
+      "parent": "R1_upper",
+      "headBlenderMeters": [
+        0.5813999772071838,
+        -0.18360000848770142,
+        0.1988999843597412
+      ],
+      "tailBlenderMeters": [
+        0.6788100004196167,
+        -0.10199999809265137,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "R1_sole",
+      "parent": "R1_lower",
+      "headBlenderMeters": [
+        0.6788100004196167,
+        -0.10199999809265137,
+        0.020910000428557396
+      ],
+      "tailBlenderMeters": [
+        0.6788100004196167,
+        -0.015300000086426735,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "R2_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.3059999942779541,
+        -0.4691999852657318,
+        0.24479998648166656
+      ],
+      "tailBlenderMeters": [
+        0.48959997296333313,
+        -0.5457000136375427,
+        0.22439999878406525
+      ]
+    },
+    {
+      "name": "R2_lower",
+      "parent": "R2_upper",
+      "headBlenderMeters": [
+        0.48959997296333313,
+        -0.5457000136375427,
+        0.22439999878406525
+      ],
+      "tailBlenderMeters": [
+        0.5870100259780884,
+        -0.5813999772071838,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "R2_sole",
+      "parent": "R2_lower",
+      "headBlenderMeters": [
+        0.5870100259780884,
+        -0.5813999772071838,
+        0.020910000428557396
+      ],
+      "tailBlenderMeters": [
+        0.5870100259780884,
+        -0.49469998478889465,
+        0.020910000428557396
+      ]
+    },
+    {
+      "name": "visor",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.0,
+        0.2754000127315521,
+        0.2906999886035919
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.47939997911453247,
+        0.3111000061035156
+      ]
+    },
+    {
+      "name": "jaw",
+      "parent": "visor",
+      "headBlenderMeters": [
+        0.0,
+        0.43860000371932983,
+        0.26009997725486755
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.6273000240325928,
+        0.20399999618530273
+      ]
+    },
+    {
+      "name": "rump",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.0,
+        -0.3569999933242798,
+        0.20909999310970306
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.7037999629974365,
+        0.2141999900341034
+      ]
+    },
+    {
+      "name": "mattock_brachium",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.2856000065803528,
+        0.3111000061035156,
+        0.3824999928474426
+      ],
+      "tailBlenderMeters": [
+        -0.555899977684021,
+        0.566100001335144,
+        0.2498999983072281
+      ]
+    },
+    {
+      "name": "mattock_forearm",
+      "parent": "mattock_brachium",
+      "headBlenderMeters": [
+        -0.555899977684021,
+        0.566100001335144,
+        0.2498999983072281
+      ],
+      "tailBlenderMeters": [
+        -0.4691999852657318,
+        0.8312999606132507,
+        0.17339999973773956
+      ]
+    },
+    {
+      "name": "mattock_tool",
+      "parent": "mattock_forearm",
+      "headBlenderMeters": [
+        -0.4691999852657318,
+        0.8312999606132507,
+        0.17339999973773956
+      ],
+      "tailBlenderMeters": [
+        -0.4691999852657318,
+        1.086300015449524,
+        0.17339999973773956
+      ]
+    },
+    {
+      "name": "grapple_brachium",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.2856000065803528,
+        0.3111000061035156,
+        0.33660000562667847
+      ],
+      "tailBlenderMeters": [
+        0.4487999975681305,
+        0.566100001335144,
+        0.1988999843597412
+      ]
+    },
+    {
+      "name": "grapple_forearm",
+      "parent": "grapple_brachium",
+      "headBlenderMeters": [
+        0.4487999975681305,
+        0.566100001335144,
+        0.1988999843597412
+      ],
+      "tailBlenderMeters": [
+        0.3111000061035156,
+        0.8312999606132507,
+        0.17339999973773956
+      ]
+    },
+    {
+      "name": "grapple_tool",
+      "parent": "grapple_forearm",
+      "headBlenderMeters": [
+        0.3111000061035156,
+        0.8312999606132507,
+        0.17339999973773956
+      ],
+      "tailBlenderMeters": [
+        0.3111000061035156,
+        1.086300015449524,
+        0.17339999973773956
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_SOLE_L0",
+    "SOCKET_SOLE_L1",
+    "SOCKET_SOLE_L2",
+    "SOCKET_SOLE_R0",
+    "SOCKET_SOLE_R1",
+    "SOCKET_SOLE_R2",
+    "SOCKET_BURROW_TOOL_MATTOCK",
+    "SOCKET_BURROW_TOOL_GRAPPLE",
+    "SOCKET_SPAWN_GROUND"
+  ],
+  "slots": {
+    "basalt-shell": {
+      "flat-gulper": {
+        "nodes": [
+          "PART__basalt-shell__flat-gulper"
+        ],
+        "default": false
+      },
+      "raised-corbel": {
+        "nodes": [
+          "PART__basalt-shell__raised-corbel"
+        ],
+        "default": true
+      }
+    },
+    "foretools": {
+      "broad-dredge": {
+        "nodes": [
+          "PART__foretools__broad-dredge"
+        ],
+        "default": true
+      },
+      "split-picks": {
+        "nodes": [
+          "PART__foretools__split-picks"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "basalt-shell": "Same bind joints and anatomy markers across all combinations",
+    "foretools": "Same bind joints and anatomy markers across all combinations"
+  },
+  "habitats": [
+    "underground-caves",
+    "desert",
+    "volcanic-terrain"
+  ],
+  "ecologicalRole": "territorial",
+  "animations": [
+    "Idle",
+    "Alert",
+    "Hit",
+    "Defeat",
+    "Walk",
+    "Run",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Burrow",
+    "Attack"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.119618,
+    "Run": 0.236057,
+    "Flee": 0.288864,
+    "TurnLeft": 0.0,
+    "TurnRight": 0.0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.12
+    ],
+    "speciesUniformScale": [
+      0.93,
+      1.07
+    ],
+    "individualScaleRelativeToSpecies": [
+      0.95,
+      1.045
+    ]
+  },
+  "collision": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.44,
+        0.042
+      ],
+      "halfExtents": [
+        0.43,
+        0.38,
+        0.68
+      ]
+    },
+    {
+      "type": "sphere",
+      "center": [
+        -0.52,
+        0.19,
+        -0.96
+      ],
+      "radius": 0.25
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.32,
+        0.19,
+        -0.9
+      ],
+      "radius": 0.21
+    }
+  ],
+  "materials": [
+    "ARMOR__Splitlever",
+    "SKIN_SECONDARY__Splitlever",
+    "BELLY__Splitlever",
+    "SKIN_PRIMARY__Splitlever",
+    "SHELL__Splitlever",
+    "CLAW__Splitlever",
+    "EYE__Splitlever",
+    "PUPIL__Splitlever",
+    "BIOLUMINESCENT__Splitlever"
+  ],
+  "description": "A lopsided tunneler which scoops soil sideways to break into the ground. There are six walking legs and two separately articulated load-bearing tools, rather than an enlarged version of a typical beetle.",
+  "sizeCategory": "medium",
+  "bodyPlanGroup": "arthropod",
+  "morphology": "Low six-leg braced stance supports a lopsided shield and two non-walking excavating forelimbs. One spade supports broad soil loads; the opposite shorter forelimb cuts and levers. Arm motion is asymmetric out of phase around a short body mass.",
+  "geometryRules": {
+    "basalt-shell": {
+      "method": "Fixed belly-seam loft varying vault plus station/profile in 7 transverse rings",
+      "controls": {
+        "raised-corbel": {
+          "peakHeightM": 0.727,
+          "upperShoulderOffsetM": -0.077
+        },
+        "flat-gulper": {
+          "peakHeightM": 0.523,
+          "upperShoulderOffsetM": -0.013
+        }
+      },
+      "structuralDifference": "Tall vault over one shoulder vs wide flared shovel-cowl over the same bracing skeleton."
+    },
+    "foretools": {
+      "method": "Separate scalable bevel plate profiles on each fixed articulating arm",
+      "controls": {
+        "broad-dredge": {
+          "leftPlateWidthM": 0.42,
+          "leftDistalYSpanM": 0.414
+        },
+        "split-picks": {
+          "leftPlateWidthM": 0.3,
+          "leftDistalYSpanM": 0.48
+        }
+      },
+      "structuralDifference": "Paddle/bucket wide paired opposing scoop vs elongated pointed twin-split mattock. Hands are load-bearing silhouettes."
+    }
+  },
+  "spawnConstraints": {
+    "maxRecommendedSlopeDegrees": 13,
+    "role": "territorial detritivore",
+    "entry": "recessed dry tunnel mouth or exposed mineral deposits",
+    "burrowFloor": "Never play below-ground hide from this GLB alone."
+  },
+  "footContacts": {
+    "Walk": {
+      "stanceFraction": 0.73,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.2193,
+      "seconds": 1.833333
+    },
+    "Run": {
+      "stanceFraction": 0.64,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.2754,
+      "seconds": 1.166667
+    },
+    "Flee": {
+      "stanceFraction": 0.64,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.3009,
+      "seconds": 1.041667
+    },
+    "TurnLeft": {
+      "stanceFraction": 0.7,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": 0.19636363636363638,
+      "strideMeters": 0.0,
+      "seconds": 1.833333
+    },
+    "TurnRight": {
+      "stanceFraction": 0.7,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": -0.19636363636363638,
+      "strideMeters": 0.0,
+      "seconds": 1.833333
+    }
+  },
+  "clipPlayback": {
+    "loop": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Flee",
+      "TurnLeft",
+      "TurnRight",
+      "Burrow"
+    ],
+    "oneShot": [
+      "Alert",
+      "Hit",
+      "Defeat",
+      "Attack"
+    ]
+  },
+  "motionProfile": {
+    "controller": "Translate and yaw game root separately. Use clip speed \u00d7 uniformScale \u00d7 playback rate; snap/hold one-shot positions as documented.",
+    "gait": "Alternating tripod with 73% stance on normal Walk; turn with mixer-managed external yaw. Dig/Special Attack is braced and stationary. Burrow is a visible excavation loop, not automatic sinking.",
+    "digContacts": [
+      "SOCKET_BURROW_TOOL_MATTOCK",
+      "SOCKET_BURROW_TOOL_GRAPPLE"
+    ],
+    "burrowEntry": "Game handles terrain cavity and eventual hide, not a scripted model translation. Use the tool markers only for optional dust and hit timing."
+  }
+}

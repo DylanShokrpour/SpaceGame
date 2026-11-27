@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/aqua-reefscythe/aqua-reefscythe-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 2764,
+  "nearTriangles": 4064,
+  "reductionPercent": 32.0,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

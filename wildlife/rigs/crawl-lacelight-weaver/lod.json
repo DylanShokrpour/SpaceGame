@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/crawl-lacelight-weaver/crawl-lacelight-weaver-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 10792,
+  "nearTriangles": 18152,
+  "reductionPercent": 40.5,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

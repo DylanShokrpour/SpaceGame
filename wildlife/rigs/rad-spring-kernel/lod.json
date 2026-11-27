@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/rad-spring-kernel/rad-spring-kernel-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 4706,
+  "nearTriangles": 7740,
+  "reductionPercent": 39.2,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

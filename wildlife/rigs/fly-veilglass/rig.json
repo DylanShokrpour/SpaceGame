@@ -1,0 +1,449 @@
+{
+  "id": "fly-veilglass",
+  "displayName": "Veilglass",
+  "family": "flying",
+  "archetype": "Four-wing nocturnal pollinator",
+  "glb": "rigs/fly-veilglass/fly-veilglass.glb",
+  "blend": "../source/rigs/fly-veilglass/fly-veilglass.blend",
+  "skeletonId": "fly-veilglass-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.2800000011920929,
+        0.0
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        0.0,
+        -0.11999999731779099,
+        0.8500000238418579
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.2800000011920929,
+        0.8500000238418579
+      ]
+    },
+    {
+      "name": "skull",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        0.2199999988079071,
+        0.8700000047683716
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.5899999737739563,
+        0.9399999976158142
+      ]
+    },
+    {
+      "name": "feel.R",
+      "parent": "skull",
+      "headBlenderMeters": [
+        -0.07199999690055847,
+        0.38499999046325684,
+        0.9399999976158142
+      ],
+      "tailBlenderMeters": [
+        -0.23000000417232513,
+        0.5699999928474426,
+        1.1399999856948853
+      ]
+    },
+    {
+      "name": "feel.L",
+      "parent": "skull",
+      "headBlenderMeters": [
+        0.07199999690055847,
+        0.38499999046325684,
+        0.9399999976158142
+      ],
+      "tailBlenderMeters": [
+        0.23000000417232513,
+        0.5699999928474426,
+        1.1399999856948853
+      ]
+    },
+    {
+      "name": "abdomen",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        -0.18000000715255737,
+        0.8500000238418579
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.6499999761581421,
+        0.7699999809265137
+      ]
+    },
+    {
+      "name": "fore.R",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.08500000089406967,
+        0.11999999731779099,
+        0.9100000262260437
+      ],
+      "tailBlenderMeters": [
+        -1.1200000047683716,
+        0.30000001192092896,
+        0.9700000286102295
+      ]
+    },
+    {
+      "name": "hind.R",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.08500000089406967,
+        -0.12999999523162842,
+        0.9100000262260437
+      ],
+      "tailBlenderMeters": [
+        -0.8600000143051147,
+        -0.4399999976158142,
+        0.9700000286102295
+      ]
+    },
+    {
+      "name": "fore.L",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.08500000089406967,
+        0.11999999731779099,
+        0.9100000262260437
+      ],
+      "tailBlenderMeters": [
+        1.1200000047683716,
+        0.30000001192092896,
+        0.9700000286102295
+      ]
+    },
+    {
+      "name": "hind.L",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.08500000089406967,
+        -0.12999999523162842,
+        0.9100000262260437
+      ],
+      "tailBlenderMeters": [
+        0.8600000143051147,
+        -0.4399999976158142,
+        0.9700000286102295
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_Head",
+    "SOCKET_Mouth",
+    "SOCKET_Abdomen",
+    "SOCKET_Wingtip.R",
+    "SOCKET_Wingtip.L",
+    "SOCKET_Body",
+    "SOCKET_WingRoot"
+  ],
+  "slots": {
+    "abdomen": {
+      "snub": {
+        "nodes": [
+          "PART__abdomen__snub__Veilglass_snub"
+        ],
+        "default": true
+      },
+      "taper": {
+        "nodes": [
+          "PART__abdomen__taper__Veilglass_taper"
+        ],
+        "default": false
+      }
+    },
+    "crown": {
+      "plume": {
+        "nodes": [
+          "PART__crown__plume__Veilglass_plume"
+        ],
+        "default": true
+      },
+      "wire": {
+        "nodes": [
+          "PART__crown__wire__Veilglass_wire"
+        ],
+        "default": false
+      }
+    },
+    "wings": {
+      "ocellus": {
+        "nodes": [
+          "PART__wings__ocellus__Veilglass_ocellus"
+        ],
+        "default": true
+      },
+      "swallow": {
+        "nodes": [
+          "PART__wings__swallow__Veilglass_swallow"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "abdomen": {
+      "socket": "SOCKET_Abdomen",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "crown": {
+      "socket": "SOCKET_Head",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "wings": {
+      "socket": "SOCKET_WingRoot",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    }
+  },
+  "habitats": [
+    "dense vegetation",
+    "forest canopy",
+    "open sky"
+  ],
+  "ecologicalRole": "peaceful pollinator",
+  "animations": [
+    "Idle",
+    "Hover",
+    "Flap",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit"
+  ],
+  "locomotionSpeedsMps": {
+    "Idle": 0,
+    "Hover": 0,
+    "Flap": 1.4,
+    "Flee": 3.1,
+    "TurnLeft": 0.7,
+    "TurnRight": 0.7,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.89,
+      1.12
+    ]
+  },
+  "collision": [
+    {
+      "type": "ellipsoid",
+      "node": "SOCKET_Body",
+      "radiiXYZMeters": [
+        0.16,
+        0.18,
+        0.46
+      ],
+      "space": "glTF axes local to profile (before any actor yaw); center follows socket, radii scale uniformly with actor"
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "MEMBRANE",
+    "MARKING",
+    "BELLY",
+    "ARMOR",
+    "EYE",
+    "PUPIL",
+    "BIOLUMINESCENT",
+    "SKIN_SECONDARY"
+  ],
+  "description": "Four independently articulated brush wings. The forewings close steeply above the body and hindwings lead slightly on recovery. Antennal plumes frame prominent nocturnal eyes.",
+  "clipData": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.3333333333333335,
+      "intendedSpeedMps": 0
+    },
+    "Hover": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 0.75,
+      "intendedSpeedMps": 0
+    },
+    "Flap": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 0.6666666666666666,
+      "intendedSpeedMps": 1.4
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 0.5,
+      "intendedSpeedMps": 3.1
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.1666666666666667,
+      "intendedSpeedMps": 0.7
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.1666666666666667,
+      "intendedSpeedMps": 0.7
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.25,
+      "intendedSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 0.75,
+      "intendedSpeedMps": 0
+    }
+  },
+  "restPose": "mid-stroke, hovering vertically at datum; not a planted terrestrial rig",
+  "locomotionStyle": "Four-wing nocturnal pollinator",
+  "movementSpace": "in-place; animation moves body bones only; set entity translation and yaw in game",
+  "groundContactReferences": [],
+  "hoverDatumBlenderZ": 0.85,
+  "moduleOrientation": "Shared bind space; do not reparent mesh or scale bones. The two side meshes in a paired option are joined into the same skin.",
+  "individualVariation": {
+    "uniformScale": [
+      0.96,
+      1.04
+    ],
+    "recommendedHueJitterDegrees": 4
+  },
+  "includesTrueTransparency": false,
+  "sampledMotionEnvelope": {
+    "coordinateSpace": "metres in exported glTF model axes before actor placement",
+    "method": "all supported optional meshes; 9 equispaced poses/clip including endpoints; not a continuous-motion guarantee; add gameplay margin; scale by actor scale",
+    "clips": {
+      "Idle": {
+        "min": [
+          -1.2809,
+          0.6727,
+          -0.6312
+        ],
+        "max": [
+          1.2795,
+          1.5221,
+          1.1883
+        ]
+      },
+      "Hover": {
+        "min": [
+          -1.2654,
+          0.1765,
+          -0.6613
+        ],
+        "max": [
+          1.272,
+          2.0985,
+          1.2193
+        ]
+      },
+      "Flap": {
+        "min": [
+          -1.2645,
+          0.1625,
+          -0.6613
+        ],
+        "max": [
+          1.2713,
+          2.1038,
+          1.2201
+        ]
+      },
+      "Flee": {
+        "min": [
+          -1.2461,
+          0.0518,
+          -0.6662
+        ],
+        "max": [
+          1.2557,
+          2.1393,
+          1.2218
+        ]
+      },
+      "TurnLeft": {
+        "min": [
+          -1.2598,
+          0.124,
+          -0.7569
+        ],
+        "max": [
+          1.3355,
+          2.1217,
+          1.2663
+        ]
+      },
+      "TurnRight": {
+        "min": [
+          -1.3327,
+          0.1234,
+          -0.6635
+        ],
+        "max": [
+          1.2637,
+          2.1241,
+          1.3295
+        ]
+      },
+      "Alert": {
+        "min": [
+          -1.29,
+          0.6646,
+          -0.6353
+        ],
+        "max": [
+          1.2889,
+          1.6093,
+          1.1919
+        ]
+      },
+      "Hit": {
+        "min": [
+          -1.3106,
+          0.6357,
+          -0.7056
+        ],
+        "max": [
+          1.2772,
+          1.6267,
+          1.3029
+        ]
+      }
+    }
+  }
+}

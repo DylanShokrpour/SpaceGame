@@ -1,0 +1,56 @@
+{
+  "id": "nightstand_brassline",
+  "name": "Brassline Nightstand",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/nightstand_brassline.blend",
+    "glb": "GLB/Interiors/nightstand_brassline.glb",
+    "preview": "Previews/Interiors/nightstand_brassline.png",
+    "manifest": "Manifests/Interiors/nightstand_brassline.json"
+  },
+  "dimensions_m": {
+    "x_width": 0.764,
+    "y_depth": 0.6675,
+    "z_height": 0.605
+  },
+  "triangles": 716,
+  "materials": [
+    "Antique brass",
+    "Faded aubergine",
+    "Midnight lacquer",
+    "Pale gilt",
+    "Plumwood"
+  ],
+  "procedural_use": "Standalone two-drawer side cabinet. Seat lamp origin on TABLETOP. Drawer handles face Blender -Y.",
+  "collider_notes": "Use one small box for the cabinet. Ignore pulls and feet.",
+  "sockets": {
+    "TABLETOP": {
+      "position_m": [
+        0,
+        0,
+        0.605
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Lamp or small personal prop"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 716,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

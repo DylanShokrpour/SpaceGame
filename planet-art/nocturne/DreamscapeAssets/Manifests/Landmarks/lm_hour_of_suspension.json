@@ -1,0 +1,162 @@
+{
+  "id": "lm_hour_of_suspension",
+  "name": "The Hour of Suspension",
+  "category": "Landmarks",
+  "worker": "dream_landmarks",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Landmarks/lm_hour_of_suspension.blend",
+    "glb": "GLB/Landmarks/lm_hour_of_suspension.glb",
+    "preview": "Previews/Landmarks/lm_hour_of_suspension.png",
+    "manifest": "Manifests/Landmarks/lm_hour_of_suspension.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      7.0,
+      1.24,
+      8.91078
+    ],
+    "gltf_xyz": [
+      7.0,
+      8.91078,
+      1.24
+    ]
+  },
+  "triangle_count": 24664,
+  "material_names": [
+    "Nocturne \u2022 aged brass",
+    "Nocturne \u2022 bone porcelain",
+    "Nocturne \u2022 lavender stone",
+    "Nocturne \u2022 moonline",
+    "Nocturne \u2022 plum basalt",
+    "Nocturne \u2022 slate ceramic"
+  ],
+  "procedural_use": "Hang the ceiling socket from a roof, cloud or isolated beam. Rotate hour and minute shafts on the dial normal (Blender Y / glTF Z); swing the caged pendulum on the same local axis. Faces are legible from either approach.",
+  "colliders": {
+    "description": "No default collider. Decorative overhead set piece; keep the bottom of the pendulum at least 2.7 m above navigable play space."
+  },
+  "sockets": [
+    "SOCKET_ceiling"
+  ],
+  "pivot_names": [
+    "lm_hour_of_suspension",
+    "PIVOT_hour_shaft",
+    "PIVOT_minute_shaft",
+    "PIVOT_free_pendulum"
+  ],
+  "qa": {
+    "actual_blender_glb_reimport": true,
+    "roundtrip_triangles": 24664,
+    "all_meshes_have_uvs": true,
+    "model_only": true,
+    "glb_bytes": 1554336,
+    "no_external_textures": true,
+    "all_pivots_have_geometry": true,
+    "triangle_degeneracy_count": 0
+  },
+  "bounds_m": {
+    "blender_xyz": {
+      "min": [
+        -3.5,
+        -0.62,
+        -8.91078
+      ],
+      "max": [
+        3.5,
+        0.62,
+        0.0
+      ]
+    },
+    "gltf_xyz": {
+      "min": [
+        -3.5,
+        -8.91078,
+        -0.62
+      ],
+      "max": [
+        3.5,
+        0.0,
+        0.62
+      ]
+    }
+  },
+  "sockets_local_m": {
+    "SOCKET_ceiling": {
+      "parent": "lm_hour_of_suspension",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gltf_xyz": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        0.0,
+        -0.0
+      ]
+    }
+  },
+  "pivot_details": {
+    "PIVOT_hour_shaft": {
+      "parent": "lm_hour_of_suspension",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        -4.33
+      ],
+      "gltf_xyz": [
+        0.0,
+        -4.33,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        -4.33,
+        -0.0
+      ],
+      "motion": "dial normal; Blender Y / glTF -Z"
+    },
+    "PIVOT_minute_shaft": {
+      "parent": "lm_hour_of_suspension",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        -4.33
+      ],
+      "gltf_xyz": [
+        0.0,
+        -4.33,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        -4.33,
+        -0.0
+      ],
+      "motion": "dial normal; Blender Y / glTF -Z"
+    },
+    "PIVOT_free_pendulum": {
+      "parent": "lm_hour_of_suspension",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        -6.37
+      ],
+      "gltf_xyz": [
+        0.0,
+        -6.37,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        -6.37,
+        -0.0
+      ],
+      "motion": "dial normal swing; Blender Y / glTF -Z; \u00b115\u00b0 about neutral"
+    }
+  }
+}

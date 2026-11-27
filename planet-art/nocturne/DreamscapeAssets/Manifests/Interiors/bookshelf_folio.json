@@ -1,0 +1,61 @@
+{
+  "id": "bookshelf_folio",
+  "name": "Folio-Crest Bookshelf",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/bookshelf_folio.blend",
+    "glb": "GLB/Interiors/bookshelf_folio.glb",
+    "preview": "Previews/Interiors/bookshelf_folio.png",
+    "manifest": "Manifests/Interiors/bookshelf_folio.json"
+  },
+  "dimensions_m": {
+    "x_width": 1.83,
+    "y_depth": 0.5055,
+    "z_height": 2.41
+  },
+  "triangles": 5996,
+  "materials": [
+    "Antique brass",
+    "Dusty periwinkle",
+    "Faded aubergine",
+    "Indigo glazing",
+    "Midnight lacquer",
+    "Pale gilt",
+    "Plumwood",
+    "Twilight quilt",
+    "Verdigris silk",
+    "Waxed ivory"
+  ],
+  "procedural_use": "Reusable freestanding stack or wall bay. Book spines face Blender -Y. Rotate to align with the inward-facing library shelf markers.",
+  "collider_notes": "One cabinet box. Ignore individual books, pulls and crest.",
+  "sockets": {
+    "SHELF_TOP": {
+      "position_m": [
+        0,
+        0,
+        2.19
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Approximate cap height; avoid raised center ornament"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 5996,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

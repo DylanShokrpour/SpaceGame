@@ -1,0 +1,157 @@
+{
+  "speciesSeed": "marsh-lantern-discovery:46",
+  "planetSeed": "Parade-01",
+  "selectionSeedIsFixture": true,
+  "scope": "Exact same anatomy in three treatments. Palette chosen explicitly to match preview art; random inputs remain independent outside this fixture.",
+  "walk": {
+    "clip": "Walk",
+    "inPlace": true,
+    "cycleSeconds": 1.1666666666666667,
+    "stanceFraction": 0.59,
+    "strideM": 0.84,
+    "yawRadiansPerSecond": 0,
+    "footPhase": {
+      "01_L": 0,
+      "01_R": 0.5,
+      "02_L": 0.5,
+      "02_R": 0,
+      "03_L": 0,
+      "03_R": 0.5
+    },
+    "nominalMps": 0.72
+  },
+  "threeRegionalRecords": [
+    {
+      "record": {
+        "format": "pp-wildlife-modular-v3",
+        "profileId": "mod-scarab-hexapod",
+        "skeletonId": "mod-scarab-hexapod-21prism-plus-2cauda-v1",
+        "speciesSeed": "marsh-lantern-discovery:46",
+        "parts": {
+          "head": "shovel-mask",
+          "legs": "shield-stride",
+          "tail": "lantern-tail",
+          "torso": "reed-core"
+        },
+        "partIds": {
+          "head": "mod-scarab-hexapod/head/shovel-mask",
+          "legs": "mod-scarab-hexapod/legs/shield-stride",
+          "tail": "mod-scarab-hexapod/tail/lantern-tail",
+          "torso": "mod-scarab-hexapod/torso/reed-core"
+        },
+        "region": "volcanic-badlands",
+        "layout": "fissure-ash",
+        "palette": {
+          "version": 1,
+          "theme": "volcanic-badlands",
+          "layout": "caldera-branches",
+          "fittedLayout": "fissure-ash",
+          "body": "#302D32",
+          "secondary": "#584751",
+          "mark": "#D9482C",
+          "emission": "#FFBE65",
+          "markingStrength": 0.92,
+          "secondaryStrength": 0.73,
+          "emissionIntensity": 0.515,
+          "roughness": 0.745,
+          "flipU": false,
+          "offsetU": 0,
+          "offsetV": 0
+        },
+        "accessory": null,
+        "uniformScale": 1
+      },
+      "fittedNode": "REGION__reed-core__fissure-ash",
+      "fittedFissures": true,
+      "disableLegacyCracksOn": "reed-core"
+    },
+    {
+      "record": {
+        "format": "pp-wildlife-modular-v3",
+        "profileId": "mod-scarab-hexapod",
+        "skeletonId": "mod-scarab-hexapod-21prism-plus-2cauda-v1",
+        "speciesSeed": "marsh-lantern-discovery:46",
+        "parts": {
+          "head": "shovel-mask",
+          "legs": "shield-stride",
+          "tail": "lantern-tail",
+          "torso": "reed-core"
+        },
+        "partIds": {
+          "head": "mod-scarab-hexapod/head/shovel-mask",
+          "legs": "mod-scarab-hexapod/legs/shield-stride",
+          "tail": "mod-scarab-hexapod/tail/lantern-tail",
+          "torso": "mod-scarab-hexapod/torso/reed-core"
+        },
+        "region": "tropical-coast",
+        "layout": "tide-bands",
+        "palette": {
+          "version": 1,
+          "theme": "tropical-coast",
+          "layout": "tide-bands",
+          "fittedLayout": "tide-bands",
+          "body": "#174D62",
+          "secondary": "#49A9A8",
+          "mark": "#E5FAE3",
+          "emission": "#D4FAF3",
+          "markingStrength": 0.92,
+          "secondaryStrength": 0.73,
+          "emissionIntensity": 0,
+          "roughness": 0.45000000000000007,
+          "flipU": false,
+          "offsetU": 0,
+          "offsetV": 0
+        },
+        "accessory": null,
+        "uniformScale": 1
+      },
+      "fittedNode": "REGION__reed-core__tide-bands",
+      "fittedFissures": false,
+      "disableLegacyCracksOn": null
+    },
+    {
+      "record": {
+        "format": "pp-wildlife-modular-v3",
+        "profileId": "mod-scarab-hexapod",
+        "skeletonId": "mod-scarab-hexapod-21prism-plus-2cauda-v1",
+        "speciesSeed": "marsh-lantern-discovery:46",
+        "parts": {
+          "head": "shovel-mask",
+          "legs": "shield-stride",
+          "tail": "lantern-tail",
+          "torso": "reed-core"
+        },
+        "partIds": {
+          "head": "mod-scarab-hexapod/head/shovel-mask",
+          "legs": "mod-scarab-hexapod/legs/shield-stride",
+          "tail": "mod-scarab-hexapod/tail/lantern-tail",
+          "torso": "mod-scarab-hexapod/torso/reed-core"
+        },
+        "region": "bioluminescent-forest",
+        "layout": "lumen-channels",
+        "palette": {
+          "version": 1,
+          "theme": "bioluminescent-forest",
+          "layout": "lumen-channels",
+          "fittedLayout": "lumen-channels",
+          "body": "#201D40",
+          "secondary": "#5858A0",
+          "mark": "#A195CE",
+          "emission": "#62F4D9",
+          "markingStrength": 0.92,
+          "secondaryStrength": 0.73,
+          "emissionIntensity": 0.55,
+          "roughness": 0.515,
+          "flipU": false,
+          "offsetU": 0,
+          "offsetV": 0
+        },
+        "accessory": null,
+        "uniformScale": 1
+      },
+      "fittedNode": "REGION__reed-core__lumen-channels",
+      "fittedFissures": false,
+      "disableLegacyCracksOn": null
+    }
+  ]
+}

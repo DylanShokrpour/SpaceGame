@@ -1,0 +1,70 @@
+{
+  "id": "desk_cartographer",
+  "name": "The Cartographer\u2019s Writing Desk",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/desk_cartographer.blend",
+    "glb": "GLB/Interiors/desk_cartographer.glb",
+    "preview": "Previews/Interiors/desk_cartographer.png",
+    "manifest": "Manifests/Interiors/desk_cartographer.json"
+  },
+  "dimensions_m": {
+    "x_width": 1.967,
+    "y_depth": 0.929,
+    "z_height": 1.1
+  },
+  "triangles": 1108,
+  "materials": [
+    "Antique brass",
+    "Faded aubergine",
+    "Midnight lacquer",
+    "Pale gilt",
+    "Plumwood",
+    "Verdigris silk"
+  ],
+  "procedural_use": "Place at a library anchor or along a bedroom wall. Front of kneehole faces Blender -Y. Tabletop and lamp anchors are included.",
+  "collider_notes": "One thin top plus left pedestal and two slim right legs; use a single footprint for simpler navigation.",
+  "sockets": {
+    "DESK_WORKSURFACE": {
+      "position_m": [
+        0.09,
+        -0.09,
+        0.774
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Writing mat / small objects"
+    },
+    "LAMP_ANCHOR": {
+      "position_m": [
+        -0.682,
+        -0.03,
+        0.763
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Desk lamp"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 1108,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

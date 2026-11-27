@@ -1,0 +1,186 @@
+{
+  "id": "env_somnolent_garden_01",
+  "name": "Somnolent Garden / Iris Court",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_somnolent_garden_01.blend",
+    "glb": "GLB/Environments/env_somnolent_garden_01.glb",
+    "preview": "Previews/Environments/env_somnolent_garden_01.png",
+    "manifest": "Manifests/Environments/env_somnolent_garden_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      2.7572
+    ],
+    "gltf_xyz": [
+      8.0,
+      2.7572,
+      8.0
+    ]
+  },
+  "triangle_count": 5264,
+  "materials": [
+    "LN_ENV_Foliage",
+    "LN_ENV_Ghostlight",
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Quarter-turn garden courtyard with clear cardinal walkways and raised iris beds at diagonal corners. Offset successive instances by 8m and rotate to change sight-lines.",
+  "collision": {
+    "type": "compound",
+    "support_box_size_blender_xyz": [
+      8,
+      8,
+      0.41
+    ],
+    "support_top_z": 0,
+    "obstacles_blender_x_y_radius_height": [
+      [
+        2.49,
+        2.49,
+        1.25,
+        0.2
+      ],
+      [
+        -2.49,
+        2.49,
+        1.25,
+        2.36
+      ],
+      [
+        2.49,
+        -2.49,
+        1.25,
+        0.2
+      ],
+      [
+        -2.49,
+        -2.49,
+        1.25,
+        0.2
+      ]
+    ],
+    "notes": "Use a box support and simple collision proxies for the listed obstacles, without collider geometry in the visual GLB."
+  },
+  "sockets": {
+    "socket_east": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ]
+    },
+    "socket_north": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "socket_west": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "socket_south": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root at (0,0,0) on center walk surface. 1m units.",
+  "components": [
+    "01 \u2022 Garden court",
+    "02 \u2022 Five-lobed somnolent irises",
+    "03 \u2022 Fringed leaves",
+    "04 \u2022 Armillary seed trellis",
+    "05 \u2022 Brass pollen waymarks"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export, clean GLB reimport; triangle/extents match, all meshes have UVs and vertex colors; sockets present.",
+    "reimport_triangles": 5264,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      2.7572
+    ],
+    "preview": "Rendered from reimported GLB",
+    "glb_bytes": 523456
+  }
+}

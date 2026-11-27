@@ -1,0 +1,629 @@
+{
+  "id": "rad-riftroot-atlas",
+  "displayName": "Riftroot Atlas",
+  "family": "plants",
+  "archetype": "Four load-bearing buttresses move an ancient forest-bearing trunk on a broad base. One form has a skylit bifurcating arch while a second carries an uninterrupted triple-terraced basalt trunk. No head or flower perches atop an animal body.",
+  "glb": "rigs/rad-riftroot-atlas/rad-riftroot-atlas.glb",
+  "blend": "../source/rigs/rad-riftroot-atlas/rad-riftroot-atlas.blend",
+  "skeletonId": "rad-riftroot-atlas-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.0,
+        0.20000000298023224
+      ]
+    },
+    {
+      "name": "mantle",
+      "parent": "root",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        9.800000190734863
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.0,
+        10.399999618530273
+      ]
+    },
+    {
+      "name": "rootleg_00_upper",
+      "parent": "mantle",
+      "headBlenderMeters": [
+        -2.869999885559082,
+        -2.109999895095825,
+        8.100000381469727
+      ],
+      "tailBlenderMeters": [
+        -6.429999828338623,
+        -3.1700000762939453,
+        5.630000114440918
+      ]
+    },
+    {
+      "name": "rootleg_00_mid",
+      "parent": "rootleg_00_upper",
+      "headBlenderMeters": [
+        -6.429999828338623,
+        -3.1700000762939453,
+        5.630000114440918
+      ],
+      "tailBlenderMeters": [
+        -6.96999979019165,
+        -4.1479997634887695,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "rootleg_00_sole",
+      "parent": "rootleg_00_mid",
+      "headBlenderMeters": [
+        -6.96999979019165,
+        -4.1479997634887695,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        -8.511672019958496,
+        -5.057586193084717,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "rootleg_01_upper",
+      "parent": "mantle",
+      "headBlenderMeters": [
+        2.869999885559082,
+        -2.109999895095825,
+        8.300000190734863
+      ],
+      "tailBlenderMeters": [
+        6.650000095367432,
+        -4.170000076293945,
+        6.079999923706055
+      ]
+    },
+    {
+      "name": "rootleg_01_mid",
+      "parent": "rootleg_01_upper",
+      "headBlenderMeters": [
+        6.650000095367432,
+        -4.170000076293945,
+        6.079999923706055
+      ],
+      "tailBlenderMeters": [
+        6.96999979019165,
+        -4.1479997634887695,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "rootleg_01_sole",
+      "parent": "rootleg_01_mid",
+      "headBlenderMeters": [
+        6.96999979019165,
+        -4.1479997634887695,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        8.511672019958496,
+        -5.057586193084717,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "rootleg_02_upper",
+      "parent": "mantle",
+      "headBlenderMeters": [
+        -2.869999885559082,
+        2.109999895095825,
+        8.5
+      ],
+      "tailBlenderMeters": [
+        -6.869999885559082,
+        3.869999885559082,
+        5.630000114440918
+      ]
+    },
+    {
+      "name": "rootleg_02_mid",
+      "parent": "rootleg_02_upper",
+      "headBlenderMeters": [
+        -6.869999885559082,
+        3.869999885559082,
+        5.630000114440918
+      ],
+      "tailBlenderMeters": [
+        -6.480000019073486,
+        4.191999912261963,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "rootleg_02_sole",
+      "parent": "rootleg_02_mid",
+      "headBlenderMeters": [
+        -6.480000019073486,
+        4.191999912261963,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        -8.021672248840332,
+        5.10158634185791,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "rootleg_03_upper",
+      "parent": "mantle",
+      "headBlenderMeters": [
+        2.869999885559082,
+        2.109999895095825,
+        8.100000381469727
+      ],
+      "tailBlenderMeters": [
+        7.090000152587891,
+        2.869999885559082,
+        6.079999923706055
+      ]
+    },
+    {
+      "name": "rootleg_03_mid",
+      "parent": "rootleg_03_upper",
+      "headBlenderMeters": [
+        7.090000152587891,
+        2.869999885559082,
+        6.079999923706055
+      ],
+      "tailBlenderMeters": [
+        6.480000019073486,
+        4.191999912261963,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "rootleg_03_sole",
+      "parent": "rootleg_03_mid",
+      "headBlenderMeters": [
+        6.480000019073486,
+        4.191999912261963,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        8.021672248840332,
+        5.10158634185791,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "landmark_canopy",
+      "parent": "mantle",
+      "headBlenderMeters": [
+        0.0,
+        -0.6499999761581421,
+        13.8100004196167
+      ],
+      "tailBlenderMeters": [
+        0.44999998807907104,
+        -0.6499999761581421,
+        24.399999618530273
+      ]
+    },
+    {
+      "name": "epiphyte_crown",
+      "parent": "landmark_canopy",
+      "headBlenderMeters": [
+        0.44999998807907104,
+        -0.6499999761581421,
+        24.399999618530273
+      ],
+      "tailBlenderMeters": [
+        0.12999999523162842,
+        -1.5399999618530273,
+        30.5
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_ground_00",
+    "SOCKET_ground_01",
+    "SOCKET_ground_02",
+    "SOCKET_ground_03",
+    "SOCKET_body_col_2",
+    "SOCKET_top_canopy",
+    "SOCKET_body_col_1",
+    "SOCKET_body",
+    "SOCKET_body_col_0",
+    "SOCKET_foraging",
+    "SOCKET_mod_buttress_roots",
+    "SOCKET_mod_canopy_ecosystem",
+    "SOCKET_sense"
+  ],
+  "slots": {
+    "buttress_roots": {
+      "rafted-root": {
+        "nodes": [
+          "PART__buttress_roots__rafted-root__rad-riftroot-atlas_buttress_"
+        ],
+        "default": false
+      },
+      "talus-fork": {
+        "nodes": [
+          "PART__buttress_roots__talus-fork__rad-riftroot-atlas_buttress_r"
+        ],
+        "default": true
+      }
+    },
+    "canopy_ecosystem": {
+      "basalt-massif": {
+        "nodes": [
+          "PART__canopy_ecosystem__basalt-massif__rad-riftroot-atlas_canop"
+        ],
+        "default": false
+      },
+      "vaulted-bridge": {
+        "nodes": [
+          "PART__canopy_ecosystem__vaulted-bridge__rad-riftroot-atlas_cano"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {
+    "canopy_ecosystem": {
+      "choose": 1,
+      "allowedVariants": [
+        "vaulted-bridge",
+        "basalt-massif"
+      ],
+      "attachmentSocket": "SOCKET_mod_canopy_ecosystem",
+      "bone": "mantle",
+      "requires": [],
+      "excludes": [],
+      "geometryNote": "Alternative structural trunk masses are built by lofted solids and split limb-level branching, not accessories on one common single column.",
+      "bind": "fixed joint lengths, same socket; skinned full bind",
+      "allowedCombination": "Full Cartesian product only within this rig; do not mix parts across rigs."
+    },
+    "buttress_roots": {
+      "choose": 1,
+      "allowedVariants": [
+        "talus-fork",
+        "rafted-root"
+      ],
+      "attachmentSocket": "SOCKET_mod_buttress_roots",
+      "bone": "mantle",
+      "requires": [],
+      "excludes": [],
+      "geometryNote": "A four-root set built at full scale; both variants preserve the exact buttress heel datum.",
+      "bind": "fixed joint lengths, same socket; skinned full bind",
+      "allowedCombination": "Full Cartesian product only within this rig; do not mix parts across rigs."
+    }
+  },
+  "habitats": [
+    "forest floor",
+    "open grassland",
+    "mountain foothills",
+    "wetland",
+    "mountain",
+    "grassland"
+  ],
+  "ecologicalRole": "rare, slow ecological landmark; visual display with no implied threat or gameplay reward",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Traverse",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Graze",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.393333,
+    "Traverse": 0.595556,
+    "Flee": 0.595556
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.9,
+      1.14
+    ],
+    "speciesUniformScale": [
+      0.93,
+      1.11
+    ],
+    "individualUniformScale": [
+      0.975,
+      1.025
+    ],
+    "jointLengthScale": [
+      1,
+      1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "attachment": "SOCKET_body_col_0",
+      "centerGLTFLocal": [
+        0,
+        0,
+        0
+      ],
+      "radiiGLTF": [
+        4.35,
+        2.3,
+        3.75
+      ],
+      "rule": "Scale dimensions and local reference with uniform instance scale; visual hull may extend beyond conservative collision approximation."
+    },
+    {
+      "shape": "ellipsoid",
+      "attachment": "SOCKET_body_col_1",
+      "centerGLTFLocal": [
+        0,
+        0,
+        0
+      ],
+      "radiiGLTF": [
+        4.75,
+        8.2,
+        3.75
+      ],
+      "rule": "Scale dimensions and local reference with uniform instance scale; visual hull may extend beyond conservative collision approximation."
+    },
+    {
+      "shape": "ellipsoid",
+      "attachment": "SOCKET_body_col_2",
+      "centerGLTFLocal": [
+        0,
+        0,
+        0
+      ],
+      "radiiGLTF": [
+        3.45,
+        2.32,
+        3.1
+      ],
+      "rule": "Scale dimensions and local reference with uniform instance scale; visual hull may extend beyond conservative collision approximation."
+    }
+  ],
+  "materials": [
+    "SKIN_SECONDARY",
+    "SKIN_PRIMARY",
+    "SHELL",
+    "HORN",
+    "MEMBRANE",
+    "BELLY",
+    "BIOLUMINESCENT"
+  ],
+  "description": "Independently designed as a 31 m ecosystem landmark. Traversing buttresses are thick in native meter scale with timed slow support. For detailed collision avoid treating the vaulted arch void as both body and traversable terrain: default conservative envelope blocks access.",
+  "clipMetadata": {
+    "Idle": {
+      "durationSeconds": 6.0,
+      "loop": true,
+      "nominalSpeedMps": 0,
+      "rootMotion": false
+    },
+    "Walk": {
+      "durationSeconds": 6.0,
+      "loop": true,
+      "nominalSpeedMps": 0.393333,
+      "rootMotion": false,
+      "stanceDuty": 0.78,
+      "footPhases": {
+        "rootleg_00_sole": 0,
+        "rootleg_01_sole": 0.47,
+        "rootleg_02_sole": 0.72,
+        "rootleg_03_sole": 0.24
+      },
+      "cycleTravelMeters": 2.36
+    },
+    "Traverse": {
+      "durationSeconds": 4.5,
+      "loop": true,
+      "nominalSpeedMps": 0.595556,
+      "rootMotion": false,
+      "stanceDuty": 0.78,
+      "footPhases": {
+        "rootleg_00_sole": 0,
+        "rootleg_01_sole": 0.47,
+        "rootleg_02_sole": 0.72,
+        "rootleg_03_sole": 0.24
+      },
+      "cycleTravelMeters": 2.68
+    },
+    "TurnLeft": {
+      "durationSeconds": 6.0,
+      "loop": false,
+      "nominalSpeedMps": 0,
+      "rootMotion": false,
+      "stanceDuty": 0.78,
+      "footPhases": {
+        "rootleg_00_sole": 0,
+        "rootleg_01_sole": 0.47,
+        "rootleg_02_sole": 0.72,
+        "rootleg_03_sole": 0.24
+      },
+      "cycleTravelMeters": 0,
+      "yawDeltaRadians": 0.18
+    },
+    "TurnRight": {
+      "durationSeconds": 6.0,
+      "loop": false,
+      "nominalSpeedMps": 0,
+      "rootMotion": false,
+      "stanceDuty": 0.78,
+      "footPhases": {
+        "rootleg_00_sole": 0,
+        "rootleg_01_sole": 0.47,
+        "rootleg_02_sole": 0.72,
+        "rootleg_03_sole": 0.24
+      },
+      "cycleTravelMeters": 0,
+      "yawDeltaRadians": -0.18
+    },
+    "Alert": {
+      "durationSeconds": 4.416666666666667,
+      "loop": false,
+      "nominalSpeedMps": 0,
+      "rootMotion": false
+    },
+    "Graze": {
+      "durationSeconds": 6.0,
+      "loop": true,
+      "nominalSpeedMps": 0,
+      "rootMotion": false
+    },
+    "Hit": {
+      "durationSeconds": 4.416666666666667,
+      "loop": false,
+      "nominalSpeedMps": 0,
+      "rootMotion": false
+    },
+    "Flee": {
+      "durationSeconds": 4.5,
+      "loop": true,
+      "nominalSpeedMps": 0.595556,
+      "rootMotion": false,
+      "stanceDuty": 0.78,
+      "footPhases": {
+        "rootleg_00_sole": 0,
+        "rootleg_01_sole": 0.47,
+        "rootleg_02_sole": 0.72,
+        "rootleg_03_sole": 0.24
+      },
+      "cycleTravelMeters": 2.68,
+      "gameplay": "Use measured slow traverse speed during avoidance; never accelerate into a sprint."
+    },
+    "Defeat": {
+      "durationSeconds": 4.416666666666667,
+      "loop": false,
+      "nominalSpeedMps": 0,
+      "rootMotion": false,
+      "gameplay": "Clamp final pose. No root translation. Nonviolent collapse."
+    }
+  },
+  "locomotionStyle": "A deliberate four-beat lateral support shift over thick, widely splayed buttresses; greater stance times and slow foliage inertia. Rare traverse is not a run.",
+  "supportedLimbCount": 4,
+  "groundContactSockets": [
+    "SOCKET_ground_00",
+    "SOCKET_ground_01",
+    "SOCKET_ground_02",
+    "SOCKET_ground_03"
+  ],
+  "groundClearanceMeters": 0,
+  "sizeCategory": "colossal",
+  "geometryRules": {
+    "canopy_ecosystem": {
+      "summary": "Alternative structural trunk masses are built by lofted solids and split limb-level branching, not accessories on one common single column.",
+      "profiles": {
+        "vaulted-bridge": {
+          "profile": "two arches with open negative space and off-axis biodome; twin stems and spanning bridge",
+          "landmarkHeightM": 31.6,
+          "minVisiblePortalWidthM": 5
+        },
+        "basalt-massif": {
+          "profile": "single ascending faulted spindle with three traversing terraces, long leaning pinnacle",
+          "landmarkHeightM": 30.4,
+          "minVisiblePortalWidthM": 0
+        }
+      }
+    },
+    "buttress_roots": {
+      "summary": "A four-root set built at full scale; both variants preserve the exact buttress heel datum.",
+      "profiles": {
+        "talus-fork": {
+          "section": "divided root pads, lobate triangular roots",
+          "footprintSpanPerFootM": 3.13
+        },
+        "rafted-root": {
+          "section": "fused flattened buttress feet, thicker load web",
+          "footprintSpanPerFootM": 4.2
+        }
+      }
+    }
+  },
+  "morphology": "Four load-bearing buttresses move an ancient forest-bearing trunk on a broad base. One form has a skylit bifurcating arch while a second carries an uninterrupted triple-terraced basalt trunk. No head or flower perches atop an animal body.",
+  "authoredDimensionsMeters": [
+    19.403394,
+    31.700001,
+    12.396739
+  ],
+  "authoredCombinations": [
+    {
+      "parts": {
+        "canopy_ecosystem": "vaulted-bridge",
+        "buttress_roots": "talus-fork"
+      },
+      "neutralDimensionsMeters": [
+        19.40339,
+        31.7,
+        12.39674
+      ]
+    },
+    {
+      "parts": {
+        "canopy_ecosystem": "vaulted-bridge",
+        "buttress_roots": "rafted-root"
+      },
+      "neutralDimensionsMeters": [
+        19.40339,
+        31.7,
+        13.15161
+      ]
+    },
+    {
+      "parts": {
+        "canopy_ecosystem": "basalt-massif",
+        "buttress_roots": "talus-fork"
+      },
+      "neutralDimensionsMeters": [
+        18.05053,
+        30.26986,
+        12.39674
+      ]
+    },
+    {
+      "parts": {
+        "canopy_ecosystem": "basalt-massif",
+        "buttress_roots": "rafted-root"
+      },
+      "neutralDimensionsMeters": [
+        18.79607,
+        30.26986,
+        13.15161
+      ]
+    }
+  ],
+  "spawnConstraints": {
+    "rare": true,
+    "maxPerPlanet": 1,
+    "minSpacingM": 85,
+    "maxSlopeDegrees": 5,
+    "minClearanceM": 31,
+    "ground": "Rare landmarks only; require an entire unbroken dry ground terrace and ~38m overhead room. Do not populate normal wildlife waves or squeeze through normal trees."
+  },
+  "motionProfile": {
+    "locomotionMode": "ground",
+    "localMovement": "X right/Y up/Z forward negative; move the gameplay parent independently of the skin.",
+    "nominalPaceClip": "Walk",
+    "fastClip": "Traverse",
+    "inPlace": true,
+    "turning": "Yaw the parent by declared yawDeltaRadians over the matching one-shot; stance motion is synthesized in the contact solver.",
+    "groundContact": "Exact same native bind and heel datums per limb kit; use uniform parent scale only."
+  },
+  "bodyPlanGroup": "colossal",
+  "articulation": "Dual-bone solved contacts, blended plant joint weights, separate chamber or canopy inertia where appropriate.",
+  "supportedVariation": "Discrete prebaked anatomy alternatives, not arbitrary runtime mesh deformation. Bounds are measured before parent-scale options; prefer the authored caps on combined scale."
+}

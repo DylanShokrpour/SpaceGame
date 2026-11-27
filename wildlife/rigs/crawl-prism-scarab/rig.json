@@ -1,0 +1,509 @@
+{
+  "id": "crawl-prism-scarab",
+  "displayName": "Prism Lantern Scarab",
+  "family": "crawlers",
+  "archetype": "Domed hexapod elytron beetle",
+  "glb": "rigs/crawl-prism-scarab/crawl-prism-scarab.glb",
+  "blend": "../source/rigs/crawl-prism-scarab/crawl-prism-scarab.blend",
+  "skeletonId": "crawl-prism-scarab-bind-v1",
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.20999999344348907,
+        0.0
+      ]
+    },
+    {
+      "name": "Thorax",
+      "parent": "Root",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.49000000953674316
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.3400000035762787,
+        0.49000000953674316
+      ]
+    },
+    {
+      "name": "Mask",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        0.0,
+        0.8100000023841858,
+        0.4699999988079071
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.0099999904632568,
+        0.49000000953674316
+      ]
+    },
+    {
+      "name": "Coxa_01_L",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        -0.39010000228881836,
+        0.4099999964237213,
+        0.49000000953674316
+      ],
+      "tailBlenderMeters": [
+        -0.8600000143051147,
+        0.5,
+        0.6200000047683716
+      ]
+    },
+    {
+      "name": "Tibia_01_L",
+      "parent": "Coxa_01_L",
+      "headBlenderMeters": [
+        -0.8600000143051147,
+        0.5,
+        0.6200000047683716
+      ],
+      "tailBlenderMeters": [
+        -0.9009000062942505,
+        0.7900000214576721,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_01_L",
+      "parent": "Tibia_01_L",
+      "headBlenderMeters": [
+        -0.9009000062942505,
+        0.7900000214576721,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -1.0009000301361084,
+        0.8950000405311584,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_01_R",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        0.39010000228881836,
+        0.4099999964237213,
+        0.49000000953674316
+      ],
+      "tailBlenderMeters": [
+        0.8600000143051147,
+        0.5,
+        0.6200000047683716
+      ]
+    },
+    {
+      "name": "Tibia_01_R",
+      "parent": "Coxa_01_R",
+      "headBlenderMeters": [
+        0.8600000143051147,
+        0.5,
+        0.6200000047683716
+      ],
+      "tailBlenderMeters": [
+        0.9009000062942505,
+        0.7900000214576721,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_01_R",
+      "parent": "Tibia_01_R",
+      "headBlenderMeters": [
+        0.9009000062942505,
+        0.7900000214576721,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        1.0009000301361084,
+        0.8950000405311584,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_02_L",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        -0.39010000228881836,
+        0.019999999552965164,
+        0.49000000953674316
+      ],
+      "tailBlenderMeters": [
+        -0.8600000143051147,
+        0.019999999552965164,
+        0.550000011920929
+      ]
+    },
+    {
+      "name": "Tibia_02_L",
+      "parent": "Coxa_02_L",
+      "headBlenderMeters": [
+        -0.8600000143051147,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "tailBlenderMeters": [
+        -0.9900000095367432,
+        0.019999999552965164,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_02_L",
+      "parent": "Tibia_02_L",
+      "headBlenderMeters": [
+        -0.9900000095367432,
+        0.019999999552965164,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -1.090000033378601,
+        0.125,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_02_R",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        0.39010000228881836,
+        0.019999999552965164,
+        0.49000000953674316
+      ],
+      "tailBlenderMeters": [
+        0.8600000143051147,
+        0.019999999552965164,
+        0.550000011920929
+      ]
+    },
+    {
+      "name": "Tibia_02_R",
+      "parent": "Coxa_02_R",
+      "headBlenderMeters": [
+        0.8600000143051147,
+        0.019999999552965164,
+        0.550000011920929
+      ],
+      "tailBlenderMeters": [
+        0.9900000095367432,
+        0.019999999552965164,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_02_R",
+      "parent": "Tibia_02_R",
+      "headBlenderMeters": [
+        0.9900000095367432,
+        0.019999999552965164,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        1.090000033378601,
+        0.125,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_03_L",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        -0.39010000228881836,
+        -0.4699999988079071,
+        0.49000000953674316
+      ],
+      "tailBlenderMeters": [
+        -0.8600000143051147,
+        -0.5600000023841858,
+        0.6200000047683716
+      ]
+    },
+    {
+      "name": "Tibia_03_L",
+      "parent": "Coxa_03_L",
+      "headBlenderMeters": [
+        -0.8600000143051147,
+        -0.5600000023841858,
+        0.6200000047683716
+      ],
+      "tailBlenderMeters": [
+        -0.9009000062942505,
+        -0.8500000238418579,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_03_L",
+      "parent": "Tibia_03_L",
+      "headBlenderMeters": [
+        -0.9009000062942505,
+        -0.8500000238418579,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -1.0009000301361084,
+        -0.7450000047683716,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_03_R",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        0.39010000228881836,
+        -0.4699999988079071,
+        0.49000000953674316
+      ],
+      "tailBlenderMeters": [
+        0.8600000143051147,
+        -0.5600000023841858,
+        0.6200000047683716
+      ]
+    },
+    {
+      "name": "Tibia_03_R",
+      "parent": "Coxa_03_R",
+      "headBlenderMeters": [
+        0.8600000143051147,
+        -0.5600000023841858,
+        0.6200000047683716
+      ],
+      "tailBlenderMeters": [
+        0.9009000062942505,
+        -0.8500000238418579,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_03_R",
+      "parent": "Tibia_03_R",
+      "headBlenderMeters": [
+        0.9009000062942505,
+        -0.8500000238418579,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        1.0009000301361084,
+        -0.7450000047683716,
+        0.04600000008940697
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_MASK",
+    "SOCKET_MOUTH",
+    "SOCKET_SOLE_01_L",
+    "SOCKET_SOLE_01_R",
+    "SOCKET_SOLE_02_L",
+    "SOCKET_SOLE_02_R",
+    "SOCKET_SOLE_03_L",
+    "SOCKET_SOLE_03_R",
+    "SOCKET_LIMB_ROOTS",
+    "SOCKET_MANTLE",
+    "SOCKET_TORSO"
+  ],
+  "slots": {
+    "mantle": {
+      "cathedral-cases": {
+        "nodes": [
+          "PART__mantle__cathedral-cases__Fitted dorsal cuticle"
+        ],
+        "default": false
+      },
+      "filigree-cases": {
+        "nodes": [
+          "PART__mantle__filigree-cases__Fitted dorsal cuticle"
+        ],
+        "default": true
+      }
+    },
+    "mask": {
+      "forked-rostrum": {
+        "nodes": [
+          "PART__mask__forked-rostrum__Prosome mask + facial armature"
+        ],
+        "default": true
+      },
+      "shovel-rostrum": {
+        "nodes": [
+          "PART__mask__shovel-rostrum__Prosome mask + facial armature"
+        ],
+        "default": false
+      }
+    },
+    "walking-limbs": {
+      "antler-tarsi": {
+        "nodes": [
+          "PART__walking-limbs__antler-tarsi__Ambulatory assembly"
+        ],
+        "default": true
+      },
+      "leaf-tarsi": {
+        "nodes": [
+          "PART__walking-limbs__leaf-tarsi__Ambulatory assembly"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "mask": {
+      "socket": "SOCKET_MASK"
+    },
+    "mantle": {
+      "socket": "SOCKET_MANTLE"
+    },
+    "walking-limbs": {
+      "socket": "SOCKET_LIMB_ROOTS"
+    }
+  },
+  "habitats": [
+    "forest floor",
+    "caves",
+    "dense vegetation"
+  ],
+  "ecologicalRole": "peaceful detritivore and lantern symbiont",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit",
+    "Flee",
+    "Forage"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.72,
+    "Run": 1.152,
+    "Flee": 1.2312,
+    "TurnLeft": 0,
+    "TurnRight": 0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.14
+    ]
+  },
+  "collision": [
+    {
+      "name": "Thorax",
+      "type": "box",
+      "bone": "Thorax",
+      "dimensionsGltfMeters": [
+        1.05,
+        0.78,
+        1.94
+      ],
+      "centerInRigGltfMeters": [
+        0,
+        0.49,
+        0
+      ],
+      "scale": "multiply dimensions, center and travel speed by uniformScale"
+    }
+  ],
+  "materials": [
+    "SHELL",
+    "BELLY",
+    "HORN",
+    "SKIN_SECONDARY",
+    "SCALE",
+    "BIOLUMINESCENT",
+    "PUPIL",
+    "CLAW"
+  ],
+  "description": "Tapered cloisonn\u00e9 elytra, golden enamel piping and interchangeable fork or shovel rostra.",
+  "locomotionStyle": "Alternating tripod (L1/R2/L3 vs R1/L2/R3), extra overlap at walk.",
+  "limbCount": 6,
+  "footContacts": {
+    "Walk": {
+      "cycleSeconds": 1.1666666666666667,
+      "stanceFraction": 0.59,
+      "strideM": 0.84,
+      "yawRadiansPerSecond": 0.0,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.5,
+        "02_R": 0.0,
+        "03_L": 0.0,
+        "03_R": 0.5
+      }
+    },
+    "Run": {
+      "cycleSeconds": 0.75,
+      "stanceFraction": 0.5,
+      "strideM": 0.864,
+      "yawRadiansPerSecond": 0.0,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.5,
+        "02_R": 0.0,
+        "03_L": 0.0,
+        "03_R": 0.5
+      }
+    },
+    "TurnLeft": {
+      "cycleSeconds": 1.3333333333333333,
+      "stanceFraction": 0.59,
+      "strideM": 0.0,
+      "yawRadiansPerSecond": 0.7,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.5,
+        "02_R": 0.0,
+        "03_L": 0.0,
+        "03_R": 0.5
+      }
+    },
+    "TurnRight": {
+      "cycleSeconds": 1.3333333333333333,
+      "stanceFraction": 0.59,
+      "strideM": 0.0,
+      "yawRadiansPerSecond": -0.7,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.5,
+        "02_R": 0.0,
+        "03_L": 0.0,
+        "03_R": 0.5
+      }
+    },
+    "Flee": {
+      "cycleSeconds": 0.8333333333333334,
+      "stanceFraction": 0.5,
+      "strideM": 1.026,
+      "yawRadiansPerSecond": 0.0,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.5,
+        "02_R": 0.0,
+        "03_L": 0.0,
+        "03_R": 0.5
+      }
+    }
+  },
+  "gaitDescription": "Foot targets: smooth Hermite swing with squared-sine lift. Stationary locomotion root; translate forward or rotate agent at listed rate. Sole datum: approximately 0.007 m before uniform scale.",
+  "moduleCompatibility": "All 2\u00d72\u00d72 choices are independently fitted to this one bind pose. Never select another profile\u2019s module; do not scale bones nonuniformly.",
+  "defaultHabitat": "forest floor"
+}

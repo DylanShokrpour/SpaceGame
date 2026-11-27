@@ -1,0 +1,25 @@
+{
+  "pathBase": "planet-art/",
+  "systems": [
+    {"effect":"Sea, lake and river surface, moving caustics and contact foam, bioluminescent shimmer, lava convection", "source":"original/src/terrain/waterMaterial.ts", "entry":"waterMaterial"},
+    {"effect":"Connected channel geometry, shore clipping, steep waterfall sheets and impact locations", "source":"original/src/terrain/waterGeometry.ts", "entry":"WaterGeometry"},
+    {"effect":"Flow network and filled basins on a heightfield", "source":"original/src/generation/drainage.ts", "entry":"drain"},
+    {"effect":"Ballistic waterfall drops and soft impact mist", "source":"original/src/terrain/fallSpray.ts", "entry":"fallSpray"},
+    {"effect":"Thin cloud bands, clearing rain, storm shelves and underwater light", "source":"original/src/dreams/sky.ts", "entry":"makeSky"},
+    {"effect":"Branched ground strikes and local illumination", "source":"original/src/dreams/groundLightning.ts", "entry":"GroundLightning"},
+    {"effect":"Weather clock, region lighting, fog density and strike scheduling", "source":"original/reference/main.ts"}
+  ],
+  "placements": [
+    {"id":"lf_springhead_basin","glb":"original/public/assets/models/LushForest/lf_springhead_basin.glb","pairWith":"river-reach"},
+    {"id":"tc_intertidal_limestone","glb":"original/public/assets/models/TropicalCoast/tc_intertidal_limestone.glb","pairWith":"tidal-swell"},
+    {"id":"vb_redmouth_vent","glb":"original/public/assets/models/VolcanicBadlands/vb_redmouth_vent.glb","pairWith":"volcanic-plume"},
+    {"id":"ds5_alien_fractured_iron_vent","glb":"original/public/models/expansion/AlienWilderness/ds5_alien_fractured_iron_vent.glb","pairWith":"volcanic-plume"},
+    {"id":"ds5_romance_canal_water","glb":"original/public/models/expansion/RomanticHaven/ds5_romance_canal_water.glb","pairWith":"mist"},
+    {"id":"ds4_sweet_chocolate_cascade_fountain","glb":"original/public/models/expansion/StorybookSweetlands/ds4_sweet_chocolate_cascade_fountain.glb","pairWith":"waterfall-curtain"},
+    {"id":"ds4_storm_rainfall_runnel","glb":"original/public/models/expansion/Stormlands/ds4_storm_rainfall_runnel.glb","pairWith":"rain"},
+    {"id":"ds4_garden_brook_quarter_turn","glb":"original/public/models/expansion/GardenAfterRain/ds4_garden_brook_quarter_turn.glb","pairWith":"river-reach"},
+    {"id":"ds4_garden_brook_straight","glb":"original/public/models/expansion/GardenAfterRain/ds4_garden_brook_straight.glb","pairWith":"river-reach"},
+    {"id":"ds4_garden_limestone_spillway","glb":"original/public/models/expansion/GardenAfterRain/ds4_garden_limestone_spillway.glb","pairWith":"waterfall-curtain"},
+    {"id":"ds4_garden_moss_spring_cascade","glb":"original/public/models/expansion/GardenAfterRain/ds4_garden_moss_spring_cascade.glb","pairWith":"mist"}
+  ]
+}

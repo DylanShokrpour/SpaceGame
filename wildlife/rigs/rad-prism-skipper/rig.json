@@ -1,0 +1,404 @@
+{
+  "id": "rad-prism-skipper",
+  "displayName": "Prism Skipper",
+  "family": "flying",
+  "archetype": "tandem-four-wing articulated aerial skimmer",
+  "glb": "rigs/rad-prism-skipper/rad-prism-skipper.glb",
+  "blend": "../source/rigs/rad-prism-skipper/rad-prism-skipper.blend",
+  "skeletonId": "rad-prism-skipper-bind-v1",
+  "bones": [
+    {
+      "name": "ROOT",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        1.0499999523162842
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.18000000715255737,
+        1.0499999523162842
+      ]
+    },
+    {
+      "name": "thorax",
+      "parent": "ROOT",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        1.0499999523162842
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.47999998927116394,
+        1.0499999523162842
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "thorax",
+      "headBlenderMeters": [
+        0.0,
+        0.4300000071525574,
+        1.059999942779541
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.7099999785423279,
+        1.059999942779541
+      ]
+    },
+    {
+      "name": "fore_L",
+      "parent": "thorax",
+      "headBlenderMeters": [
+        -0.18000000715255737,
+        0.28999999165534973,
+        1.090000033378601
+      ],
+      "tailBlenderMeters": [
+        -0.6899999976158142,
+        0.25,
+        1.090000033378601
+      ]
+    },
+    {
+      "name": "fore_tip_L",
+      "parent": "fore_L",
+      "headBlenderMeters": [
+        -0.6899999976158142,
+        0.25,
+        1.090000033378601
+      ],
+      "tailBlenderMeters": [
+        -1.1299999952316284,
+        0.17000000178813934,
+        1.1299999952316284
+      ]
+    },
+    {
+      "name": "aft_L",
+      "parent": "thorax",
+      "headBlenderMeters": [
+        -0.18000000715255737,
+        -0.28999999165534973,
+        1.090000033378601
+      ],
+      "tailBlenderMeters": [
+        -0.6899999976158142,
+        -0.33000001311302185,
+        1.090000033378601
+      ]
+    },
+    {
+      "name": "aft_tip_L",
+      "parent": "aft_L",
+      "headBlenderMeters": [
+        -0.6899999976158142,
+        -0.33000001311302185,
+        1.090000033378601
+      ],
+      "tailBlenderMeters": [
+        -1.1299999952316284,
+        -0.4099999964237213,
+        1.1299999952316284
+      ]
+    },
+    {
+      "name": "fore_R",
+      "parent": "thorax",
+      "headBlenderMeters": [
+        0.18000000715255737,
+        0.28999999165534973,
+        1.090000033378601
+      ],
+      "tailBlenderMeters": [
+        0.6899999976158142,
+        0.25,
+        1.090000033378601
+      ]
+    },
+    {
+      "name": "fore_tip_R",
+      "parent": "fore_R",
+      "headBlenderMeters": [
+        0.6899999976158142,
+        0.25,
+        1.090000033378601
+      ],
+      "tailBlenderMeters": [
+        1.1299999952316284,
+        0.17000000178813934,
+        1.1299999952316284
+      ]
+    },
+    {
+      "name": "aft_R",
+      "parent": "thorax",
+      "headBlenderMeters": [
+        0.18000000715255737,
+        -0.28999999165534973,
+        1.090000033378601
+      ],
+      "tailBlenderMeters": [
+        0.6899999976158142,
+        -0.33000001311302185,
+        1.090000033378601
+      ]
+    },
+    {
+      "name": "aft_tip_R",
+      "parent": "aft_R",
+      "headBlenderMeters": [
+        0.6899999976158142,
+        -0.33000001311302185,
+        1.090000033378601
+      ],
+      "tailBlenderMeters": [
+        1.1299999952316284,
+        -0.4099999964237213,
+        1.1299999952316284
+      ]
+    },
+    {
+      "name": "tail_a",
+      "parent": "ROOT",
+      "headBlenderMeters": [
+        0.0,
+        -0.5699999928474426,
+        1.0499999523162842
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.0399999618530273,
+        1.0499999523162842
+      ]
+    },
+    {
+      "name": "tail_b",
+      "parent": "tail_a",
+      "headBlenderMeters": [
+        0.0,
+        -1.0399999618530273,
+        1.0499999523162842
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.5199999809265137,
+        1.0499999523162842
+      ]
+    },
+    {
+      "name": "tail_c",
+      "parent": "tail_b",
+      "headBlenderMeters": [
+        0.0,
+        -1.5199999809265137,
+        1.0499999523162842
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -2.0999999046325684,
+        1.0499999523162842
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_attack",
+    "SOCKET_face",
+    "SOCKET_body",
+    "SOCKET_tail"
+  ],
+  "slots": {
+    "cephalon": {
+      "hammer": {
+        "nodes": [
+          "PART__cephalon__hammer__Cephalon \u00b7 hammer"
+        ],
+        "default": true
+      },
+      "needle": {
+        "nodes": [
+          "PART__cephalon__needle__Cephalon \u00b7 needle"
+        ],
+        "default": false
+      }
+    },
+    "counterbalance": {
+      "ribbon": {
+        "nodes": [
+          "PART__counterbalance__ribbon__Counterbalance shape \u00b7 ribbon"
+        ],
+        "default": true
+      },
+      "rudder": {
+        "nodes": [
+          "PART__counterbalance__rudder__Counterbalance shape \u00b7 rudder"
+        ],
+        "default": false
+      }
+    },
+    "tandemWings": {
+      "gossamer": {
+        "nodes": [
+          "PART__tandemWings__gossamer__All four lifting vanes \u00b7 gossamer"
+        ],
+        "default": false
+      },
+      "spear": {
+        "nodes": [
+          "PART__tandemWings__spear__All four lifting vanes \u00b7 spear"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {},
+  "habitats": [
+    "sky",
+    "coast",
+    "bioluminescent forest",
+    "open grassland"
+  ],
+  "ecologicalRole": "neutral",
+  "animations": [
+    "Idle",
+    "Fly",
+    "FastFly",
+    "Glide",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Attack",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotionSpeedsMps": {
+    "Idle": 0,
+    "Fly": 5.1,
+    "FastFly": 9.2,
+    "Glide": 6.4,
+    "Flee": 10.6
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.91,
+      1.09
+    ]
+  },
+  "collision": [
+    {
+      "type": "sphere",
+      "center": [
+        0,
+        1.05,
+        0
+      ],
+      "radius": 0.31
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY__scale",
+    "BELLY__sand",
+    "ARMOR__cobalt",
+    "SKIN_SECONDARY__iris",
+    "BIOLUMINESCENT__glow",
+    "EYE__lens",
+    "PUPIL__night",
+    "MEMBRANE__opal",
+    "MEMBRANE__umber"
+  ],
+  "description": "A bright four-wing skimmer with separately beating tandem wing sets and a three-joint steering tail.",
+  "sizeCategory": "medium",
+  "bodyPlanGroup": "tandem flight",
+  "morphology": "Streamlined tandem thorax; four independently phased wings attached at two levels along body; long articulated tail; two tactile head profiles.",
+  "hoverDatumBlenderZ": 1.05,
+  "locomotionType": "fly",
+  "geometryRules": {
+    "cephalon": {
+      "choices": [
+        "hammer",
+        "needle"
+      ],
+      "recipe": "Longitudinal head loft: 0.64 m wide lateral binocular bar versus narrower protracted cutting beak; neck coupling held fixed.",
+      "bakedMeshChoicesOnly": true,
+      "jointInterface": "fixed validated same-bind"
+    },
+    "tandemWings": {
+      "choices": [
+        "spear",
+        "gossamer"
+      ],
+      "recipe": "Separate loft sections for four wings. Forewing half-span 1.58 / 1.36 m; interior/open foil max local chord 0.26 / 0.51 m.",
+      "bakedMeshChoicesOnly": true,
+      "jointInterface": "fixed validated same-bind"
+    },
+    "counterbalance": {
+      "choices": [
+        "ribbon",
+        "rudder"
+      ],
+      "recipe": "Articulated tapered spine; split-back narrow fork versus single broad coalescing caudal paddle.",
+      "bakedMeshChoicesOnly": true,
+      "jointInterface": "fixed validated same-bind"
+    }
+  },
+  "clipSemantics": {
+    "Idle": {
+      "loop": true,
+      "event": null
+    },
+    "Fly": {
+      "loop": true,
+      "event": null
+    },
+    "FastFly": {
+      "loop": true,
+      "event": null
+    },
+    "Glide": {
+      "loop": true,
+      "event": null
+    },
+    "TurnLeft": {
+      "loop": false,
+      "event": "bank-left"
+    },
+    "TurnRight": {
+      "loop": false,
+      "event": "bank-right"
+    },
+    "Alert": {
+      "loop": false,
+      "event": "head-raise"
+    },
+    "Attack": {
+      "loop": false,
+      "event": "swoop"
+    },
+    "Hit": {
+      "loop": false,
+      "event": "recoil"
+    },
+    "Flee": {
+      "loop": true,
+      "event": null
+    },
+    "Defeat": {
+      "loop": false,
+      "event": "fall"
+    }
+  },
+  "motionProfile": {
+    "datumMeters": 1.05,
+    "steering": "actor does all root flight/heading; Fly and FastFly are in-place; turn gestures add banking only"
+  },
+  "spawnConstraints": {
+    "minTerrainClearanceMeters": 1.35,
+    "minOverheadClearanceMeters": 2.1,
+    "waterRequired": false,
+    "rarity": "uncommon"
+  }
+}

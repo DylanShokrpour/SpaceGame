@@ -1,0 +1,672 @@
+{
+  "id": "quad-lanternneck",
+  "displayName": "Lanternneck",
+  "family": "quadrupeds",
+  "archetype": "stilt-legged high-canopy forager",
+  "glb": "rigs/quad-lanternneck/quad-lanternneck.glb",
+  "blend": "../source/rigs/quad-lanternneck/quad-lanternneck.blend",
+  "skeletonId": "quad-lanternneck-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.4000000059604645,
+        0.0
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        0.0,
+        -0.7300000190734863,
+        1.6799999475479126
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.33000001311302185,
+        1.6799999475479126
+      ]
+    },
+    {
+      "name": "pelvis",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        -0.7300000190734863,
+        1.6799999475479126
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.16060000658035278,
+        1.7275999784469604
+      ]
+    },
+    {
+      "name": "spine",
+      "parent": "pelvis",
+      "headBlenderMeters": [
+        0.0,
+        -0.16060000658035278,
+        1.7275999784469604
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.32659998536109924,
+        1.7990000247955322
+      ]
+    },
+    {
+      "name": "chest",
+      "parent": "spine",
+      "headBlenderMeters": [
+        0.0,
+        0.32659998536109924,
+        1.7990000247955322
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.7099999785423279,
+        1.850000023841858
+      ]
+    },
+    {
+      "name": "neck.base",
+      "parent": "chest",
+      "headBlenderMeters": [
+        0.0,
+        0.7099999785423279,
+        1.850000023841858
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.0399999618530273,
+        2.5899999141693115
+      ]
+    },
+    {
+      "name": "neck.top",
+      "parent": "neck.base",
+      "headBlenderMeters": [
+        0.0,
+        1.0399999618530273,
+        2.5899999141693115
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.4199999570846558,
+        3.119999885559082
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "neck.top",
+      "headBlenderMeters": [
+        0.0,
+        1.4199999570846558,
+        3.119999885559082
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.7999999523162842,
+        3.1700000762939453
+      ]
+    },
+    {
+      "name": "fore.R.upper",
+      "parent": "chest",
+      "headBlenderMeters": [
+        0.3495999872684479,
+        0.7099999785423279,
+        1.7100000381469727
+      ],
+      "tailBlenderMeters": [
+        0.4106897711753845,
+        0.3112945258617401,
+        0.8942782878875732
+      ]
+    },
+    {
+      "name": "fore.R.lower",
+      "parent": "fore.R.upper",
+      "headBlenderMeters": [
+        0.4106897711753845,
+        0.3112945258617401,
+        0.8942782878875732
+      ],
+      "tailBlenderMeters": [
+        0.3845999836921692,
+        0.7360000014305115,
+        0.26456037163734436
+      ]
+    },
+    {
+      "name": "fore.R.pastern",
+      "parent": "fore.R.lower",
+      "headBlenderMeters": [
+        0.3845999836921692,
+        0.7360000014305115,
+        0.26456037163734436
+      ],
+      "tailBlenderMeters": [
+        0.3845999836921692,
+        0.8199999928474426,
+        0.08305555582046509
+      ]
+    },
+    {
+      "name": "fore.R.toe",
+      "parent": "fore.R.pastern",
+      "headBlenderMeters": [
+        0.3845999836921692,
+        0.8199999928474426,
+        0.08305555582046509
+      ],
+      "tailBlenderMeters": [
+        0.3845999836921692,
+        1.0540000200271606,
+        0.08305555582046509
+      ]
+    },
+    {
+      "name": "fore.L.upper",
+      "parent": "chest",
+      "headBlenderMeters": [
+        -0.3495999872684479,
+        0.7099999785423279,
+        1.7100000381469727
+      ],
+      "tailBlenderMeters": [
+        -0.4106897711753845,
+        0.3112945258617401,
+        0.8942782878875732
+      ]
+    },
+    {
+      "name": "fore.L.lower",
+      "parent": "fore.L.upper",
+      "headBlenderMeters": [
+        -0.4106897711753845,
+        0.3112945258617401,
+        0.8942782878875732
+      ],
+      "tailBlenderMeters": [
+        -0.3845999836921692,
+        0.7360000014305115,
+        0.26456037163734436
+      ]
+    },
+    {
+      "name": "fore.L.pastern",
+      "parent": "fore.L.lower",
+      "headBlenderMeters": [
+        -0.3845999836921692,
+        0.7360000014305115,
+        0.26456037163734436
+      ],
+      "tailBlenderMeters": [
+        -0.3845999836921692,
+        0.8199999928474426,
+        0.08305555582046509
+      ]
+    },
+    {
+      "name": "fore.L.toe",
+      "parent": "fore.L.pastern",
+      "headBlenderMeters": [
+        -0.3845999836921692,
+        0.8199999928474426,
+        0.08305555582046509
+      ],
+      "tailBlenderMeters": [
+        -0.3845999836921692,
+        1.0540000200271606,
+        0.08305555582046509
+      ]
+    },
+    {
+      "name": "tail.1",
+      "parent": "pelvis",
+      "headBlenderMeters": [
+        0.0,
+        -0.7300000190734863,
+        1.6799999475479126
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.0039000511169434,
+        1.632644534111023
+      ]
+    },
+    {
+      "name": "tail.2",
+      "parent": "tail.1",
+      "headBlenderMeters": [
+        0.0,
+        -1.0039000511169434,
+        1.632644534111023
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.2943999767303467,
+        1.526659607887268
+      ]
+    },
+    {
+      "name": "tail.3",
+      "parent": "tail.2",
+      "headBlenderMeters": [
+        0.0,
+        -1.2943999767303467,
+        1.526659607887268
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.559999942779541,
+        1.3799999952316284
+      ]
+    },
+    {
+      "name": "hind.R.upper",
+      "parent": "pelvis",
+      "headBlenderMeters": [
+        0.3725999891757965,
+        -0.7300000190734863,
+        1.5399999618530273
+      ],
+      "tailBlenderMeters": [
+        0.4454347491264343,
+        -0.3261117935180664,
+        0.7277997136116028
+      ]
+    },
+    {
+      "name": "hind.R.lower",
+      "parent": "hind.R.upper",
+      "headBlenderMeters": [
+        0.4454347491264343,
+        -0.3261117935180664,
+        0.7277997136116028
+      ],
+      "tailBlenderMeters": [
+        0.4075999855995178,
+        -0.9019999504089355,
+        0.23330867290496826
+      ]
+    },
+    {
+      "name": "hind.R.pastern",
+      "parent": "hind.R.lower",
+      "headBlenderMeters": [
+        0.4075999855995178,
+        -0.9019999504089355,
+        0.23330867290496826
+      ],
+      "tailBlenderMeters": [
+        0.4075999855995178,
+        -0.7699999809265137,
+        0.08305555582046509
+      ]
+    },
+    {
+      "name": "hind.R.toe",
+      "parent": "hind.R.pastern",
+      "headBlenderMeters": [
+        0.4075999855995178,
+        -0.7699999809265137,
+        0.08305555582046509
+      ],
+      "tailBlenderMeters": [
+        0.4075999855995178,
+        -0.5360000133514404,
+        0.08305555582046509
+      ]
+    },
+    {
+      "name": "hind.L.upper",
+      "parent": "pelvis",
+      "headBlenderMeters": [
+        -0.3725999891757965,
+        -0.7300000190734863,
+        1.5399999618530273
+      ],
+      "tailBlenderMeters": [
+        -0.4454347491264343,
+        -0.3261117935180664,
+        0.7277997136116028
+      ]
+    },
+    {
+      "name": "hind.L.lower",
+      "parent": "hind.L.upper",
+      "headBlenderMeters": [
+        -0.4454347491264343,
+        -0.3261117935180664,
+        0.7277997136116028
+      ],
+      "tailBlenderMeters": [
+        -0.4075999855995178,
+        -0.9019999504089355,
+        0.23330867290496826
+      ]
+    },
+    {
+      "name": "hind.L.pastern",
+      "parent": "hind.L.lower",
+      "headBlenderMeters": [
+        -0.4075999855995178,
+        -0.9019999504089355,
+        0.23330867290496826
+      ],
+      "tailBlenderMeters": [
+        -0.4075999855995178,
+        -0.7699999809265137,
+        0.08305555582046509
+      ]
+    },
+    {
+      "name": "hind.L.toe",
+      "parent": "hind.L.pastern",
+      "headBlenderMeters": [
+        -0.4075999855995178,
+        -0.7699999809265137,
+        0.08305555582046509
+      ],
+      "tailBlenderMeters": [
+        -0.4075999855995178,
+        -0.5360000133514404,
+        0.08305555582046509
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_ATTACK_ORIGIN",
+    "SOCKET_CRANIUM",
+    "SOCKET_MOUTH",
+    "SOCKET_FOOT_FR",
+    "SOCKET_FOOT_FL",
+    "SOCKET_TRUNK",
+    "SOCKET_TAIL_TIP",
+    "SOCKET_TAIL",
+    "SOCKET_FOOT_HR",
+    "SOCKET_FOOT_HL",
+    "SOCKET_LIMBS"
+  ],
+  "slots": {
+    "head": {
+      "Bell": {
+        "nodes": [
+          "PART__head__Bell__Craniofacial assembly"
+        ],
+        "default": true
+      },
+      "Candelabra": {
+        "nodes": [
+          "PART__head__Candelabra__Craniofacial assembly"
+        ],
+        "default": false
+      }
+    },
+    "limbs": {
+      "MarshFan": {
+        "nodes": [
+          "PART__limbs__MarshFan__Quadrupedal limb assembly"
+        ],
+        "default": false
+      },
+      "ReedHoof": {
+        "nodes": [
+          "PART__limbs__ReedHoof__Quadrupedal limb assembly"
+        ],
+        "default": true
+      }
+    },
+    "tail": {
+      "SeedPod": {
+        "nodes": [
+          "PART__tail__SeedPod__Caudal vane"
+        ],
+        "default": false
+      },
+      "Tassel": {
+        "nodes": [
+          "PART__tail__Tassel__Caudal vane"
+        ],
+        "default": true
+      }
+    },
+    "trunk": {
+      "FinCollared": {
+        "nodes": [
+          "PART__trunk__FinCollared__Axial mantle"
+        ],
+        "default": false
+      },
+      "Mantled": {
+        "nodes": [
+          "PART__trunk__Mantled__Axial mantle"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {
+    "trunk": {
+      "socket": "SOCKET_TRUNK",
+      "combination": "any local variant with any other local slot",
+      "required": true
+    },
+    "limbs": {
+      "socket": "SOCKET_LIMBS",
+      "combination": "any local variant with any other local slot",
+      "required": true
+    },
+    "head": {
+      "socket": "SOCKET_CRANIUM",
+      "combination": "any local variant with any other local slot",
+      "required": true
+    },
+    "tail": {
+      "socket": "SOCKET_TAIL",
+      "combination": "any local variant with any other local slot",
+      "required": true
+    }
+  },
+  "habitats": [
+    "forest floor",
+    "open grassland"
+  ],
+  "ecologicalRole": "peaceful",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit",
+    "Flee",
+    "Graze"
+  ],
+  "locomotionSpeedsMps": {
+    "Idle": 0.0,
+    "Walk": 0.75429,
+    "Run": 1.70769,
+    "TurnLeft": 0.0,
+    "TurnRight": 0.0,
+    "Alert": 0.0,
+    "Hit": 0.0,
+    "Flee": 2.01818,
+    "Graze": 0.0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.91,
+      1.1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "anchor": "SOCKET_TRUNK",
+      "radiiGLTFMeters": [
+        0.47840000000000005,
+        0.5148,
+        0.9072
+      ],
+      "usage": "broad body; do not include tail or long neck"
+    },
+    {
+      "shape": "sphere",
+      "anchor": "SOCKET_CRANIUM",
+      "radius": 0.2691,
+      "usage": "coarse head"
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "BELLY",
+    "SKIN_SECONDARY",
+    "SHELL",
+    "BIOLUMINESCENT",
+    "HORN",
+    "PUPIL"
+  ],
+  "description": "Lanternneck: stilt-legged high-canopy forager. long-stride lateral amble. The leg set is a single authored four-limb component to avoid mismatched feet; no length or bone scaling permitted.",
+  "locomotionStyle": "long-stride lateral amble",
+  "appendageCount": 4,
+  "ecologyTags": [
+    "peaceful",
+    "herd animal",
+    "high browser"
+  ],
+  "animationDetails": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.5,
+      "linearSpeedMps": 0.0
+    },
+    "Walk": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.75,
+      "linearSpeedMps": 0.75429,
+      "strideMeters": 1.32,
+      "stanceFraction": 0.66,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.5,
+        "FR": 0.16,
+        "FL": 0.66
+      }
+    },
+    "Run": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.0833333333333333,
+      "linearSpeedMps": 1.70769,
+      "strideMeters": 1.85,
+      "stanceFraction": 0.52,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.5,
+        "FR": 0.5,
+        "FL": 0
+      }
+    },
+    "TurnLeft": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.75,
+      "linearSpeedMps": 0.0,
+      "stanceFraction": 0.66,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.5,
+        "FR": 0.16,
+        "FL": 0.66
+      },
+      "suggestedYawRadPerSec": 0.25142857142857145,
+      "yawRadiansPerCycle": 0.44
+    },
+    "TurnRight": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.75,
+      "linearSpeedMps": 0.0,
+      "stanceFraction": 0.66,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.5,
+        "FR": 0.16,
+        "FL": 0.66
+      },
+      "suggestedYawRadPerSec": -0.25142857142857145,
+      "yawRadiansPerCycle": -0.44
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.2916666666666665,
+      "linearSpeedMps": 0.0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.0,
+      "linearSpeedMps": 0.0
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 0.9166666666666666,
+      "linearSpeedMps": 2.01818,
+      "strideMeters": 1.85,
+      "stanceFraction": 0.52,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.5,
+        "FR": 0.5,
+        "FL": 0
+      }
+    },
+    "Graze": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.2916666666666665,
+      "linearSpeedMps": 0.0
+    }
+  },
+  "contactReferences": {
+    "FR": "SOCKET_FOOT_FR",
+    "FL": "SOCKET_FOOT_FL",
+    "HR": "SOCKET_FOOT_HR",
+    "HL": "SOCKET_FOOT_HL"
+  },
+  "restPose": "Symmetric standing planted feet on z=0, +Y forward (Blender).",
+  "rigType": "jointed quadruped with IK-authored baked FK channels",
+  "paletteAuthoredSRGB": [
+    "2B8A92",
+    "AAE7CA",
+    "324D75",
+    "EEAC47",
+    "FFEFD2",
+    "1F3443",
+    "FFDD77"
+  ],
+  "socketMap": {
+    "trunk": "SOCKET_TRUNK",
+    "limbs": "SOCKET_LIMBS",
+    "head": "SOCKET_CRANIUM",
+    "tail": "SOCKET_TAIL"
+  },
+  "compatibilityNotes": "Baked contact trajectories use this profile bind exclusively. Across all four slots any local variants combine. Scale speeds, stride and collider dimensions by the same uniform creature scale."
+}

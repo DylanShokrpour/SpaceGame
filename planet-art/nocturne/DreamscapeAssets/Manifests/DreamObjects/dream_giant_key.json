@@ -1,0 +1,63 @@
+{
+  "id": "dream_giant_key",
+  "name": "The Unfitted Key",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_giant_key.blend",
+    "glb": "GLB/DreamObjects/dream_giant_key.glb",
+    "preview": "Previews/DreamObjects/dream_giant_key.png",
+    "manifest": "Manifests/DreamObjects/dream_giant_key.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.87736,
+    "depth_y": 0.196,
+    "height_z": 2.41072
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.18491,
+      -0.101,
+      0.0
+    ],
+    [
+      0.69245,
+      0.095,
+      2.41072
+    ]
+  ],
+  "triangles": 3384,
+  "materials": [
+    "Midnight enamel",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "An oversized, upright-leaning key with cut wards and a pierced four-lobed bow. Good as a reveal, quest marker, or oversized inventory prop.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        0.08,
+        0,
+        1.14
+      ],
+      "size_xyz_blender_m": [
+        0.96,
+        0.19,
+        2.29
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 1,
+    "triangles": 3384
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas."
+}

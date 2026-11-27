@@ -1,0 +1,2712 @@
+{
+  "version": 1,
+  "pathBase": "planet-art/",
+  "units": "meters",
+  "coordinates": "glTF, +Y up. Local +Z points toward the front of Karst Mouth.",
+  "families": [
+    {
+      "id": "rock",
+      "name": "Scattered stones and erratics",
+      "surfaces": [
+        "ground",
+        "talus"
+      ],
+      "defaultScaleRange": [
+        0.7,
+        1.45
+      ],
+      "maxGroundSlopeDeg": 36,
+      "placement": "Cluster at the foot of outcrops. Seat the lowest face in the ground.",
+      "moduleIds": [
+        "lf_moss_boulder",
+        "ds3_lush_moss_erratic",
+        "ds3_lush_rootbound_rock",
+        "ds3_lush_polished_pebble_bar",
+        "ds4_storm_sharktooth_boulder",
+        "ds4_storm_scree_fan",
+        "ds5_alien_rough_aliolith_egg_boulder",
+        "ds5_alien_rindstone_rubble_mantle"
+      ]
+    },
+    {
+      "id": "cliff",
+      "name": "Exposed beds and ledges",
+      "surfaces": [
+        "rim",
+        "escarpment"
+      ],
+      "defaultScaleRange": [
+        0.8,
+        1.26
+      ],
+      "maxGroundSlopeDeg": 50,
+      "placement": "Lay the long axis along a contour. Sink the landward edge and leave the fractured face exposed.",
+      "moduleIds": [
+        "ds3_lush_mossy_shelf_escarpment",
+        "ds3_volcanic_stepped_canyon_sill",
+        "ds4_storm_hanging_strata_ledge",
+        "ds4_storm_high_shelf_straight",
+        "ds4_storm_shelf_corner",
+        "ds4_drown_riven_shelf_cliff",
+        "ds4_sweet_stratified_cake_cliff",
+        "ds4_sweet_wafer_shelf_overhang"
+      ]
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal habits and geodes",
+      "surfaces": [
+        "ground",
+        "cave-floor"
+      ],
+      "defaultScaleRange": [
+        0.65,
+        1.35
+      ],
+      "maxGroundSlopeDeg": 29,
+      "placement": "Use an exposed bed or a cave pocket. Aim open geode faces toward an approach and space clusters by their measured footprint.",
+      "moduleIds": [
+        "ds4_crystal_amethyst_geode_half",
+        "ds4_crystal_rose_gypsum_cluster",
+        "ds4_crystal_selenite_fishtail",
+        "ds4_crystal_doubled_scepter_quartz",
+        "ds4_crystal_cubic_fluorite_stair",
+        "ds4_sweet_sugar_quartz_outcrop",
+        "ds4_sweet_sandwich_cookie_geode",
+        "ds5_alien_twin_mineral_lamellae"
+      ]
+    },
+    {
+      "id": "arch",
+      "name": "Natural arches and bridges",
+      "surfaces": [
+        "ridge",
+        "coast",
+        "ground"
+      ],
+      "defaultScaleRange": [
+        0.85,
+        1.18
+      ],
+      "maxGroundSlopeDeg": 18,
+      "placement": "Support both feet. Rotate around local up to preserve a clear view through the opening.",
+      "moduleIds": [
+        "tc_saltstone_arch",
+        "vb_lavatube_span",
+        "ds4_storm_natural_keyhole_arch",
+        "ds4_drown_swimthrough_reef_window",
+        "ds5_alien_hollowcast_vein_bridge"
+      ]
+    },
+    {
+      "id": "volcanic",
+      "name": "Lava flows, scoria and vents",
+      "surfaces": [
+        "lava-field",
+        "crater-rim"
+      ],
+      "defaultScaleRange": [
+        0.74,
+        1.32
+      ],
+      "maxGroundSlopeDeg": 34,
+      "placement": "Place vents on open ground. Align long flows downslope and bank loose cinders against obstacles.",
+      "moduleIds": [
+        "vb_redmouth_vent",
+        "vb_ropeflow_rind",
+        "vb_ember_spall",
+        "vb_blisterscoria",
+        "ds3_volcanic_ropy_flow_toe",
+        "ds3_volcanic_broken_aa_flow_toe",
+        "ds3_volcanic_pumice_gas_lump",
+        "ds3_volcanic_welded_ash_bomb",
+        "ds5_alien_fractured_iron_vent"
+      ]
+    },
+    {
+      "id": "coastal",
+      "name": "Intertidal shelves and sea stacks",
+      "surfaces": [
+        "intertidal",
+        "shallows",
+        "shore"
+      ],
+      "defaultScaleRange": [
+        0.75,
+        1.27
+      ],
+      "maxGroundSlopeDeg": 28,
+      "placement": "Register ledges to the local tide line. Run broad shelves alongshore and keep the shelf top partly exposed at low water.",
+      "moduleIds": [
+        "tc_intertidal_limestone",
+        "tc_shattered_reef_shelf",
+        "tc_sea_glass_pools",
+        "ds3_coast_wave_cut_bank",
+        "ds3_coast_tidal_flat_layers",
+        "ds3_coast_wet_black_basalt",
+        "ds3_coast_scalloped_boulders",
+        "ds4_drown_split_reef_stack",
+        "ds4_drown_pillow_basalt_flow"
+      ]
+    },
+    {
+      "id": "cave-mineral",
+      "name": "Cave deposits and mineral crusts",
+      "surfaces": [
+        "cave-floor",
+        "cave-wall",
+        "cave-ceiling"
+      ],
+      "defaultScaleRange": [
+        0.75,
+        1.2
+      ],
+      "maxGroundSlopeDeg": 25,
+      "placement": "Use the individual source attachment. Ceiling and wall pieces retain their native mounting pivot. Reserve the passage center for travel.",
+      "moduleIds": [
+        "ds4_crystal_candle_stalagmite_cluster",
+        "ds4_crystal_limestone_soda_straws",
+        "ds4_crystal_drapery_baconstone",
+        "ds4_crystal_organ_pipe_flowstone",
+        "ds4_crystal_botryoidal_malachite",
+        "ds4_crystal_manganese_dendrite_crust",
+        "ds4_crystal_helictite_spray",
+        "ds4_crystal_rimstone_cascade"
+      ]
+    },
+    {
+      "id": "spire",
+      "name": "Fins, needles and columnar stacks",
+      "surfaces": [
+        "ridge",
+        "shore",
+        "rocky-ground"
+      ],
+      "defaultScaleRange": [
+        0.8,
+        1.23
+      ],
+      "maxGroundSlopeDeg": 30,
+      "placement": "Group along a joint direction. Preserve a gap between skyline peaks and bury the shared plinth.",
+      "moduleIds": [
+        "vb_ironlung_needles",
+        "vb_obsidian_shear",
+        "ds3_coast_narrow_surf_spires",
+        "ds3_lush_shale_fins",
+        "ds4_storm_basalt_organ",
+        "ds4_storm_broken_fin_needle",
+        "ds4_drown_needle_basalt_outcrop",
+        "ds5_alien_trace_mineral_fin"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "lf_moss_boulder",
+      "family": "rock",
+      "path": "original/public/assets/models/LushForest/lf_moss_boulder.glb",
+      "boundsM": {
+        "min": [
+          -1.4065,
+          0.0045,
+          -0.9833
+        ],
+        "max": [
+          1.2724,
+          1.1224,
+          0.7689
+        ]
+      },
+      "sizeM": [
+        2.679,
+        1.1179,
+        1.7522
+      ],
+      "triangles": 2988,
+      "primitives": 4,
+      "bytes": 370692,
+      "sha256": "1904450aa47af0f9914f827a0c9acf4c99da04721ea36fd5cfd126cde5060446"
+    },
+    {
+      "id": "ds3_lush_moss_erratic",
+      "family": "rock",
+      "path": "original/public/assets/models/density/LushForest/GLB/ds3_lush_moss_erratic.glb",
+      "boundsM": {
+        "min": [
+          -1.5189,
+          0.0011,
+          -1.0372
+        ],
+        "max": [
+          1.7102,
+          1.4897,
+          0.9112
+        ]
+      },
+      "sizeM": [
+        3.2291,
+        1.4886,
+        1.9484
+      ],
+      "triangles": 1740,
+      "primitives": 4,
+      "bytes": 244748,
+      "sha256": "c593fead19fd5219ffa40c8227bb999fc528c654d6b2a0b8fd7d0c8158323beb"
+    },
+    {
+      "id": "ds3_lush_rootbound_rock",
+      "family": "rock",
+      "path": "original/public/assets/models/density/LushForest/GLB/ds3_lush_rootbound_rock.glb",
+      "boundsM": {
+        "min": [
+          -1.4499,
+          0.0036,
+          -0.8464
+        ],
+        "max": [
+          1.2162,
+          1.3247,
+          1.2161
+        ]
+      },
+      "sizeM": [
+        2.6661,
+        1.321,
+        2.0625
+      ],
+      "triangles": 1754,
+      "primitives": 4,
+      "bytes": 202916,
+      "sha256": "8fdec14bf79d2bef065c3100b01aecb5df1fe471d12720c1fcaa2e7d6d073183"
+    },
+    {
+      "id": "ds3_lush_polished_pebble_bar",
+      "family": "rock",
+      "path": "original/public/assets/models/density/LushForest/GLB/ds3_lush_polished_pebble_bar.glb",
+      "boundsM": {
+        "min": [
+          -1.3782,
+          0.0,
+          -0.7722
+        ],
+        "max": [
+          1.5232,
+          0.3419,
+          0.724
+        ]
+      },
+      "sizeM": [
+        2.9015,
+        0.3418,
+        1.4961
+      ],
+      "triangles": 1200,
+      "primitives": 3,
+      "bytes": 169092,
+      "sha256": "038d44fca0c894d59334cd45871b61eca29ff8ef3a0deca8155882424503b3e5"
+    },
+    {
+      "id": "ds4_storm_sharktooth_boulder",
+      "family": "rock",
+      "path": "original/public/models/expansion/Stormlands/ds4_storm_sharktooth_boulder.glb",
+      "boundsM": {
+        "min": [
+          -1.56,
+          0.0,
+          -0.73
+        ],
+        "max": [
+          1.2988,
+          1.67,
+          0.75
+        ]
+      },
+      "sizeM": [
+        2.8588,
+        1.67,
+        1.48
+      ],
+      "triangles": 158,
+      "primitives": 2,
+      "bytes": 10296,
+      "sha256": "10ca829aff97bb80b48d038a6d6d38d954776cb14b266bdf990960ab5c96d743",
+      "sourcePlacement": {
+        "pivot": "Grade or cliff-lip origin. Blender Z up; glTF Y up.",
+        "placement_surfaces": [
+          "rocky_ground",
+          "cliff_edge"
+        ],
+        "placement_notes": "Set lower rock foot into terrain. Keep the visible strata exposed.",
+        "scale_range": [
+          0.85,
+          1.25
+        ]
+      }
+    },
+    {
+      "id": "ds4_storm_scree_fan",
+      "family": "rock",
+      "path": "original/public/models/expansion/Stormlands/ds4_storm_scree_fan.glb",
+      "boundsM": {
+        "min": [
+          -1.0274,
+          0.0,
+          -1.2408
+        ],
+        "max": [
+          1.3864,
+          0.1995,
+          1.495
+        ]
+      },
+      "sizeM": [
+        2.4138,
+        0.1995,
+        2.7358
+      ],
+      "triangles": 2684,
+      "primitives": 5,
+      "bytes": 143436,
+      "sha256": "0bea8e5cb3b2dd8f579546463a676e1d62a06fa4989679e4fc6855413e1e2a0a",
+      "sourcePlacement": {
+        "pivot": "Grade or cliff-lip origin. Blender Z up; glTF Y up.",
+        "placement_surfaces": [
+          "rocky_ground",
+          "cliff_edge"
+        ],
+        "placement_notes": "Set lower rock foot into terrain. Keep the visible strata exposed.",
+        "scale_range": [
+          0.85,
+          1.25
+        ]
+      }
+    },
+    {
+      "id": "ds5_alien_rough_aliolith_egg_boulder",
+      "family": "rock",
+      "path": "original/public/models/expansion/AlienWilderness/ds5_alien_rough_aliolith_egg_boulder.glb",
+      "boundsM": {
+        "min": [
+          -0.9985,
+          0.0,
+          -0.7222
+        ],
+        "max": [
+          1.2329,
+          1.1487,
+          0.901
+        ]
+      },
+      "sizeM": [
+        2.2314,
+        1.1487,
+        1.6232
+      ],
+      "triangles": 554,
+      "primitives": 7,
+      "bytes": 55468,
+      "sha256": "6e69a954a235a40829a9bef03b706cc3ade031cb615eb23e57093bf36d6b18b7",
+      "sourcePlacement": {
+        "scale_range": [
+          0.79,
+          1.22
+        ]
+      }
+    },
+    {
+      "id": "ds5_alien_rindstone_rubble_mantle",
+      "family": "rock",
+      "path": "original/public/models/expansion/AlienWilderness/ds5_alien_rindstone_rubble_mantle.glb",
+      "boundsM": {
+        "min": [
+          -1.176,
+          0.0,
+          -0.7839
+        ],
+        "max": [
+          1.118,
+          0.3717,
+          1.06
+        ]
+      },
+      "sizeM": [
+        2.294,
+        0.3717,
+        1.8439
+      ],
+      "triangles": 896,
+      "primitives": 3,
+      "bytes": 91676,
+      "sha256": "2371850d6d5dd1362630c032ca70bec5d574b692f9d66f1f3d1e79611e2eea7e",
+      "sourcePlacement": {
+        "scale_range": [
+          0.79,
+          1.22
+        ]
+      }
+    },
+    {
+      "id": "ds3_lush_mossy_shelf_escarpment",
+      "family": "cliff",
+      "path": "original/public/assets/models/density/LushForest/GLB/ds3_lush_mossy_shelf_escarpment.glb",
+      "boundsM": {
+        "min": [
+          -2.0,
+          -0.145,
+          -2.0
+        ],
+        "max": [
+          2.0,
+          2.6669,
+          2.0
+        ]
+      },
+      "sizeM": [
+        4.0,
+        2.8119,
+        4.0
+      ],
+      "triangles": 2038,
+      "primitives": 6,
+      "bytes": 243332,
+      "sha256": "999d3c1649731a15af8aa15fa71777983860a6ba13205487b94e9c2fd6d5f69f"
+    },
+    {
+      "id": "ds3_volcanic_stepped_canyon_sill",
+      "family": "cliff",
+      "path": "original/public/assets/models/density/VolcanicBadlands/GLB/ds3_volcanic_stepped_canyon_sill.glb",
+      "boundsM": {
+        "min": [
+          -2.3862,
+          0.0,
+          -1.1877
+        ],
+        "max": [
+          2.3894,
+          1.5014,
+          1.4031
+        ]
+      },
+      "sizeM": [
+        4.7756,
+        1.5014,
+        2.5907
+      ],
+      "triangles": 1944,
+      "primitives": 3,
+      "bytes": 178692,
+      "sha256": "7e13045021d64b251fd48d5f4d56300c68e9c7b664c4db521552fa2e1b14e97c"
+    },
+    {
+      "id": "ds4_storm_hanging_strata_ledge",
+      "family": "cliff",
+      "path": "original/public/models/expansion/Stormlands/ds4_storm_hanging_strata_ledge.glb",
+      "boundsM": {
+        "min": [
+          -1.6267,
+          0.0,
+          -0.9324
+        ],
+        "max": [
+          2.1402,
+          2.3324,
+          0.8734
+        ]
+      },
+      "sizeM": [
+        3.7669,
+        2.3324,
+        1.8058
+      ],
+      "triangles": 480,
+      "primitives": 5,
+      "bytes": 28792,
+      "sha256": "c67d02beb916ec914f28625f1d619004aa12369c3f0b6960298bba8d946b66cb",
+      "sourcePlacement": {
+        "pivot": "Grade or cliff-lip origin. Blender Z up; glTF Y up.",
+        "placement_surfaces": [
+          "rocky_ground",
+          "cliff_edge"
+        ],
+        "placement_notes": "Set lower rock foot into terrain. Keep the visible strata exposed.",
+        "scale_range": [
+          0.85,
+          1.25
+        ]
+      }
+    },
+    {
+      "id": "ds4_storm_high_shelf_straight",
+      "family": "cliff",
+      "path": "original/public/models/expansion/Stormlands/ds4_storm_high_shelf_straight.glb",
+      "boundsM": {
+        "min": [
+          -2.0,
+          0.0,
+          -1.5
+        ],
+        "max": [
+          2.0,
+          2.17,
+          1.79
+        ]
+      },
+      "sizeM": [
+        4.0,
+        2.17,
+        3.29
+      ],
+      "triangles": 382,
+      "primitives": 6,
+      "bytes": 25056,
+      "sha256": "35263407d58cbefd92557144adf5976839fb1cbb2aa7607bad25a81418d05dc3",
+      "sourcePlacement": {
+        "pivot": "Grade or cliff-lip origin. Blender Z up; glTF Y up.",
+        "placement_surfaces": [
+          "rocky_ground",
+          "cliff_edge"
+        ],
+        "placement_notes": "Snap the two 3 m-deep cut ends. Straight tangent +X; corner turns from +X to +Y.",
+        "scale_range": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ds4_storm_shelf_corner",
+      "family": "cliff",
+      "path": "original/public/models/expansion/Stormlands/ds4_storm_shelf_corner.glb",
+      "boundsM": {
+        "min": [
+          0.0,
+          0.0,
+          -2.0
+        ],
+        "max": [
+          3.52,
+          2.17,
+          1.52
+        ]
+      },
+      "sizeM": [
+        3.52,
+        2.17,
+        3.52
+      ],
+      "triangles": 382,
+      "primitives": 6,
+      "bytes": 25076,
+      "sha256": "aafba69499208569d932360beb8d432af1ecdc3d16294906dd947abc31ff8c2e",
+      "sourcePlacement": {
+        "pivot": "Grade or cliff-lip origin. Blender Z up; glTF Y up.",
+        "placement_surfaces": [
+          "rocky_ground",
+          "cliff_edge"
+        ],
+        "placement_notes": "Snap the two 3 m-deep cut ends. Straight tangent +X; corner turns from +X to +Y.",
+        "scale_range": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "ds4_drown_riven_shelf_cliff",
+      "family": "cliff",
+      "path": "original/public/models/expansion/DrownedKingdom/ds4_drown_riven_shelf_cliff.glb",
+      "boundsM": {
+        "min": [
+          -2.4384,
+          0.0,
+          -1.1653
+        ],
+        "max": [
+          2.3033,
+          2.4428,
+          0.8552
+        ]
+      },
+      "sizeM": [
+        4.7417,
+        2.4428,
+        2.0206
+      ],
+      "triangles": 1140,
+      "primitives": 3,
+      "bytes": 79204,
+      "sha256": "74d040435b341f354fc178d92b459dd637d0d4a7f202d2158f89718597eb9bd7",
+      "sourcePlacement": {
+        "pivot": "Local origin at support plane; centered in XY for modular placement.",
+        "placement_surfaces": [
+          "seafloor"
+        ],
+        "placement_notes": "Cluster as a retaining terrace with the riven face exposed.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      }
+    },
+    {
+      "id": "ds4_sweet_stratified_cake_cliff",
+      "family": "cliff",
+      "path": "original/public/models/expansion/StorybookSweetlands/ds4_sweet_stratified_cake_cliff.glb",
+      "boundsM": {
+        "min": [
+          -1.63,
+          0.0,
+          -0.85
+        ],
+        "max": [
+          1.41,
+          1.524,
+          0.8698
+        ]
+      },
+      "sizeM": [
+        3.04,
+        1.524,
+        1.7198
+      ],
+      "triangles": 952,
+      "primitives": 4,
+      "bytes": 51616,
+      "sha256": "56dfc3d2c18b3b1caecc7d71a25bf775ce5c61d01d8516d93ccc1ec00e74565f",
+      "sourcePlacement": {
+        "placement_surfaces": [
+          "frosting meadow",
+          "caramel soil"
+        ],
+        "placement_notes": "Expose the banded cut face toward the path, bury the rear seam in a larger hill.",
+        "scale_range": [
+          0.78,
+          1.24
+        ]
+      }
+    },
+    {
+      "id": "ds4_sweet_wafer_shelf_overhang",
+      "family": "cliff",
+      "path": "original/public/models/expansion/StorybookSweetlands/ds4_sweet_wafer_shelf_overhang.glb",
+      "boundsM": {
+        "min": [
+          -1.22,
+          0.0,
+          -0.8768
+        ],
+        "max": [
+          1.216,
+          1.3204,
+          0.8328
+        ]
+      },
+      "sizeM": [
+        2.436,
+        1.3204,
+        1.7096
+      ],
+      "triangles": 1336,
+      "primitives": 6,
+      "bytes": 74376,
+      "sha256": "d344377a52f6b5667d0bb0f32a3a727b900a01985fc43a597f677c93974e372d",
+      "sourcePlacement": {
+        "placement_surfaces": [
+          "frosting meadow",
+          "caramel soil"
+        ],
+        "placement_notes": "Match the supporting cookie feet to solid ground; leave the negative space under the shelf open.",
+        "scale_range": [
+          0.78,
+          1.24
+        ]
+      }
+    },
+    {
+      "id": "ds4_crystal_amethyst_geode_half",
+      "family": "crystal",
+      "path": "geology/dreamscape/ds4_crystal_amethyst_geode_half.glb",
+      "boundsM": {
+        "min": [
+          -0.91,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          0.91,
+          1.9,
+          0.3056
+        ]
+      },
+      "sizeM": [
+        1.82,
+        1.9,
+        0.8056
+      ],
+      "triangles": 2464,
+      "primitives": 7,
+      "bytes": 173364,
+      "sha256": "569ac793efd40d516c271318302b3dff9ae7f3dccafeecf169ebc5792c044895",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "cave floor"
+        ],
+        "placement_notes": "Show the hollow crystal-lined cavity facing the route.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_amethyst_geode_half.glb"
+    },
+    {
+      "id": "ds4_crystal_rose_gypsum_cluster",
+      "family": "crystal",
+      "path": "geology/dreamscape/ds4_crystal_rose_gypsum_cluster.glb",
+      "boundsM": {
+        "min": [
+          -0.826,
+          0.0,
+          -0.6803
+        ],
+        "max": [
+          0.4319,
+          0.5646,
+          0.3891
+        ]
+      },
+      "sizeM": [
+        1.2579,
+        0.5646,
+        1.0693
+      ],
+      "triangles": 1176,
+      "primitives": 3,
+      "bytes": 85548,
+      "sha256": "b03b8b2f51f5b2ac11bfbfdfd015e994f0d6060b93091feff5ceeaf00deb9310",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "cave floor"
+        ],
+        "placement_notes": "Low intersecting rosettes nestle into a silt pocket.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_rose_gypsum_cluster.glb"
+    },
+    {
+      "id": "ds4_crystal_selenite_fishtail",
+      "family": "crystal",
+      "path": "geology/dreamscape/ds4_crystal_selenite_fishtail.glb",
+      "boundsM": {
+        "min": [
+          -0.7488,
+          0.0,
+          -0.5317
+        ],
+        "max": [
+          0.665,
+          1.4449,
+          0.4192
+        ]
+      },
+      "sizeM": [
+        1.4139,
+        1.4449,
+        0.9509
+      ],
+      "triangles": 534,
+      "primitives": 4,
+      "bytes": 41244,
+      "sha256": "66011aeec230af2e8d27ec511fe9dee9668a2ad19e953a18c36840a6fb8ba991",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "cave floor"
+        ],
+        "placement_notes": "Translucency suggested by light opaque facets; set against a dark wall.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_selenite_fishtail.glb"
+    },
+    {
+      "id": "ds4_crystal_doubled_scepter_quartz",
+      "family": "crystal",
+      "path": "geology/dreamscape/ds4_crystal_doubled_scepter_quartz.glb",
+      "boundsM": {
+        "min": [
+          -0.7173,
+          0.0,
+          -0.4781
+        ],
+        "max": [
+          0.7262,
+          1.7582,
+          0.4689
+        ]
+      },
+      "sizeM": [
+        1.4435,
+        1.7582,
+        0.947
+      ],
+      "triangles": 622,
+      "primitives": 5,
+      "bytes": 47448,
+      "sha256": "1ac98b928927fc73a4607aa9500cb4318107d997dfce9e54f771c796d14bd932",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "cave floor"
+        ],
+        "placement_notes": "A thick second growth caps each slender prismatic stem.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_doubled_scepter_quartz.glb"
+    },
+    {
+      "id": "ds4_crystal_cubic_fluorite_stair",
+      "family": "crystal",
+      "path": "geology/dreamscape/ds4_crystal_cubic_fluorite_stair.glb",
+      "boundsM": {
+        "min": [
+          -0.8252,
+          0.0,
+          -0.6438
+        ],
+        "max": [
+          0.7104,
+          1.2275,
+          0.6285
+        ]
+      },
+      "sizeM": [
+        1.5356,
+        1.2275,
+        1.2724
+      ],
+      "triangles": 246,
+      "primitives": 4,
+      "bytes": 21076,
+      "sha256": "eee1c97c1827c9607164320a2b80d588c91e736ce239afd558ad2fba5dd9496c",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "cave floor"
+        ],
+        "placement_notes": "Keep the naturally cubic stepped cleavage visible.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_cubic_fluorite_stair.glb"
+    },
+    {
+      "id": "ds4_sweet_sugar_quartz_outcrop",
+      "family": "crystal",
+      "path": "original/public/models/expansion/StorybookSweetlands/ds4_sweet_sugar_quartz_outcrop.glb",
+      "boundsM": {
+        "min": [
+          -0.6214,
+          -0.0207,
+          -0.4818
+        ],
+        "max": [
+          0.3745,
+          0.9407,
+          0.6205
+        ]
+      },
+      "sizeM": [
+        0.9959,
+        0.9614,
+        1.1024
+      ],
+      "triangles": 324,
+      "primitives": 3,
+      "bytes": 20092,
+      "sha256": "c76bba86b41858c869fe9eb137f49b59300a4f50c0dc2659e34e4e1a05e0a9db",
+      "sourcePlacement": {
+        "placement_surfaces": [
+          "frosting meadow",
+          "caramel soil"
+        ],
+        "placement_notes": "Group against exposed cake strata where pointed sugar facets catch side light.",
+        "scale_range": [
+          0.78,
+          1.24
+        ]
+      }
+    },
+    {
+      "id": "ds4_sweet_sandwich_cookie_geode",
+      "family": "crystal",
+      "path": "original/public/models/expansion/StorybookSweetlands/ds4_sweet_sandwich_cookie_geode.glb",
+      "boundsM": {
+        "min": [
+          -0.8838,
+          0.0,
+          -0.6475
+        ],
+        "max": [
+          0.8072,
+          0.8,
+          0.3005
+        ]
+      },
+      "sizeM": [
+        1.691,
+        0.8,
+        0.948
+      ],
+      "triangles": 612,
+      "primitives": 5,
+      "bytes": 34260,
+      "sha256": "514d0f61fb0c8063d70ff7605e8a2c28dea7956183bad474c54ca807f1c53896",
+      "sourcePlacement": {
+        "placement_surfaces": [
+          "frosting meadow",
+          "caramel soil"
+        ],
+        "placement_notes": "Use at the base of a dessert cliff, with the crystallized inner section facing the player.",
+        "scale_range": [
+          0.78,
+          1.24
+        ]
+      }
+    },
+    {
+      "id": "ds5_alien_twin_mineral_lamellae",
+      "family": "crystal",
+      "path": "original/public/models/expansion/AlienWilderness/ds5_alien_twin_mineral_lamellae.glb",
+      "boundsM": {
+        "min": [
+          -2.4874,
+          0.0,
+          -1.1723
+        ],
+        "max": [
+          2.6049,
+          1.5786,
+          1.0232
+        ]
+      },
+      "sizeM": [
+        5.0922,
+        1.5786,
+        2.1954
+      ],
+      "triangles": 1152,
+      "primitives": 4,
+      "bytes": 116208,
+      "sha256": "b2b07071cf6a54186270b251d337f6ba0c32bda9905a762fa6cf9f8142145df8",
+      "sourcePlacement": {
+        "scale_range": [
+          0.79,
+          1.22
+        ]
+      }
+    },
+    {
+      "id": "tc_saltstone_arch",
+      "family": "arch",
+      "path": "original/public/assets/models/TropicalCoast/tc_saltstone_arch.glb",
+      "boundsM": {
+        "min": [
+          -2.2046,
+          0.0,
+          -0.5922
+        ],
+        "max": [
+          2.1361,
+          3.6335,
+          0.7047
+        ]
+      },
+      "sizeM": [
+        4.3407,
+        3.6335,
+        1.2969
+      ],
+      "triangles": 4368,
+      "primitives": 8,
+      "bytes": 327884,
+      "sha256": "b54ac4d5439a28db69a9fa740f13c91ec2bc2775baed63344f72a75bd64b2a1b"
+    },
+    {
+      "id": "vb_lavatube_span",
+      "family": "arch",
+      "path": "original/public/assets/models/VolcanicBadlands/vb_lavatube_span.glb",
+      "boundsM": {
+        "min": [
+          -2.9477,
+          0.0,
+          -1.1731
+        ],
+        "max": [
+          2.9125,
+          3.8095,
+          1.1136
+        ]
+      },
+      "sizeM": [
+        5.8602,
+        3.8095,
+        2.2867
+      ],
+      "triangles": 3008,
+      "primitives": 8,
+      "bytes": 284120,
+      "sha256": "f42128442ad87e47b66b9e2f459d202e649d479cdfe358873d6efac452722800"
+    },
+    {
+      "id": "ds4_storm_natural_keyhole_arch",
+      "family": "arch",
+      "path": "original/public/models/expansion/Stormlands/ds4_storm_natural_keyhole_arch.glb",
+      "boundsM": {
+        "min": [
+          -2.3691,
+          -0.044,
+          -0.8525
+        ],
+        "max": [
+          2.5482,
+          3.355,
+          0.6429
+        ]
+      },
+      "sizeM": [
+        4.9173,
+        3.399,
+        1.4954
+      ],
+      "triangles": 548,
+      "primitives": 6,
+      "bytes": 34132,
+      "sha256": "bebd70a111a393f2009d60edc601155eb3be5d5300fc89fdeb85eac4957dd9d1",
+      "sourcePlacement": {
+        "pivot": "Grade or cliff-lip origin. Blender Z up; glTF Y up.",
+        "placement_surfaces": [
+          "rocky_ground",
+          "cliff_edge"
+        ],
+        "placement_notes": "Set lower rock foot into terrain. Keep the visible strata exposed.",
+        "scale_range": [
+          0.85,
+          1.25
+        ]
+      }
+    },
+    {
+      "id": "ds4_drown_swimthrough_reef_window",
+      "family": "arch",
+      "path": "original/public/models/expansion/DrownedKingdom/ds4_drown_swimthrough_reef_window.glb",
+      "boundsM": {
+        "min": [
+          -2.6305,
+          0.0,
+          -0.7521
+        ],
+        "max": [
+          2.8307,
+          2.9901,
+          0.899
+        ]
+      },
+      "sizeM": [
+        5.4613,
+        2.9901,
+        1.6511
+      ],
+      "triangles": 964,
+      "primitives": 3,
+      "bytes": 68432,
+      "sha256": "d432e762998cc1d153c17af69b13828550d695c69ee2d244509c29c7c47f78f2",
+      "sourcePlacement": {
+        "pivot": "Local origin at support plane; centered in XY for modular placement.",
+        "placement_surfaces": [
+          "seafloor"
+        ],
+        "placement_notes": "Orient the naturally open window toward swimming routes.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      }
+    },
+    {
+      "id": "ds5_alien_hollowcast_vein_bridge",
+      "family": "arch",
+      "path": "original/public/models/expansion/AlienWilderness/ds5_alien_hollowcast_vein_bridge.glb",
+      "boundsM": {
+        "min": [
+          -3.4275,
+          -1.1748,
+          -1.0075
+        ],
+        "max": [
+          3.4275,
+          1.6431,
+          1.01
+        ]
+      },
+      "sizeM": [
+        6.855,
+        2.8179,
+        2.0175
+      ],
+      "triangles": 1072,
+      "primitives": 5,
+      "bytes": 93636,
+      "sha256": "015e7422e3702280db5532164e17e74e0a016cf877862fae37a093e3be837555",
+      "sourcePlacement": {
+        "scale_range": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "vb_redmouth_vent",
+      "family": "volcanic",
+      "path": "original/public/assets/models/VolcanicBadlands/vb_redmouth_vent.glb",
+      "boundsM": {
+        "min": [
+          -1.5773,
+          0.0,
+          -1.3336
+        ],
+        "max": [
+          1.7302,
+          0.848,
+          1.5071
+        ]
+      },
+      "sizeM": [
+        3.3075,
+        0.848,
+        2.8406
+      ],
+      "triangles": 2500,
+      "primitives": 9,
+      "bytes": 208344,
+      "sha256": "482235f6953bec6140624d2336c251a3409c84a6a7c149f59e9e2ad3db028113"
+    },
+    {
+      "id": "vb_ropeflow_rind",
+      "family": "volcanic",
+      "path": "original/public/assets/models/VolcanicBadlands/vb_ropeflow_rind.glb",
+      "boundsM": {
+        "min": [
+          -2.9198,
+          0.0,
+          -1.1476
+        ],
+        "max": [
+          2.561,
+          0.5962,
+          1.208
+        ]
+      },
+      "sizeM": [
+        5.4808,
+        0.5962,
+        2.3556
+      ],
+      "triangles": 8240,
+      "primitives": 3,
+      "bytes": 343440,
+      "sha256": "f27a7570b9881f073cde431c0812f2022b9f3bc8eb03ba0bef94a584ecdd99dc"
+    },
+    {
+      "id": "vb_ember_spall",
+      "family": "volcanic",
+      "path": "original/public/assets/models/VolcanicBadlands/vb_ember_spall.glb",
+      "boundsM": {
+        "min": [
+          -2.5704,
+          1.74,
+          -1.3406
+        ],
+        "max": [
+          2.347,
+          7.8688,
+          1.1121
+        ]
+      },
+      "sizeM": [
+        4.9174,
+        6.1288,
+        2.4527
+      ],
+      "triangles": 4464,
+      "primitives": 42,
+      "bytes": 369348,
+      "sha256": "5a1e190a1350d1bdea8a55a2c7330e146352554e44631137b443e6d1547fdab6"
+    },
+    {
+      "id": "vb_blisterscoria",
+      "family": "volcanic",
+      "path": "original/public/assets/models/VolcanicBadlands/vb_blisterscoria.glb",
+      "boundsM": {
+        "min": [
+          -1.4395,
+          0.0,
+          -0.9833
+        ],
+        "max": [
+          1.517,
+          0.6325,
+          0.9921
+        ]
+      },
+      "sizeM": [
+        2.9565,
+        0.6325,
+        1.9753
+      ],
+      "triangles": 5488,
+      "primitives": 4,
+      "bytes": 294352,
+      "sha256": "3093303dc2996a26c2dd3c13368b742b47e43e75f2f7205123f6c0e621051b44"
+    },
+    {
+      "id": "ds3_volcanic_ropy_flow_toe",
+      "family": "volcanic",
+      "path": "original/public/assets/models/density/VolcanicBadlands/GLB/ds3_volcanic_ropy_flow_toe.glb",
+      "boundsM": {
+        "min": [
+          -2.471,
+          0.0,
+          -0.7814
+        ],
+        "max": [
+          2.1948,
+          0.8097,
+          1.9797
+        ]
+      },
+      "sizeM": [
+        4.6657,
+        0.8097,
+        2.7612
+      ],
+      "triangles": 1672,
+      "primitives": 3,
+      "bytes": 163940,
+      "sha256": "ea7c905c751e22cdbb771398ae6db25ff3dafbacccacbd023ceee0714fd1d952"
+    },
+    {
+      "id": "ds3_volcanic_broken_aa_flow_toe",
+      "family": "volcanic",
+      "path": "original/public/assets/models/density/VolcanicBadlands/GLB/ds3_volcanic_broken_aa_flow_toe.glb",
+      "boundsM": {
+        "min": [
+          -2.1062,
+          0.0,
+          -0.811
+        ],
+        "max": [
+          2.1942,
+          0.9548,
+          0.9053
+        ]
+      },
+      "sizeM": [
+        4.3004,
+        0.9548,
+        1.7163
+      ],
+      "triangles": 2786,
+      "primitives": 2,
+      "bytes": 232060,
+      "sha256": "2786425ea3bfe19275ebdf323719a2d27c151a08df3b832ba0e7ba603618013e"
+    },
+    {
+      "id": "ds3_volcanic_pumice_gas_lump",
+      "family": "volcanic",
+      "path": "original/public/assets/models/density/VolcanicBadlands/GLB/ds3_volcanic_pumice_gas_lump.glb",
+      "boundsM": {
+        "min": [
+          -0.3492,
+          0.0,
+          -0.1768
+        ],
+        "max": [
+          0.2433,
+          0.2794,
+          0.2355
+        ]
+      },
+      "sizeM": [
+        0.5924,
+        0.2794,
+        0.4123
+      ],
+      "triangles": 173,
+      "primitives": 3,
+      "bytes": 16900,
+      "sha256": "af652e064cfbf2dd84949a66ccdb911c4d4fa248ec31cf3b3fb0489e7a86f51f"
+    },
+    {
+      "id": "ds3_volcanic_welded_ash_bomb",
+      "family": "volcanic",
+      "path": "original/public/assets/models/density/VolcanicBadlands/GLB/ds3_volcanic_welded_ash_bomb.glb",
+      "boundsM": {
+        "min": [
+          -1.029,
+          0.0,
+          -0.5267
+        ],
+        "max": [
+          1.0196,
+          0.6526,
+          0.5513
+        ]
+      },
+      "sizeM": [
+        2.0486,
+        0.6526,
+        1.078
+      ],
+      "triangles": 118,
+      "primitives": 4,
+      "bytes": 14356,
+      "sha256": "0fbc6d56dd05830b68c38fef41c1538b86a78befc40d75275232bcec0fdb03da"
+    },
+    {
+      "id": "ds5_alien_fractured_iron_vent",
+      "family": "volcanic",
+      "path": "original/public/models/expansion/AlienWilderness/ds5_alien_fractured_iron_vent.glb",
+      "boundsM": {
+        "min": [
+          -0.7769,
+          0.0,
+          -0.3472
+        ],
+        "max": [
+          0.9503,
+          1.1781,
+          0.4968
+        ]
+      },
+      "sizeM": [
+        1.7272,
+        1.1781,
+        0.8441
+      ],
+      "triangles": 198,
+      "primitives": 6,
+      "bytes": 22820,
+      "sha256": "60914a194d82e361e9b7158599e3a85a85cdaef7d48ce8b0c0cbb35dee793136",
+      "sourcePlacement": {
+        "scale_range": [
+          0.79,
+          1.22
+        ]
+      }
+    },
+    {
+      "id": "tc_intertidal_limestone",
+      "family": "coastal",
+      "path": "original/public/assets/models/TropicalCoast/tc_intertidal_limestone.glb",
+      "boundsM": {
+        "min": [
+          -1.6301,
+          0.0,
+          -1.1837
+        ],
+        "max": [
+          1.8282,
+          1.4771,
+          1.0621
+        ]
+      },
+      "sizeM": [
+        3.4583,
+        1.4771,
+        2.2458
+      ],
+      "triangles": 1500,
+      "primitives": 6,
+      "bytes": 106084,
+      "sha256": "4747d4dfc97c0a0e13c734a98706bc75be2cd8571d7c38d3e5a67f6468b8ffc7"
+    },
+    {
+      "id": "tc_shattered_reef_shelf",
+      "family": "coastal",
+      "path": "original/public/assets/models/TropicalCoast/tc_shattered_reef_shelf.glb",
+      "boundsM": {
+        "min": [
+          -1.4381,
+          0.0,
+          -0.8823
+        ],
+        "max": [
+          1.5408,
+          1.5774,
+          1.159
+        ]
+      },
+      "sizeM": [
+        2.9789,
+        1.5774,
+        2.0413
+      ],
+      "triangles": 748,
+      "primitives": 6,
+      "bytes": 56080,
+      "sha256": "39ce55c103c49bbe4d27d83b210307c9205308abeca3bcbc99ea29ab2c422cc4"
+    },
+    {
+      "id": "tc_sea_glass_pools",
+      "family": "coastal",
+      "path": "original/public/assets/models/TropicalCoast/tc_sea_glass_pools.glb",
+      "boundsM": {
+        "min": [
+          -1.3488,
+          0.0,
+          -0.7287
+        ],
+        "max": [
+          1.0675,
+          0.305,
+          0.7116
+        ]
+      },
+      "sizeM": [
+        2.4163,
+        0.305,
+        1.4403
+      ],
+      "triangles": 7056,
+      "primitives": 12,
+      "bytes": 494088,
+      "sha256": "fe12375ba8b9304e2850b7fd716651a41b38d3e62b09f5f50fe548f7c96ad982"
+    },
+    {
+      "id": "ds3_coast_wave_cut_bank",
+      "family": "coastal",
+      "path": "original/public/assets/models/density/TropicalCoast/GLB/ds3_coast_wave_cut_bank.glb",
+      "boundsM": {
+        "min": [
+          -1.6023,
+          0.0,
+          -0.8721
+        ],
+        "max": [
+          1.624,
+          0.926,
+          0.7386
+        ]
+      },
+      "sizeM": [
+        3.2263,
+        0.926,
+        1.6107
+      ],
+      "triangles": 590,
+      "primitives": 6,
+      "bytes": 44404,
+      "sha256": "4757c07e7900465b954b7a915d8ad8bfd64b7db0cf36076afa06fedb87ffc500"
+    },
+    {
+      "id": "ds3_coast_tidal_flat_layers",
+      "family": "coastal",
+      "path": "original/public/assets/models/density/TropicalCoast/GLB/ds3_coast_tidal_flat_layers.glb",
+      "boundsM": {
+        "min": [
+          -1.4859,
+          0.0,
+          -0.9021
+        ],
+        "max": [
+          1.3985,
+          0.677,
+          1.0413
+        ]
+      },
+      "sizeM": [
+        2.8843,
+        0.677,
+        1.9434
+      ],
+      "triangles": 476,
+      "primitives": 5,
+      "bytes": 38356,
+      "sha256": "ff452a02d7bf8dc497801c7d4f2333a965322703749631e71577793ee4fde8b1"
+    },
+    {
+      "id": "ds3_coast_wet_black_basalt",
+      "family": "coastal",
+      "path": "original/public/assets/models/density/TropicalCoast/GLB/ds3_coast_wet_black_basalt.glb",
+      "boundsM": {
+        "min": [
+          -1.3028,
+          0.0,
+          -1.2281
+        ],
+        "max": [
+          1.2111,
+          1.2416,
+          0.7993
+        ]
+      },
+      "sizeM": [
+        2.5139,
+        1.2416,
+        2.0273
+      ],
+      "triangles": 220,
+      "primitives": 3,
+      "bytes": 18016,
+      "sha256": "c067bb87c5bab04e9d223b67a7b54729e08c1eb37a353b96d2272f6f42c8e2aa"
+    },
+    {
+      "id": "ds3_coast_scalloped_boulders",
+      "family": "coastal",
+      "path": "original/public/assets/models/density/TropicalCoast/GLB/ds3_coast_scalloped_boulders.glb",
+      "boundsM": {
+        "min": [
+          -1.5082,
+          0.0,
+          -0.827
+        ],
+        "max": [
+          1.3391,
+          0.8697,
+          0.9232
+        ]
+      },
+      "sizeM": [
+        2.8473,
+        0.8697,
+        1.7502
+      ],
+      "triangles": 580,
+      "primitives": 4,
+      "bytes": 42280,
+      "sha256": "20fab2c310ccda62a4e32a26bf8e1a6e0b51486192e4bc9ed81e6e2fbdff9877"
+    },
+    {
+      "id": "ds4_drown_split_reef_stack",
+      "family": "coastal",
+      "path": "original/public/models/expansion/DrownedKingdom/ds4_drown_split_reef_stack.glb",
+      "boundsM": {
+        "min": [
+          -0.8125,
+          0.0,
+          -0.9627
+        ],
+        "max": [
+          0.8863,
+          2.0775,
+          0.8204
+        ]
+      },
+      "sizeM": [
+        1.6989,
+        2.0775,
+        1.7832
+      ],
+      "triangles": 264,
+      "primitives": 2,
+      "bytes": 20008,
+      "sha256": "dfe52fe898926454d5fe157c784fa269f6cbd5c5d7d422aa51b8c86bbdf70f6b",
+      "sourcePlacement": {
+        "pivot": "Local origin at support plane; centered in XY for modular placement.",
+        "placement_surfaces": [
+          "seafloor"
+        ],
+        "placement_notes": "Set the two separated fins along a current channel.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      }
+    },
+    {
+      "id": "ds4_drown_pillow_basalt_flow",
+      "family": "coastal",
+      "path": "original/public/models/expansion/DrownedKingdom/ds4_drown_pillow_basalt_flow.glb",
+      "boundsM": {
+        "min": [
+          -1.2222,
+          0.0,
+          -0.8528
+        ],
+        "max": [
+          1.395,
+          0.7957,
+          0.7973
+        ]
+      },
+      "sizeM": [
+        2.6172,
+        0.7957,
+        1.6501
+      ],
+      "triangles": 1456,
+      "primitives": 3,
+      "bytes": 97432,
+      "sha256": "4d916837e54205e50bb49b23f38ec1a7c78f170e684ba1ddca111484d8d192c0",
+      "sourcePlacement": {
+        "pivot": "Local origin at support plane; centered in XY for modular placement.",
+        "placement_surfaces": [
+          "seafloor"
+        ],
+        "placement_notes": "Repeat as low lobes on the drowned escarpment.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      }
+    },
+    {
+      "id": "ds4_crystal_candle_stalagmite_cluster",
+      "family": "cave-mineral",
+      "path": "geology/dreamscape/ds4_crystal_candle_stalagmite_cluster.glb",
+      "boundsM": {
+        "min": [
+          -0.5079,
+          0.0,
+          -0.5663
+        ],
+        "max": [
+          0.5896,
+          1.7631,
+          0.6513
+        ]
+      },
+      "sizeM": [
+        1.0976,
+        1.7631,
+        1.2176
+      ],
+      "triangles": 1264,
+      "primitives": 2,
+      "bytes": 88256,
+      "sha256": "86c4234d0db9c7cf77a8611414b4c8fc57da438b7196c0a8dec394a90e4ab10a",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "cave floor"
+        ],
+        "placement_notes": "Repeat on damp cave floor. Leave a break beside routes.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_candle_stalagmite_cluster.glb"
+    },
+    {
+      "id": "ds4_crystal_limestone_soda_straws",
+      "family": "cave-mineral",
+      "path": "geology/dreamscape/ds4_crystal_limestone_soda_straws.glb",
+      "boundsM": {
+        "min": [
+          -0.6771,
+          -1.1794,
+          -0.4738
+        ],
+        "max": [
+          0.6773,
+          0.0,
+          0.4906
+        ]
+      },
+      "sizeM": [
+        1.3544,
+        1.1794,
+        0.9643
+      ],
+      "triangles": 1320,
+      "primitives": 2,
+      "bytes": 90872,
+      "sha256": "d7779b529723555a4109e31c660b01006ea96bd0022861e95eeef27a9c685732",
+      "sourcePlacement": {
+        "pivot": "Ceiling origin; local negative Z descends into the void.",
+        "placement_surfaces": [
+          "cave ceiling"
+        ],
+        "placement_notes": "Attach at the cave ceiling. Needle-thin hollow growth descends.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_limestone_soda_straws.glb"
+    },
+    {
+      "id": "ds4_crystal_drapery_baconstone",
+      "family": "cave-mineral",
+      "path": "geology/dreamscape/ds4_crystal_drapery_baconstone.glb",
+      "boundsM": {
+        "min": [
+          -1.3,
+          -1.59,
+          -0.3217
+        ],
+        "max": [
+          1.49,
+          0.0,
+          0.3851
+        ]
+      },
+      "sizeM": [
+        2.79,
+        1.59,
+        0.7068
+      ],
+      "triangles": 224,
+      "primitives": 3,
+      "bytes": 18456,
+      "sha256": "45c367ce3942d8cec9213d432698eb3e4d3e8066dfede4cacf0799f06f3501cf",
+      "sourcePlacement": {
+        "pivot": "Ceiling origin; local negative Z descends into the void.",
+        "placement_surfaces": [
+          "cave ceiling"
+        ],
+        "placement_notes": "Hang lengthwise along a ceiling crack.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_drapery_baconstone.glb"
+    },
+    {
+      "id": "ds4_crystal_organ_pipe_flowstone",
+      "family": "cave-mineral",
+      "path": "geology/dreamscape/ds4_crystal_organ_pipe_flowstone.glb",
+      "boundsM": {
+        "min": [
+          -1.3787,
+          0.0,
+          -0.445
+        ],
+        "max": [
+          1.395,
+          3.24,
+          0.4427
+        ]
+      },
+      "sizeM": [
+        2.7737,
+        3.24,
+        0.8877
+      ],
+      "triangles": 946,
+      "primitives": 2,
+      "bytes": 65004,
+      "sha256": "eb626b4e480f498d4a6ae5ff07ff0049f33ce34649697b3418260fc121a42978",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "cave floor"
+        ],
+        "placement_notes": "Back against a cavern wall; the long flutes face the route.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_organ_pipe_flowstone.glb"
+    },
+    {
+      "id": "ds4_crystal_botryoidal_malachite",
+      "family": "cave-mineral",
+      "path": "geology/dreamscape/ds4_crystal_botryoidal_malachite.glb",
+      "boundsM": {
+        "min": [
+          -0.6707,
+          0.0,
+          -0.5804
+        ],
+        "max": [
+          0.7357,
+          0.6563,
+          0.6286
+        ]
+      },
+      "sizeM": [
+        1.4064,
+        0.6563,
+        1.2091
+      ],
+      "triangles": 7328,
+      "primitives": 4,
+      "bytes": 490960,
+      "sha256": "7f5c1dd12ca008d70ace4800f7496a1f6c58f39bf83e2b011df7915bb1a1b19d",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "cave floor"
+        ],
+        "placement_notes": "Display rounded, layered mineral nodules on a shelf.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_botryoidal_malachite.glb"
+    },
+    {
+      "id": "ds4_crystal_manganese_dendrite_crust",
+      "family": "cave-mineral",
+      "path": "geology/dreamscape/ds4_crystal_manganese_dendrite_crust.glb",
+      "boundsM": {
+        "min": [
+          -1.1064,
+          0.0,
+          -0.7404
+        ],
+        "max": [
+          1.09,
+          0.218,
+          0.7505
+        ]
+      },
+      "sizeM": [
+        2.1964,
+        0.218,
+        1.4909
+      ],
+      "triangles": 1340,
+      "primitives": 2,
+      "bytes": 95496,
+      "sha256": "bcc2ad44b2a4b466d97dc96678b078f3ecc0ae3bcc9cbe3e3babb4b8b8b7139c",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "rock shelf"
+        ],
+        "placement_notes": "A low flat shelf with black branching mineral deposits; use as a floor-level patterned surface.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_manganese_dendrite_crust.glb"
+    },
+    {
+      "id": "ds4_crystal_helictite_spray",
+      "family": "cave-mineral",
+      "path": "geology/dreamscape/ds4_crystal_helictite_spray.glb",
+      "boundsM": {
+        "min": [
+          -0.6436,
+          -0.8008,
+          -0.5722
+        ],
+        "max": [
+          0.7982,
+          0.0201,
+          0.6984
+        ]
+      },
+      "sizeM": [
+        1.4418,
+        0.8209,
+        1.2706
+      ],
+      "triangles": 660,
+      "primitives": 1,
+      "bytes": 45688,
+      "sha256": "7fa31c424392b55379bf78f0439479e9390819db3837b46de58caf514e0ea1e7",
+      "sourcePlacement": {
+        "pivot": "Ceiling origin; local negative Z descends into the void.",
+        "placement_surfaces": [
+          "cave ceiling"
+        ],
+        "placement_notes": "Attach the root to a ceiling ledge. Curled growths branch sideways.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_helictite_spray.glb"
+    },
+    {
+      "id": "ds4_crystal_rimstone_cascade",
+      "family": "cave-mineral",
+      "path": "geology/dreamscape/ds4_crystal_rimstone_cascade.glb",
+      "boundsM": {
+        "min": [
+          -1.2549,
+          0.0,
+          -1.2336
+        ],
+        "max": [
+          1.255,
+          0.9214,
+          1.2963
+        ]
+      },
+      "sizeM": [
+        2.5099,
+        0.9214,
+        2.5299
+      ],
+      "triangles": 1530,
+      "primitives": 2,
+      "bytes": 106536,
+      "sha256": "8d9a846474438473c6d9591e7db468b57887824ce8b94c841f347c02fdf494bf",
+      "sourcePlacement": {
+        "pivot": "Origin at the support plane or grid-join datum. Z up.",
+        "placement_surfaces": [
+          "lake bank"
+        ],
+        "placement_notes": "Offset into a slope; no liquid surface is embedded.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      },
+      "sourceMember": "Dreamscape-Phase-4-Runtime-GLBs.zip!DreamscapePhase4/CrystalDepths/GLB/ds4_crystal_rimstone_cascade.glb"
+    },
+    {
+      "id": "vb_ironlung_needles",
+      "family": "spire",
+      "path": "original/public/assets/models/VolcanicBadlands/vb_ironlung_needles.glb",
+      "boundsM": {
+        "min": [
+          -1.6832,
+          0.0,
+          -1.7306
+        ],
+        "max": [
+          1.9052,
+          6.4768,
+          1.2838
+        ]
+      },
+      "sizeM": [
+        3.5884,
+        6.4768,
+        3.0145
+      ],
+      "triangles": 3692,
+      "primitives": 3,
+      "bytes": 341904,
+      "sha256": "c098c9fc73a95c48f274a11429be2ad566c3fab2c5238e6147d62a9e6f1ea31f"
+    },
+    {
+      "id": "vb_obsidian_shear",
+      "family": "spire",
+      "path": "original/public/assets/models/VolcanicBadlands/vb_obsidian_shear.glb",
+      "boundsM": {
+        "min": [
+          -1.8046,
+          0.0,
+          -1.3738
+        ],
+        "max": [
+          2.3466,
+          5.8861,
+          1.6333
+        ]
+      },
+      "sizeM": [
+        4.1512,
+        5.8861,
+        3.0071
+      ],
+      "triangles": 3774,
+      "primitives": 3,
+      "bytes": 328976,
+      "sha256": "d415c4b0d874aac4f56d2e8bceaf2343d3ef31bc88094ad4b26586d39d730c3d"
+    },
+    {
+      "id": "ds3_coast_narrow_surf_spires",
+      "family": "spire",
+      "path": "original/public/assets/models/density/TropicalCoast/GLB/ds3_coast_narrow_surf_spires.glb",
+      "boundsM": {
+        "min": [
+          -1.0826,
+          0.0,
+          -0.7543
+        ],
+        "max": [
+          1.1459,
+          2.2655,
+          0.6732
+        ]
+      },
+      "sizeM": [
+        2.2285,
+        2.2655,
+        1.4275
+      ],
+      "triangles": 224,
+      "primitives": 4,
+      "bytes": 19352,
+      "sha256": "4158e431285905e133428fac0e1aa2c390ed1e7bf77d0a0f1fdb64a6cce7d05e"
+    },
+    {
+      "id": "ds3_lush_shale_fins",
+      "family": "spire",
+      "path": "original/public/assets/models/density/LushForest/GLB/ds3_lush_shale_fins.glb",
+      "boundsM": {
+        "min": [
+          -1.3139,
+          0.001,
+          -0.6577
+        ],
+        "max": [
+          1.1625,
+          2.1049,
+          0.9295
+        ]
+      },
+      "sizeM": [
+        2.4764,
+        2.1039,
+        1.5872
+      ],
+      "triangles": 1180,
+      "primitives": 2,
+      "bytes": 142916,
+      "sha256": "c63fd4a5207c91e6dfe8471180331599d20788ecfb6aeb82d8d1bf061d27bd46"
+    },
+    {
+      "id": "ds4_storm_basalt_organ",
+      "family": "spire",
+      "path": "original/public/models/expansion/Stormlands/ds4_storm_basalt_organ.glb",
+      "boundsM": {
+        "min": [
+          -1.7336,
+          -0.0859,
+          -0.9374
+        ],
+        "max": [
+          1.9935,
+          3.5291,
+          0.7023
+        ]
+      },
+      "sizeM": [
+        3.7271,
+        3.6151,
+        1.6397
+      ],
+      "triangles": 360,
+      "primitives": 3,
+      "bytes": 18820,
+      "sha256": "e48b44b259ce9d52e19d78f1e505947d1daf1c187e746fbd90882075a6059aba",
+      "sourcePlacement": {
+        "pivot": "Grade or cliff-lip origin. Blender Z up; glTF Y up.",
+        "placement_surfaces": [
+          "rocky_ground",
+          "cliff_edge"
+        ],
+        "placement_notes": "Set lower rock foot into terrain. Keep the visible strata exposed.",
+        "scale_range": [
+          0.85,
+          1.25
+        ]
+      }
+    },
+    {
+      "id": "ds4_storm_broken_fin_needle",
+      "family": "spire",
+      "path": "original/public/models/expansion/Stormlands/ds4_storm_broken_fin_needle.glb",
+      "boundsM": {
+        "min": [
+          -0.8532,
+          0.0,
+          -0.4098
+        ],
+        "max": [
+          0.7828,
+          3.0887,
+          0.4222
+        ]
+      },
+      "sizeM": [
+        1.6359,
+        3.0887,
+        0.832
+      ],
+      "triangles": 252,
+      "primitives": 5,
+      "bytes": 17628,
+      "sha256": "931428671beacf5b06175875dc748c0968f40e6f2725421ca31fe90c43428bb1",
+      "sourcePlacement": {
+        "pivot": "Grade or cliff-lip origin. Blender Z up; glTF Y up.",
+        "placement_surfaces": [
+          "rocky_ground",
+          "cliff_edge"
+        ],
+        "placement_notes": "Set lower rock foot into terrain. Keep the visible strata exposed.",
+        "scale_range": [
+          0.85,
+          1.25
+        ]
+      }
+    },
+    {
+      "id": "ds4_drown_needle_basalt_outcrop",
+      "family": "spire",
+      "path": "original/public/models/expansion/DrownedKingdom/ds4_drown_needle_basalt_outcrop.glb",
+      "boundsM": {
+        "min": [
+          -0.9116,
+          0.0,
+          -0.7909
+        ],
+        "max": [
+          0.8795,
+          2.5038,
+          0.9481
+        ]
+      },
+      "sizeM": [
+        1.7911,
+        2.5038,
+        1.7391
+      ],
+      "triangles": 396,
+      "primitives": 3,
+      "bytes": 30224,
+      "sha256": "37cabd86d84b0225d22b19de9005e9389492dadf5703317387a5ed4d9cdbf673",
+      "sourcePlacement": {
+        "pivot": "Local origin at support plane; centered in XY for modular placement.",
+        "placement_surfaces": [
+          "seafloor"
+        ],
+        "placement_notes": "Group around deep channels. Keep pointed caps above silt.",
+        "scale_range": [
+          0.7,
+          1.34
+        ]
+      }
+    },
+    {
+      "id": "ds5_alien_trace_mineral_fin",
+      "family": "spire",
+      "path": "original/public/models/expansion/AlienWilderness/ds5_alien_trace_mineral_fin.glb",
+      "boundsM": {
+        "min": [
+          -0.9162,
+          -0.0257,
+          -0.9158
+        ],
+        "max": [
+          1.2471,
+          0.3031,
+          1.2239
+        ]
+      },
+      "sizeM": [
+        2.1633,
+        0.3287,
+        2.1398
+      ],
+      "triangles": 2835,
+      "primitives": 6,
+      "bytes": 146732,
+      "sha256": "eef81112967cfeac27eca1e5f42d6f713e1cb6b5f70278b386891f01d095a06a",
+      "sourcePlacement": {
+        "placement_surfaces": [
+          "dry wash",
+          "silt"
+        ],
+        "placement_notes": "Lay the partly exposed rays along a dry wash; weathered proximal half merges into sediment.",
+        "scale_range": [
+          0.74,
+          1.3
+        ]
+      }
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "ember-caldera",
+      "name": "Ember Caldera",
+      "family": "volcanic",
+      "silhouette": "Rust-black cone with a broken rim, glowing lake and forked spill.",
+      "near": "geology/models/ember-caldera-near.glb",
+      "orbit": "geology/models/ember-caldera-orbit.glb",
+      "blend": "geology/source/ember-caldera.blend",
+      "boundsM": {
+        "min": [
+          -8.6836,
+          -0.15,
+          -8.2669
+        ],
+        "max": [
+          9.3217,
+          5.5671,
+          7.5294
+        ]
+      },
+      "sizeM": [
+        18.0053,
+        5.7171,
+        15.7964
+      ],
+      "anchors": {
+        "placement": [
+          0,
+          0,
+          0
+        ],
+        "craterCenter": [
+          -0.45,
+          3.85,
+          -0.19
+        ],
+        "spillToe": [
+          4.1,
+          0.4,
+          5.7
+        ]
+      },
+      "placement": "Broad volcanic plateau or crater field. Keep the pit and lava spill exposed.",
+      "maxGroundSlopeDeg": 13,
+      "levels": {
+        "near": {
+          "boundsM": {
+            "min": [
+              -8.6836,
+              -0.15,
+              -8.2669
+            ],
+            "max": [
+              9.3217,
+              5.5671,
+              7.5294
+            ]
+          },
+          "sizeM": [
+            18.0053,
+            5.7171,
+            15.7964
+          ],
+          "triangles": 3666,
+          "primitives": 2,
+          "bytes": 382376,
+          "sha256": "2a961ffdf0fb5dfd59d9837d0b2e10d3e8d153991be41ff5f76d2bbb3f5ab6be"
+        },
+        "orbit": {
+          "boundsM": {
+            "min": [
+              -8.5371,
+              -0.15,
+              -8.2547
+            ],
+            "max": [
+              9.1557,
+              5.481,
+              7.5317
+            ]
+          },
+          "sizeM": [
+            17.6928,
+            5.631,
+            15.7863
+          ],
+          "triangles": 726,
+          "primitives": 2,
+          "bytes": 77448,
+          "sha256": "9f0b9539c830568802ce98813dfefd4e6614d2cf6695ed9582e0c0372f1c69db"
+        }
+      }
+    },
+    {
+      "id": "surf-gate",
+      "name": "Surf Gate",
+      "family": "arch",
+      "silhouette": "Twin tide-marked feet carry a warm limestone span and a separate western stack.",
+      "near": "geology/models/surf-gate-near.glb",
+      "orbit": "geology/models/surf-gate-orbit.glb",
+      "blend": "geology/source/surf-gate.blend",
+      "boundsM": {
+        "min": [
+          -7.6617,
+          -0.28,
+          -1.6646
+        ],
+        "max": [
+          7.1199,
+          5.4562,
+          2.1582
+        ]
+      },
+      "sizeM": [
+        14.7816,
+        5.7362,
+        3.8228
+      ],
+      "anchors": {
+        "placement": [
+          0,
+          0,
+          0
+        ],
+        "passageCenter": [
+          0,
+          1.3,
+          0
+        ],
+        "nearApproach": [
+          0,
+          0.1,
+          2.5
+        ],
+        "farApproach": [
+          0,
+          0.1,
+          -2.5
+        ]
+      },
+      "placement": "Seat both feet on the same shore terrace. Align the span alongshore. Tide level can cross the dark basal band.",
+      "maxGroundSlopeDeg": 10,
+      "levels": {
+        "near": {
+          "boundsM": {
+            "min": [
+              -7.6617,
+              -0.28,
+              -1.6646
+            ],
+            "max": [
+              7.1199,
+              5.4562,
+              2.1582
+            ]
+          },
+          "sizeM": [
+            14.7816,
+            5.7362,
+            3.8228
+          ],
+          "triangles": 2548,
+          "primitives": 1,
+          "bytes": 272904,
+          "sha256": "dc1d0bce9c9789270a678d168ca064ecf7b91d3f726b28bbc01c7c409281ac7f"
+        },
+        "orbit": {
+          "boundsM": {
+            "min": [
+              -7.6053,
+              -0.28,
+              -1.6306
+            ],
+            "max": [
+              7.2012,
+              5.4175,
+              2.0977
+            ]
+          },
+          "sizeM": [
+            14.8065,
+            5.6975,
+            3.7283
+          ],
+          "triangles": 704,
+          "primitives": 1,
+          "bytes": 77084,
+          "sha256": "17764f11edf26dd40fa69f6c2b7bfa25f8538f92de86ca9ced7cf02ba6ae8b69"
+        }
+      }
+    },
+    {
+      "id": "opal-needles",
+      "name": "Opal Needles",
+      "family": "spire",
+      "silhouette": "One tall blue spear, two tilted flank crystals and rose satellites on a dark breccia bed.",
+      "near": "geology/models/opal-needles-near.glb",
+      "orbit": "geology/models/opal-needles-orbit.glb",
+      "blend": "geology/source/opal-needles.blend",
+      "boundsM": {
+        "min": [
+          -3.3686,
+          -0.09,
+          -1.7885
+        ],
+        "max": [
+          3.842,
+          9.02,
+          1.7491
+        ]
+      },
+      "sizeM": [
+        7.2106,
+        9.11,
+        3.5376
+      ],
+      "anchors": {
+        "placement": [
+          0,
+          0,
+          0
+        ],
+        "centralTip": [
+          -0.46,
+          9.02,
+          -0.52
+        ],
+        "basalContact": [
+          0,
+          0,
+          0
+        ]
+      },
+      "placement": "Use exposed bedrock in a mineral biome, cave chamber or impact basin. Reserve a clear silhouette around the central point.",
+      "maxGroundSlopeDeg": 21,
+      "levels": {
+        "near": {
+          "boundsM": {
+            "min": [
+              -3.3686,
+              -0.09,
+              -1.7885
+            ],
+            "max": [
+              3.842,
+              9.02,
+              1.7491
+            ]
+          },
+          "sizeM": [
+            7.2106,
+            9.11,
+            3.5376
+          ],
+          "triangles": 1442,
+          "primitives": 1,
+          "bytes": 155184,
+          "sha256": "df7c9687de2f60415a1492777faa209c20815a3911ad2c835d168123eaee9c07"
+        },
+        "orbit": {
+          "boundsM": {
+            "min": [
+              -3.2894,
+              -0.09,
+              -1.7885
+            ],
+            "max": [
+              3.842,
+              9.02,
+              1.7491
+            ]
+          },
+          "sizeM": [
+            7.1315,
+            9.11,
+            3.5376
+          ],
+          "triangles": 568,
+          "primitives": 1,
+          "bytes": 61020,
+          "sha256": "d63a8d6180bfbec4e6521be6aecec8b1ceb03583e836cd647db4f87f5a4f399c"
+        }
+      }
+    },
+    {
+      "id": "switchback-mesa",
+      "name": "Switchback Mesa",
+      "family": "cliff",
+      "silhouette": "A red caprock table breaks down into two eastern steps.",
+      "near": "geology/models/switchback-mesa-near.glb",
+      "orbit": "geology/models/switchback-mesa-orbit.glb",
+      "blend": "geology/source/switchback-mesa.blend",
+      "boundsM": {
+        "min": [
+          -6.9638,
+          -0.4644,
+          -3.857
+        ],
+        "max": [
+          6.9351,
+          5.4175,
+          2.6196
+        ]
+      },
+      "sizeM": [
+        13.899,
+        5.8819,
+        6.4766
+      ],
+      "anchors": {
+        "placement": [
+          0,
+          0,
+          0
+        ],
+        "highTable": [
+          -1.8,
+          5.22,
+          -0.8
+        ],
+        "eastStep": [
+          5.3,
+          1.48,
+          0.4
+        ]
+      },
+      "placement": "Run the beds across a dry contour with the tallest cap at local negative X. Keep the eastern steps clear.",
+      "maxGroundSlopeDeg": 14,
+      "levels": {
+        "near": {
+          "boundsM": {
+            "min": [
+              -6.9638,
+              -0.4644,
+              -3.857
+            ],
+            "max": [
+              6.9351,
+              5.4175,
+              2.6196
+            ]
+          },
+          "sizeM": [
+            13.899,
+            5.8819,
+            6.4766
+          ],
+          "triangles": 4252,
+          "primitives": 1,
+          "bytes": 457396,
+          "sha256": "de4d046fc341971ae26b035b301c00600c1dafa7852f8bf9b917ba70ae3f1360"
+        },
+        "orbit": {
+          "boundsM": {
+            "min": [
+              -5.7905,
+              -0.4644,
+              -3.816
+            ],
+            "max": [
+              6.9351,
+              5.4139,
+              2.3749
+            ]
+          },
+          "sizeM": [
+            12.7256,
+            5.8783,
+            6.1909
+          ],
+          "triangles": 1236,
+          "primitives": 1,
+          "bytes": 136604,
+          "sha256": "9a0c43f1d1637b78a24a404eac8f8cb7610aae1d275769ea753a96e0b165f108"
+        }
+      }
+    },
+    {
+      "id": "karst-mouth",
+      "name": "Karst Mouth",
+      "family": "cave-mineral",
+      "silhouette": "A lopsided through-vault carries pale calcite deposits on each shoulder.",
+      "near": "geology/models/karst-mouth-near.glb",
+      "orbit": "geology/models/karst-mouth-orbit.glb",
+      "blend": "geology/source/karst-mouth.blend",
+      "boundsM": {
+        "min": [
+          -6.2743,
+          -0.17,
+          -3.3
+        ],
+        "max": [
+          6.5375,
+          4.6928,
+          3.9809
+        ]
+      },
+      "sizeM": [
+        12.8118,
+        4.8628,
+        7.2809
+      ],
+      "anchors": {
+        "placement": [
+          0,
+          0,
+          0
+        ],
+        "nearEntrance": [
+          0,
+          0.1,
+          3.2
+        ],
+        "farEntrance": [
+          0.8,
+          0.1,
+          -3.15
+        ],
+        "passageCenter": [
+          0.35,
+          1.0,
+          0
+        ]
+      },
+      "placement": "Set across a shallow saddle or build terrain around the outer flanks. Both entrances and the center floor need open ground.",
+      "maxGroundSlopeDeg": 9,
+      "levels": {
+        "near": {
+          "boundsM": {
+            "min": [
+              -6.2743,
+              -0.17,
+              -3.3
+            ],
+            "max": [
+              6.5375,
+              4.6928,
+              3.9809
+            ]
+          },
+          "sizeM": [
+            12.8118,
+            4.8628,
+            7.2809
+          ],
+          "triangles": 2730,
+          "primitives": 1,
+          "bytes": 265004,
+          "sha256": "ef922f51128809c0c326d49f482b78255618a12a31eb0390c2d8e7a3b88aa298"
+        },
+        "orbit": {
+          "boundsM": {
+            "min": [
+              -6.2538,
+              -0.17,
+              -3.3
+            ],
+            "max": [
+              6.535,
+              4.6753,
+              3.9809
+            ]
+          },
+          "sizeM": [
+            12.7888,
+            4.8453,
+            7.2809
+          ],
+          "triangles": 1112,
+          "primitives": 1,
+          "bytes": 111080,
+          "sha256": "57e519d51d4655b5afc6c73a43ccb48810b8f2fd7c15b4c9dad2a1068bad4ba5"
+        }
+      }
+    }
+  ]
+}

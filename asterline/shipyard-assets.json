@@ -1,0 +1,4794 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "arch-arched-transom",
+      "displayName": "Arched transom | pressure-shell fanlight",
+      "category": "Architecture",
+      "glb": "assets/arch-arched-transom/arch-arched-transom.glb",
+      "blend": "assets/arch-arched-transom/arch-arched-transom.blend",
+      "animations": [],
+      "materials": [
+        "STRUCTURE_BLUE",
+        "STRUCTURE_INDIGO",
+        "TEAL_PAINT",
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "WINDOW_SILL"
+      ],
+      "anchors": [],
+      "moduleConnection": "Full width end cap from Z 6.31m. Opening below is built independently.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            7.52,
+            -0.08
+          ],
+          "size": [
+            23.45,
+            2.38,
+            0.34
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch-curved-corner",
+      "displayName": "Radiused corner return | 90 degree",
+      "category": "Architecture",
+      "glb": "assets/arch-curved-corner/arch-curved-corner.glb",
+      "blend": "assets/arch-curved-corner/arch-curved-corner.blend",
+      "animations": [],
+      "materials": [
+        "WINDOW_SILL",
+        "METAL_EDGE",
+        "TEAL_PAINT",
+        "STRUCTURE_INDIGO",
+        "INSET_NAVY",
+        "CYAN_EMISSIVE",
+        "STRUCTURE_BLUE"
+      ],
+      "anchors": [],
+      "moduleConnection": "Origin = outside XY corner. Interior quarter points to local -X/-Y.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.71,
+            3.33,
+            0.06
+          ],
+          "size": [
+            1.43,
+            6.66,
+            0.13
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.06,
+            3.33,
+            0.71
+          ],
+          "size": [
+            0.13,
+            6.66,
+            1.43
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.235,
+            3.33,
+            0.235
+          ],
+          "size": [
+            0.47,
+            6.66,
+            0.47
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch-deck-cell",
+      "displayName": "Airlock-grade deck cassette",
+      "category": "Architecture",
+      "glb": "assets/arch-deck-cell/arch-deck-cell.glb",
+      "blend": "assets/arch-deck-cell/arch-deck-cell.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "WINDOW_SILL",
+        "DECK_MIDNIGHT",
+        "DECK_SLATE",
+        "FLOOR_GRAPHITE"
+      ],
+      "anchors": [],
+      "unitSizeMeters": [
+        4,
+        5.5
+      ],
+      "moduleConnection": "Tile on 4.0m transverse \u00d7 5.5m longitudinal centers. Top = Z 0.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            -0.11,
+            -0.0
+          ],
+          "size": [
+            4,
+            0.22,
+            5.5
+          ],
+          "walkable": true
+        }
+      ]
+    },
+    {
+      "id": "arch-deck-service",
+      "displayName": "Flush service grille floor",
+      "category": "Architecture",
+      "glb": "assets/arch-deck-service/arch-deck-service.glb",
+      "blend": "assets/arch-deck-service/arch-deck-service.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "WINDOW_SILL",
+        "ORANGE_PANEL",
+        "FLOOR_GRAPHITE",
+        "DECK_MIDNIGHT",
+        "DECK_SLATE"
+      ],
+      "anchors": [],
+      "unitSizeMeters": [
+        4,
+        5.5
+      ],
+      "moduleConnection": "Tile on 4.0m transverse \u00d7 5.5m longitudinal centers. Top = Z 0.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            -0.11,
+            -0.0
+          ],
+          "size": [
+            4,
+            0.22,
+            5.5
+          ],
+          "walkable": true
+        }
+      ]
+    },
+    {
+      "id": "arch-deck-transit",
+      "displayName": "Twin-mark transit floor",
+      "category": "Architecture",
+      "glb": "assets/arch-deck-transit/arch-deck-transit.glb",
+      "blend": "assets/arch-deck-transit/arch-deck-transit.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "TEAL_PAINT",
+        "CYAN_EMISSIVE",
+        "ORANGE_PANEL",
+        "DECK_SLATE",
+        "FLOOR_GRAPHITE",
+        "DECK_MIDNIGHT"
+      ],
+      "anchors": [],
+      "unitSizeMeters": [
+        4,
+        5.5
+      ],
+      "moduleConnection": "Tile on 4.0m transverse \u00d7 5.5m longitudinal centers. Top = Z 0.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            -0.11,
+            -0.0
+          ],
+          "size": [
+            4,
+            0.22,
+            5.5
+          ],
+          "walkable": true
+        }
+      ]
+    },
+    {
+      "id": "arch-endwall-bay",
+      "displayName": "Bulkhead cassette | layered service wall",
+      "category": "Architecture",
+      "glb": "assets/arch-endwall-bay/arch-endwall-bay.glb",
+      "blend": "assets/arch-endwall-bay/arch-endwall-bay.blend",
+      "animations": [],
+      "materials": [
+        "STRUCTURE_INDIGO",
+        "STRUCTURE_BLUE",
+        "METAL_EDGE",
+        "STRUCTURE_PALE",
+        "INSET_NAVY",
+        "WINDOW_SILL",
+        "ORANGE_EMISSIVE",
+        "ORANGE_PANEL"
+      ],
+      "anchors": [],
+      "moduleConnection": "Local +Y is outboard. Four-meter cassette. Pair with a full-width upper transom.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            3.18,
+            -0.07
+          ],
+          "size": [
+            4,
+            6.36,
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch-gallery-deck",
+      "displayName": "Cantilever observation gallery",
+      "category": "Architecture",
+      "glb": "assets/arch-gallery-deck/arch-gallery-deck.glb",
+      "blend": "assets/arch-gallery-deck/arch-gallery-deck.blend",
+      "animations": [],
+      "materials": [
+        "STRUCTURE_BLUE",
+        "METAL_EDGE",
+        "STRUCTURE_INDIGO",
+        "WINDOW_SILL",
+        "DECK_MIDNIGHT",
+        "DECK_SLATE",
+        "TEAL_PAINT",
+        "ORANGE_PANEL",
+        "CYAN_EMISSIVE"
+      ],
+      "anchors": [],
+      "unitSizeMeters": [
+        2.32,
+        5.5
+      ],
+      "deckSurfaceZ": 2.2,
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            2.092,
+            -0.0
+          ],
+          "size": [
+            2.32,
+            0.216,
+            5.5
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            0.93,
+            1.39,
+            1.88
+          ],
+          "size": [
+            0.33,
+            1.27,
+            0.45
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.93,
+            1.39,
+            -1.88
+          ],
+          "size": [
+            0.33,
+            1.27,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch-gallery-endguard",
+      "displayName": "Gallery turnaround safety rail",
+      "category": "Architecture",
+      "glb": "assets/arch-gallery-endguard/arch-gallery-endguard.glb",
+      "blend": "assets/arch-gallery-endguard/arch-gallery-endguard.blend",
+      "animations": [],
+      "materials": [
+        "ORANGE_EMISSIVE",
+        "STRUCTURE_PALE",
+        "WINDOW_SILL",
+        "TEAL_PAINT",
+        "STRUCTURE_INDIGO",
+        "METAL_EDGE",
+        "STRUCTURE_BLUE"
+      ],
+      "anchors": [],
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.56,
+            -0.0
+          ],
+          "size": [
+            2.32,
+            1.12,
+            0.18
+          ],
+          "barrier": "gallery north end"
+        }
+      ]
+    },
+    {
+      "id": "arch-gallery-guard",
+      "displayName": "Sectional three-bar gallery guard",
+      "category": "Architecture",
+      "glb": "assets/arch-gallery-guard/arch-gallery-guard.glb",
+      "blend": "assets/arch-gallery-guard/arch-gallery-guard.blend",
+      "animations": [],
+      "materials": [
+        "METAL_EDGE",
+        "STRUCTURE_BLUE",
+        "STRUCTURE_INDIGO",
+        "STRUCTURE_PALE",
+        "WINDOW_SILL",
+        "TEAL_PAINT",
+        "ORANGE_EMISSIVE"
+      ],
+      "anchors": [],
+      "moduleConnection": "5.5m along local Y; top handrail Z1.10 relative to the deck.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.56,
+            -0.0
+          ],
+          "size": [
+            0.18,
+            1.12,
+            5.5
+          ],
+          "barrier": "gallery edge"
+        }
+      ]
+    },
+    {
+      "id": "arch-gallery-stairs",
+      "displayName": "Gallery access stair | thirteen graduated risers",
+      "category": "Architecture",
+      "glb": "assets/arch-gallery-stairs/arch-gallery-stairs.glb",
+      "blend": "assets/arch-gallery-stairs/arch-gallery-stairs.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "STRUCTURE_BLUE",
+        "STRUCTURE_PALE",
+        "TEAL_PAINT",
+        "WINDOW_SILL",
+        "ORANGE_EMISSIVE",
+        "DECK_SLATE",
+        "STRUCTURE_INDIGO"
+      ],
+      "anchors": [
+        "ANCHOR_BOTTOM_LANDING",
+        "ANCHOR_TOP_LANDING"
+      ],
+      "totalRiseMeters": 2.2,
+      "totalGoingMeters": 4.42,
+      "accessibleGroundRoute": "Raised galleries are optional observation areas; all six working stations are on the main floor. Do not require stair travel for progression.",
+      "anchorTransforms": {
+        "ANCHOR_BOTTOM_LANDING": {
+          "position": [
+            0.0,
+            0.0,
+            2.21
+          ]
+        },
+        "ANCHOR_TOP_LANDING": {
+          "position": [
+            0.0,
+            2.2,
+            -2.21
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.08461538461538462,
+            2.04
+          ],
+          "size": [
+            2.15,
+            0.16923076923076924,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.16923076923076924,
+            1.7000000000000002
+          ],
+          "size": [
+            2.15,
+            0.3384615384615385,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.25384615384615383,
+            1.3599999999999999
+          ],
+          "size": [
+            2.15,
+            0.5076923076923077,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.3384615384615385,
+            1.02
+          ],
+          "size": [
+            2.15,
+            0.676923076923077,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.42307692307692313,
+            0.6800000000000002
+          ],
+          "size": [
+            2.15,
+            0.8461538461538463,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.5076923076923077,
+            0.34000000000000025
+          ],
+          "size": [
+            2.15,
+            1.0153846153846153,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.5923076923076923,
+            -5.551115123125783e-17
+          ],
+          "size": [
+            2.15,
+            1.1846153846153846,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.676923076923077,
+            -0.3399999999999999
+          ],
+          "size": [
+            2.15,
+            1.353846153846154,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.7615384615384616,
+            -0.6799999999999997
+          ],
+          "size": [
+            2.15,
+            1.5230769230769232,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.8461538461538463,
+            -1.0199999999999996
+          ],
+          "size": [
+            2.15,
+            1.6923076923076925,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.9307692307692308,
+            -1.3599999999999994
+          ],
+          "size": [
+            2.15,
+            1.8615384615384616,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            1.0153846153846153,
+            -1.6999999999999997
+          ],
+          "size": [
+            2.15,
+            2.0307692307692307,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            1.1,
+            -2.04
+          ],
+          "size": [
+            2.15,
+            2.2,
+            0.33999999999999997
+          ],
+          "walkable": true,
+          "barrier": "stair tread"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            0.6692307692307693,
+            2.04
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            0.8384615384615385,
+            1.7
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            1.0076923076923077,
+            1.36
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            1.176923076923077,
+            1.02
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            1.3461538461538463,
+            0.6800000000000002
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            1.5153846153846153,
+            0.3400000000000001
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            1.6846153846153846,
+            -0.0
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            1.853846153846154,
+            -0.33999999999999986
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            2.023076923076923,
+            -0.6799999999999997
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            2.1923076923076925,
+            -1.0199999999999996
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            2.3615384615384616,
+            -1.3599999999999999
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            2.5307692307692307,
+            -1.6999999999999997
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.04,
+            2.7,
+            -2.04
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            0.6692307692307693,
+            2.04
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            0.8384615384615385,
+            1.7
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            1.0076923076923077,
+            1.36
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            1.176923076923077,
+            1.02
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            1.3461538461538463,
+            0.6800000000000002
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            1.5153846153846153,
+            0.3400000000000001
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            1.6846153846153846,
+            -0.0
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            1.853846153846154,
+            -0.33999999999999986
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            2.023076923076923,
+            -0.6799999999999997
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            2.1923076923076925,
+            -1.0199999999999996
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            2.3615384615384616,
+            -1.3599999999999999
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            2.5307692307692307,
+            -1.6999999999999997
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        },
+        {
+          "type": "box",
+          "center": [
+            1.04,
+            2.7,
+            -2.04
+          ],
+          "size": [
+            0.12,
+            1.05,
+            0.33999999999999997
+          ],
+          "barrier": "stair edge"
+        }
+      ]
+    },
+    {
+      "id": "arch-panorama-ribbon",
+      "displayName": "Panorama ribbon | bowed observation glass",
+      "category": "Architecture",
+      "glb": "assets/arch-panorama-ribbon/arch-panorama-ribbon.glb",
+      "blend": "assets/arch-panorama-ribbon/arch-panorama-ribbon.blend",
+      "animations": [],
+      "materials": [
+        "TINTED_GLASS",
+        "METAL_EDGE",
+        "INSET_NAVY",
+        "TEAL_PAINT",
+        "STRUCTURE_BLUE",
+        "WINDOW_SILL",
+        "STRUCTURE_INDIGO",
+        "CYAN_EMISSIVE"
+      ],
+      "anchors": [
+        "ANCHOR_WINDOW_MODULE_SEAM"
+      ],
+      "moduleConnection": "Outboard local +X. Tile along Y on 5.5m centers; glaze is a real translucent curved surface.",
+      "anchorTransforms": {
+        "ANCHOR_WINDOW_MODULE_SEAM": {
+          "position": [
+            0.0,
+            0.0,
+            2.75
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.07,
+            3.21,
+            -0.0
+          ],
+          "size": [
+            0.35,
+            6.42,
+            5.5
+          ],
+          "barrier": "glazing and structural sill"
+        }
+      ]
+    },
+    {
+      "id": "arch-rib-pier",
+      "displayName": "Window rib pier | inboard sprung knee",
+      "category": "Architecture",
+      "glb": "assets/arch-rib-pier/arch-rib-pier.glb",
+      "blend": "assets/arch-rib-pier/arch-rib-pier.blend",
+      "animations": [],
+      "materials": [
+        "STRUCTURE_INDIGO",
+        "BONE_CERAMIC",
+        "METAL_EDGE",
+        "INSET_NAVY",
+        "CYAN_EMISSIVE",
+        "ORANGE_EMISSIVE",
+        "STRUCTURE_BLUE",
+        "WINDOW_SILL"
+      ],
+      "anchors": [],
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            -0.175,
+            0.79,
+            -0.0
+          ],
+          "size": [
+            0.89,
+            1.58,
+            0.76
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.04,
+            3.34,
+            -0.0
+          ],
+          "size": [
+            0.63,
+            3.52,
+            0.65
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.25,
+            5.95,
+            -0.0
+          ],
+          "size": [
+            1.1,
+            1.7,
+            0.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arch-transverse-arc",
+      "displayName": "Meridian rib | articulated transverse arch",
+      "category": "Architecture",
+      "glb": "assets/arch-transverse-arc/arch-transverse-arc.glb",
+      "blend": "assets/arch-transverse-arc/arch-transverse-arc.blend",
+      "animations": [],
+      "materials": [
+        "WINDOW_SILL",
+        "METAL_EDGE",
+        "STRUCTURE_INDIGO",
+        "CYAN_EMISSIVE",
+        "ORANGE_PANEL",
+        "ORANGE_EMISSIVE",
+        "INSET_NAVY",
+        "STRUCTURE_BLUE",
+        "BONE_CERAMIC"
+      ],
+      "anchors": [],
+      "clearance": "No inner low-height supports. Column feet are a separate module.",
+      "localColliders": []
+    },
+    {
+      "id": "arch-vault-coffer",
+      "displayName": "Half-vault coffer with ribbon clerestory",
+      "category": "Architecture",
+      "glb": "assets/arch-vault-coffer/arch-vault-coffer.glb",
+      "blend": "assets/arch-vault-coffer/arch-vault-coffer.blend",
+      "animations": [],
+      "materials": [
+        "STRUCTURE_INDIGO",
+        "STRUCTURE_BLUE",
+        "INSET_NAVY",
+        "WINDOW_SILL",
+        "METAL_EDGE",
+        "TINTED_GLASS",
+        "CYAN_EMISSIVE",
+        "ORANGE_EMISSIVE"
+      ],
+      "anchors": [],
+      "moduleConnection": "Mirror using a 180\u00b0 turn around the central nave; clips onto 5.5m longitudinal centers.",
+      "localColliders": []
+    },
+    {
+      "id": "decor-amber-wall-lantern",
+      "displayName": "Arcade lantern \u00b7 three warm prismatic cells",
+      "category": "illumination",
+      "glb": "assets/decor-amber-wall-lantern/decor-amber-wall-lantern.glb",
+      "blend": "assets/decor-amber-wall-lantern/decor-amber-wall-lantern.blend",
+      "animations": [],
+      "materials": [
+        "METAL_EDGE",
+        "STRUCTURE_INDIGO",
+        "CHAMPAGNE_BRASS",
+        "INSET_NAVY",
+        "ORANGE_EMISSIVE",
+        "PEACH_LIGHT",
+        "ORANGE_PANEL"
+      ],
+      "anchors": [
+        "EMITTER_AMBER_FACE",
+        "MOUNT_WALL"
+      ],
+      "mount": "Vertical wall mount. Local -Y projects into room.",
+      "anchorTransforms": {
+        "EMITTER_AMBER_FACE": {
+          "position": [
+            0.0,
+            0.0,
+            0.4
+          ]
+        },
+        "MOUNT_WALL": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "decor-blank-standard",
+      "displayName": "Meridian standard \u00b7 unmarked livery",
+      "category": "banner",
+      "glb": "assets/decor-blank-standard/decor-blank-standard.glb",
+      "blend": "assets/decor-blank-standard/decor-blank-standard.blend",
+      "animations": [
+        "StandardSway"
+      ],
+      "materials": [
+        "CLOTH_MIDNIGHT",
+        "CLOTH_WARM_EDGE",
+        "CLOTH_CORNFLOWER",
+        "CLOTH_IRIS",
+        "METAL_EDGE",
+        "CHAMPAGNE_BRASS",
+        "NURSERY_COBALT",
+        "POLISHED_BRASS"
+      ],
+      "anchors": [
+        "MOUNT_CEILING"
+      ],
+      "mount": "Origin is ceiling-rail clamp plane; front is local -Y. Fabric and sewn markings deform together with one loopable morph.",
+      "fabricMotion": "StandardSway",
+      "anchorTransforms": {
+        "MOUNT_CEILING": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "decor-cerise-fan-palm",
+      "displayName": "Cerise fan palm \u00b7 nursery vessel",
+      "category": "botany",
+      "glb": "assets/decor-cerise-fan-palm/decor-cerise-fan-palm.glb",
+      "blend": "assets/decor-cerise-fan-palm/decor-cerise-fan-palm.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "NURSERY_COBALT",
+        "CHAMPAGNE_BRASS",
+        "STRUCTURE_BLUE",
+        "POLISHED_BRASS",
+        "STRUCTURE_PALE",
+        "CLAY_PORCELAIN",
+        "GROW_MEDIUM",
+        "BOTANY_STEM_ROSE",
+        "LEAF_PINOT",
+        "LEAF_CORAL",
+        "LEAF_CERISE",
+        "LEAF_ROSE",
+        "LEAF_JADE",
+        "LEAF_SEAFOAM",
+        "LEAF_DEEP_TEAL"
+      ],
+      "anchors": [
+        "ANCHOR_PLANT_BED"
+      ],
+      "anchorTransforms": {
+        "ANCHOR_PLANT_BED": {
+          "position": [
+            0.0,
+            0.78,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.37,
+            -0.0
+          ],
+          "size": [
+            0.99,
+            0.74,
+            0.99
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decor-dock-edge-marker",
+      "displayName": "Flush dock edge marker \u00b7 cyan locator",
+      "category": "illumination",
+      "glb": "assets/decor-dock-edge-marker/decor-dock-edge-marker.glb",
+      "blend": "assets/decor-dock-edge-marker/decor-dock-edge-marker.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "CYAN_EMISSIVE",
+        "TEAL_PAINT",
+        "CHAMPAGNE_BRASS"
+      ],
+      "anchors": [
+        "MOUNT_FLOOR"
+      ],
+      "role": "Optional edge dressing. No physical collision; not a line of sight laser or dynamic light.",
+      "anchorTransforms": {
+        "MOUNT_FLOOR": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "decor-dyad-succulent",
+      "displayName": "Alien Wilderness dyad \u00b7 display bowl",
+      "category": "botany",
+      "glb": "assets/decor-dyad-succulent/decor-dyad-succulent.glb",
+      "blend": "assets/decor-dyad-succulent/decor-dyad-succulent.blend",
+      "animations": [],
+      "materials": [
+        "LEAF_JADE",
+        "LEAF_SEAFOAM",
+        "LEAF_DEEP_TEAL",
+        "POLLEN_LIGHT",
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "NURSERY_COBALT",
+        "CHAMPAGNE_BRASS",
+        "STRUCTURE_BLUE",
+        "POLISHED_BRASS",
+        "STRUCTURE_PALE",
+        "CLAY_PORCELAIN",
+        "GROW_MEDIUM"
+      ],
+      "anchors": [
+        "ANCHOR_PLANT_BED"
+      ],
+      "sourceProvenance": {
+        "project": "Dreamscape",
+        "world": "Alien Wilderness",
+        "assetId": "ds5_alien_dyad_succulent",
+        "sourceGlbSHA256": "bdb78184a3e7a450fef597669147d1ad27690fe925def1f2ac07d0c14a468b42",
+        "adaptation": "Original mesh retained, fit to planter and harmonized to shipyard nursery materials. Embedded; no external dependency."
+      },
+      "anchorTransforms": {
+        "ANCHOR_PLANT_BED": {
+          "position": [
+            0.0,
+            0.49,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.23,
+            -0.0
+          ],
+          "size": [
+            1.05,
+            0.46,
+            1.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decor-orbit-vine-basket",
+      "displayName": "Orbit nursery \u00b7 hanging vine basket",
+      "category": "botany",
+      "glb": "assets/decor-orbit-vine-basket/decor-orbit-vine-basket.glb",
+      "blend": "assets/decor-orbit-vine-basket/decor-orbit-vine-basket.blend",
+      "animations": [],
+      "materials": [
+        "CHAMPAGNE_BRASS",
+        "STRUCTURE_BLUE",
+        "POLISHED_BRASS",
+        "NURSERY_COBALT",
+        "CLAY_PORCELAIN",
+        "GROW_MEDIUM",
+        "BOTANY_STEM",
+        "LEAF_SEAFOAM",
+        "LEAF_JADE",
+        "LEAF_DEEP_TEAL",
+        "LEAF_ROSE",
+        "LEAF_CERISE",
+        "LEAF_PINOT"
+      ],
+      "anchors": [
+        "MOUNT_CEILING"
+      ],
+      "mount": "Overhead suspension. Keep 2.4m clear below the vines.",
+      "anchorTransforms": {
+        "MOUNT_CEILING": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "decor-orbital-standard",
+      "displayName": "Meridian standard \u00b7 woven orbital emblem",
+      "category": "banner",
+      "glb": "assets/decor-orbital-standard/decor-orbital-standard.glb",
+      "blend": "assets/decor-orbital-standard/decor-orbital-standard.blend",
+      "animations": [
+        "StandardSway"
+      ],
+      "materials": [
+        "CLOTH_MIDNIGHT",
+        "CLOTH_WARM_EDGE",
+        "CLOTH_CORNFLOWER",
+        "CLOTH_IRIS",
+        "CLOTH_STARLIGHT",
+        "METAL_EDGE",
+        "CHAMPAGNE_BRASS",
+        "NURSERY_COBALT",
+        "POLISHED_BRASS"
+      ],
+      "anchors": [
+        "MOUNT_CEILING"
+      ],
+      "mount": "Origin is ceiling-rail clamp plane; front is local -Y. Fabric and sewn markings deform together with one loopable morph.",
+      "fabricMotion": "StandardSway",
+      "anchorTransforms": {
+        "MOUNT_CEILING": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "decor-scrollfern-flowerbed",
+      "displayName": "Scrollfern conservatory \u00b7 coral orchid bed",
+      "category": "botany",
+      "glb": "assets/decor-scrollfern-flowerbed/decor-scrollfern-flowerbed.glb",
+      "blend": "assets/decor-scrollfern-flowerbed/decor-scrollfern-flowerbed.blend",
+      "animations": [],
+      "materials": [
+        "BOTANY_STEM",
+        "LEAF_JADE",
+        "LEAF_SEAFOAM",
+        "LEAF_DEEP_TEAL",
+        "LEAF_ROSE",
+        "LEAF_CORAL",
+        "LEAF_CERISE",
+        "POLLEN_LIGHT",
+        "INSET_NAVY",
+        "STRUCTURE_BLUE",
+        "METAL_EDGE",
+        "NURSERY_COBALT",
+        "POLISHED_BRASS",
+        "CLAY_PORCELAIN",
+        "GROW_MEDIUM",
+        "STRUCTURE_PALE",
+        "IVORY_MARK"
+      ],
+      "anchors": [
+        "ANCHOR_PLANT_BED"
+      ],
+      "sourceProvenance": {
+        "project": "Dreamscape",
+        "world": "Alien Wilderness",
+        "assetId": "ds5_alien_scrollfern",
+        "sourceGlbSHA256": "aef512e7edb38315ba5dff0729eeaacb3696f9247c38cf4ef6a2eea1c6274a68",
+        "adaptation": "Original mesh retained, fit to planter and harmonized to shipyard nursery materials. Embedded; no external dependency."
+      },
+      "anchorTransforms": {
+        "ANCHOR_PLANT_BED": {
+          "position": [
+            0.0,
+            0.71,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.32,
+            -0.0
+          ],
+          "size": [
+            2.31,
+            0.64,
+            0.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decor-service-status-panel",
+      "displayName": "Panel detail \u00b7 maintenance telemetry lights",
+      "category": "panel-detail",
+      "glb": "assets/decor-service-status-panel/decor-service-status-panel.glb",
+      "blend": "assets/decor-service-status-panel/decor-service-status-panel.blend",
+      "animations": [],
+      "materials": [
+        "METAL_EDGE",
+        "STRUCTURE_BLUE",
+        "INSET_NAVY",
+        "CYAN_EMISSIVE",
+        "TEAL_PAINT",
+        "ORANGE_EMISSIVE",
+        "ORANGE_PANEL",
+        "STRUCTURE_PALE"
+      ],
+      "anchors": [
+        "MOUNT_WALL"
+      ],
+      "role": "Noninteractive status fixture; no baked text and no semantic command.",
+      "anchorTransforms": {
+        "MOUNT_WALL": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "decor-twin-cyan-batten",
+      "displayName": "Twinline \u00b7 suspended cyan ceiling luminaire",
+      "category": "illumination",
+      "glb": "assets/decor-twin-cyan-batten/decor-twin-cyan-batten.glb",
+      "blend": "assets/decor-twin-cyan-batten/decor-twin-cyan-batten.blend",
+      "animations": [],
+      "materials": [
+        "METAL_EDGE",
+        "INSET_NAVY",
+        "STRUCTURE_BLUE",
+        "CYAN_EMISSIVE",
+        "FROST_LIGHT",
+        "NURSERY_COBALT",
+        "POLISHED_BRASS"
+      ],
+      "anchors": [
+        "EMITTER_CYAN_DOWN",
+        "MOUNT_CEILING"
+      ],
+      "mount": "Ceiling plane at local Z 0. Emission-only GLB; optional local light belongs at EMITTER_CYAN_DOWN.",
+      "anchorTransforms": {
+        "EMITTER_CYAN_DOWN": {
+          "position": [
+            0.0,
+            -0.444,
+            0.0
+          ]
+        },
+        "MOUNT_CEILING": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "dock-capture-shoe",
+      "displayName": "Retractable capture shoe \u2022 quadrant buffer",
+      "category": "ship-display",
+      "glb": "assets/dock-capture-shoe/dock-capture-shoe.glb",
+      "blend": "assets/dock-capture-shoe/dock-capture-shoe.blend",
+      "animations": [
+        "CaptureRelease",
+        "CaptureEngage"
+      ],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "STRUCTURE_BLUE",
+        "STRUCTURE_PALE",
+        "CYAN_EMISSIVE",
+        "ORANGE_PANEL",
+        "FLOOR_GRAPHITE"
+      ],
+      "anchors": [
+        "PIVOT_CHOCK_SLIDE"
+      ],
+      "runtimeNotes": "Optional outboard berth hardware, not intended to auto-fit every possible hull. Only jaw moves. Engage/release clips are one-shots with endpoints held; four instances have independent animation state. Remove or reposition these for ships with a footprint radius greater than 3.55 m at shoe height.",
+      "anchorTransforms": {
+        "PIVOT_CHOCK_SLIDE": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.184,
+            0.02
+          ],
+          "size": [
+            0.82,
+            0.368,
+            0.94
+          ],
+          "walkable": false
+        }
+      ]
+    },
+    {
+      "id": "dock-guidance-spine",
+      "displayName": "Transit spine \u2022 flush runway and threshold",
+      "category": "launch-bay",
+      "glb": "assets/dock-guidance-spine/dock-guidance-spine.glb",
+      "blend": "assets/dock-guidance-spine/dock-guidance-spine.blend",
+      "animations": [],
+      "materials": [
+        "FLOOR_GRAPHITE",
+        "METAL_EDGE",
+        "INSET_NAVY",
+        "CYAN_EMISSIVE",
+        "STRUCTURE_PALE",
+        "IVORY_MARK",
+        "TEAL_PAINT",
+        "ORANGE_PANEL"
+      ],
+      "anchors": [
+        "ANCHOR_RUNWAY_IN",
+        "ANCHOR_RUNWAY_OUT"
+      ],
+      "runtimeNotes": "Floor decal and recessed guide-lights only; rely on underlying hall floor for collision. Leads north from the berth rim to the animated launch gate; no blocking rails, flashing sequences or camera path.",
+      "anchorTransforms": {
+        "ANCHOR_RUNWAY_IN": {
+          "position": [
+            0.0,
+            0.0,
+            4.23
+          ]
+        },
+        "ANCHOR_RUNWAY_OUT": {
+          "position": [
+            0.0,
+            0.0,
+            -4.23
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "dock-iris-bulkhead",
+      "displayName": "Northbound \u2022 split launch bulkhead",
+      "category": "launch-bay",
+      "glb": "assets/dock-iris-bulkhead/dock-iris-bulkhead.glb",
+      "blend": "assets/dock-iris-bulkhead/dock-iris-bulkhead.blend",
+      "animations": [
+        "DoorsOpen",
+        "DoorsClose",
+        "LaunchReady",
+        "LaunchStandby"
+      ],
+      "materials": [
+        "STRUCTURE_BLUE",
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "STRUCTURE_INDIGO",
+        "STRUCTURE_PALE",
+        "ORANGE_PANEL",
+        "CYAN_EMISSIVE",
+        "ORANGE_EMISSIVE",
+        "FLOOR_GRAPHITE"
+      ],
+      "anchors": [
+        "ANCHOR_LAUNCH_AXIS",
+        "EMITTER_DOOR_SERVO",
+        "PIVOT_LAUNCH_LEAF_PORT",
+        "PIVOT_LAUNCH_LEAF_STARBOARD",
+        "PIVOT_READY_VANE_L",
+        "PIVOT_READY_VANE_R"
+      ],
+      "defaultState": "closed / standby (amber vanes)",
+      "portalClearanceMeters": {
+        "width": 11.54,
+        "height": 5.52,
+        "fullyOpenTranslationPerLeaf": 6.16
+      },
+      "clips": {
+        "DoorsOpen": {
+          "mode": "once",
+          "holdFinal": true,
+          "durationFrames": 67
+        },
+        "DoorsClose": {
+          "mode": "once",
+          "holdFinal": true,
+          "durationFrames": 67
+        },
+        "LaunchReady": {
+          "mode": "once",
+          "holdFinal": true
+        },
+        "LaunchStandby": {
+          "mode": "once",
+          "holdFinal": true
+        }
+      },
+      "collisionPolicy": "Keep launchSafetyGate solid from fully closed through the entire opening transition. Remove only at fully open; reinstate only after checking the crossing zone is empty, before starting DoorsClose. Side jambs and header stay solid. Moving leaves retract into the side walls.",
+      "anchorTransforms": {
+        "ANCHOR_LAUNCH_AXIS": {
+          "position": [
+            0.0,
+            2.75,
+            0.0
+          ]
+        },
+        "EMITTER_DOOR_SERVO": {
+          "position": [
+            0.0,
+            6.24,
+            0.0
+          ]
+        },
+        "PIVOT_LAUNCH_LEAF_PORT": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PIVOT_LAUNCH_LEAF_STARBOARD": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PIVOT_READY_VANE_L": {
+          "position": [
+            -6.2,
+            3.52,
+            0.582
+          ]
+        },
+        "PIVOT_READY_VANE_R": {
+          "position": [
+            6.2,
+            3.52,
+            0.582
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            -6.28,
+            2.995,
+            -0.0
+          ],
+          "size": [
+            1.0,
+            5.99,
+            0.93
+          ],
+          "walkable": false,
+          "role": "portalJamb"
+        },
+        {
+          "type": "box",
+          "center": [
+            6.28,
+            2.995,
+            -0.0
+          ],
+          "size": [
+            1.0,
+            5.99,
+            0.93
+          ],
+          "walkable": false,
+          "role": "portalJamb"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            6.29,
+            -0.0
+          ],
+          "size": [
+            11.58,
+            0.6,
+            0.91
+          ],
+          "walkable": false,
+          "role": "portalHeader"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            2.98,
+            -0.02
+          ],
+          "size": [
+            11.57,
+            5.96,
+            0.29
+          ],
+          "walkable": false,
+          "state": "closed",
+          "role": "launchSafetyGate"
+        }
+      ]
+    },
+    {
+      "id": "dock-orbital-berth",
+      "displayName": "Orbital berth \u2022 segmented lift disc",
+      "category": "ship-display",
+      "glb": "assets/dock-orbital-berth/dock-orbital-berth.glb",
+      "blend": "assets/dock-orbital-berth/dock-orbital-berth.blend",
+      "animations": [
+        "InspectTurntable"
+      ],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "FLOOR_GRAPHITE",
+        "STRUCTURE_BLUE",
+        "STRUCTURE_INDIGO",
+        "STRUCTURE_PALE",
+        "ORANGE_PANEL",
+        "IVORY_MARK",
+        "TEAL_PAINT",
+        "CYAN_EMISSIVE",
+        "ORANGE_EMISSIVE"
+      ],
+      "anchors": [
+        "MOUNT_INSPECTION_PORT",
+        "MOUNT_INSPECTION_STARBOARD",
+        "ANCHOR_SHIP",
+        "PIVOT_SHIP_INSPECTION"
+      ],
+      "walkSurface": {
+        "shape": "radialHeightProfile",
+        "authorRadiusHeight": [
+          [
+            0,
+            0.333
+          ],
+          [
+            4.49,
+            0.323
+          ],
+          [
+            5.01,
+            0.319
+          ],
+          [
+            5.22,
+            0.278
+          ],
+          [
+            5.39,
+            0.224
+          ],
+          [
+            5.57,
+            0.137
+          ],
+          [
+            5.68,
+            0.028
+          ]
+        ]
+      },
+      "runtimeNotes": "No automatic platform or camera motion. Keep a full walk-around route beyond radius 5.68 m. Place only the live customized ship at ANCHOR_SHIP; account for upgraded parts below the root using the assembled model bounds. The optional 20-second InspectTurntable loop rotates the indexing dial and ANCHOR_SHIP only; leave stopped by default. Attach the replaceable ship to ANCHOR_SHIP. Do not parent the XR rig or collision floor to this pivot.",
+      "anchorTransforms": {
+        "MOUNT_INSPECTION_PORT": {
+          "position": [
+            -6.35,
+            0.0,
+            0.0
+          ]
+        },
+        "MOUNT_INSPECTION_STARBOARD": {
+          "position": [
+            6.35,
+            0.0,
+            0.0
+          ]
+        },
+        "ANCHOR_SHIP": {
+          "position": [
+            0.0,
+            0.333,
+            0.0
+          ]
+        },
+        "PIVOT_SHIP_INSPECTION": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            -4.454000000000001,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            4.568126092830626
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.93,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            6.288
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            -3.406,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            7.4842169931129074
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.882,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            8.384
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            -2.358,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            9.075946231660918
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.834,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            9.605078656627441
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            -1.31,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            9.99728283084959
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.786,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            10.268261001747083
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            -0.262,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            10.427468340877377
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            0.262,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            10.427468340877377
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            0.786,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            10.268261001747083
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            1.31,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            9.99728283084959
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            1.834,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            9.605078656627441
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            2.358,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            9.075946231660918
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            2.882000000000001,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            8.383999999999999
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            3.406,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            7.4842169931129074
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            3.9299999999999993,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            6.288000000000002
+          ],
+          "walkable": true
+        },
+        {
+          "type": "box",
+          "center": [
+            4.454000000000001,
+            0.158,
+            -0.0
+          ],
+          "size": [
+            0.524,
+            0.316,
+            4.568126092830626
+          ],
+          "walkable": true
+        }
+      ]
+    },
+    {
+      "id": "feature-concourse-inlay",
+      "displayName": "Concourse guidance inlay",
+      "category": "floor-marking",
+      "glb": "assets/feature-concourse-inlay/feature-concourse-inlay.glb",
+      "blend": "assets/feature-concourse-inlay/feature-concourse-inlay.blend",
+      "animations": [],
+      "materials": [
+        "ORANGE_EMISSIVE",
+        "IVORY_MARK",
+        "INSET_NAVY",
+        "CYAN_EMISSIVE"
+      ],
+      "anchors": [],
+      "description": "Walkable low-profile concentric floor detail around the main console. Emissive regions are decorative.",
+      "localColliders": []
+    },
+    {
+      "id": "feature-orbital-crown",
+      "displayName": "Orbital Crown",
+      "category": "overhead-feature",
+      "glb": "assets/feature-orbital-crown/feature-orbital-crown.glb",
+      "blend": "assets/feature-orbital-crown/feature-orbital-crown.blend",
+      "animations": [
+        "CrownOrbit"
+      ],
+      "materials": [
+        "STRUCTURE_BLUE",
+        "METAL_EDGE",
+        "ORANGE_EMISSIVE",
+        "CYAN_EMISSIVE",
+        "STRUCTURE_INDIGO",
+        "INSET_NAVY"
+      ],
+      "anchors": [
+        "PIVOT_ORBITAL_INDICATOR"
+      ],
+      "description": "Layered radial centerpiece with warm embossed orbital sign, cyan guides and slow indicator. High ceiling only.",
+      "anchorTransforms": {
+        "PIVOT_ORBITAL_INDICATOR": {
+          "position": [
+            0.0,
+            -0.3,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "mech-battery-cradle",
+      "displayName": "Twin-core shore-power pedestal",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-battery-cradle/mech-battery-cradle.glb",
+      "blend": "assets/mech-battery-cradle/mech-battery-cradle.blend",
+      "animations": [],
+      "materials": [
+        "STRUCTURE_BLUE",
+        "STRUCTURE_INDIGO",
+        "METAL_EDGE",
+        "TEAL_PAINT",
+        "CYAN_EMISSIVE",
+        "ORANGE_PANEL",
+        "STRUCTURE_PALE",
+        "INSET_NAVY",
+        "DISPLAY_DARK_TEAL",
+        "ORANGE_EMISSIVE"
+      ],
+      "anchors": [],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            1.08,
+            -0.0
+          ],
+          "size": [
+            1.79,
+            2.16,
+            1.17
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mech-calibration-dock",
+      "displayName": "Forked docking calibration station",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-calibration-dock/mech-calibration-dock.glb",
+      "blend": "assets/mech-calibration-dock/mech-calibration-dock.blend",
+      "animations": [],
+      "materials": [
+        "STRUCTURE_BLUE",
+        "STRUCTURE_INDIGO",
+        "METAL_EDGE",
+        "ORANGE_PANEL",
+        "INSET_NAVY",
+        "CYAN_EMISSIVE",
+        "TEAL_PAINT",
+        "ORANGE_EMISSIVE"
+      ],
+      "anchors": [
+        "MOUNT_CALIBRATION_FIXTURE"
+      ],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "anchorTransforms": {
+        "MOUNT_CALIBRATION_FIXTURE": {
+          "position": [
+            0.0,
+            1.05,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.63,
+            -0.0
+          ],
+          "size": [
+            1.3,
+            1.26,
+            1.06
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mech-cargo-pod",
+      "displayName": "CX freight pod",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-cargo-pod/mech-cargo-pod.glb",
+      "blend": "assets/mech-cargo-pod/mech-cargo-pod.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "ORANGE_PANEL",
+        "STRUCTURE_BLUE",
+        "METAL_EDGE",
+        "IVORY_MARK",
+        "STRUCTURE_PALE",
+        "ORANGE_EMISSIVE"
+      ],
+      "anchors": [],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.55,
+            -0.0
+          ],
+          "size": [
+            2.01,
+            1.1,
+            1.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mech-ibis-service-arm",
+      "displayName": "Ibis / articulated service arm",
+      "category": "maintenance-robot",
+      "glb": "assets/mech-ibis-service-arm/mech-ibis-service-arm.glb",
+      "blend": "assets/mech-ibis-service-arm/mech-ibis-service-arm.blend",
+      "animations": [
+        "idle",
+        "inspect",
+        "deploy",
+        "retract",
+        "tool-position",
+        "maintenance"
+      ],
+      "materials": [
+        "METAL_EDGE",
+        "ORANGE_PANEL",
+        "INSET_NAVY",
+        "STRUCTURE_PALE",
+        "STRUCTURE_BLUE",
+        "CYAN_EMISSIVE",
+        "IVORY_MARK",
+        "ORANGE_EMISSIVE"
+      ],
+      "anchors": [
+        "EMITTER_TOOL_STATUS",
+        "MOUNT_TOOL",
+        "PIVOT_PORT_FINGER",
+        "PIVOT_STARBOARD_FINGER",
+        "PIVOT_TOOL_WRIST",
+        "PIVOT_ELBOW",
+        "PIVOT_SHOULDER",
+        "PIVOT_SLEW"
+      ],
+      "restState": "idle @ frame 1; static unless explicitly played",
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "motionEnvelope": {
+        "description": "Keep this slow-moving tool inside its service alcove. Do not use the visual linkage as dynamic physics geometry.",
+        "radiusMeters": 2.58,
+        "heightMeters": 3.42
+      },
+      "clipGuide": {
+        "idle": "Gentle closed-loop slew and posture correction; animation optional.",
+        "inspect": "One slow sweep with small deliberate wrist stops. Starts and ends at idle.",
+        "deploy": "From transport pose to idle. Play once and hold.",
+        "retract": "From idle to transport pose. Play once and hold.",
+        "tool-position": "Single precise approach, settle, and withdraw to idle.",
+        "maintenance": "One short task cycle, from and back to idle."
+      },
+      "collisionNote": "Use base collider and scene exclusion boundary for side service bay; arm stays outside player route.",
+      "anchorTransforms": {
+        "EMITTER_TOOL_STATUS": {
+          "position": [
+            0.0,
+            2.628566,
+            0.90105
+          ]
+        },
+        "MOUNT_TOOL": {
+          "position": [
+            0.0,
+            2.636916,
+            0.841634
+          ]
+        },
+        "PIVOT_PORT_FINGER": {
+          "position": [
+            -0.13,
+            2.638308,
+            0.831731
+          ]
+        },
+        "PIVOT_STARBOARD_FINGER": {
+          "position": [
+            0.13,
+            2.638308,
+            0.831731
+          ]
+        },
+        "PIVOT_TOOL_WRIST": {
+          "position": [
+            0.0,
+            2.698152,
+            0.405916
+          ]
+        },
+        "PIVOT_ELBOW": {
+          "position": [
+            0.0,
+            2.142621,
+            -0.449528
+          ]
+        },
+        "PIVOT_SHOULDER": {
+          "position": [
+            0.0,
+            1.03,
+            0.0
+          ]
+        },
+        "PIVOT_SLEW": {
+          "position": [
+            0.0,
+            0.64,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.5,
+            -0.0
+          ],
+          "size": [
+            1.4,
+            0.99,
+            1.26
+          ],
+          "purpose": "fixed pedestal only"
+        }
+      ]
+    },
+    {
+      "id": "mech-manta-inspection-crawler",
+      "displayName": "Manta / tracked inspection crawler",
+      "category": "maintenance-robot",
+      "glb": "assets/mech-manta-inspection-crawler/mech-manta-inspection-crawler.glb",
+      "blend": "assets/mech-manta-inspection-crawler/mech-manta-inspection-crawler.blend",
+      "animations": [
+        "idle",
+        "inspect",
+        "deploy",
+        "retract",
+        "tool-position",
+        "maintenance"
+      ],
+      "materials": [
+        "STRUCTURE_BLUE",
+        "TEAL_PAINT",
+        "CYAN_EMISSIVE",
+        "INSET_NAVY",
+        "STRUCTURE_PALE",
+        "IVORY_MARK",
+        "METAL_EDGE",
+        "ORANGE_EMISSIVE",
+        "ORANGE_PANEL"
+      ],
+      "anchors": [
+        "EMITTER_TOOL_STATUS",
+        "MOUNT_TOOL",
+        "PIVOT_PORT_PROBE",
+        "PIVOT_STARBOARD_PROBE",
+        "PIVOT_TOOL_WRIST",
+        "PIVOT_ELBOW",
+        "PIVOT_SHOULDER",
+        "PIVOT_SLEW"
+      ],
+      "restState": "idle @ frame 1; static unless explicitly played",
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "motionEnvelope": {
+        "description": "Keep this slow-moving tool inside its service alcove. Do not use the visual linkage as dynamic physics geometry.",
+        "radiusMeters": 2.15,
+        "heightMeters": 3.18
+      },
+      "clipGuide": {
+        "idle": "Gentle closed-loop slew and posture correction; animation optional.",
+        "inspect": "One slow sweep with small deliberate wrist stops. Starts and ends at idle.",
+        "deploy": "From transport pose to idle. Play once and hold.",
+        "retract": "From idle to transport pose. Play once and hold.",
+        "tool-position": "Single precise approach, settle, and withdraw to idle.",
+        "maintenance": "One short task cycle, from and back to idle."
+      },
+      "collisionNote": "Use base collider and scene exclusion boundary for side service bay; arm stays outside player route.",
+      "anchorTransforms": {
+        "EMITTER_TOOL_STATUS": {
+          "position": [
+            0.0,
+            2.224216,
+            0.917211
+          ]
+        },
+        "MOUNT_TOOL": {
+          "position": [
+            0.0,
+            2.273671,
+            0.788377
+          ]
+        },
+        "PIVOT_PORT_PROBE": {
+          "position": [
+            -0.19,
+            2.277254,
+            0.779041
+          ]
+        },
+        "PIVOT_STARBOARD_PROBE": {
+          "position": [
+            0.19,
+            2.277254,
+            0.779041
+          ]
+        },
+        "PIVOT_TOOL_WRIST": {
+          "position": [
+            0.0,
+            2.431353,
+            0.377602
+          ]
+        },
+        "PIVOT_ELBOW": {
+          "position": [
+            0.0,
+            2.04677,
+            -0.447138
+          ]
+        },
+        "PIVOT_SHOULDER": {
+          "position": [
+            0.0,
+            1.13,
+            0.0
+          ]
+        },
+        "PIVOT_SLEW": {
+          "position": [
+            0.0,
+            0.74,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.54,
+            -0.0
+          ],
+          "size": [
+            1.59,
+            1.08,
+            1.66
+          ],
+          "purpose": "fixed pedestal only"
+        }
+      ]
+    },
+    {
+      "id": "mech-overhead-hoist",
+      "displayName": "Monorail utility hoist",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-overhead-hoist/mech-overhead-hoist.glb",
+      "blend": "assets/mech-overhead-hoist/mech-overhead-hoist.blend",
+      "animations": [],
+      "materials": [
+        "STRUCTURE_BLUE",
+        "STRUCTURE_PALE",
+        "ORANGE_PANEL",
+        "METAL_EDGE",
+        "STRUCTURE_INDIGO",
+        "ORANGE_EMISSIVE",
+        "TEAL_PAINT",
+        "INSET_NAVY"
+      ],
+      "anchors": [
+        "MOUNT_OVERHEAD"
+      ],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "mounting": "Origin centered on overhead rail, with triangulated roof ties to +1.123 m and utility drop to \u22121.74 m.",
+      "anchorTransforms": {
+        "MOUNT_OVERHEAD": {
+          "position": [
+            0.0,
+            1.123,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            -0.3,
+            -0.0
+          ],
+          "size": [
+            2.22,
+            2.86,
+            0.68
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mech-repair-bench",
+      "displayName": "Vise and instrument service bench",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-repair-bench/mech-repair-bench.glb",
+      "blend": "assets/mech-repair-bench/mech-repair-bench.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "STRUCTURE_BLUE",
+        "STRUCTURE_INDIGO",
+        "STRUCTURE_PALE",
+        "CYAN_EMISSIVE",
+        "ORANGE_PANEL",
+        "DISPLAY_DARK_TEAL",
+        "TEAL_PAINT"
+      ],
+      "anchors": [
+        "ANCHOR_WORK_SURFACE"
+      ],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "instrument": "Decorative service display, not a primary interaction target.",
+      "anchorTransforms": {
+        "ANCHOR_WORK_SURFACE": {
+          "position": [
+            0.0,
+            1.077,
+            0.18
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.53,
+            -0.0
+          ],
+          "size": [
+            2.28,
+            1.06,
+            1.03
+          ]
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            1.45,
+            -0.35
+          ],
+          "size": [
+            1.9,
+            0.78,
+            0.19
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mech-service-case",
+      "displayName": "Portable service case",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-service-case/mech-service-case.glb",
+      "blend": "assets/mech-service-case/mech-service-case.blend",
+      "animations": [],
+      "materials": [
+        "TEAL_PAINT",
+        "STRUCTURE_BLUE",
+        "INSET_NAVY",
+        "STRUCTURE_PALE",
+        "METAL_EDGE",
+        "IVORY_MARK"
+      ],
+      "anchors": [],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.35,
+            -0.0
+          ],
+          "size": [
+            1.17,
+            0.7,
+            0.84
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mech-spares-rack",
+      "displayName": "Open parts and cartridge rack",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-spares-rack/mech-spares-rack.glb",
+      "blend": "assets/mech-spares-rack/mech-spares-rack.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "STRUCTURE_BLUE",
+        "ORANGE_PANEL",
+        "TEAL_PAINT",
+        "IVORY_MARK",
+        "STRUCTURE_INDIGO",
+        "STRUCTURE_PALE"
+      ],
+      "anchors": [],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            1.06,
+            -0.0
+          ],
+          "size": [
+            1.77,
+            2.12,
+            0.82
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mech-tech-step",
+      "displayName": "Folding service step platform",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-tech-step/mech-tech-step.glb",
+      "blend": "assets/mech-tech-step/mech-tech-step.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "METAL_EDGE",
+        "ORANGE_PANEL",
+        "STRUCTURE_BLUE"
+      ],
+      "anchors": [],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.52,
+            -0.0
+          ],
+          "size": [
+            1.64,
+            1.04,
+            1.62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mech-tool-board",
+      "displayName": "Recess-mount tool board",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-tool-board/mech-tool-board.glb",
+      "blend": "assets/mech-tool-board/mech-tool-board.blend",
+      "animations": [],
+      "materials": [
+        "STRUCTURE_BLUE",
+        "STRUCTURE_INDIGO",
+        "CYAN_EMISSIVE",
+        "ORANGE_PANEL",
+        "STRUCTURE_PALE",
+        "TEAL_PAINT",
+        "METAL_EDGE"
+      ],
+      "anchors": [],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "mounting": "Rear-wall board: local +Y backing; lower-edge origin. Place with back at local y=0.135 m.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.62,
+            0.02
+          ],
+          "size": [
+            1.53,
+            1.2,
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mech-tool-locker",
+      "displayName": "Split-door tool cabinet",
+      "category": "mechanical-prop",
+      "glb": "assets/mech-tool-locker/mech-tool-locker.glb",
+      "blend": "assets/mech-tool-locker/mech-tool-locker.blend",
+      "animations": [],
+      "materials": [
+        "INSET_NAVY",
+        "STRUCTURE_BLUE",
+        "METAL_EDGE",
+        "STRUCTURE_INDIGO",
+        "ORANGE_PANEL",
+        "STRUCTURE_PALE",
+        "CYAN_EMISSIVE"
+      ],
+      "anchors": [],
+      "localForwardBlender": [
+        0,
+        -1,
+        0
+      ],
+      "use": "Static dressing; share geometry/materials between instances.",
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            1.14,
+            -0.0
+          ],
+          "size": [
+            1.69,
+            2.28,
+            0.98
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ui-controller-ray",
+      "displayName": "Aim / Unit Controller Ray",
+      "category": "ui",
+      "glb": "assets/ui-controller-ray/ui-controller-ray.glb",
+      "blend": "assets/ui-controller-ray/ui-controller-ray.blend",
+      "animations": [],
+      "materials": [
+        "CYAN_EMISSIVE",
+        "UI_MINT_PHOSPHOR"
+      ],
+      "anchors": [
+        "ANCHOR_RAY_ORIGIN",
+        "ANCHOR_RAY_UNIT_END"
+      ],
+      "description": "Optional wrist/controller attachment. Align GLB root with XR targetRaySpace (-Z forward). Multiply GLB root.scale.z by current hit distance; render only when pointing. Does not replace platform input.",
+      "metricLength": 1,
+      "defaultVisible": false,
+      "recommendedUse": "One instance per active pointer; use hit-tested length, optional comfort settings and interaction layer masks.",
+      "anchorTransforms": {
+        "ANCHOR_RAY_ORIGIN": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ANCHOR_RAY_UNIT_END": {
+          "position": [
+            0.0,
+            0.0,
+            -1.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "ui-interaction-reticle",
+      "displayName": "Aim / Surface Feedback",
+      "category": "ui",
+      "glb": "assets/ui-interaction-reticle/ui-interaction-reticle.glb",
+      "blend": "assets/ui-interaction-reticle/ui-interaction-reticle.blend",
+      "animations": [
+        "Reticle_Confirm",
+        "Reticle_Hover"
+      ],
+      "materials": [
+        "CYAN_EMISSIVE",
+        "IVORY_MARK",
+        "UI_GOLD_PHOSPHOR",
+        "UI_MINT_PHOSPHOR"
+      ],
+      "anchors": [
+        "ANCHOR_RETICLE_CENTER",
+        "PIVOT_RETICLE_AIM",
+        "PIVOT_RETICLE_CONFIRM",
+        "PIVOT_RETICLE_HOVER"
+      ],
+      "description": "Reusable aim dot, hover arcs and purchase/touch confirmation spark. Offset 2\u20134 mm along hit normal and align Three-local +Z with the surface normal; exclude this subtree from raycasting. Confirmation is feedback, not game logic.",
+      "defaultVisible": false,
+      "controls": {
+        "aim": "PIVOT_RETICLE_AIM",
+        "hover": "PIVOT_RETICLE_HOVER",
+        "confirm": "PIVOT_RETICLE_CONFIRM"
+      },
+      "recommendedUse": "Play hover once, clamped. Reset hover pivot on blur. Select or verified purchase may play confirmation once; never imply success before game approves it. No forced hands or fake controller mesh.",
+      "anchorTransforms": {
+        "ANCHOR_RETICLE_CENTER": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PIVOT_RETICLE_AIM": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PIVOT_RETICLE_CONFIRM": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PIVOT_RETICLE_HOVER": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "ui-main-ship-terminal",
+      "displayName": "Wayfinder / Ship Services Terminal",
+      "category": "ui",
+      "glb": "assets/ui-main-ship-terminal/ui-main-ship-terminal.glb",
+      "blend": "assets/ui-main-ship-terminal/ui-main-ship-terminal.blend",
+      "animations": [
+        "Terminal_Confirm"
+      ],
+      "materials": [
+        "UI_SOFT_SEAL",
+        "METAL_EDGE",
+        "STRUCTURE_BLUE",
+        "STRUCTURE_PALE",
+        "STRUCTURE_INDIGO",
+        "ORANGE_PANEL",
+        "ORANGE_EMISSIVE",
+        "IVORY_MARK",
+        "INSET_NAVY",
+        "UI_MIDNIGHT_GLASS",
+        "CYAN_EMISSIVE",
+        "UI_MINT_PHOSPHOR",
+        "UI_CYAN_TRACE",
+        "UI_PETROL_INK",
+        "UI_LILAC_PHOSPHOR",
+        "UI_GOLD_PHOSPHOR"
+      ],
+      "anchors": [
+        "ANCHOR_ACTION_ACCEPT",
+        "ANCHOR_ACTION_DESTINATIONS",
+        "ANCHOR_ACTION_GENERATE",
+        "ANCHOR_ACTION_LAUNCH",
+        "ANCHOR_ACTION_REPAINT",
+        "ANCHOR_ACTION_UPGRADES",
+        "ANCHOR_TERMINAL_CANVAS",
+        "ANCHOR_TERMINAL_HEADER",
+        "PIVOT_CONFIRMATION_TELLTALE",
+        "SCREEN_ACTION_ACCEPT",
+        "SCREEN_ACTION_DESTINATIONS",
+        "SCREEN_ACTION_GENERATE",
+        "SCREEN_ACTION_LAUNCH",
+        "SCREEN_ACTION_REPAINT",
+        "SCREEN_ACTION_UPGRADES",
+        "SCREEN_TERMINAL_CANVAS",
+        "SCREEN_TERMINAL_HEADER"
+      ],
+      "description": "Six-function tactile desk. Faceted twin yoke, orange service indicators, layered protective grips and replaceable measured screens.",
+      "surfaces": [
+        {
+          "mesh": "SCREEN_TERMINAL_CANVAS",
+          "anchor": "ANCHOR_TERMINAL_CANVAS",
+          "sizeMeters": [
+            1.151,
+            0.626
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Full-screen background and live status; action tiles render above this plane."
+        },
+        {
+          "mesh": "SCREEN_TERMINAL_HEADER",
+          "anchor": "ANCHOR_TERMINAL_HEADER",
+          "sizeMeters": [
+            1.09,
+            0.115
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Live ship name, selected hull or credits. No baked lettering."
+        },
+        {
+          "mesh": "SCREEN_ACTION_GENERATE",
+          "anchor": "ANCHOR_ACTION_GENERATE",
+          "sizeMeters": [
+            0.33199999999999996,
+            0.15000000000000002
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "generate",
+          "command": "generate-ship"
+        },
+        {
+          "mesh": "SCREEN_ACTION_REPAINT",
+          "anchor": "ANCHOR_ACTION_REPAINT",
+          "sizeMeters": [
+            0.33199999999999996,
+            0.15000000000000002
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "paint",
+          "command": "reroll-paint"
+        },
+        {
+          "mesh": "SCREEN_ACTION_ACCEPT",
+          "anchor": "ANCHOR_ACTION_ACCEPT",
+          "sizeMeters": [
+            0.33199999999999996,
+            0.15000000000000002
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "select",
+          "command": "use-ship"
+        },
+        {
+          "mesh": "SCREEN_ACTION_UPGRADES",
+          "anchor": "ANCHOR_ACTION_UPGRADES",
+          "sizeMeters": [
+            0.33199999999999996,
+            0.15000000000000002
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "upgrade",
+          "command": "open-upgrades"
+        },
+        {
+          "mesh": "SCREEN_ACTION_DESTINATIONS",
+          "anchor": "ANCHOR_ACTION_DESTINATIONS",
+          "sizeMeters": [
+            0.33199999999999996,
+            0.15000000000000002
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "survey",
+          "command": "open-survey"
+        },
+        {
+          "mesh": "SCREEN_ACTION_LAUNCH",
+          "anchor": "ANCHOR_ACTION_LAUNCH",
+          "sizeMeters": [
+            0.33199999999999996,
+            0.15000000000000002
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "launch",
+          "command": "launch-survey"
+        }
+      ],
+      "commands": [
+        "generate-ship",
+        "reroll-paint",
+        "use-ship",
+        "open-upgrades",
+        "open-survey",
+        "launch-survey"
+      ],
+      "intendedViewerWorldBlender": [
+        1.8,
+        -8,
+        1.7
+      ],
+      "uiBasis": "All screen ANCHOR nodes accept Three PlaneGeometry XY (+X right,+Y up,+Z toward player). SURFACE dimensions are metric and exclude physical bezel. Main readouts are blank until the game binds content. Exact same names survive the GLB export.",
+      "mode": "always visible",
+      "recommendedUse": "Stand south; use ray by default, direct fingertip when within reach.",
+      "anchorTransforms": {
+        "ANCHOR_ACTION_ACCEPT": {
+          "position": [
+            0.373,
+            1.196886,
+            -0.009369
+          ]
+        },
+        "ANCHOR_ACTION_DESTINATIONS": {
+          "position": [
+            0.0,
+            1.088253,
+            0.164481
+          ]
+        },
+        "ANCHOR_ACTION_GENERATE": {
+          "position": [
+            -0.373,
+            1.196886,
+            -0.009369
+          ]
+        },
+        "ANCHOR_ACTION_LAUNCH": {
+          "position": [
+            0.373,
+            1.088253,
+            0.164481
+          ]
+        },
+        "ANCHOR_ACTION_REPAINT": {
+          "position": [
+            0.0,
+            1.196886,
+            -0.009369
+          ]
+        },
+        "ANCHOR_ACTION_UPGRADES": {
+          "position": [
+            -0.373,
+            1.088253,
+            0.164481
+          ]
+        },
+        "ANCHOR_TERMINAL_CANVAS": {
+          "position": [
+            0.0,
+            1.151205,
+            0.036375
+          ]
+        },
+        "ANCHOR_TERMINAL_HEADER": {
+          "position": [
+            0.0,
+            1.271073,
+            -0.15168
+          ]
+        },
+        "PIVOT_CONFIRMATION_TELLTALE": {
+          "position": [
+            0.52,
+            1.300621,
+            -0.196892
+          ]
+        },
+        "SCREEN_ACTION_ACCEPT": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_ACTION_DESTINATIONS": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_ACTION_GENERATE": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_ACTION_LAUNCH": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_ACTION_REPAINT": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_ACTION_UPGRADES": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_TERMINAL_CANVAS": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_TERMINAL_HEADER": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.46,
+            -0.0
+          ],
+          "size": [
+            1.03,
+            0.91,
+            0.73
+          ],
+          "purpose": "locomotion"
+        },
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            1.07,
+            0.02
+          ],
+          "size": [
+            1.38,
+            0.3,
+            0.7
+          ],
+          "purpose": "locomotion; individual screen meshes handle pointed interaction"
+        }
+      ]
+    },
+    {
+      "id": "ui-near-upgrade-panel",
+      "displayName": "Refit / Reach Panel",
+      "category": "ui",
+      "glb": "assets/ui-near-upgrade-panel/ui-near-upgrade-panel.glb",
+      "blend": "assets/ui-near-upgrade-panel/ui-near-upgrade-panel.blend",
+      "animations": [
+        "Upgrade_Details_Appear"
+      ],
+      "materials": [
+        "STRUCTURE_INDIGO",
+        "METAL_EDGE",
+        "UI_CYAN_TRACE",
+        "UI_MIDNIGHT_GLASS",
+        "CYAN_EMISSIVE",
+        "UI_PETROL_INK",
+        "UI_LILAC_PHOSPHOR",
+        "ORANGE_PANEL",
+        "UI_GOLD_PHOSPHOR"
+      ],
+      "anchors": [
+        "ANCHOR_NEAR_CANCEL",
+        "ANCHOR_NEAR_INSTALL",
+        "ANCHOR_NEAR_UPGRADE_CANVAS",
+        "ANCHOR_NEAR_UPGRADE_DETAILS",
+        "ANCHOR_NEAR_UPGRADE_TITLE",
+        "SCREEN_NEAR_CANCEL",
+        "SCREEN_NEAR_INSTALL",
+        "SCREEN_NEAR_UPGRADE_CANVAS",
+        "SCREEN_NEAR_UPGRADE_DETAILS",
+        "SCREEN_NEAR_UPGRADE_TITLE",
+        "PIVOT_NEAR_REVEAL"
+      ],
+      "description": "Close-up, world-anchored purchase panel. Hidden by default; display after choosing a progression path. Supports both direct touch and controller rays.",
+      "surfaces": [
+        {
+          "mesh": "SCREEN_NEAR_UPGRADE_CANVAS",
+          "anchor": "ANCHOR_NEAR_UPGRADE_CANVAS",
+          "sizeMeters": [
+            0.555,
+            0.433
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Runtime detail overlay background"
+        },
+        {
+          "mesh": "SCREEN_NEAR_UPGRADE_TITLE",
+          "anchor": "ANCHOR_NEAR_UPGRADE_TITLE",
+          "sizeMeters": [
+            0.48,
+            0.071
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Selected upgrade name, active tier"
+        },
+        {
+          "mesh": "SCREEN_NEAR_UPGRADE_DETAILS",
+          "anchor": "ANCHOR_NEAR_UPGRADE_DETAILS",
+          "sizeMeters": [
+            0.487,
+            0.144
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Cost, exact stat change, paint preview or short description"
+        },
+        {
+          "mesh": "SCREEN_NEAR_CANCEL",
+          "anchor": "ANCHOR_NEAR_CANCEL",
+          "sizeMeters": [
+            0.15400000000000003,
+            0.068
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "prev",
+          "command": "close-upgrade-details"
+        },
+        {
+          "mesh": "SCREEN_NEAR_INSTALL",
+          "anchor": "ANCHOR_NEAR_INSTALL",
+          "sizeMeters": [
+            0.301,
+            0.068
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "select",
+          "command": "confirm-selected-upgrade"
+        }
+      ],
+      "commands": [
+        "close-upgrade-details",
+        "confirm-selected-upgrade"
+      ],
+      "intendedViewerWorldBlender": [
+        1.8,
+        -8,
+        1.7
+      ],
+      "uiBasis": "All screen ANCHOR nodes accept Three PlaneGeometry XY (+X right,+Y up,+Z toward player). SURFACE dimensions are metric and exclude physical bezel. Main readouts are blank until the game binds content. Exact same names survive the GLB export.",
+      "defaultVisible": false,
+      "mode": "upgrade-detail",
+      "recommendedUse": "Secondary confirmation only, placed to the right of the main console and slightly closer to the player. May move to the user\u2019s accessible side when handedness or seated origin changes.",
+      "anchorTransforms": {
+        "ANCHOR_NEAR_CANCEL": {
+          "position": [
+            -0.168,
+            -0.131409,
+            0.052437
+          ]
+        },
+        "ANCHOR_NEAR_INSTALL": {
+          "position": [
+            0.096,
+            -0.131409,
+            0.052437
+          ]
+        },
+        "ANCHOR_NEAR_UPGRADE_CANVAS": {
+          "position": [
+            0.0,
+            0.001698,
+            0.008736
+          ]
+        },
+        "ANCHOR_NEAR_UPGRADE_DETAILS": {
+          "position": [
+            0.0,
+            0.02602,
+            0.008084
+          ]
+        },
+        "ANCHOR_NEAR_UPGRADE_TITLE": {
+          "position": [
+            -0.018,
+            0.156577,
+            -0.017294
+          ]
+        },
+        "SCREEN_NEAR_CANCEL": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_NEAR_INSTALL": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_NEAR_UPGRADE_CANVAS": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_NEAR_UPGRADE_DETAILS": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "SCREEN_NEAR_UPGRADE_TITLE": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PIVOT_NEAR_REVEAL": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "ui-selection-brackets",
+      "displayName": "Selection / Button State Brackets",
+      "category": "ui",
+      "glb": "assets/ui-selection-brackets/ui-selection-brackets.glb",
+      "blend": "assets/ui-selection-brackets/ui-selection-brackets.blend",
+      "animations": [
+        "Touch_Press"
+      ],
+      "materials": [
+        "METAL_EDGE",
+        "UI_GOLD_PHOSPHOR",
+        "UI_MINT_PHOSPHOR"
+      ],
+      "anchors": [
+        "ANCHOR_SELECTION_CENTER",
+        "PIVOT_BUTTON_DISABLED",
+        "PIVOT_BUTTON_PRESS",
+        "PIVOT_BUTTON_SELECTED"
+      ],
+      "description": "Unit one-by-one frame for persistent selection, disabled or momentary direct-touch states. Instantiate at screen ANCHOR, inset outward 2.5 mm and scale root in glTF X/Y to measured screen width/height. Cursor is separate.",
+      "defaultVisible": false,
+      "normalizedSize": [
+        1,
+        1
+      ],
+      "controls": {
+        "selected": "PIVOT_BUTTON_SELECTED",
+        "disabled": "PIVOT_BUTTON_DISABLED",
+        "press": "PIVOT_BUTTON_PRESS"
+      },
+      "recommendedUse": "Aqua corners indicate a committed choice, muted broken bars communicate unavailable state, orange pulse is transient input feedback. For disabled or press-only state hide the selected pivot; show or scale desired child to identity. Exclude every visual from raycaster layer.",
+      "anchorTransforms": {
+        "ANCHOR_SELECTION_CENTER": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PIVOT_BUTTON_DISABLED": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PIVOT_BUTTON_PRESS": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "PIVOT_BUTTON_SELECTED": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "localColliders": []
+    },
+    {
+      "id": "ui-survey-hologram",
+      "displayName": "Atlas / Survey Hologram",
+      "category": "ui",
+      "glb": "assets/ui-survey-hologram/ui-survey-hologram.glb",
+      "blend": "assets/ui-survey-hologram/ui-survey-hologram.blend",
+      "animations": [
+        "Hologram_Appear",
+        "Survey_Orbit"
+      ],
+      "materials": [
+        "UI_SOFT_SEAL",
+        "STRUCTURE_INDIGO",
+        "STRUCTURE_PALE",
+        "METAL_EDGE",
+        "INSET_NAVY",
+        "STRUCTURE_BLUE",
+        "UI_CYAN_TRACE",
+        "TEAL_PAINT",
+        "CYAN_EMISSIVE",
+        "UI_LILAC_PHOSPHOR",
+        "UI_PETROL_INK",
+        "UI_MINT_PHOSPHOR",
+        "UI_GOLD_PHOSPHOR",
+        "UI_MIDNIGHT_GLASS"
+      ],
+      "anchors": [
+        "EMITTER_HOLOGRAM_ORIGIN",
+        "ANCHOR_SURVEY_CANVAS",
+        "ANCHOR_SURVEY_DETAILS",
+        "ANCHOR_SURVEY_MAP",
+        "ANCHOR_SURVEY_NEXT",
+        "ANCHOR_SURVEY_PLANET",
+        "ANCHOR_SURVEY_PREVIOUS",
+        "ANCHOR_SURVEY_SET",
+        "ANCHOR_SURVEY_TITLE",
+        "PIVOT_DESTINATION_FALLBACK",
+        "SCREEN_SURVEY_CANVAS",
+        "SCREEN_SURVEY_DETAILS",
+        "SCREEN_SURVEY_MAP",
+        "SCREEN_SURVEY_NEXT",
+        "SCREEN_SURVEY_PREVIOUS",
+        "SCREEN_SURVEY_SET",
+        "SCREEN_SURVEY_TITLE",
+        "PIVOT_HOLO_REVEAL"
+      ],
+      "description": "Long-distance survey destination selector on a three-lens floor projector.",
+      "surfaces": [
+        {
+          "mesh": "SCREEN_SURVEY_CANVAS",
+          "anchor": "ANCHOR_SURVEY_CANVAS",
+          "sizeMeters": [
+            2.545,
+            1.5359999999999998
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Complete dynamic background; individual live panels and buttons sit above this surface."
+        },
+        {
+          "mesh": "SCREEN_SURVEY_TITLE",
+          "anchor": "ANCHOR_SURVEY_TITLE",
+          "sizeMeters": [
+            2.05,
+            0.207
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Destination sector title and selected-world subtitle."
+        },
+        {
+          "mesh": "SCREEN_SURVEY_MAP",
+          "anchor": "ANCHOR_SURVEY_MAP",
+          "sizeMeters": [
+            0.972,
+            0.884
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Destination globe, data map or thumbnail; optional fallback geometry is separable."
+        },
+        {
+          "mesh": "SCREEN_SURVEY_DETAILS",
+          "anchor": "ANCHOR_SURVEY_DETAILS",
+          "sizeMeters": [
+            0.843,
+            0.728
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Biome, seed, route length, hazards and thumbnail selection. Keep information runtime-driven."
+        },
+        {
+          "mesh": "SCREEN_SURVEY_PREVIOUS",
+          "anchor": "ANCHOR_SURVEY_PREVIOUS",
+          "sizeMeters": [
+            0.32899999999999996,
+            0.14
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "prev",
+          "command": "previous-destination"
+        },
+        {
+          "mesh": "SCREEN_SURVEY_NEXT",
+          "anchor": "ANCHOR_SURVEY_NEXT",
+          "sizeMeters": [
+            0.32899999999999996,
+            0.14
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "next",
+          "command": "next-destination"
+        },
+        {
+          "mesh": "SCREEN_SURVEY_SET",
+          "anchor": "ANCHOR_SURVEY_SET",
+          "sizeMeters": [
+            0.95,
+            0.14
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "select",
+          "command": "select-destination"
+        }
+      ],
+      "commands": [
+        "previous-destination",
+        "next-destination",
+        "select-destination"
+      ],
+      "intendedViewerWorldBlender": [
+        1.8,
+        -8,
+        1.7
+      ],
+      "uiBasis": "All screen ANCHOR nodes accept Three PlaneGeometry XY (+X right,+Y up,+Z toward player). SURFACE dimensions are metric and exclude physical bezel. Main readouts are blank until the game binds content. Exact same names survive the GLB export.",
+      "recommendedUse": "Long-distance point/ray, not touch. Usable face towards arriving player; do not use the projector body as interaction hit target.",
+      "optionalFallbackGroup": "PIVOT_DESTINATION_FALLBACK",
+      "anchorTransforms": {
+        "EMITTER_HOLOGRAM_ORIGIN": {
+          "position": [
+            0.0,
+            0.353,
+            -0.04
+          ]
+        },
+        "ANCHOR_SURVEY_CANVAS": {
+          "position": [
+            0.0,
+            2.6,
+            0.0169
+          ]
+        },
+        "ANCHOR_SURVEY_DETAILS": {
+          "position": [
+            0.501,
+            2.608,
+            0.0239
+          ]
+        },
+        "ANCHOR_SURVEY_MAP": {
+          "position": [
+            -0.511,
+            2.597,
+            0.0209
+          ]
+        },
+        "ANCHOR_SURVEY_NEXT": {
+          "position": [
+            -0.38,
+            1.989,
+            0.0364
+          ]
+        },
+        "ANCHOR_SURVEY_PLANET": {
+          "position": [
+            -0.511,
+            2.597,
+            0.14
+          ]
+        },
+        "ANCHOR_SURVEY_PREVIOUS": {
+          "position": [
+            -0.82,
+            1.989,
+            0.0364
+          ]
+        },
+        "ANCHOR_SURVEY_SET": {
+          "position": [
+            0.449,
+            1.989,
+            0.0364
+          ]
+        },
+        "ANCHOR_SURVEY_TITLE": {
+          "position": [
+            0.0,
+            3.197,
+            0.0219
+          ]
+        },
+        "PIVOT_DESTINATION_FALLBACK": {
+          "position": [
+            -0.511,
+            2.597,
+            0.092
+          ]
+        },
+        "SCREEN_SURVEY_CANVAS": {
+          "position": [
+            0.0,
+            2.6,
+            0.0
+          ]
+        },
+        "SCREEN_SURVEY_DETAILS": {
+          "position": [
+            0.0,
+            2.6,
+            0.0
+          ]
+        },
+        "SCREEN_SURVEY_MAP": {
+          "position": [
+            0.0,
+            2.6,
+            0.0
+          ]
+        },
+        "SCREEN_SURVEY_NEXT": {
+          "position": [
+            0.0,
+            2.6,
+            0.0
+          ]
+        },
+        "SCREEN_SURVEY_PREVIOUS": {
+          "position": [
+            0.0,
+            2.6,
+            0.0
+          ]
+        },
+        "SCREEN_SURVEY_SET": {
+          "position": [
+            0.0,
+            2.6,
+            0.0
+          ]
+        },
+        "SCREEN_SURVEY_TITLE": {
+          "position": [
+            0.0,
+            2.6,
+            0.0
+          ]
+        },
+        "PIVOT_HOLO_REVEAL": {
+          "position": [
+            0.0,
+            2.6,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.17,
+            -0.02
+          ],
+          "size": [
+            1.16,
+            0.34,
+            0.67
+          ],
+          "purpose": "floor emitter only; projected screen is ray interactive, not solid"
+        }
+      ]
+    },
+    {
+      "id": "ui-upgrade-hologram",
+      "displayName": "Refit / Upgrade Hologram",
+      "category": "ui",
+      "glb": "assets/ui-upgrade-hologram/ui-upgrade-hologram.glb",
+      "blend": "assets/ui-upgrade-hologram/ui-upgrade-hologram.blend",
+      "animations": [
+        "Hologram_Appear"
+      ],
+      "materials": [
+        "UI_SOFT_SEAL",
+        "STRUCTURE_INDIGO",
+        "STRUCTURE_PALE",
+        "METAL_EDGE",
+        "INSET_NAVY",
+        "STRUCTURE_BLUE",
+        "UI_CYAN_TRACE",
+        "UI_LILAC_PHOSPHOR",
+        "ORANGE_PANEL",
+        "CYAN_EMISSIVE",
+        "UI_MIDNIGHT_GLASS",
+        "UI_PETROL_INK",
+        "UI_GOLD_PHOSPHOR",
+        "ORANGE_EMISSIVE",
+        "UI_MINT_PHOSPHOR"
+      ],
+      "anchors": [
+        "EMITTER_HOLOGRAM_ORIGIN",
+        "ANCHOR_UPGRADE_CANVAS",
+        "ANCHOR_UPGRADE_CARGO",
+        "ANCHOR_UPGRADE_COCKPIT_TECH",
+        "ANCHOR_UPGRADE_COMPONENT",
+        "ANCHOR_UPGRADE_COMPONENT_NAME",
+        "ANCHOR_UPGRADE_COMPONENT_PREVIEW",
+        "ANCHOR_UPGRADE_ENGINE",
+        "ANCHOR_UPGRADE_FOOTER",
+        "ANCHOR_UPGRADE_HULL",
+        "ANCHOR_UPGRADE_MANEUVERABILITY",
+        "ANCHOR_UPGRADE_SHIELD",
+        "ANCHOR_UPGRADE_STABILITY",
+        "ANCHOR_UPGRADE_STATS",
+        "ANCHOR_UPGRADE_TITLE",
+        "PIVOT_UPGRADE_FALLBACK",
+        "SCREEN_UPGRADE_CANVAS",
+        "SCREEN_UPGRADE_CARGO",
+        "SCREEN_UPGRADE_COCKPIT_TECH",
+        "SCREEN_UPGRADE_COMPONENT_NAME",
+        "SCREEN_UPGRADE_COMPONENT_PREVIEW",
+        "SCREEN_UPGRADE_ENGINE",
+        "SCREEN_UPGRADE_FOOTER",
+        "SCREEN_UPGRADE_HULL",
+        "SCREEN_UPGRADE_MANEUVERABILITY",
+        "SCREEN_UPGRADE_SHIELD",
+        "SCREEN_UPGRADE_STABILITY",
+        "SCREEN_UPGRADE_STATS",
+        "SCREEN_UPGRADE_TITLE",
+        "PIVOT_HOLO_REVEAL"
+      ],
+      "description": "Long-distance navigation for seven independent progression paths, with framed near-panel companion.",
+      "surfaces": [
+        {
+          "mesh": "SCREEN_UPGRADE_CANVAS",
+          "anchor": "ANCHOR_UPGRADE_CANVAS",
+          "sizeMeters": [
+            2.4549999999999996,
+            2.056
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Complete dynamic background; individual live panels and buttons sit above this surface."
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_TITLE",
+          "anchor": "ANCHOR_UPGRADE_TITLE",
+          "sizeMeters": [
+            1.1,
+            0.217
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Selected ship and upgrade station title."
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_ENGINE",
+          "anchor": "ANCHOR_UPGRADE_ENGINE",
+          "sizeMeters": [
+            1.0890000000000002,
+            0.16199999999999998
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "engine",
+          "command": "inspect-engine"
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_STABILITY",
+          "anchor": "ANCHOR_UPGRADE_STABILITY",
+          "sizeMeters": [
+            1.0890000000000002,
+            0.16199999999999998
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "stability",
+          "command": "inspect-stability"
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_MANEUVERABILITY",
+          "anchor": "ANCHOR_UPGRADE_MANEUVERABILITY",
+          "sizeMeters": [
+            1.0890000000000002,
+            0.16199999999999998
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "maneuverability",
+          "command": "inspect-maneuverability"
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_HULL",
+          "anchor": "ANCHOR_UPGRADE_HULL",
+          "sizeMeters": [
+            1.0890000000000002,
+            0.16199999999999998
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "hull",
+          "command": "inspect-hull"
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_SHIELD",
+          "anchor": "ANCHOR_UPGRADE_SHIELD",
+          "sizeMeters": [
+            1.0890000000000002,
+            0.16199999999999998
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "shield",
+          "command": "inspect-shield"
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_CARGO",
+          "anchor": "ANCHOR_UPGRADE_CARGO",
+          "sizeMeters": [
+            1.0890000000000002,
+            0.16199999999999998
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "cargo",
+          "command": "inspect-cargo"
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_COCKPIT_TECH",
+          "anchor": "ANCHOR_UPGRADE_COCKPIT_TECH",
+          "sizeMeters": [
+            1.0890000000000002,
+            0.16199999999999998
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "labelSafeNormalized": [
+            0.24,
+            0.11,
+            0.97,
+            0.89
+          ],
+          "icon": "cockpit-tech",
+          "command": "inspect-cockpit-tech"
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_COMPONENT_PREVIEW",
+          "anchor": "ANCHOR_UPGRADE_COMPONENT_PREVIEW",
+          "sizeMeters": [
+            0.985,
+            0.675
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Art slot for an actual equipped/selected upgrade; turn off the fallback engine when rendering an authored component."
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_COMPONENT_NAME",
+          "anchor": "ANCHOR_UPGRADE_COMPONENT_NAME",
+          "sizeMeters": [
+            0.975,
+            0.135
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Selected upgrade tier and model"
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_STATS",
+          "anchor": "ANCHOR_UPGRADE_STATS",
+          "sizeMeters": [
+            0.974,
+            0.387
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Render actual progression data and affordability here. No invented stats are baked in."
+        },
+        {
+          "mesh": "SCREEN_UPGRADE_FOOTER",
+          "anchor": "ANCHOR_UPGRADE_FOOTER",
+          "sizeMeters": [
+            2.22,
+            0.092
+          ],
+          "normalLocalGltf": [
+            0,
+            0,
+            1
+          ],
+          "upLocalGltf": [
+            0,
+            1,
+            0
+          ],
+          "uv": "Full UV0, glTF top-left (0,0). For these imported surface meshes use CanvasTexture.flipY=false. On a new Three PlaneGeometry at the matching anchor, use CanvasTexture defaults.",
+          "runtimeLayerOffsetMeters": 0.001,
+          "purpose": "Help or selected upgrade status"
+        }
+      ],
+      "commands": [
+        "inspect-engine",
+        "inspect-stability",
+        "inspect-maneuverability",
+        "inspect-hull",
+        "inspect-shield",
+        "inspect-cargo",
+        "inspect-cockpit-tech"
+      ],
+      "intendedViewerWorldBlender": [
+        1.8,
+        -8,
+        1.7
+      ],
+      "uiBasis": "All screen ANCHOR nodes accept Three PlaneGeometry XY (+X right,+Y up,+Z toward player). SURFACE dimensions are metric and exclude physical bezel. Main readouts are blank until the game binds content. Exact same names survive the GLB export.",
+      "recommendedUse": "Long-distance point/ray, not touch. Usable face towards arriving player; do not use the projector body as interaction hit target.",
+      "optionalFallbackGroup": "PIVOT_UPGRADE_FALLBACK",
+      "anchorTransforms": {
+        "EMITTER_HOLOGRAM_ORIGIN": {
+          "position": [
+            0.0,
+            0.353,
+            -0.04
+          ]
+        },
+        "ANCHOR_UPGRADE_CANVAS": {
+          "position": [
+            0.0,
+            2.67,
+            0.0169
+          ]
+        },
+        "ANCHOR_UPGRADE_CARGO": {
+          "position": [
+            -0.6,
+            2.184,
+            0.0344
+          ]
+        },
+        "ANCHOR_UPGRADE_COCKPIT_TECH": {
+          "position": [
+            -0.6,
+            1.969,
+            0.0344
+          ]
+        },
+        "ANCHOR_UPGRADE_COMPONENT": {
+          "position": [
+            0.606,
+            3.086,
+            0.143
+          ]
+        },
+        "ANCHOR_UPGRADE_COMPONENT_NAME": {
+          "position": [
+            0.606,
+            2.639,
+            0.0279
+          ]
+        },
+        "ANCHOR_UPGRADE_COMPONENT_PREVIEW": {
+          "position": [
+            0.606,
+            3.086,
+            0.0259
+          ]
+        },
+        "ANCHOR_UPGRADE_ENGINE": {
+          "position": [
+            -0.6,
+            3.259,
+            0.0344
+          ]
+        },
+        "ANCHOR_UPGRADE_FOOTER": {
+          "position": [
+            0.0,
+            1.738,
+            0.0229
+          ]
+        },
+        "ANCHOR_UPGRADE_HULL": {
+          "position": [
+            -0.6,
+            2.614,
+            0.0344
+          ]
+        },
+        "ANCHOR_UPGRADE_MANEUVERABILITY": {
+          "position": [
+            -0.6,
+            2.829,
+            0.0344
+          ]
+        },
+        "ANCHOR_UPGRADE_SHIELD": {
+          "position": [
+            -0.6,
+            2.399,
+            0.0344
+          ]
+        },
+        "ANCHOR_UPGRADE_STABILITY": {
+          "position": [
+            -0.6,
+            3.044,
+            0.0344
+          ]
+        },
+        "ANCHOR_UPGRADE_STATS": {
+          "position": [
+            0.606,
+            2.315,
+            0.0279
+          ]
+        },
+        "ANCHOR_UPGRADE_TITLE": {
+          "position": [
+            -0.57,
+            3.536,
+            0.0209
+          ]
+        },
+        "PIVOT_UPGRADE_FALLBACK": {
+          "position": [
+            0.606,
+            3.086,
+            0.145
+          ]
+        },
+        "SCREEN_UPGRADE_CANVAS": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_CARGO": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_COCKPIT_TECH": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_COMPONENT_NAME": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_COMPONENT_PREVIEW": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_ENGINE": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_FOOTER": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_HULL": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_MANEUVERABILITY": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_SHIELD": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_STABILITY": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_STATS": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "SCREEN_UPGRADE_TITLE": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        },
+        "PIVOT_HOLO_REVEAL": {
+          "position": [
+            0.0,
+            2.67,
+            0.0
+          ]
+        }
+      },
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0.0,
+            0.17,
+            -0.02
+          ],
+          "size": [
+            1.16,
+            0.34,
+            0.67
+          ],
+          "purpose": "floor emitter only; projected screen is ray interactive, not solid"
+        }
+      ]
+    },
+    {
+      "id": "vista-parallax-stars",
+      "displayName": "Optional depth-distributed stars",
+      "category": "optional-vista",
+      "glb": "assets/vista-parallax-stars/vista-parallax-stars.glb",
+      "blend": "assets/vista-parallax-stars/vista-parallax-stars.blend",
+      "animations": [],
+      "materials": [
+        "VISTA_STAR_0",
+        "VISTA_STAR_1",
+        "VISTA_STAR_2"
+      ],
+      "anchors": [],
+      "description": "Genuine 3D star positions beyond hangar windows; optional, not a sky plane or external image.",
+      "localColliders": []
+    },
+    {
+      "id": "vista-teal-giant",
+      "displayName": "Optional blue orbital vista",
+      "category": "optional-vista",
+      "glb": "assets/vista-teal-giant/vista-teal-giant.glb",
+      "blend": "assets/vista-teal-giant/vista-teal-giant.blend",
+      "animations": [],
+      "materials": [
+        "VISTA_OCEAN_0",
+        "VISTA_OCEAN_1",
+        "VISTA_OCEAN_2",
+        "VISTA_OCEAN_3",
+        "VISTA_ISLAND_0",
+        "VISTA_ISLAND_1",
+        "VISTA_ISLAND_2",
+        "VISTA_ISLAND_3",
+        "VISTA_CLOUD_0",
+        "VISTA_CLOUD_1",
+        "VISTA_CLOUD_2"
+      ],
+      "anchors": [],
+      "description": "Separate distant object for parallax and a window preview; replace with the game\u2019s current space environment.",
+      "localColliders": []
+    }
+  ]
+}

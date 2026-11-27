@@ -1,0 +1,202 @@
+{
+  "id": "observatory_court",
+  "name": "Observatory Court",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/observatory_court.blend",
+    "glb": "GLB/Architecture/observatory_court.glb",
+    "preview": "Previews/Architecture/observatory_court.png"
+  },
+  "dimensions_m": {
+    "x": 4.0,
+    "y": 4.0,
+    "z": 3.53
+  },
+  "triangle_count": 4472,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Deep plum velvet",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "Three-way roofless chart room. The painted star atlas is on the west wall, leaving south, east and north mouths open. Choose a different branch on repeated visits, or rotate in 90-degree increments.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [
+    {
+      "name": "south",
+      "position": [
+        0,
+        -2,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        2
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "east",
+      "position": [
+        2,
+        0,
+        0
+      ],
+      "outward": [
+        1,
+        0,
+        0
+      ],
+      "gltf_position": [
+        2,
+        0,
+        0
+      ],
+      "gltf_outward": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "north",
+      "position": [
+        0,
+        2,
+        0
+      ],
+      "outward": [
+        0,
+        1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        -2
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "walk slab",
+      "type": "box",
+      "center": [
+        0,
+        0,
+        -0.14
+      ],
+      "size": [
+        4,
+        4,
+        0.28
+      ]
+    },
+    {
+      "name": "solid west atlas",
+      "type": "box",
+      "center": [
+        -1.83,
+        0,
+        1.44
+      ],
+      "size": [
+        0.34,
+        3.38,
+        2.89
+      ]
+    },
+    {
+      "name": "corner pier 0",
+      "type": "box",
+      "center": [
+        -1.68,
+        -1.68,
+        1.55
+      ],
+      "size": [
+        0.59,
+        0.59,
+        3.1
+      ]
+    },
+    {
+      "name": "corner pier 1",
+      "type": "box",
+      "center": [
+        -1.68,
+        1.68,
+        1.55
+      ],
+      "size": [
+        0.59,
+        0.59,
+        3.1
+      ]
+    },
+    {
+      "name": "corner pier 2",
+      "type": "box",
+      "center": [
+        1.68,
+        -1.68,
+        1.55
+      ],
+      "size": [
+        0.59,
+        0.59,
+        3.1
+      ]
+    },
+    {
+      "name": "corner pier 3",
+      "type": "box",
+      "center": [
+        1.68,
+        1.68,
+        1.55
+      ],
+      "size": [
+        0.59,
+        0.59,
+        3.1
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 4472,
+    "round_trip_bounds_m": [
+      4.0,
+      4.0,
+      3.53
+    ],
+    "meshes": 3,
+    "sampled_2x2_5m_aperture": "25/25 forward rays clear",
+    "sampled_walk_support": "15/15 downward rays hit level walking surface within 0.10 m"
+  }
+}

@@ -1,0 +1,670 @@
+{
+  "id": "plant-iris-maw",
+  "displayName": "Iris Maw",
+  "family": "plants",
+  "archetype": "six-rooted carnivorous flower",
+  "glb": "rigs/plant-iris-maw/plant-iris-maw.glb",
+  "blend": "../source/rigs/plant-iris-maw/plant-iris-maw.blend",
+  "skeletonId": "plant-iris-maw-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.23000000417232513
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.6800000071525574
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        1.0700000524520874
+      ]
+    },
+    {
+      "name": "stalk",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.8999999761581421
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.11999999731779099,
+        1.559999942779541
+      ]
+    },
+    {
+      "name": "calyx",
+      "parent": "stalk",
+      "headBlenderMeters": [
+        -0.0,
+        -0.11999999731779099,
+        1.559999942779541
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        0.11999999731779099,
+        1.9800000190734863
+      ]
+    },
+    {
+      "name": "petal00",
+      "parent": "calyx",
+      "headBlenderMeters": [
+        -0.17977505922317505,
+        0.12586934864521027,
+        1.9279918670654297
+      ],
+      "tailBlenderMeters": [
+        -0.5892626047134399,
+        0.31189942359924316,
+        2.047208786010742
+      ]
+    },
+    {
+      "name": "petal01",
+      "parent": "calyx",
+      "headBlenderMeters": [
+        -0.08209654688835144,
+        0.05644951015710831,
+        2.0623042583465576
+      ],
+      "tailBlenderMeters": [
+        -0.26909422874450684,
+        0.0843566358089447,
+        2.487454652786255
+      ]
+    },
+    {
+      "name": "petal02",
+      "parent": "calyx",
+      "headBlenderMeters": [
+        0.09767851233482361,
+        0.06058015674352646,
+        2.054312229156494
+      ],
+      "tailBlenderMeters": [
+        0.3201684355735779,
+        0.09789595007896423,
+        2.461258888244629
+      ]
+    },
+    {
+      "name": "petal03",
+      "parent": "calyx",
+      "headBlenderMeters": [
+        0.17977505922317505,
+        0.13413064181804657,
+        1.9120080471038818
+      ],
+      "tailBlenderMeters": [
+        0.5892626047134399,
+        0.3389780521392822,
+        1.9948176145553589
+      ]
+    },
+    {
+      "name": "petal04",
+      "parent": "calyx",
+      "headBlenderMeters": [
+        0.08209654688835144,
+        0.20355048775672913,
+        1.7776957750320435
+      ],
+      "tailBlenderMeters": [
+        0.26909422874450684,
+        0.5665208697319031,
+        1.5545717477798462
+      ]
+    },
+    {
+      "name": "petal05",
+      "parent": "calyx",
+      "headBlenderMeters": [
+        -0.09767851233482361,
+        0.19941982626914978,
+        1.7856876850128174
+      ],
+      "tailBlenderMeters": [
+        -0.3201684355735779,
+        0.5529815554618835,
+        1.5807673931121826
+      ]
+    },
+    {
+      "name": "leg0_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.2548705041408539,
+        -0.051390908658504486,
+        0.7200000286102295
+      ],
+      "tailBlenderMeters": [
+        -0.6029162406921387,
+        -0.26849955320358276,
+        0.6399999856948853
+      ]
+    },
+    {
+      "name": "leg0_lower",
+      "parent": "leg0_upper",
+      "headBlenderMeters": [
+        -0.6029162406921387,
+        -0.26849955320358276,
+        0.6399999856948853
+      ],
+      "tailBlenderMeters": [
+        -0.6986598968505859,
+        -0.12638972699642181,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg0_foot",
+      "parent": "leg0_lower",
+      "headBlenderMeters": [
+        -0.6986598968505859,
+        -0.12638972699642181,
+        0.054999999701976776
+      ],
+      "tailBlenderMeters": [
+        -0.6986598968505859,
+        0.05361027270555496,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg1_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.08292941749095917,
+        -0.2464197874069214,
+        0.7200000286102295
+      ],
+      "tailBlenderMeters": [
+        -0.06893068552017212,
+        -0.6563905477523804,
+        0.6399999856948853
+      ]
+    },
+    {
+      "name": "leg1_lower",
+      "parent": "leg1_upper",
+      "headBlenderMeters": [
+        -0.06893068552017212,
+        -0.6563905477523804,
+        0.6399999856948853
+      ],
+      "tailBlenderMeters": [
+        -0.2398732304573059,
+        -0.6682520508766174,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg1_foot",
+      "parent": "leg1_lower",
+      "headBlenderMeters": [
+        -0.2398732304573059,
+        -0.6682520508766174,
+        0.054999999701976776
+      ],
+      "tailBlenderMeters": [
+        -0.2398732304573059,
+        -0.48825204372406006,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg2_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.17194108664989471,
+        -0.1950288712978363,
+        0.7200000286102295
+      ],
+      "tailBlenderMeters": [
+        0.5339855551719666,
+        -0.3878909945487976,
+        0.6399999856948853
+      ]
+    },
+    {
+      "name": "leg2_lower",
+      "parent": "leg2_upper",
+      "headBlenderMeters": [
+        0.5339855551719666,
+        -0.3878909945487976,
+        0.6399999856948853
+      ],
+      "tailBlenderMeters": [
+        0.45878666639328003,
+        -0.5418623685836792,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg2_foot",
+      "parent": "leg2_lower",
+      "headBlenderMeters": [
+        0.45878666639328003,
+        -0.5418623685836792,
+        0.054999999701976776
+      ],
+      "tailBlenderMeters": [
+        0.45878666639328003,
+        -0.3618623614311218,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg3_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.2548705041408539,
+        0.051390908658504486,
+        0.7200000286102295
+      ],
+      "tailBlenderMeters": [
+        0.6029162406921387,
+        0.26849955320358276,
+        0.6399999856948853
+      ]
+    },
+    {
+      "name": "leg3_lower",
+      "parent": "leg3_upper",
+      "headBlenderMeters": [
+        0.6029162406921387,
+        0.26849955320358276,
+        0.6399999856948853
+      ],
+      "tailBlenderMeters": [
+        0.6986598968505859,
+        0.12638972699642181,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg3_foot",
+      "parent": "leg3_lower",
+      "headBlenderMeters": [
+        0.6986598968505859,
+        0.12638972699642181,
+        0.054999999701976776
+      ],
+      "tailBlenderMeters": [
+        0.6986598968505859,
+        0.306389719247818,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg4_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.08292941749095917,
+        0.2464197874069214,
+        0.7200000286102295
+      ],
+      "tailBlenderMeters": [
+        0.06893068552017212,
+        0.6563905477523804,
+        0.6399999856948853
+      ]
+    },
+    {
+      "name": "leg4_lower",
+      "parent": "leg4_upper",
+      "headBlenderMeters": [
+        0.06893068552017212,
+        0.6563905477523804,
+        0.6399999856948853
+      ],
+      "tailBlenderMeters": [
+        0.2398732304573059,
+        0.6682520508766174,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg4_foot",
+      "parent": "leg4_lower",
+      "headBlenderMeters": [
+        0.2398732304573059,
+        0.6682520508766174,
+        0.054999999701976776
+      ],
+      "tailBlenderMeters": [
+        0.2398732304573059,
+        0.8482520580291748,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg5_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.17194108664989471,
+        0.1950288712978363,
+        0.7200000286102295
+      ],
+      "tailBlenderMeters": [
+        -0.5339855551719666,
+        0.3878909945487976,
+        0.6399999856948853
+      ]
+    },
+    {
+      "name": "leg5_lower",
+      "parent": "leg5_upper",
+      "headBlenderMeters": [
+        -0.5339855551719666,
+        0.3878909945487976,
+        0.6399999856948853
+      ],
+      "tailBlenderMeters": [
+        -0.45878666639328003,
+        0.5418623685836792,
+        0.054999999701976776
+      ]
+    },
+    {
+      "name": "leg5_foot",
+      "parent": "leg5_lower",
+      "headBlenderMeters": [
+        -0.45878666639328003,
+        0.5418623685836792,
+        0.054999999701976776
+      ],
+      "tailBlenderMeters": [
+        -0.45878666639328003,
+        0.7218623757362366,
+        0.054999999701976776
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_attack",
+    "SOCKET_head",
+    "SOCKET_mod_corolla",
+    "SOCKET_mod_foliage",
+    "SOCKET_foot0",
+    "SOCKET_foot1",
+    "SOCKET_foot2",
+    "SOCKET_foot3",
+    "SOCKET_foot4",
+    "SOCKET_foot5",
+    "SOCKET_body",
+    "SOCKET_mod_root_tips"
+  ],
+  "slots": {
+    "corolla": {
+      "orchid": {
+        "nodes": [
+          "PART__corolla__orchid__orchid"
+        ],
+        "default": true
+      },
+      "torch": {
+        "nodes": [
+          "PART__corolla__torch__torch"
+        ],
+        "default": false
+      }
+    },
+    "foliage": {
+      "ruff": {
+        "nodes": [
+          "PART__foliage__ruff__ruff"
+        ],
+        "default": true
+      },
+      "spear": {
+        "nodes": [
+          "PART__foliage__spear__spear"
+        ],
+        "default": false
+      }
+    },
+    "root_tips": {
+      "forked": {
+        "nodes": [
+          "PART__root_tips__forked__forked"
+        ],
+        "default": true
+      },
+      "paddle": {
+        "nodes": [
+          "PART__root_tips__paddle__paddle"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "root_tips": {
+      "attachmentSocket": "SOCKET_mod_root_tips",
+      "socket": "SOCKET_mod_root_tips",
+      "bone": "body",
+      "choose": 1,
+      "allowedVariants": [
+        "forked",
+        "paddle"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "corolla": {
+      "attachmentSocket": "SOCKET_mod_corolla",
+      "socket": "SOCKET_mod_corolla",
+      "bone": "calyx",
+      "choose": 1,
+      "allowedVariants": [
+        "orchid",
+        "torch"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "foliage": {
+      "attachmentSocket": "SOCKET_mod_foliage",
+      "socket": "SOCKET_mod_foliage",
+      "bone": "stalk",
+      "choose": 1,
+      "allowedVariants": [
+        "ruff",
+        "spear"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    }
+  },
+  "habitats": [
+    "wetland",
+    "dense vegetation",
+    "forest floor"
+  ],
+  "ecologicalRole": "territorial ambush predator",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Attack",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.3429,
+    "Run": 0.629,
+    "Flee": 0.629
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.12
+    ],
+    "jointLengthScale": [
+      1,
+      1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "attachment": "SOCKET_body",
+      "centerGLTFLocal": [
+        0,
+        0.02,
+        0
+      ],
+      "radiiGLTF": [
+        0.46,
+        0.55,
+        0.5
+      ],
+      "rule": "Multiply radii and animated anchor location by uniform instance scale."
+    }
+  ],
+  "materials": [
+    "MEMBRANE",
+    "SCALE",
+    "HORN",
+    "SKIN_SECONDARY",
+    "SKIN_PRIMARY",
+    "MOUTH",
+    "BIOLUMINESCENT"
+  ],
+  "description": "Six flexible roots propel a recurved stalk. A ring of articulated, nectar-striped lobes closes over a luminous maw.",
+  "clipMetadata": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 3.0,
+      "nominalSpeedMps": 0
+    },
+    "Walk": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.75,
+      "nominalSpeedMps": 0.3429,
+      "strideMeters": 0.6,
+      "stanceDuty": 0.65,
+      "footPhases": {
+        "leg0_foot": 0.0,
+        "leg1_foot": 0.5,
+        "leg2_foot": 0.025,
+        "leg3_foot": 0.525,
+        "leg4_foot": 0.05,
+        "leg5_foot": 0.55
+      }
+    },
+    "Run": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.2083333333333333,
+      "nominalSpeedMps": 0.629,
+      "strideMeters": 0.76,
+      "stanceDuty": 0.65,
+      "footPhases": {
+        "leg0_foot": 0.0,
+        "leg1_foot": 0.5,
+        "leg2_foot": 0.025,
+        "leg3_foot": 0.525,
+        "leg4_foot": 0.05,
+        "leg5_foot": 0.55
+      }
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.75,
+      "nominalSpeedMps": 0
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.75,
+      "nominalSpeedMps": 0
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Attack": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.2083333333333333,
+      "nominalSpeedMps": 0.629,
+      "strideMeters": 0.76,
+      "stanceDuty": 0.65,
+      "footPhases": {
+        "leg0_foot": 0.0,
+        "leg1_foot": 0.5,
+        "leg2_foot": 0.025,
+        "leg3_foot": 0.525,
+        "leg4_foot": 0.05,
+        "leg5_foot": 0.55
+      }
+    },
+    "Defeat": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.6666666666666667,
+      "nominalSpeedMps": 0
+    }
+  },
+  "locomotionStyle": "alternating six-root groups",
+  "supportedLimbCount": 6,
+  "groundContactSockets": [
+    "SOCKET_foot0",
+    "SOCKET_foot1",
+    "SOCKET_foot2",
+    "SOCKET_foot3",
+    "SOCKET_foot4",
+    "SOCKET_foot5"
+  ],
+  "groundClearanceMeters": 0,
+  "attachmentConvention": "GLB variant meshes share full bind space. Socket is a reference only, not a reparent target. Distal foot kits are skinned to their individual foot bones.",
+  "articulation": "weighted transitions across root/stalk and leg hinges; rigid petals deform with radial pivot bones"
+}

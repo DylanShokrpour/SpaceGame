@@ -1,0 +1,68 @@
+{
+  "id": "dream_fractured_mirror",
+  "name": "The Split Reflection",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_fractured_mirror.blend",
+    "glb": "GLB/DreamObjects/dream_fractured_mirror.glb",
+    "preview": "Previews/DreamObjects/dream_fractured_mirror.png",
+    "manifest": "Manifests/DreamObjects/dream_fractured_mirror.json"
+  },
+  "dimensions_m": {
+    "width_x": 1.224,
+    "depth_y": 0.55,
+    "height_z": 2.271
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.612,
+      -0.275,
+      0.0
+    ],
+    [
+      0.612,
+      0.275,
+      2.271
+    ]
+  ],
+  "triangles": 1472,
+  "materials": [
+    "Mercury silver",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Storm-silver fracture",
+    "Violet-silver fracture",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A floor-standing, fractured cheval mirror. Silver facets use portable metallic/roughness PBR; enable a scene environment map for reflections. It does not render a live camera reflection.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        0,
+        0,
+        1.135
+      ],
+      "size_xyz_blender_m": [
+        1.21,
+        0.18,
+        2.27
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 1,
+    "triangles": 1472
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas.",
+  "runtime_note": "Mirror front faces Blender -Y, Three.js +Z. Supply an environment cube map/PMREM for normal PBR reflections. A live image of the player requires a separate runtime reflection pass; none is baked into the mesh."
+}

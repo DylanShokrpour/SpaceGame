@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "selector": "../integration/reference-selection.mjs",
+  "fixtures": [
+    {
+      "planetSeed": "blue-fen-074",
+      "terrain": {
+        "habitat": "forest-floor",
+        "medium": "ground",
+        "slopeDegrees": 6,
+        "clearanceDiameterMeters": 12,
+        "paletteIds": [
+          "pistachio-orchid",
+          "tidal-jade"
+        ]
+      },
+      "species": [
+        {
+          "profileId": "rad-tidelid",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"rad-tidelid\"]",
+          "family": "quadrupeds",
+          "archetype": "sprawled mudplate amphibian",
+          "bodyPlanGroup": "tetrapod",
+          "locomotion": "Walk",
+          "sizeCategory": "medium",
+          "habitat": "forest-floor",
+          "parts": {
+            "feet": "splitPaddles",
+            "head": "needleSled",
+            "trunk": "panplate"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.0483984251436778
+        },
+        {
+          "profileId": "rad-lichen-drifter",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"rad-lichen-drifter\"]",
+          "family": "plants",
+          "archetype": "A recumbent, connected fungal body spans four linked mattresses. Its spore-bearing lobes and eight under-mantle feet ripple like a moving mat; it has no central cap, neck or face.",
+          "bodyPlanGroup": "fungal-colony",
+          "locomotion": "Walk",
+          "sizeCategory": "large",
+          "habitat": "forest-floor",
+          "parts": {
+            "colony": "corrugated-reef",
+            "creep_runner": "mantle-pads"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.0550068499054759
+        },
+        {
+          "profileId": "quad-foldshell",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"quad-foldshell\"]",
+          "family": "quadrupeds",
+          "archetype": "low-slung plated burrowing tetrapod",
+          "bodyPlanGroup": "quadrupeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "head": "Wedge",
+            "limbs": "Shovel",
+            "tail": "Fan",
+            "trunk": "BoxPleated"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 1.046854955048766
+        },
+        {
+          "profileId": "crawl-tessera-ribbon",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"crawl-tessera-ribbon\"]",
+          "family": "crawlers",
+          "archetype": "Twelve-legged metachronal scale-train",
+          "bodyPlanGroup": "crawlers",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "mantle": "lappet-keels",
+            "mask": "reed-feelers",
+            "walking-limbs": "flange-tarsi"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 1.0303486332530154
+        },
+        {
+          "profileId": "rad-threadweaver",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"rad-threadweaver\"]",
+          "family": "bipeds",
+          "archetype": "four-grasper suspension biped",
+          "bodyPlanGroup": "bipedal",
+          "locomotion": "Walk",
+          "sizeCategory": "medium",
+          "habitat": "forest-floor",
+          "parts": {
+            "chassis": "ribbon-chest",
+            "graspers": "needle-hands",
+            "mask": "fork-lantern"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 1.0864934400492348
+        },
+        {
+          "profileId": "plant-iris-maw",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"plant-iris-maw\"]",
+          "family": "plants",
+          "archetype": "six-rooted carnivorous flower",
+          "bodyPlanGroup": "plants",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "corolla": "orchid",
+            "foliage": "ruff",
+            "root_tips": "paddle"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 0.9999595408327878
+        },
+        {
+          "profileId": "rad-hushbud",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"rad-hushbud\"]",
+          "family": "bipeds",
+          "archetype": "low elastic mantle hopper",
+          "bodyPlanGroup": "bipedal",
+          "locomotion": "Hop",
+          "sizeCategory": "small",
+          "habitat": "forest-floor",
+          "parts": {
+            "mantle": "burrow-wedge",
+            "traction": "split-roots"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 0.9392793307849205
+        },
+        {
+          "profileId": "biped-upright",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"biped-upright\"]",
+          "family": "bipeds",
+          "archetype": "upright humanoid-like listener",
+          "bodyPlanGroup": "bipeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "head": "sweep_pinna",
+            "legs": "slender",
+            "tail": "ribbon",
+            "torso": "mantled"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 1.0348533613048494
+        },
+        {
+          "profileId": "crawl-prism-scarab",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"crawl-prism-scarab\"]",
+          "family": "crawlers",
+          "archetype": "Domed hexapod elytron beetle",
+          "bodyPlanGroup": "crawlers",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "mantle": "filigree-cases",
+            "mask": "forked-rostrum",
+            "walking-limbs": "leaf-tarsi"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 0.9525130868842825
+        },
+        {
+          "profileId": "quad-cairnback",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"quad-cairnback\"]",
+          "family": "quadrupeds",
+          "archetype": "humped browsing megaherbivore",
+          "bodyPlanGroup": "quadrupeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "head": "Shovel",
+            "limbs": "PillarPad",
+            "tail": "TwinPennant",
+            "trunk": "Saddleback"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.0289711601356977
+        },
+        {
+          "profileId": "plant-lanterncap",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"plant-lanterncap\"]",
+          "family": "plants",
+          "archetype": "four-footed mycelial lantern grazer",
+          "bodyPlanGroup": "plants",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "crown": "parasol",
+            "mycelium": "tassels",
+            "root_tips": "paddle"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.0169381880946458
+        },
+        {
+          "profileId": "biped-hopper",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"biped-hopper\"]",
+          "family": "bipeds",
+          "archetype": "paired-hindlimb brush hopper",
+          "bodyPlanGroup": "bipeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "head": "fanear",
+            "legs": "mantled_spring",
+            "tail": "brush",
+            "torso": "compact"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.0345101233990863
+        },
+        {
+          "profileId": "plant-frondribbon",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"plant-frondribbon\"]",
+          "family": "plants",
+          "archetype": "legless lateral-wave creeping vine",
+          "bodyPlanGroup": "plants",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "crown": "trumpet",
+            "frond": "tendrils"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.0148250489495696
+        },
+        {
+          "profileId": "rad-tumblecus",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"rad-tumblecus\"]",
+          "family": "plants",
+          "archetype": "Three articulated roots carry a whole walking propagule, with no head, neck or stalk. Two roots steer at the front while a third central rear root anchors and recovers.",
+          "bodyPlanGroup": "tripod-propagule",
+          "locomotion": "Walk",
+          "sizeCategory": "tiny",
+          "habitat": "forest-floor",
+          "parts": {
+            "cotyledon": "plumshield",
+            "root_pack": "paddles"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 0.91244028639514
+        },
+        {
+          "profileId": "rad-spring-kernel",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"rad-spring-kernel\"]",
+          "family": "crawlers",
+          "archetype": "Furcula-powered thumb-sized hexapod",
+          "bodyPlanGroup": "arthropod",
+          "locomotion": "Hop",
+          "sizeCategory": "tiny",
+          "habitat": "forest-floor",
+          "parts": {
+            "core-shell": "kayak",
+            "spring-limbs": "fan-jump"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.0502917074225844
+        },
+        {
+          "profileId": "crawl-lacelight-weaver",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"crawl-lacelight-weaver\"]",
+          "family": "crawlers",
+          "archetype": "Long radial octopod with elevated pear abdomen",
+          "bodyPlanGroup": "crawlers",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "mantle": "heart-loom",
+            "mask": "forked-visor",
+            "walking-limbs": "fan-hooks"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 1.0347215860290453
+        },
+        {
+          "profileId": "quad-lanternneck",
+          "speciesSeed": "[\"[\\\"blue-fen-074\\\",\\\"forest floor\\\",\\\"ground\\\"]\",\"quad-lanternneck\"]",
+          "family": "quadrupeds",
+          "archetype": "stilt-legged high-canopy forager",
+          "bodyPlanGroup": "quadrupeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "forest-floor",
+          "parts": {
+            "head": "Bell",
+            "limbs": "MarshFan",
+            "tail": "SeedPod",
+            "trunk": "Mantled"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.03133522431599
+        }
+      ]
+    },
+    {
+      "planetSeed": "coast-road-118",
+      "terrain": {
+        "habitat": "coastline",
+        "medium": "ground",
+        "slopeDegrees": 4,
+        "clearanceDiameterMeters": 14,
+        "paletteIds": [
+          "lunar-coral",
+          "tidal-jade"
+        ]
+      },
+      "species": [
+        {
+          "profileId": "rad-spring-kernel",
+          "speciesSeed": "[\"[\\\"coast-road-118\\\",\\\"coastline\\\",\\\"ground\\\"]\",\"rad-spring-kernel\"]",
+          "family": "crawlers",
+          "archetype": "Furcula-powered thumb-sized hexapod",
+          "bodyPlanGroup": "arthropod",
+          "locomotion": "Hop",
+          "sizeCategory": "tiny",
+          "habitat": "coastline",
+          "parts": {
+            "core-shell": "hightop",
+            "spring-limbs": "needle-jump"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 1.0195714957732709
+        },
+        {
+          "profileId": "rad-tideglass-limpet",
+          "speciesSeed": "[\"[\\\"coast-road-118\\\",\\\"coastline\\\",\\\"ground\\\"]\",\"rad-tideglass-limpet\"]",
+          "family": "crawlers",
+          "archetype": "Counter-waving flat ten-paddle limpet",
+          "bodyPlanGroup": "arthropod",
+          "locomotion": "Crawl",
+          "sizeCategory": "small",
+          "habitat": "coastline",
+          "parts": {
+            "dorsal-shell": "kite-laminate",
+            "tread-paddles": "long-hydrofoil"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 1.0295895653311165
+        },
+        {
+          "profileId": "rad-needleford",
+          "speciesSeed": "[\"[\\\"coast-road-118\\\",\\\"coastline\\\",\\\"ground\\\"]\",\"rad-needleford\"]",
+          "family": "quadrupeds",
+          "archetype": "long-stilt thimble wader with pendant ventral filter",
+          "bodyPlanGroup": "tetrapod",
+          "locomotion": "Walk",
+          "sizeCategory": "large",
+          "habitat": "coastline",
+          "parts": {
+            "feet": "narrowFork",
+            "head": "fanFilter",
+            "trunk": "flutedCup"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 0.9839517702837475
+        },
+        {
+          "profileId": "rad-tidelid",
+          "speciesSeed": "[\"[\\\"coast-road-118\\\",\\\"coastline\\\",\\\"ground\\\"]\",\"rad-tidelid\"]",
+          "family": "quadrupeds",
+          "archetype": "sprawled mudplate amphibian",
+          "bodyPlanGroup": "tetrapod",
+          "locomotion": "Walk",
+          "sizeCategory": "medium",
+          "habitat": "coastline",
+          "parts": {
+            "feet": "splitPaddles",
+            "head": "needleSled",
+            "trunk": "panplate"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 1.0434115209395531
+        },
+        {
+          "profileId": "biped-raptor",
+          "speciesSeed": "[\"[\\\"coast-road-118\\\",\\\"coastline\\\",\\\"ground\\\"]\",\"biped-raptor\"]",
+          "family": "bipeds",
+          "archetype": "forward-leaning digitigrade pursuit raptor",
+          "bodyPlanGroup": "bipeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "coastline",
+          "parts": {
+            "head": "fanblade",
+            "legs": "scuted",
+            "tail": "splitfoil",
+            "torso": "streamlined"
+          },
+          "paletteId": "tidal-jade",
+          "uniformScale": 0.9802532977913507
+        },
+        {
+          "profileId": "biped-wader",
+          "speciesSeed": "[\"[\\\"coast-road-118\\\",\\\"coastline\\\",\\\"ground\\\"]\",\"biped-wader\"]",
+          "family": "bipeds",
+          "archetype": "long-necked saltflat wader",
+          "bodyPlanGroup": "bipeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "coastline",
+          "parts": {
+            "head": "needle",
+            "legs": "banded_stilt",
+            "tail": "fanquill",
+            "torso": "rippletide"
+          },
+          "paletteId": "lunar-coral",
+          "uniformScale": 1.029980172093492
+        },
+        {
+          "profileId": "crawl-tidal-fiddler",
+          "speciesSeed": "[\"[\\\"coast-road-118\\\",\\\"coastline\\\",\\\"ground\\\"]\",\"crawl-tidal-fiddler\"]",
+          "family": "crawlers",
+          "archetype": "Tidal four-step broadshield with paired articulated chelipeds",
+          "bodyPlanGroup": "crawlers",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "coastline",
+          "parts": {
+            "mantle": "flute-shield",
+            "mask": "hammer-brow",
+            "walking-limbs": "paddle-spurs"
+          },
+          "paletteId": "lunar-coral",
+          "uniformScale": 0.9838468808750621
+        }
+      ]
+    },
+    {
+      "planetSeed": "dune-arc-984",
+      "terrain": {
+        "habitat": "desert",
+        "medium": "ground",
+        "slopeDegrees": 3,
+        "clearanceDiameterMeters": 80,
+        "overheadClearanceMeters": 42,
+        "substrate": "deep sand",
+        "substrateDepthMeters": 13,
+        "allowLandmark": true,
+        "paletteIds": [
+          "sunlit-flint",
+          "embershell"
+        ]
+      },
+      "species": [
+        {
+          "profileId": "rad-splitlever-borer",
+          "speciesSeed": "[\"[\\\"dune-arc-984\\\",\\\"desert\\\",\\\"ground\\\"]\",\"rad-splitlever-borer\"]",
+          "family": "crawlers",
+          "archetype": "Asymmetric opposed-spade tunnel arthropod",
+          "bodyPlanGroup": "arthropod",
+          "locomotion": "Walk",
+          "sizeCategory": "medium",
+          "habitat": "desert",
+          "parts": {
+            "basalt-shell": "flat-gulper",
+            "foretools": "broad-dredge"
+          },
+          "paletteId": "sunlit-flint",
+          "uniformScale": 0.9631333032157272
+        },
+        {
+          "profileId": "quad-foldshell",
+          "speciesSeed": "[\"[\\\"dune-arc-984\\\",\\\"desert\\\",\\\"ground\\\"]\",\"quad-foldshell\"]",
+          "family": "quadrupeds",
+          "archetype": "low-slung plated burrowing tetrapod",
+          "bodyPlanGroup": "quadrupeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "desert",
+          "parts": {
+            "head": "Disc",
+            "limbs": "Shovel",
+            "tail": "Fan",
+            "trunk": "Shingled"
+          },
+          "paletteId": "sunlit-flint",
+          "uniformScale": 0.9972024512419012
+        },
+        {
+          "profileId": "rad-dune-leviathan",
+          "speciesSeed": "[\"[\\\"dune-arc-984\\\",\\\"desert\\\",\\\"ground\\\"]\",\"rad-dune-leviathan\"]",
+          "family": "crawlers",
+          "archetype": "colossal limbless segmented auger",
+          "bodyPlanGroup": "serpentine limbless",
+          "locomotion": "Slither",
+          "sizeCategory": "colossal",
+          "habitat": "desert",
+          "parts": {
+            "bodyArmor": "annular",
+            "burrowingHead": "split-auger",
+            "caudalAnchor": "trailing-spine"
+          },
+          "paletteId": "sunlit-flint",
+          "uniformScale": 0.9903875042626169
+        },
+        {
+          "profileId": "rad-anvilwake",
+          "speciesSeed": "[\"[\\\"dune-arc-984\\\",\\\"desert\\\",\\\"ground\\\"]\",\"rad-anvilwake\"]",
+          "family": "bipeds",
+          "archetype": "armless ballast biped with pendular tail",
+          "bodyPlanGroup": "bipedal",
+          "locomotion": "Walk",
+          "sizeCategory": "large",
+          "habitat": "desert",
+          "parts": {
+            "ballast": "fenestrated-loop",
+            "body": "lofted-shield",
+            "head": "spoon-ram"
+          },
+          "paletteId": "sunlit-flint",
+          "uniformScale": 0.9941600349568762
+        },
+        {
+          "profileId": "mech-switchback",
+          "speciesSeed": "[\"[\\\"dune-arc-984\\\",\\\"desert\\\",\\\"ground\\\"]\",\"mech-switchback\"]",
+          "family": "mechanical",
+          "archetype": "four-legged salvage surveyor",
+          "bodyPlanGroup": "mechanical",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "desert",
+          "parts": {
+            "foot": "treads",
+            "muzzle": "lantern",
+            "tailhead": "counterweight"
+          },
+          "paletteId": "embershell",
+          "uniformScale": 1.0511754035111518
+        },
+        {
+          "profileId": "mech-tollkeeper",
+          "speciesSeed": "[\"[\\\"dune-arc-984\\\",\\\"desert\\\",\\\"ground\\\"]\",\"mech-tollkeeper\"]",
+          "family": "mechanical",
+          "archetype": "two-legged industrial counterweight walker",
+          "bodyPlanGroup": "mechanical",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "desert",
+          "parts": {
+            "chassis": "radiator",
+            "foot": "treads",
+            "sensor": "visor"
+          },
+          "paletteId": "sunlit-flint",
+          "uniformScale": 0.964986941209063
+        },
+        {
+          "profileId": "quad-glassrunner",
+          "speciesSeed": "[\"[\\\"dune-arc-984\\\",\\\"desert\\\",\\\"ground\\\"]\",\"quad-glassrunner\"]",
+          "family": "quadrupeds",
+          "archetype": "long-backed sickle-foot pursuit predator",
+          "bodyPlanGroup": "quadrupeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "desert",
+          "parts": {
+            "head": "Scissor",
+            "limbs": "Webfoot",
+            "tail": "Ribbon",
+            "trunk": "KnifeShoulder"
+          },
+          "paletteId": "sunlit-flint",
+          "uniformScale": 0.966299093629932
+        },
+        {
+          "profileId": "biped-bird",
+          "speciesSeed": "[\"[\\\"dune-arc-984\\\",\\\"desert\\\",\\\"ground\\\"]\",\"biped-bird\"]",
+          "family": "bipeds",
+          "archetype": "keel-bodied terrestrial running bird",
+          "bodyPlanGroup": "bipeds",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "desert",
+          "parts": {
+            "head": "highcasque",
+            "legs": "slim_shank",
+            "tail": "covert",
+            "torso": "pied"
+          },
+          "paletteId": "sunlit-flint",
+          "uniformScale": 0.9688093417766505
+        }
+      ]
+    },
+    {
+      "planetSeed": "deep-fault-893",
+      "terrain": {
+        "habitat": "deep ocean",
+        "medium": "water",
+        "waterDepthMeters": 35,
+        "clearanceDiameterMeters": 55,
+        "allowLandmark": true,
+        "paletteIds": [
+          "indigo-mint",
+          "lunar-coral"
+        ]
+      },
+      "species": [
+        {
+          "profileId": "aqua-reefscythe",
+          "speciesSeed": "[\"[\\\"deep-fault-893\\\",\\\"deep ocean\\\",\\\"water\\\"]\",\"aqua-reefscythe\"]",
+          "family": "aquatic",
+          "archetype": "Laterally compressed reef swimmer with caudal propulsion",
+          "bodyPlanGroup": "aquatic",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "deep ocean",
+          "parts": {
+            "flank": "saddle",
+            "head": "needle",
+            "sail": "pennate",
+            "tail": "lunate"
+          },
+          "paletteId": "lunar-coral",
+          "uniformScale": 1.0070691000658554
+        },
+        {
+          "profileId": "aqua-lanternbell",
+          "speciesSeed": "[\"[\\\"deep-fault-893\\\",\\\"deep ocean\\\",\\\"water\\\"]\",\"aqua-lanternbell\"]",
+          "family": "aquatic",
+          "archetype": "Six-tendril pelagic medusa with contracting bell",
+          "bodyPlanGroup": "aquatic",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "deep ocean",
+          "parts": {
+            "bell": "crown-dome",
+            "oral": "frill",
+            "tentacles": "thread"
+          },
+          "paletteId": "lunar-coral",
+          "uniformScale": 0.9742643198824954
+        },
+        {
+          "profileId": "rad-trench-bulwark",
+          "speciesSeed": "[\"[\\\"deep-fault-893\\\",\\\"deep ocean\\\",\\\"water\\\"]\",\"rad-trench-bulwark\"]",
+          "family": "aquatic",
+          "archetype": "six-finned benthic ray with layered armored shell",
+          "bodyPlanGroup": "armored benthic swimmers",
+          "locomotion": "Swim",
+          "sizeCategory": "huge",
+          "habitat": "deep ocean",
+          "parts": {
+            "discProfile": "diamond-carapace",
+            "headJaw": "scoop-skull",
+            "multiFins": "shield-fins"
+          },
+          "paletteId": "lunar-coral",
+          "uniformScale": 0.9901814049866516
+        }
+      ]
+    },
+    {
+      "planetSeed": "rift-peaks-641",
+      "terrain": {
+        "habitat": "wetland",
+        "medium": "ground",
+        "slopeDegrees": 2,
+        "clearanceDiameterMeters": 85,
+        "overheadClearanceMeters": 42,
+        "allowLandmark": true,
+        "paletteIds": [
+          "pistachio-orchid",
+          "iris-frost"
+        ]
+      },
+      "species": [
+        {
+          "profileId": "rad-tumblecus",
+          "speciesSeed": "[\"[\\\"rift-peaks-641\\\",\\\"wetland\\\",\\\"ground\\\"]\",\"rad-tumblecus\"]",
+          "family": "plants",
+          "archetype": "Three articulated roots carry a whole walking propagule, with no head, neck or stalk. Two roots steer at the front while a third central rear root anchors and recovers.",
+          "bodyPlanGroup": "tripod-propagule",
+          "locomotion": "Walk",
+          "sizeCategory": "tiny",
+          "habitat": "wetland",
+          "parts": {
+            "cotyledon": "samarafold",
+            "root_pack": "paddles"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.0059694626997224
+        },
+        {
+          "profileId": "plant-iris-maw",
+          "speciesSeed": "[\"[\\\"rift-peaks-641\\\",\\\"wetland\\\",\\\"ground\\\"]\",\"plant-iris-maw\"]",
+          "family": "plants",
+          "archetype": "six-rooted carnivorous flower",
+          "bodyPlanGroup": "plants",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "wetland",
+          "parts": {
+            "corolla": "orchid",
+            "foliage": "spear",
+            "root_tips": "paddle"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.053653982318938
+        },
+        {
+          "profileId": "plant-frondribbon",
+          "speciesSeed": "[\"[\\\"rift-peaks-641\\\",\\\"wetland\\\",\\\"ground\\\"]\",\"plant-frondribbon\"]",
+          "family": "plants",
+          "archetype": "legless lateral-wave creeping vine",
+          "bodyPlanGroup": "plants",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "wetland",
+          "parts": {
+            "crown": "trumpet",
+            "frond": "sails"
+          },
+          "paletteId": "iris-frost",
+          "uniformScale": 0.9927348660677672
+        },
+        {
+          "profileId": "rad-lichen-drifter",
+          "speciesSeed": "[\"[\\\"rift-peaks-641\\\",\\\"wetland\\\",\\\"ground\\\"]\",\"rad-lichen-drifter\"]",
+          "family": "plants",
+          "archetype": "A recumbent, connected fungal body spans four linked mattresses. Its spore-bearing lobes and eight under-mantle feet ripple like a moving mat; it has no central cap, neck or face.",
+          "bodyPlanGroup": "fungal-colony",
+          "locomotion": "Walk",
+          "sizeCategory": "large",
+          "habitat": "wetland",
+          "parts": {
+            "colony": "horseshoe-bladders",
+            "creep_runner": "finger-roots"
+          },
+          "paletteId": "pistachio-orchid",
+          "uniformScale": 1.0049887788295746
+        },
+        {
+          "profileId": "rad-riftroot-atlas",
+          "speciesSeed": "[\"[\\\"rift-peaks-641\\\",\\\"wetland\\\",\\\"ground\\\"]\",\"rad-riftroot-atlas\"]",
+          "family": "plants",
+          "archetype": "Four load-bearing buttresses move an ancient forest-bearing trunk on a broad base. One form has a skylit bifurcating arch while a second carries an uninterrupted triple-terraced basalt trunk. No head or flower perches atop an animal body.",
+          "bodyPlanGroup": "colossal",
+          "locomotion": "Walk",
+          "sizeCategory": "colossal",
+          "habitat": "wetland",
+          "parts": {
+            "buttress_roots": "rafted-root",
+            "canopy_ecosystem": "vaulted-bridge"
+          },
+          "paletteId": "iris-frost",
+          "uniformScale": 1.0760353038087487
+        }
+      ]
+    },
+    {
+      "planetSeed": "liftwind-909",
+      "terrain": {
+        "habitat": "open sky",
+        "medium": "air",
+        "clearanceDiameterMeters": 20,
+        "terrainClearanceMeters": 8,
+        "overheadClearanceMeters": 30,
+        "paletteIds": [
+          "lunar-coral",
+          "iris-frost"
+        ]
+      },
+      "species": [
+        {
+          "profileId": "fly-ribbonkite",
+          "speciesSeed": "[\"[\\\"liftwind-909\\\",\\\"open sky\\\",\\\"air\\\"]\",\"fly-ribbonkite\"]",
+          "family": "flying",
+          "archetype": "Articulated feather-fan cliff bird",
+          "bodyPlanGroup": "flying",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "open sky",
+          "parts": {
+            "head": "shearbill",
+            "tail": "fork",
+            "wings": "broad-sickle"
+          },
+          "paletteId": "lunar-coral",
+          "uniformScale": 0.9911472060170491
+        },
+        {
+          "profileId": "rad-prism-skipper",
+          "speciesSeed": "[\"[\\\"liftwind-909\\\",\\\"open sky\\\",\\\"air\\\"]\",\"rad-prism-skipper\"]",
+          "family": "flying",
+          "archetype": "tandem-four-wing articulated aerial skimmer",
+          "bodyPlanGroup": "tandem flight",
+          "locomotion": "Fly",
+          "sizeCategory": "medium",
+          "habitat": "open sky",
+          "parts": {
+            "cephalon": "hammer",
+            "counterbalance": "rudder",
+            "tandemWings": "spear"
+          },
+          "paletteId": "lunar-coral",
+          "uniformScale": 0.9998750242521055
+        },
+        {
+          "profileId": "fly-auroray",
+          "speciesSeed": "[\"[\\\"liftwind-909\\\",\\\"open sky\\\",\\\"air\\\"]\",\"fly-auroray\"]",
+          "family": "flying",
+          "archetype": "Schooling pelagic sky-ray with undulating lateral sails",
+          "bodyPlanGroup": "flying",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "open sky",
+          "parts": {
+            "face": "reef-scoop",
+            "sails": "crescent",
+            "tail": "lash"
+          },
+          "paletteId": "iris-frost",
+          "uniformScale": 1.0514596693601925
+        },
+        {
+          "profileId": "mech-oculus",
+          "speciesSeed": "[\"[\\\"liftwind-909\\\",\\\"open sky\\\",\\\"air\\\"]\",\"mech-oculus\"]",
+          "family": "mechanical",
+          "archetype": "levitating articulated annular sentinel",
+          "bodyPlanGroup": "mechanical",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "open sky",
+          "parts": {
+            "mantle": "triskelion",
+            "optics": "twin"
+          },
+          "paletteId": "iris-frost",
+          "uniformScale": 1.029581615375355
+        },
+        {
+          "profileId": "fly-veilglass",
+          "speciesSeed": "[\"[\\\"liftwind-909\\\",\\\"open sky\\\",\\\"air\\\"]\",\"fly-veilglass\"]",
+          "family": "flying",
+          "archetype": "Four-wing nocturnal pollinator",
+          "bodyPlanGroup": "flying",
+          "locomotion": null,
+          "sizeCategory": null,
+          "habitat": "open sky",
+          "parts": {
+            "abdomen": "taper",
+            "crown": "plume",
+            "wings": "ocellus"
+          },
+          "paletteId": "iris-frost",
+          "uniformScale": 1.056277354428312
+        }
+      ]
+    }
+  ]
+}

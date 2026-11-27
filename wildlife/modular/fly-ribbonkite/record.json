@@ -1,0 +1,262 @@
+{
+  "profileId": "fly-ribbonkite",
+  "legacyProfileId": "fly-ribbonkite",
+  "family": "flying",
+  "skeletonId": "fly-ribbonkite-bind-v1",
+  "near": "modular/fly-ribbonkite/near.glb",
+  "far": "modular/fly-ribbonkite/far.glb",
+  "source": "../source/modular/fly-ribbonkite/rig.blend",
+  "slots": {
+    "head": {
+      "default": "sunlance",
+      "options": [
+        {
+          "id": "arch-hawkbill",
+          "nodes": [
+            "PART__head__arch-hawkbill__current"
+          ],
+          "socket": "SOCKET_Neck",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "shearbill",
+          "nodes": [
+            "PART__head__shearbill__retained"
+          ],
+          "socket": "SOCKET_Neck",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "spoonfork-bill",
+          "nodes": [
+            "PART__head__spoonfork-bill__current"
+          ],
+          "socket": "SOCKET_Neck",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "sunlance",
+          "nodes": [
+            "PART__head__sunlance__retained"
+          ],
+          "socket": "SOCKET_Neck",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "tail": {
+      "default": "fork",
+      "options": [
+        {
+          "id": "broad-raven-rudder",
+          "nodes": [
+            "PART__tail__broad-raven-rudder__current"
+          ],
+          "socket": "SOCKET_Tail",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "fork",
+          "nodes": [
+            "PART__tail__fork__retained"
+          ],
+          "socket": "SOCKET_Tail",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "narrow-chevron-tail",
+          "nodes": [
+            "PART__tail__narrow-chevron-tail__current"
+          ],
+          "socket": "SOCKET_Tail",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "spatula",
+          "nodes": [
+            "PART__tail__spatula__retained"
+          ],
+          "socket": "SOCKET_Tail",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "torso": {
+      "default": "legacy-flight-sternum",
+      "options": [
+        {
+          "id": "deep-breasted-albatross",
+          "nodes": [
+            "PART__torso__deep-breasted-albatross__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "legacy-flight-sternum",
+          "nodes": [
+            "PART__torso__legacy-flight-sternum__retained"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "uprisen-river-tern",
+          "nodes": [
+            "PART__torso__uprisen-river-tern__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "wings": {
+      "default": "split-primaries",
+      "options": [
+        {
+          "id": "broad-sickle",
+          "nodes": [
+            "PART__wings__broad-sickle__retained"
+          ],
+          "socket": "SOCKET_WingRoot",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "deep-gull-canopies",
+          "nodes": [
+            "PART__wings__deep-gull-canopies__current"
+          ],
+          "socket": "SOCKET_WingRoot",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "long-rapier-wings",
+          "nodes": [
+            "PART__wings__long-rapier-wings__current"
+          ],
+          "socket": "SOCKET_WingRoot",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "split-primaries",
+          "nodes": [
+            "PART__wings__split-primaries__retained"
+          ],
+          "socket": "SOCKET_WingRoot",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    }
+  },
+  "animations": [
+    "Idle",
+    "Flap",
+    "Flee",
+    "Glide",
+    "TurnLeft",
+    "TurnRight",
+    "Dive",
+    "Alert",
+    "Hit"
+  ],
+  "locomotion": {
+    "Idle": 0,
+    "Flap": 3.4,
+    "Flee": 6.3,
+    "Glide": 4.6,
+    "TurnLeft": 2.5,
+    "TurnRight": 2.5,
+    "Dive": 7.2,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "clipPolicy": {},
+  "nativeMotionProfile": "Articulated feather-fan cliff bird",
+  "sockets": [
+    "SOCKET_Body",
+    "SOCKET_Mouth",
+    "SOCKET_Neck",
+    "SOCKET_Tail",
+    "SOCKET_WingRoot",
+    "SOCKET_Wingtip.L",
+    "SOCKET_Wingtip.R"
+  ],
+  "materialRegions": {
+    "BELLY": [
+      "BELLY__MODULAR_CURRENT",
+      "BELLY"
+    ],
+    "SKIN_PRIMARY": [
+      "SKIN_PRIMARY__MODULAR_CURRENT",
+      "SKIN_PRIMARY"
+    ],
+    "SKIN_SECONDARY": [
+      "SKIN_SECONDARY__MODULAR_CURRENT",
+      "SKIN_SECONDARY"
+    ],
+    "BIOLUMINESCENT": [
+      "BIOLUMINESCENT__MODULAR_CURRENT",
+      "BIOLUMINESCENT"
+    ],
+    "ARMOR": [
+      "ARMOR__MODULAR_CURRENT",
+      "ARMOR"
+    ],
+    "EYE": [
+      "EYE__MODULAR_CURRENT",
+      "EYE"
+    ],
+    "PUPIL": [
+      "PUPIL__MODULAR_CURRENT",
+      "PUPIL"
+    ],
+    "FEATHER": [
+      "FEATHER"
+    ],
+    "MEMBRANE": [
+      "MEMBRANE__MODULAR_CURRENT"
+    ],
+    "MARKING": [
+      "MARKING"
+    ]
+  },
+  "testedConfigurations": [
+    {
+      "head": "sunlance",
+      "tail": "fork",
+      "torso": "legacy-flight-sternum",
+      "wings": "split-primaries"
+    }
+  ],
+  "compatibility": {
+    "requires": [],
+    "excludes": [],
+    "mode": "tested-only"
+  },
+  "description": "Complete anatomy overlays with exact legacy bind and timing; older geometry retained as selectable variants. All part IDs refer to complete validated assemblies on this rig; individual wings/fins are not standalone swappable bones.",
+  "notes": {
+    "lodTrianglesNearAllChoices": 13328,
+    "lodTrianglesFarAllChoices": 7724,
+    "regionalUV": "All new material slots have model-local UV0. Old materials and vertex indices retained in default LOD0; semantic eye and pupil colors remain protected."
+  },
+  "authoredHabitat": [
+    "mountain cliffs",
+    "open sky",
+    "coastline"
+  ]
+}

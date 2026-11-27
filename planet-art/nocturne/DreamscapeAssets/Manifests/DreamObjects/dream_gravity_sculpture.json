@@ -1,0 +1,80 @@
+{
+  "id": "dream_gravity_sculpture",
+  "name": "The Bowl that Empties Up",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_gravity_sculpture.blend",
+    "glb": "GLB/DreamObjects/dream_gravity_sculpture.glb",
+    "preview": "Previews/DreamObjects/dream_gravity_sculpture.png",
+    "manifest": "Manifests/DreamObjects/dream_gravity_sculpture.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.5893,
+    "depth_y": 0.58,
+    "height_z": 0.8466
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.275,
+      -0.28771,
+      0.0
+    ],
+    [
+      0.3143,
+      0.29229,
+      0.8466
+    ]
+  ],
+  "triangles": 3564,
+  "materials": [
+    "Haze violet ceramic",
+    "Ivory porcelain",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A museum desktop abstract: a porcelain bowl spills upward through a fractured helicoid as a stair hangs in defiance of it. Animate Ascending_Stair separately for gravity reversals.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        0,
+        0,
+        0.13
+      ],
+      "size_xyz_blender_m": [
+        0.55,
+        0.49,
+        0.26
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [
+    {
+      "node": "Ascending_Stair",
+      "position_blender_xyz_m": [
+        0.0,
+        -0.1459999978542328,
+        0.44999998807907104
+      ],
+      "position_gltf_xyz_m": [
+        0,
+        0.45,
+        0.146
+      ],
+      "suggested_motion": "Float along glTF +Y and use small local Z roll. Base and ribbons are a separate static node."
+    }
+  ],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 2,
+    "triangles": 3564
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas."
+}

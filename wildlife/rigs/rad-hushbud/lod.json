@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/rad-hushbud/rad-hushbud-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 5616,
+  "nearTriangles": 9264,
+  "reductionPercent": 39.4,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

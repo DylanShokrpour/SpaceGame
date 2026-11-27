@@ -1,0 +1,184 @@
+{
+  "id": "env_moons_shoulder_01",
+  "name": "Moon\u2019s Shoulder / Glacial Outcrop",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_moons_shoulder_01.blend",
+    "glb": "GLB/Environments/env_moons_shoulder_01.glb",
+    "preview": "Previews/Environments/env_moons_shoulder_01.png",
+    "manifest": "Manifests/Environments/env_moons_shoulder_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      3.9174
+    ],
+    "gltf_xyz": [
+      8.0,
+      3.9174,
+      8.0
+    ]
+  },
+  "triangle_count": 1874,
+  "materials": [
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Snow-covered basalt outcrop with layered rocks and clear level walks to all cardinal edges. Scatter along cliff or summit routes. Obstacle proxies block the ridge; players remain on the flat path.",
+  "collision": {
+    "type": "compound",
+    "support_box_size_blender_xyz": [
+      8,
+      8,
+      0.59
+    ],
+    "support_top_z": 0,
+    "obstacles_blender_x_y_radius_height": [
+      [
+        -2.64,
+        2.57,
+        1.37,
+        3.32
+      ],
+      [
+        2.66,
+        -2.67,
+        1.21,
+        1.72
+      ],
+      [
+        -2.77,
+        -2.69,
+        0.77,
+        0.76
+      ],
+      [
+        2.77,
+        2.65,
+        0.84,
+        0.79
+      ]
+    ],
+    "notes": "Use a box support and simple collision proxies for the listed obstacles, without collider geometry in the visual GLB."
+  },
+  "sockets": {
+    "socket_east": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ]
+    },
+    "socket_north": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "socket_west": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "socket_south": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root at (0,0,0) on center walk surface. 1m units.",
+  "components": [
+    "01 \u2022 Basalt shoulder",
+    "02 \u2022 Ice-bound cyclopean ridge",
+    "03 \u2022 Hanging permafrost",
+    "04 \u2022 Treeline trail marks",
+    "05 \u2022 Scree crystals"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export, clean GLB reimport; triangle/extents match, all meshes have UVs and vertex colors; sockets present.",
+    "reimport_triangles": 1874,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      3.9174
+    ],
+    "preview": "Rendered from reimported GLB",
+    "glb_bytes": 205164
+  }
+}

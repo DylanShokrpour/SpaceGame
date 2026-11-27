@@ -1,0 +1,256 @@
+{
+  "profileId": "rad-prism-skipper",
+  "legacyProfileId": "rad-prism-skipper",
+  "family": "flying",
+  "skeletonId": "rad-prism-skipper-bind-v1",
+  "near": "modular/rad-prism-skipper/near.glb",
+  "far": "modular/rad-prism-skipper/far.glb",
+  "source": "../source/modular/rad-prism-skipper/rig.blend",
+  "slots": {
+    "cephalon": {
+      "default": "hammer",
+      "options": [
+        {
+          "id": "hammer",
+          "nodes": [
+            "PART__cephalon__hammer__retained"
+          ],
+          "socket": "SOCKET_face",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "needle",
+          "nodes": [
+            "PART__cephalon__needle__retained"
+          ],
+          "socket": "SOCKET_face",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "wedge-sentinel",
+          "nodes": [
+            "PART__cephalon__wedge-sentinel__current"
+          ],
+          "socket": "SOCKET_face",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "wide-trawl-skull",
+          "nodes": [
+            "PART__cephalon__wide-trawl-skull__current"
+          ],
+          "socket": "SOCKET_face",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "counterbalance": {
+      "default": "ribbon",
+      "options": [
+        {
+          "id": "double-bayonet-tail",
+          "nodes": [
+            "PART__counterbalance__double-bayonet-tail__current"
+          ],
+          "socket": "SOCKET_MODULAR_TAIL_GRAFT",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "flagellum-paddle-tail",
+          "nodes": [
+            "PART__counterbalance__flagellum-paddle-tail__current"
+          ],
+          "socket": "SOCKET_MODULAR_TAIL_GRAFT",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "ribbon",
+          "nodes": [
+            "PART__counterbalance__ribbon__retained"
+          ],
+          "socket": "SOCKET_MODULAR_TAIL_GRAFT",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "rudder",
+          "nodes": [
+            "PART__counterbalance__rudder__retained"
+          ],
+          "socket": "SOCKET_MODULAR_TAIL_GRAFT",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "tandemWings": {
+      "default": "spear",
+      "options": [
+        {
+          "id": "gossamer",
+          "nodes": [
+            "PART__tandemWings__gossamer__retained"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "spear",
+          "nodes": [
+            "PART__tandemWings__spear__retained"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "stacked-harpoon-vanes",
+          "nodes": [
+            "PART__tandemWings__stacked-harpoon-vanes__current"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "trailing-parachute-vanes",
+          "nodes": [
+            "PART__tandemWings__trailing-parachute-vanes__current"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "thorax": {
+      "default": "legacy-tandem-keel",
+      "options": [
+        {
+          "id": "high-dorsal-keel",
+          "nodes": [
+            "PART__thorax__high-dorsal-keel__current"
+          ],
+          "socket": "SOCKET_body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "legacy-tandem-keel",
+          "nodes": [
+            "PART__thorax__legacy-tandem-keel__retained"
+          ],
+          "socket": "SOCKET_body",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "ripple-board-thorax",
+          "nodes": [
+            "PART__thorax__ripple-board-thorax__current"
+          ],
+          "socket": "SOCKET_body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    }
+  },
+  "animations": [
+    "Idle",
+    "Fly",
+    "FastFly",
+    "Glide",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Attack",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotion": {
+    "Idle": 0,
+    "Fly": 5.1,
+    "FastFly": 9.2,
+    "Glide": 6.4,
+    "Flee": 10.6
+  },
+  "clipPolicy": {},
+  "nativeMotionProfile": null,
+  "sockets": [
+    "SOCKET_MODULAR_FIN_GIRDLE",
+    "SOCKET_MODULAR_TAIL_GRAFT",
+    "SOCKET_attack",
+    "SOCKET_body",
+    "SOCKET_face",
+    "SOCKET_tail"
+  ],
+  "materialRegions": {
+    "ARMOR": [
+      "ARMOR__cobalt",
+      "ARMOR__MODULAR_CURRENT"
+    ],
+    "BELLY": [
+      "BELLY__sand",
+      "BELLY__MODULAR_CURRENT"
+    ],
+    "SKIN_SECONDARY": [
+      "SKIN_SECONDARY__iris",
+      "SKIN_SECONDARY__MODULAR_CURRENT"
+    ],
+    "EYE": [
+      "EYE__lens",
+      "EYE__MODULAR_CURRENT"
+    ],
+    "PUPIL": [
+      "PUPIL__night",
+      "PUPIL__MODULAR_CURRENT"
+    ],
+    "BIOLUMINESCENT": [
+      "BIOLUMINESCENT__glow",
+      "BIOLUMINESCENT__MODULAR_CURRENT"
+    ],
+    "SKIN_PRIMARY": [
+      "SKIN_PRIMARY__MODULAR_CURRENT",
+      "SKIN_PRIMARY__scale"
+    ],
+    "MEMBRANE": [
+      "MEMBRANE__MODULAR_CURRENT",
+      "MEMBRANE__opal",
+      "MEMBRANE__umber"
+    ]
+  },
+  "testedConfigurations": [
+    {
+      "cephalon": "hammer",
+      "counterbalance": "ribbon",
+      "tandemWings": "spear",
+      "thorax": "legacy-tandem-keel"
+    }
+  ],
+  "compatibility": {
+    "requires": [],
+    "excludes": [],
+    "mode": "tested-only"
+  },
+  "description": "Complete anatomy overlays with exact legacy bind and timing; older geometry retained as selectable variants. All part IDs refer to complete validated assemblies on this rig; individual wings/fins are not standalone swappable bones.",
+  "notes": {
+    "lodTrianglesNearAllChoices": 13128,
+    "lodTrianglesFarAllChoices": 7602,
+    "regionalUV": "All new material slots have model-local UV0. Old materials and vertex indices retained in default LOD0; semantic eye and pupil colors remain protected."
+  },
+  "authoredHabitat": [
+    "open sky",
+    "coastline",
+    "bioluminescent forest",
+    "open grassland"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/crawl-tessera-ribbon/crawl-tessera-ribbon-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 21602,
+  "nearTriangles": 26648,
+  "reductionPercent": 18.9,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

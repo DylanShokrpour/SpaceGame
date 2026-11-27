@@ -1,0 +1,65 @@
+{
+  "id": "dream_floating_candle_inverted",
+  "name": "The Wandering Taper \u2022 Inverted",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_floating_candle_inverted.blend",
+    "glb": "GLB/DreamObjects/dream_floating_candle_inverted.glb",
+    "preview": "Previews/DreamObjects/dream_floating_candle_inverted.png",
+    "manifest": "Manifests/DreamObjects/dream_floating_candle_inverted.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.224,
+    "depth_y": 0.224,
+    "height_z": 0.738
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.112,
+      -0.112,
+      0.096
+    ],
+    [
+      0.112,
+      0.112,
+      0.834
+    ]
+  ],
+  "triangles": 1694,
+  "materials": [
+    "Golden flame heart",
+    "Midnight enamel",
+    "Opal wax",
+    "Orchid tallow",
+    "Sand-gold bevel",
+    "Seafoam flame",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "Inverted puzzle-state variant. Flame burns down; droplets rise. Use alone or pair with the pale upright candle as a nonverbal puzzle clue. Flame still has a separate pivot.",
+  "colliders": [],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [
+    {
+      "node": "Hover_Flame",
+      "position_blender_xyz_m": [
+        5.3240473363302954e-08,
+        0.0,
+        0.2799999713897705
+      ]
+    }
+  ],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 2,
+    "triangles": 1694
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas.",
+  "variant_group": "wandering_taper",
+  "variant_state": "inverted_beacon",
+  "runtime_note": "Scale the Hover_Flame node subtly around its pivot. Material emits in glTF; add a light only if the room needs illumination."
+}

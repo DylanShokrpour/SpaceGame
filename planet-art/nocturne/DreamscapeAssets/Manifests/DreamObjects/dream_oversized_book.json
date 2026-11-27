@@ -1,0 +1,69 @@
+{
+  "id": "dream_oversized_book",
+  "name": "Atlas of the Missing Stair",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_oversized_book.blend",
+    "glb": "GLB/DreamObjects/dream_oversized_book.glb",
+    "preview": "Previews/DreamObjects/dream_oversized_book.png",
+    "manifest": "Manifests/DreamObjects/dream_oversized_book.json"
+  },
+  "dimensions_m": {
+    "width_x": 1.67556,
+    "depth_y": 0.54515,
+    "height_z": 2.102
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.87656,
+      -0.28,
+      0.0
+    ],
+    [
+      0.799,
+      0.26515,
+      2.102
+    ]
+  ],
+  "triangles": 2952,
+  "materials": [
+    "Haze violet ceramic",
+    "Ivory porcelain",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A freestanding, door-sized atlas whose stamped cover shows a tiny staircase ascending into a crescent. Place as a library threshold, vertical divider, or eye-level clue.",
+  "colliders": [
+    {
+      "shape": "box",
+      "size_xyz_blender_m": [
+        1.64,
+        0.5,
+        2.1
+      ],
+      "center_xyz_blender_m": [
+        -0.03,
+        0,
+        1.05
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 1,
+    "triangles": 2952
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas.",
+  "variant_group": "atlas_of_the_missing_stair",
+  "variant_state": "closed_atlas",
+  "runtime_note": "These are two different meshes, not stored as an animated clip. Replace the loaded asset to change state."
+}

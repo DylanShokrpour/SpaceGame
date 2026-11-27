@@ -1,0 +1,46 @@
+{
+  "id": "inverted_matinee",
+  "name": "Inverted Matinée",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/inverted_matinee.blend",
+    "glb": "GLB/Architecture/inverted_matinee.glb",
+    "preview": "Previews/Architecture/inverted_matinee.png"
+  },
+  "dimensions_m": {
+    "x": 3.74,
+    "y": 1.509,
+    "z": 5.21
+  },
+  "triangle_count": 1232,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Deep plum velvet",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "A suspended, upside-down Art Deco cinema elevation. A marquee, ticket booths, fins and tether fragments make its inversion legible. Scenic object only: never register this asset with the walking collider or socket graph.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Ground projection below the suspended facade; lowest visible vertex is 0.50 m above Z=0.",
+  "sockets": [],
+  "colliders": [],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 1232,
+    "round_trip_bounds_m": [
+      3.74,
+      1.509,
+      5.21
+    ],
+    "meshes": 2,
+    "underside_clearance_m": 0.5
+  }
+}

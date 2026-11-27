@@ -1,0 +1,172 @@
+{
+  "id": "env_eclipse_chart_01",
+  "name": "Eclipsearium / Walking Star Chart",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_eclipse_chart_01.blend",
+    "glb": "GLB/Environments/env_eclipse_chart_01.glb",
+    "preview": "Previews/Environments/env_eclipse_chart_01.png",
+    "manifest": "Manifests/Environments/env_eclipse_chart_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      3.174
+    ],
+    "gltf_xyz": [
+      8.0,
+      3.174,
+      8.0
+    ]
+  },
+  "triangle_count": 3600,
+  "materials": [
+    "LN_ENV_Ghostlight",
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Opaque dark-stone starfield with grounded orrery. Center and cardinal exits remain open at z=0 for garden, road or island paths. Punctuate a void region or atrium; quarter-turn the dominant orrery between modules.",
+  "collision": {
+    "type": "compound",
+    "support_box_size_blender_xyz": [
+      8,
+      8,
+      0.36
+    ],
+    "support_top_z": 0,
+    "obstacles_blender_x_y_radius_height": [
+      [
+        -2.58,
+        2.56,
+        1.16,
+        2.89
+      ],
+      [
+        2.68,
+        -2.58,
+        0.58,
+        1.2
+      ]
+    ],
+    "notes": "Use a box support and simple collision proxies for the listed obstacles, without collider geometry in the visual GLB."
+  },
+  "sockets": {
+    "socket_east": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ]
+    },
+    "socket_north": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "socket_west": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "socket_south": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root at (0,0,0) on center walk surface. 1m units.",
+  "components": [
+    "01 \u2022 Obsidian chart table",
+    "02 \u2022 Inlaid star map",
+    "03 \u2022 Silenced orrery",
+    "04 \u2022 Broken planetarium key"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export, clean GLB reimport; triangle/extents match, all meshes have UVs and vertex colors; sockets present.",
+    "reimport_triangles": 3600,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      3.174
+    ],
+    "preview": "Rendered from reimported GLB",
+    "glb_bytes": 334312
+  }
+}

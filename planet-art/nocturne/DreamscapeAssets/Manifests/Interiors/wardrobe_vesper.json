@@ -1,0 +1,69 @@
+{
+  "id": "wardrobe_vesper",
+  "name": "Vesper Wardrobe",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/wardrobe_vesper.blend",
+    "glb": "GLB/Interiors/wardrobe_vesper.glb",
+    "preview": "Previews/Interiors/wardrobe_vesper.png",
+    "manifest": "Manifests/Interiors/wardrobe_vesper.json"
+  },
+  "dimensions_m": {
+    "x_width": 1.6,
+    "y_depth": 0.8015,
+    "z_height": 2.264
+  },
+  "triangles": 1400,
+  "materials": [
+    "Antique brass",
+    "Faded aubergine",
+    "Lucent sea glass",
+    "Midnight lacquer",
+    "Pale gilt",
+    "Plumwood",
+    "Waxed ivory"
+  ],
+  "procedural_use": "Closed cabinet with a usable interior: animate Left Door Hinge and Right Door Hinge around local Z in opposite directions.",
+  "collider_notes": "Cabinet body collider with a separate box per moving door. Omit small trim and hardware.",
+  "sockets": {
+    "FRONT": {
+      "position_m": [
+        0,
+        -0.44,
+        0
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "purpose": "Front opening / interaction approach"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 1400,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "door_leaf_open_pose_test_blender_reimport": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  },
+  "animation_notes": {
+    "clips": 0,
+    "method": "Runtime rotation of individually pivoted leaves: Blender Z or Three.js/glTF Y. Front is Blender -Y, glTF +Z.",
+    "Left Door Hinge": {
+      "open_degrees": -85
+    },
+    "Right Door Hinge": {
+      "open_degrees": 85
+    }
+  }
+}

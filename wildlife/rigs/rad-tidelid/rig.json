@@ -1,0 +1,770 @@
+{
+  "id": "rad-tidelid",
+  "displayName": "Tidelid",
+  "family": "quadrupeds",
+  "archetype": "sprawled mudplate amphibian",
+  "glb": "rigs/rad-tidelid/rad-tidelid.glb",
+  "blend": "../source/rigs/rad-tidelid/rad-tidelid.blend",
+  "skeletonId": "rad-tidelid-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "name": "axial",
+      "parent": "root",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.36000001430511475
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.550000011920929,
+        0.36000001430511475
+      ]
+    },
+    {
+      "name": "neck.cuff",
+      "parent": "axial",
+      "headBlenderMeters": [
+        0.0,
+        0.5199999809265137,
+        0.36500000953674316
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.7400000095367432,
+        0.3499999940395355
+      ]
+    },
+    {
+      "name": "neck.throat",
+      "parent": "neck.cuff",
+      "headBlenderMeters": [
+        0.0,
+        0.7400000095367432,
+        0.3499999940395355
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.9200000166893005,
+        0.32199999690055847
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "neck.throat",
+      "headBlenderMeters": [
+        0.0,
+        0.9200000166893005,
+        0.32199999690055847
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.4850000143051147,
+        0.28200000524520874
+      ]
+    },
+    {
+      "name": "jaw",
+      "parent": "head",
+      "headBlenderMeters": [
+        0.0,
+        1.0443000793457031,
+        0.27300000190734863
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.3663500547409058,
+        0.2509499788284302
+      ]
+    },
+    {
+      "name": "tail.0",
+      "parent": "axial",
+      "headBlenderMeters": [
+        0.0,
+        -0.8100000023841858,
+        0.28999999165534973
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.159999966621399,
+        0.2750000059604645
+      ]
+    },
+    {
+      "name": "tail.1",
+      "parent": "tail.0",
+      "headBlenderMeters": [
+        0.0,
+        -1.159999966621399,
+        0.2750000059604645
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.5499999523162842,
+        0.23999999463558197
+      ]
+    },
+    {
+      "name": "tail.2",
+      "parent": "tail.1",
+      "headBlenderMeters": [
+        0.0,
+        -1.5499999523162842,
+        0.23999999463558197
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.9299999475479126,
+        0.2070000022649765
+      ]
+    },
+    {
+      "name": "tail.3",
+      "parent": "tail.2",
+      "headBlenderMeters": [
+        0.0,
+        -1.9299999475479126,
+        0.2070000022649765
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -2.119999885559082,
+        0.1899999976158142
+      ]
+    },
+    {
+      "name": "hr_upper",
+      "parent": "axial",
+      "headBlenderMeters": [
+        0.503000020980835,
+        -0.6200000047683716,
+        0.3529999852180481
+      ],
+      "tailBlenderMeters": [
+        0.8788393139839172,
+        -0.7539236545562744,
+        0.4671677350997925
+      ]
+    },
+    {
+      "name": "hr_shank",
+      "parent": "hr_upper",
+      "headBlenderMeters": [
+        0.8788393139839172,
+        -0.7539236545562744,
+        0.4671677350997925
+      ],
+      "tailBlenderMeters": [
+        0.9100000262260437,
+        -0.7200000286102295,
+        0.09399999678134918
+      ]
+    },
+    {
+      "name": "hr_pad",
+      "parent": "hr_shank",
+      "headBlenderMeters": [
+        0.9100000262260437,
+        -0.7200000286102295,
+        0.09399999678134918
+      ],
+      "tailBlenderMeters": [
+        0.9100000262260437,
+        -0.5600000619888306,
+        0.09399999678134918
+      ]
+    },
+    {
+      "name": "hl_upper",
+      "parent": "axial",
+      "headBlenderMeters": [
+        -0.503000020980835,
+        -0.6200000047683716,
+        0.3529999852180481
+      ],
+      "tailBlenderMeters": [
+        -0.8788393139839172,
+        -0.7539236545562744,
+        0.4671677350997925
+      ]
+    },
+    {
+      "name": "hl_shank",
+      "parent": "hl_upper",
+      "headBlenderMeters": [
+        -0.8788393139839172,
+        -0.7539236545562744,
+        0.4671677350997925
+      ],
+      "tailBlenderMeters": [
+        -0.9100000262260437,
+        -0.7200000286102295,
+        0.09399999678134918
+      ]
+    },
+    {
+      "name": "hl_pad",
+      "parent": "hl_shank",
+      "headBlenderMeters": [
+        -0.9100000262260437,
+        -0.7200000286102295,
+        0.09399999678134918
+      ],
+      "tailBlenderMeters": [
+        -0.9100000262260437,
+        -0.5600000619888306,
+        0.09399999678134918
+      ]
+    },
+    {
+      "name": "fr_upper",
+      "parent": "axial",
+      "headBlenderMeters": [
+        0.6100000143051147,
+        0.6200000047683716,
+        0.4009999930858612
+      ],
+      "tailBlenderMeters": [
+        0.9735367894172668,
+        0.7972351312637329,
+        0.4682956039905548
+      ]
+    },
+    {
+      "name": "fr_shank",
+      "parent": "fr_upper",
+      "headBlenderMeters": [
+        0.9735367894172668,
+        0.7972351312637329,
+        0.4682956039905548
+      ],
+      "tailBlenderMeters": [
+        0.9900000095367432,
+        0.6800000071525574,
+        0.10300000011920929
+      ]
+    },
+    {
+      "name": "fr_pad",
+      "parent": "fr_shank",
+      "headBlenderMeters": [
+        0.9900000095367432,
+        0.6800000071525574,
+        0.10300000011920929
+      ],
+      "tailBlenderMeters": [
+        0.9900000095367432,
+        0.8400000333786011,
+        0.10300000011920929
+      ]
+    },
+    {
+      "name": "fl_upper",
+      "parent": "axial",
+      "headBlenderMeters": [
+        -0.6100000143051147,
+        0.6200000047683716,
+        0.4009999930858612
+      ],
+      "tailBlenderMeters": [
+        -0.9735367894172668,
+        0.7972351312637329,
+        0.4682956039905548
+      ]
+    },
+    {
+      "name": "fl_shank",
+      "parent": "fl_upper",
+      "headBlenderMeters": [
+        -0.9735367894172668,
+        0.7972351312637329,
+        0.4682956039905548
+      ],
+      "tailBlenderMeters": [
+        -0.9900000095367432,
+        0.6800000071525574,
+        0.10300000011920929
+      ]
+    },
+    {
+      "name": "fl_pad",
+      "parent": "fl_shank",
+      "headBlenderMeters": [
+        -0.9900000095367432,
+        0.6800000071525574,
+        0.10300000011920929
+      ],
+      "tailBlenderMeters": [
+        -0.9900000095367432,
+        0.8400000333786011,
+        0.10300000011920929
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_CRANIUM",
+    "SOCKET_HEAD_INTERACTION",
+    "SOCKET_TAIL_TIP",
+    "SOCKET_FOOT_HR",
+    "SOCKET_FOOT_HL",
+    "SOCKET_FOOT_FR",
+    "SOCKET_FOOT_FL",
+    "SOCKET_TRUNK",
+    "SOCKET_TRUNK_FORE",
+    "SOCKET_FEET"
+  ],
+  "slots": {
+    "feet": {
+      "fourWeb": {
+        "nodes": [
+          "PART__feet__fourWeb__Support pads and digits"
+        ],
+        "default": true
+      },
+      "splitPaddles": {
+        "nodes": [
+          "PART__feet__splitPaddles__Support pads and digits"
+        ],
+        "default": false
+      }
+    },
+    "head": {
+      "needleSled": {
+        "nodes": [
+          "PART__head__needleSled__Cranium and articulation"
+        ],
+        "default": false
+      },
+      "wideScoop": {
+        "nodes": [
+          "PART__head__wideScoop__Cranium and articulation"
+        ],
+        "default": true
+      }
+    },
+    "trunk": {
+      "mudplow": {
+        "nodes": [
+          "PART__trunk__mudplow__Structural trunk"
+        ],
+        "default": true
+      },
+      "panplate": {
+        "nodes": [
+          "PART__trunk__panplate__Structural trunk"
+        ],
+        "default": false
+      },
+      "ridgetank": {
+        "nodes": [
+          "PART__trunk__ridgetank__Structural trunk"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "trunk": {
+      "required": true,
+      "socket": "SOCKET_TRUNK",
+      "combination": "local exported alternatives only; all 12 cross-slot combinations allowed on this bind"
+    },
+    "head": {
+      "required": true,
+      "socket": "SOCKET_CRANIUM",
+      "combination": "local exported alternatives only; all 12 cross-slot combinations allowed on this bind"
+    },
+    "feet": {
+      "required": true,
+      "socket": "SOCKET_FEET",
+      "combination": "local exported alternatives only; all 12 cross-slot combinations allowed on this bind"
+    }
+  },
+  "habitats": [
+    "shallow water",
+    "coastline",
+    "marsh",
+    "forest floor"
+  ],
+  "ecologicalRole": "territorial",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit",
+    "Defeat",
+    "ThreatRipple",
+    "Attack"
+  ],
+  "locomotionSpeedsMps": {
+    "Idle": 0.0,
+    "Walk": 0.387692,
+    "Run": 0.77,
+    "Flee": 0.84,
+    "TurnLeft": 0.0,
+    "TurnRight": 0.0,
+    "Alert": 0.0,
+    "Hit": 0.0,
+    "Defeat": 0.0,
+    "ThreatRipple": 0.0,
+    "Attack": 0.0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.91,
+      1.1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "anchor": "SOCKET_TRUNK",
+      "radiiGLTFMeters": [
+        0.79,
+        0.26,
+        1.01
+      ],
+      "usage": "simplified body only; inspect allowed alternate anatomy"
+    },
+    {
+      "shape": "ellipsoid",
+      "anchor": "SOCKET_CRANIUM",
+      "radiiGLTFMeters": [
+        0.55245,
+        0.1862,
+        0.3616
+      ],
+      "usage": "head reach reference; gameplay remains external"
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "BELLY",
+    "SHELL",
+    "SKIN_SECONDARY",
+    "EYE",
+    "PUPIL",
+    "BIOLUMINESCENT"
+  ],
+  "description": "side-splayed diagonal crawl and fast scuttle; short lateral balance, webbed pads",
+  "sizeCategory": "medium",
+  "motionProfile": {
+    "clips": {
+      "Idle": {
+        "loop": true,
+        "rootMotion": false,
+        "durationSeconds": 4.0,
+        "linearSpeedMps": 0.0
+      },
+      "Walk": {
+        "loop": true,
+        "rootMotion": false,
+        "durationSeconds": 1.625,
+        "linearSpeedMps": 0.387692,
+        "stanceFraction": 0.76,
+        "contactStartPhase": {
+          "HR": 0,
+          "HL": 0.48,
+          "FR": 0.57,
+          "FL": 0.07
+        },
+        "swingClearanceMeters": 0.038,
+        "strideMeters": 0.63
+      },
+      "Run": {
+        "loop": true,
+        "rootMotion": false,
+        "durationSeconds": 1.0,
+        "linearSpeedMps": 0.77,
+        "stanceFraction": 0.62,
+        "contactStartPhase": {
+          "HR": 0,
+          "HL": 0.5,
+          "FR": 0.56,
+          "FL": 0.06
+        },
+        "swingClearanceMeters": 0.073,
+        "strideMeters": 0.77
+      },
+      "Flee": {
+        "loop": true,
+        "rootMotion": false,
+        "durationSeconds": 0.9166666666666666,
+        "linearSpeedMps": 0.84,
+        "stanceFraction": 0.62,
+        "contactStartPhase": {
+          "HR": 0,
+          "HL": 0.5,
+          "FR": 0.56,
+          "FL": 0.06
+        },
+        "swingClearanceMeters": 0.0803,
+        "strideMeters": 0.77
+      },
+      "TurnLeft": {
+        "loop": true,
+        "rootMotion": false,
+        "durationSeconds": 1.625,
+        "linearSpeedMps": 0.0,
+        "stanceFraction": 0.76,
+        "contactStartPhase": {
+          "HR": 0,
+          "HL": 0.48,
+          "FR": 0.57,
+          "FL": 0.07
+        },
+        "swingClearanceMeters": 0.038,
+        "yawRadiansPerCycle": 0.4188790204786391,
+        "suggestedYawRadPerSec": 0.2577717049099318,
+        "movement": "rotate gameplay root only; stance trajectory is inverse yaw"
+      },
+      "TurnRight": {
+        "loop": true,
+        "rootMotion": false,
+        "durationSeconds": 1.625,
+        "linearSpeedMps": 0.0,
+        "stanceFraction": 0.76,
+        "contactStartPhase": {
+          "HR": 0,
+          "HL": 0.48,
+          "FR": 0.57,
+          "FL": 0.07
+        },
+        "swingClearanceMeters": 0.038,
+        "yawRadiansPerCycle": -0.4188790204786391,
+        "suggestedYawRadPerSec": -0.2577717049099318,
+        "movement": "rotate gameplay root only; stance trajectory is inverse yaw"
+      },
+      "Alert": {
+        "loop": false,
+        "rootMotion": false,
+        "durationSeconds": 1.75,
+        "linearSpeedMps": 0.0
+      },
+      "Hit": {
+        "loop": false,
+        "rootMotion": false,
+        "durationSeconds": 1.3333333333333333,
+        "linearSpeedMps": 0.0
+      },
+      "Defeat": {
+        "loop": false,
+        "rootMotion": false,
+        "durationSeconds": 3.375,
+        "linearSpeedMps": 0.0
+      },
+      "ThreatRipple": {
+        "loop": false,
+        "rootMotion": false,
+        "durationSeconds": 2.8333333333333335,
+        "linearSpeedMps": 0.0
+      },
+      "Attack": {
+        "loop": false,
+        "rootMotion": false,
+        "durationSeconds": 1.8333333333333333,
+        "linearSpeedMps": 0.0
+      }
+    },
+    "kinematics": "weighted axial center of mass, exact stance contact IK and original yaw/virtual-root path"
+  },
+  "morphology": "Four outward-elbow semi-horizontal limbs, low disk-shaped rib cage and wide webbed feet on long mud-sled tail. Spine is under the observer\u2019s knee. Skull projects nearly horizontal immediately from shoulder girdle.",
+  "geometryRules": {
+    "generation": "deterministic baked parameter samples; selected once per species; no browser mesh construction or independent bone scale",
+    "seamGuard": "preserve joint collars on identical physical bind, contact sole and continuous neck flexure",
+    "slots": {
+      "trunk": {
+        "curves": "Rib-cage lateral radius samples nominal/+28%/-10%; independent dorsal height samples nominal/-16%/+48%; dorsal longitudinal shear coefficient 0/+0.23/-0.37, tapers out at neck and pelvis.",
+        "choices": [
+          "mudplow",
+          "panplate",
+          "ridgetank"
+        ]
+      },
+      "head": {
+        "curves": "One broad bulldozer scoop, one narrow elongated probe; variable snout half-width (0.29\u20131.21\u00d7 native binding head width) and variable upper/lower jaw sweeps, preserved rear cuff.",
+        "choices": [
+          "wideScoop",
+          "needleSled"
+        ]
+      },
+      "feet": {
+        "curves": "Four-webbed versus three splayed split paddles; real number and length of rigid terminal digit groups changes, identical common supporting mid-foot and attachment pad.",
+        "choices": [
+          "fourWeb",
+          "splitPaddles"
+        ]
+      }
+    }
+  },
+  "authoredDimensionsNote": "Neutral glTF bounds measured during package QA, not scaling tiers.",
+  "bodyPlanGroup": "tetrapod",
+  "animationDetails": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 4.0,
+      "linearSpeedMps": 0.0
+    },
+    "Walk": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.625,
+      "linearSpeedMps": 0.387692,
+      "stanceFraction": 0.76,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.48,
+        "FR": 0.57,
+        "FL": 0.07
+      },
+      "swingClearanceMeters": 0.038,
+      "strideMeters": 0.63
+    },
+    "Run": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.0,
+      "linearSpeedMps": 0.77,
+      "stanceFraction": 0.62,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.5,
+        "FR": 0.56,
+        "FL": 0.06
+      },
+      "swingClearanceMeters": 0.073,
+      "strideMeters": 0.77
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 0.9166666666666666,
+      "linearSpeedMps": 0.84,
+      "stanceFraction": 0.62,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.5,
+        "FR": 0.56,
+        "FL": 0.06
+      },
+      "swingClearanceMeters": 0.0803,
+      "strideMeters": 0.77
+    },
+    "TurnLeft": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.625,
+      "linearSpeedMps": 0.0,
+      "stanceFraction": 0.76,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.48,
+        "FR": 0.57,
+        "FL": 0.07
+      },
+      "swingClearanceMeters": 0.038,
+      "yawRadiansPerCycle": 0.4188790204786391,
+      "suggestedYawRadPerSec": 0.2577717049099318,
+      "movement": "rotate gameplay root only; stance trajectory is inverse yaw"
+    },
+    "TurnRight": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.625,
+      "linearSpeedMps": 0.0,
+      "stanceFraction": 0.76,
+      "contactStartPhase": {
+        "HR": 0,
+        "HL": 0.48,
+        "FR": 0.57,
+        "FL": 0.07
+      },
+      "swingClearanceMeters": 0.038,
+      "yawRadiansPerCycle": -0.4188790204786391,
+      "suggestedYawRadPerSec": -0.2577717049099318,
+      "movement": "rotate gameplay root only; stance trajectory is inverse yaw"
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.75,
+      "linearSpeedMps": 0.0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "linearSpeedMps": 0.0
+    },
+    "Defeat": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 3.375,
+      "linearSpeedMps": 0.0
+    },
+    "ThreatRipple": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.8333333333333335,
+      "linearSpeedMps": 0.0
+    },
+    "Attack": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.8333333333333333,
+      "linearSpeedMps": 0.0
+    }
+  },
+  "contactReferences": {
+    "HR": "SOCKET_FOOT_HR",
+    "HL": "SOCKET_FOOT_HL",
+    "FR": "SOCKET_FOOT_FR",
+    "FL": "SOCKET_FOOT_FL"
+  },
+  "locomotionStyle": "side-splayed diagonal crawl and fast scuttle; short lateral balance, webbed pads",
+  "appendageCount": 4,
+  "ecologyTags": [
+    "amphibious",
+    "mud-dweller",
+    "crepuscular ambush"
+  ],
+  "socketMap": {
+    "trunk": "SOCKET_TRUNK",
+    "head": "SOCKET_CRANIUM",
+    "feet": "SOCKET_FEET"
+  },
+  "restPose": "Physical meter ground z=0; gait scales stride and speed by applied uniform scale only.",
+  "spawnConstraints": {
+    "surfacePolicy": "tangent-terrain on all four feet; clip playback alone does not solve sloped terrain",
+    "maxLocalSlopeDeg": 16,
+    "rare": false,
+    "recommendedSpawnClearance": 4.1,
+    "minimumInteractionDistanceMeters": 1.5,
+    "mustBeBelowWaterSurface": false,
+    "allowedShallowsMeters": [
+      0,
+      0.26
+    ]
+  },
+  "uniformScaleNotes": "Only externally uniformly scale selected GLB with combined species and individual scale staying inside bound. Apply same factor to speeds, strides and colliders."
+}

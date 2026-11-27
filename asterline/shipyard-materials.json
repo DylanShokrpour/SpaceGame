@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "encoding": "Display-sRGB hexadecimal; convert through the engine color API",
+  "selection": "Apply only to exact material roles where present. Ignore a numeric duplicate suffix. Cache immutable originals and clone a paintable material before changing one placed model.",
+  "defaultTheme": "asterline",
+  "themes": {
+    "asterline": {
+      "description": "As-authored primary mix; saturated indigo, cool cyan edges and warm amber hardware.",
+      "override": {}
+    },
+    "violet-arc": {
+      "description": "Optional curated variation for protected architecture and fixtures only.",
+      "override": {
+        "STRUCTURE_BLUE": "#414583",
+        "STRUCTURE_INDIGO": "#513674",
+        "STRUCTURE_PALE": "#9f9ac9",
+        "CYAN_EMISSIVE": "#62d8fc",
+        "ORANGE_EMISSIVE": "#ffae58",
+        "VIOLET_EMISSIVE": "#bb72ff"
+      }
+    },
+    "lagoon-transfer": {
+      "description": "Optional cool harbor architecture with teal indicators and coral warnings.",
+      "override": {
+        "STRUCTURE_BLUE": "#31566f",
+        "STRUCTURE_INDIGO": "#4b3c6b",
+        "STRUCTURE_PALE": "#96abc7",
+        "CYAN_EMISSIVE": "#55f0df",
+        "ORANGE_EMISSIVE": "#ffa565",
+        "VIOLET_EMISSIVE": "#bc83dc"
+      }
+    }
+  },
+  "protect": "Do not recolor transparent materials, foliage, the player's ship, or dynamic display canvases as part of a room theme. For an emissive role preserve roughness, alpha, metalness and emission strength. Update only the base color and matching emissive color."
+}

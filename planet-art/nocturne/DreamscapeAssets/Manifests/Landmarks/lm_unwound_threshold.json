@@ -1,0 +1,219 @@
+{
+  "id": "lm_unwound_threshold",
+  "name": "The Unwound Threshold",
+  "category": "Landmarks",
+  "worker": "dream_landmarks",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Landmarks/lm_unwound_threshold.blend",
+    "glb": "GLB/Landmarks/lm_unwound_threshold.glb",
+    "preview": "Previews/Landmarks/lm_unwound_threshold.png",
+    "manifest": "Manifests/Landmarks/lm_unwound_threshold.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      4.96,
+      1.32,
+      5.34
+    ],
+    "gltf_xyz": [
+      4.96,
+      5.34,
+      1.32
+    ]
+  },
+  "triangle_count": 7404,
+  "material_names": [
+    "Nocturne \u2022 aged brass",
+    "Nocturne \u2022 bone porcelain",
+    "Nocturne \u2022 lavender stone",
+    "Nocturne \u2022 moonline",
+    "Nocturne \u2022 plum basalt",
+    "Nocturne \u2022 slate ceramic"
+  ],
+  "procedural_use": "At path transitions. Align either path socket along the route. Leaves chime against their piers; spin the crown on local Y for a transition cue.",
+  "colliders": {
+    "description": "Use two solid pier boxes and head arch only. Keep the 2.0 m \u00d7 2.5 m opening unobstructed.",
+    "blender_boxes_center_size_m": [
+      [
+        [
+          -1.88,
+          0,
+          1.34
+        ],
+        [
+          1.03,
+          1.23,
+          2.68
+        ]
+      ],
+      [
+        [
+          1.88,
+          0,
+          1.34
+        ],
+        [
+          1.03,
+          1.23,
+          2.68
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          4.45
+        ],
+        [
+          2.8,
+          0.72,
+          0.55
+        ]
+      ]
+    ]
+  },
+  "sockets": [
+    "SOCKET_front",
+    "SOCKET_back"
+  ],
+  "pivot_names": [
+    "lm_unwound_threshold",
+    "PIVOT_reed_L",
+    "PIVOT_reed_R",
+    "PIVOT_crown_escapement"
+  ],
+  "qa": {
+    "actual_blender_glb_reimport": true,
+    "roundtrip_triangles": 7404,
+    "all_meshes_have_uvs": true,
+    "model_only": true,
+    "glb_bytes": 467464,
+    "no_external_textures": true,
+    "all_pivots_have_geometry": true,
+    "triangle_degeneracy_count": 0
+  },
+  "bounds_m": {
+    "blender_xyz": {
+      "min": [
+        -2.48,
+        -0.66,
+        0.0
+      ],
+      "max": [
+        2.48,
+        0.66,
+        5.34
+      ]
+    },
+    "gltf_xyz": {
+      "min": [
+        -2.48,
+        0.0,
+        -0.66
+      ],
+      "max": [
+        2.48,
+        5.34,
+        0.66
+      ]
+    }
+  },
+  "sockets_local_m": {
+    "SOCKET_front": {
+      "parent": "lm_unwound_threshold",
+      "blender_xyz": [
+        0.0,
+        -0.74,
+        0.0
+      ],
+      "gltf_xyz": [
+        0.0,
+        0.0,
+        0.74
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        0.0,
+        0.74
+      ]
+    },
+    "SOCKET_back": {
+      "parent": "lm_unwound_threshold",
+      "blender_xyz": [
+        0.0,
+        0.74,
+        0.0
+      ],
+      "gltf_xyz": [
+        0.0,
+        0.0,
+        -0.74
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        0.0,
+        -0.74
+      ]
+    }
+  },
+  "pivot_details": {
+    "PIVOT_reed_L": {
+      "parent": "lm_unwound_threshold",
+      "blender_xyz": [
+        -1.71,
+        0.0,
+        0.0
+      ],
+      "gltf_xyz": [
+        -1.71,
+        0.0,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        -1.71,
+        0.0,
+        -0.0
+      ],
+      "motion": "local vertical hinge; +0 to 25\u00b0 in Blender Z, glTF Y"
+    },
+    "PIVOT_reed_R": {
+      "parent": "lm_unwound_threshold",
+      "blender_xyz": [
+        1.71,
+        0.0,
+        0.0
+      ],
+      "gltf_xyz": [
+        1.71,
+        0.0,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        1.71,
+        0.0,
+        -0.0
+      ],
+      "motion": "local vertical hinge; -25 to 0\u00b0 in Blender Z, glTF Y"
+    },
+    "PIVOT_crown_escapement": {
+      "parent": "lm_unwound_threshold",
+      "blender_xyz": [
+        0.0,
+        -0.32,
+        4.89
+      ],
+      "gltf_xyz": [
+        0.0,
+        4.89,
+        0.32
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        4.89,
+        0.32
+      ],
+      "motion": "dial normal; Blender Y / glTF -Z"
+    }
+  }
+}

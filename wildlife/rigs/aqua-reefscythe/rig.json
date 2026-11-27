@@ -1,0 +1,443 @@
+{
+  "id": "aqua-reefscythe",
+  "displayName": "Reefscythe",
+  "family": "aquatic",
+  "archetype": "Laterally compressed reef swimmer with caudal propulsion",
+  "glb": "rigs/aqua-reefscythe/aqua-reefscythe.glb",
+  "blend": "../source/rigs/aqua-reefscythe/aqua-reefscythe.blend",
+  "skeletonId": "aqua-reefscythe-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.2800000011920929,
+        0.0
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        0.0,
+        -0.11999999731779099,
+        0.8299999833106995
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.44999998807907104,
+        0.8299999833106995
+      ]
+    },
+    {
+      "name": "skull",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        0.27000001072883606,
+        0.8299999833106995
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.7900000214576721,
+        0.8679999709129333
+      ]
+    },
+    {
+      "name": "peduncle",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        -0.28999999165534973,
+        0.8299999833106995
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.6899999976158142,
+        0.8259999752044678
+      ]
+    },
+    {
+      "name": "fluke",
+      "parent": "peduncle",
+      "headBlenderMeters": [
+        0.0,
+        -0.6899999976158142,
+        0.8259999752044678
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.0399999618530273,
+        0.8420000076293945
+      ]
+    },
+    {
+      "name": "sail",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        -0.17000000178813934,
+        1.0399999618530273
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.17000000178813934,
+        1.5199999809265137
+      ]
+    },
+    {
+      "name": "pectoral.R",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.13099999725818634,
+        0.1899999976158142,
+        0.7940000295639038
+      ],
+      "tailBlenderMeters": [
+        -0.41999998688697815,
+        -0.10700000077486038,
+        0.7059999704360962
+      ]
+    },
+    {
+      "name": "pectoral.L",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.13099999725818634,
+        0.1899999976158142,
+        0.7940000295639038
+      ],
+      "tailBlenderMeters": [
+        0.41999998688697815,
+        -0.10700000077486038,
+        0.7059999704360962
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_Mask",
+    "SOCKET_Mouth",
+    "SOCKET_Fluke",
+    "SOCKET_Tailtip",
+    "SOCKET_Sail",
+    "SOCKET_Fin.R",
+    "SOCKET_Fin.L",
+    "SOCKET_Body"
+  ],
+  "slots": {
+    "flank": {
+      "saddle": {
+        "nodes": [
+          "PART__flank__saddle__Reefscythe_saddle"
+        ],
+        "default": false
+      },
+      "tidal-stripe": {
+        "nodes": [
+          "PART__flank__tidal-stripe__Reefscythe_tidal-stripe"
+        ],
+        "default": true
+      }
+    },
+    "head": {
+      "cleaver": {
+        "nodes": [
+          "PART__head__cleaver__Reefscythe_cleaver"
+        ],
+        "default": false
+      },
+      "needle": {
+        "nodes": [
+          "PART__head__needle__Reefscythe_needle"
+        ],
+        "default": true
+      }
+    },
+    "sail": {
+      "pennate": {
+        "nodes": [
+          "PART__sail__pennate__Reefscythe_pennate"
+        ],
+        "default": false
+      },
+      "sundial": {
+        "nodes": [
+          "PART__sail__sundial__Reefscythe_sundial"
+        ],
+        "default": true
+      }
+    },
+    "tail": {
+      "lunate": {
+        "nodes": [
+          "PART__tail__lunate__Reefscythe_lunate"
+        ],
+        "default": true
+      },
+      "lyretail": {
+        "nodes": [
+          "PART__tail__lyretail__Reefscythe_lyretail"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "flank": {
+      "socket": "SOCKET_Body",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "head": {
+      "socket": "SOCKET_Mask",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "sail": {
+      "socket": "SOCKET_Sail",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "tail": {
+      "socket": "SOCKET_Fluke",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    }
+  },
+  "habitats": [
+    "shallow water",
+    "coastline",
+    "deep ocean"
+  ],
+  "ecologicalRole": "territorial reef predator",
+  "animations": [
+    "Idle",
+    "Swim",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Attack",
+    "Alert",
+    "Hit"
+  ],
+  "locomotionSpeedsMps": {
+    "Idle": 0,
+    "Swim": 1.6,
+    "Flee": 3.9,
+    "TurnLeft": 0.9,
+    "TurnRight": 0.9,
+    "Attack": 0,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.89,
+      1.12
+    ]
+  },
+  "collision": [
+    {
+      "type": "ellipsoid",
+      "node": "SOCKET_Body",
+      "radiiXYZMeters": [
+        0.18,
+        0.315,
+        0.71
+      ],
+      "space": "glTF axes local to profile (before any actor yaw); center follows socket, radii scale uniformly with actor"
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "BELLY",
+    "ARMOR",
+    "SCALE",
+    "MARKING",
+    "SKIN_SECONDARY",
+    "EYE",
+    "PUPIL",
+    "BIOLUMINESCENT"
+  ],
+  "description": "Caudal reef swimmer with a stabilizing dorsal sail. The tail wave starts in the peduncle; paired steering fins scull while the face and gill envelope remain stable.",
+  "clipData": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.25,
+      "intendedSpeedMps": 0
+    },
+    "Swim": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.25,
+      "intendedSpeedMps": 1.6
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 0.75,
+      "intendedSpeedMps": 3.9
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.4166666666666667,
+      "intendedSpeedMps": 0.9
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.4166666666666667,
+      "intendedSpeedMps": 0.9
+    },
+    "Attack": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.0,
+      "intendedSpeedMps": 0
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.1666666666666667,
+      "intendedSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 0.75,
+      "intendedSpeedMps": 0
+    }
+  },
+  "restPose": "mid-stroke, hovering vertically at datum; not a planted terrestrial rig",
+  "locomotionStyle": "Laterally compressed reef swimmer with caudal propulsion",
+  "movementSpace": "in-place; animation moves body bones only; set entity translation and yaw in game",
+  "groundContactReferences": [],
+  "hoverDatumBlenderZ": 0.83,
+  "moduleOrientation": "Shared bind space; do not reparent mesh or scale bones. The two side meshes in a paired option are joined into the same skin.",
+  "individualVariation": {
+    "uniformScale": [
+      0.96,
+      1.04
+    ],
+    "recommendedHueJitterDegrees": 4
+  },
+  "includesTrueTransparency": false,
+  "sampledMotionEnvelope": {
+    "coordinateSpace": "metres in exported glTF model axes before actor placement",
+    "method": "all supported optional meshes; 9 equispaced poses/clip including endpoints; not a continuous-motion guarantee; add gameplay margin; scale by actor scale",
+    "clips": {
+      "Idle": {
+        "min": [
+          -0.432,
+          0.4079,
+          -1.0284
+        ],
+        "max": [
+          0.4316,
+          1.5628,
+          1.2021
+        ]
+      },
+      "Swim": {
+        "min": [
+          -0.4641,
+          0.3717,
+          -1.0297
+        ],
+        "max": [
+          0.4637,
+          1.5727,
+          1.206
+        ]
+      },
+      "Flee": {
+        "min": [
+          -0.4807,
+          0.3669,
+          -1.0297
+        ],
+        "max": [
+          0.4794,
+          1.574,
+          1.2059
+        ]
+      },
+      "TurnLeft": {
+        "min": [
+          -0.4535,
+          0.2845,
+          -1.0275
+        ],
+        "max": [
+          0.5041,
+          1.5539,
+          1.2058
+        ]
+      },
+      "TurnRight": {
+        "min": [
+          -0.4535,
+          0.3835,
+          -1.0282
+        ],
+        "max": [
+          0.4535,
+          1.5571,
+          1.2153
+        ]
+      },
+      "Attack": {
+        "min": [
+          -0.4641,
+          0.3714,
+          -1.0287
+        ],
+        "max": [
+          0.5331,
+          1.5727,
+          1.2052
+        ]
+      },
+      "Alert": {
+        "min": [
+          -0.4359,
+          0.4038,
+          -1.0283
+        ],
+        "max": [
+          0.4353,
+          1.564,
+          1.2029
+        ]
+      },
+      "Hit": {
+        "min": [
+          -0.4359,
+          0.3437,
+          -1.0621
+        ],
+        "max": [
+          0.4353,
+          1.5652,
+          1.2739
+        ]
+      }
+    }
+  }
+}

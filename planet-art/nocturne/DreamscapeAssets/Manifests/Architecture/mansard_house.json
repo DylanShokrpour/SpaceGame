@@ -1,0 +1,222 @@
+{
+  "id": "mansard_house",
+  "name": "Mansard House at Low Tide",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/mansard_house.blend",
+    "glb": "GLB/Architecture/mansard_house.glb",
+    "preview": "Previews/Architecture/mansard_house.png"
+  },
+  "dimensions_m": {
+    "x": 8.0,
+    "y": 8.0,
+    "z": 6.223
+  },
+  "triangle_count": 5000,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Deep plum velvet",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "Complete freestanding 8 m shell with floor, four walls, accessible central room and enclosed mansard roof. Procedural route crosses the house between two carriage-width doors. Side window bays admit daylight but should not be used as doorways. The dormers and roof are not navigable.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [
+    {
+      "name": "front",
+      "position": [
+        0,
+        -4,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        4
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "garden",
+      "position": [
+        0,
+        4,
+        0
+      ],
+      "outward": [
+        0,
+        1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        -4
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "floor",
+      "type": "box",
+      "center": [
+        0,
+        0,
+        -0.14
+      ],
+      "size": [
+        8,
+        8,
+        0.28
+      ]
+    },
+    {
+      "name": "west side",
+      "type": "box",
+      "center": [
+        -3.76,
+        0,
+        1.53
+      ],
+      "size": [
+        0.3,
+        7.7,
+        3.06
+      ]
+    },
+    {
+      "name": "east side",
+      "type": "box",
+      "center": [
+        3.76,
+        0,
+        1.53
+      ],
+      "size": [
+        0.3,
+        7.7,
+        3.06
+      ]
+    },
+    {
+      "name": "jamb 0",
+      "type": "box",
+      "center": [
+        -2.42,
+        -3.73,
+        1.48
+      ],
+      "size": [
+        2.7,
+        0.28,
+        2.96
+      ]
+    },
+    {
+      "name": "jamb 1",
+      "type": "box",
+      "center": [
+        2.42,
+        -3.73,
+        1.48
+      ],
+      "size": [
+        2.7,
+        0.28,
+        2.96
+      ]
+    },
+    {
+      "name": "jamb 2",
+      "type": "box",
+      "center": [
+        -2.42,
+        3.73,
+        1.48
+      ],
+      "size": [
+        2.7,
+        0.28,
+        2.96
+      ]
+    },
+    {
+      "name": "jamb 3",
+      "type": "box",
+      "center": [
+        2.42,
+        3.73,
+        1.48
+      ],
+      "size": [
+        2.7,
+        0.28,
+        2.96
+      ]
+    },
+    {
+      "name": "door lintel -1",
+      "type": "box",
+      "center": [
+        0,
+        -3.73,
+        2.86
+      ],
+      "size": [
+        2.24,
+        0.31,
+        0.4
+      ]
+    },
+    {
+      "name": "door lintel 1",
+      "type": "box",
+      "center": [
+        0,
+        3.73,
+        2.86
+      ],
+      "size": [
+        2.24,
+        0.31,
+        0.4
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 5000,
+    "round_trip_bounds_m": [
+      8.0,
+      8.0,
+      6.223
+    ],
+    "meshes": 3,
+    "sampled_2x2_5m_aperture": "25/25 forward rays clear",
+    "sampled_walk_support": "15/15 downward rays hit level walking surface within 0.10 m",
+    "house_shell": "enclosed overhead, open side windows, two open doorways"
+  }
+}

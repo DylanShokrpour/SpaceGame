@@ -1,0 +1,57 @@
+{
+  "id": "chair_tidefan",
+  "name": "Tidefan Reading Chair",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/chair_tidefan.blend",
+    "glb": "GLB/Interiors/chair_tidefan.glb",
+    "preview": "Previews/Interiors/chair_tidefan.png",
+    "manifest": "Manifests/Interiors/chair_tidefan.json"
+  },
+  "dimensions_m": {
+    "x_width": 0.896,
+    "y_depth": 0.7395,
+    "z_height": 1.134
+  },
+  "triangles": 3784,
+  "materials": [
+    "Antique brass",
+    "Midnight lacquer",
+    "Pale gilt",
+    "Plumwood",
+    "Verdigris silk",
+    "Wisteria silk"
+  ],
+  "procedural_use": "Place by the library windows or writing desk. Fan back faces Blender +Y and sitting player faces -Y.",
+  "collider_notes": "Single chair footprint; optional one seat-height interaction box.",
+  "sockets": {
+    "SEAT": {
+      "position_m": [
+        0,
+        -0.04,
+        0.48
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "purpose": "Seated player footprint; facing -Y"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 3784,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

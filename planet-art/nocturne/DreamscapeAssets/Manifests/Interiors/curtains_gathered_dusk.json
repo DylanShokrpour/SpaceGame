@@ -1,0 +1,57 @@
+{
+  "id": "curtains_gathered_dusk",
+  "name": "Gathered Dusk Curtains",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/curtains_gathered_dusk.blend",
+    "glb": "GLB/Interiors/curtains_gathered_dusk.glb",
+    "preview": "Previews/Interiors/curtains_gathered_dusk.png",
+    "manifest": "Manifests/Interiors/curtains_gathered_dusk.json"
+  },
+  "dimensions_m": {
+    "x_width": 2.15,
+    "y_depth": 0.2536,
+    "z_height": 2.5644
+  },
+  "triangles": 5300,
+  "materials": [
+    "Antique brass",
+    "Faded aubergine",
+    "Midnight lacquer",
+    "Pale gilt",
+    "Plumwood",
+    "Twilight quilt"
+  ],
+  "procedural_use": "A pair of tied-back silk drapes on a static rail. Place against a window, recessed false portal, or staged library alcove. Local front is Blender -Y.",
+  "collider_notes": "Decorative only. The cloth and center gap do not define a traversable room portal.",
+  "sockets": {
+    "DRAPE_CENTER": {
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Ground-projected center of curtain rail"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 5300,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

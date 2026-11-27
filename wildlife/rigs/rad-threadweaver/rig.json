@@ -1,0 +1,797 @@
+{
+  "id": "rad-threadweaver",
+  "displayName": "Threadweaver",
+  "family": "bipeds",
+  "archetype": "four-grasper suspension biped",
+  "glb": "rigs/rad-threadweaver/rad-threadweaver.glb",
+  "blend": "../source/rigs/rad-threadweaver/rad-threadweaver.blend",
+  "skeletonId": "rad-threadweaver-bind-v1",
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.0,
+        0.17000000178813934
+      ]
+    },
+    {
+      "name": "Suspension",
+      "parent": "Root",
+      "headBlenderMeters": [
+        0.0,
+        -0.04500000178813934,
+        1.600000023841858
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.04500000178813934,
+        1.8000000715255737
+      ]
+    },
+    {
+      "name": "Carapace",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        0.0,
+        0.14000000059604645,
+        1.940000057220459
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.44999998807907104,
+        2.059999942779541
+      ]
+    },
+    {
+      "name": "Mask",
+      "parent": "Carapace",
+      "headBlenderMeters": [
+        0.0,
+        0.3499999940395355,
+        2.1700000762939453
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.5649999976158142,
+        2.194000005722046
+      ]
+    },
+    {
+      "name": "Mandible",
+      "parent": "Mask",
+      "headBlenderMeters": [
+        0.0,
+        0.42500001192092896,
+        2.1100001335144043
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.6100000143051147,
+        2.070000171661377
+      ]
+    },
+    {
+      "name": "Antenna_L",
+      "parent": "Mask",
+      "headBlenderMeters": [
+        -0.08799999952316284,
+        0.3869999945163727,
+        2.305000066757202
+      ],
+      "tailBlenderMeters": [
+        -0.22100000083446503,
+        0.36399999260902405,
+        2.609999895095825
+      ]
+    },
+    {
+      "name": "Antenna_R",
+      "parent": "Mask",
+      "headBlenderMeters": [
+        0.08799999952316284,
+        0.3869999945163727,
+        2.305000066757202
+      ],
+      "tailBlenderMeters": [
+        0.22100000083446503,
+        0.36399999260902405,
+        2.609999895095825
+      ]
+    },
+    {
+      "name": "Grasper0_L",
+      "parent": "Carapace",
+      "headBlenderMeters": [
+        -0.1770000010728836,
+        0.16500000655651093,
+        1.9600000381469727
+      ],
+      "tailBlenderMeters": [
+        -0.4950000047683716,
+        0.23499999940395355,
+        1.9900000095367432
+      ]
+    },
+    {
+      "name": "Fold0_L",
+      "parent": "Grasper0_L",
+      "headBlenderMeters": [
+        -0.4950000047683716,
+        0.23499999940395355,
+        1.9900000095367432
+      ],
+      "tailBlenderMeters": [
+        -0.5130000114440918,
+        0.5649999976158142,
+        1.7869999408721924
+      ]
+    },
+    {
+      "name": "Palm0_L",
+      "parent": "Fold0_L",
+      "headBlenderMeters": [
+        -0.5130000114440918,
+        0.5649999976158142,
+        1.7869999408721924
+      ],
+      "tailBlenderMeters": [
+        -0.4580000042915344,
+        0.7080000042915344,
+        1.7050000429153442
+      ]
+    },
+    {
+      "name": "Grasper1_L",
+      "parent": "Carapace",
+      "headBlenderMeters": [
+        -0.21799999475479126,
+        0.11999999731779099,
+        1.7799999713897705
+      ],
+      "tailBlenderMeters": [
+        -0.6050000190734863,
+        0.35499998927116394,
+        1.4800000190734863
+      ]
+    },
+    {
+      "name": "Fold1_L",
+      "parent": "Grasper1_L",
+      "headBlenderMeters": [
+        -0.6050000190734863,
+        0.35499998927116394,
+        1.4800000190734863
+      ],
+      "tailBlenderMeters": [
+        -0.5759999752044678,
+        0.6499999761581421,
+        1.3270000219345093
+      ]
+    },
+    {
+      "name": "Palm1_L",
+      "parent": "Fold1_L",
+      "headBlenderMeters": [
+        -0.5759999752044678,
+        0.6499999761581421,
+        1.3270000219345093
+      ],
+      "tailBlenderMeters": [
+        -0.5389999747276306,
+        0.7789999842643738,
+        1.2549999952316284
+      ]
+    },
+    {
+      "name": "Grasper0_R",
+      "parent": "Carapace",
+      "headBlenderMeters": [
+        0.1770000010728836,
+        0.16500000655651093,
+        1.9600000381469727
+      ],
+      "tailBlenderMeters": [
+        0.4950000047683716,
+        0.23499999940395355,
+        1.9900000095367432
+      ]
+    },
+    {
+      "name": "Fold0_R",
+      "parent": "Grasper0_R",
+      "headBlenderMeters": [
+        0.4950000047683716,
+        0.23499999940395355,
+        1.9900000095367432
+      ],
+      "tailBlenderMeters": [
+        0.5130000114440918,
+        0.5649999976158142,
+        1.7869999408721924
+      ]
+    },
+    {
+      "name": "Palm0_R",
+      "parent": "Fold0_R",
+      "headBlenderMeters": [
+        0.5130000114440918,
+        0.5649999976158142,
+        1.7869999408721924
+      ],
+      "tailBlenderMeters": [
+        0.4580000042915344,
+        0.7080000042915344,
+        1.7050000429153442
+      ]
+    },
+    {
+      "name": "Grasper1_R",
+      "parent": "Carapace",
+      "headBlenderMeters": [
+        0.21799999475479126,
+        0.11999999731779099,
+        1.7799999713897705
+      ],
+      "tailBlenderMeters": [
+        0.6050000190734863,
+        0.35499998927116394,
+        1.4800000190734863
+      ]
+    },
+    {
+      "name": "Fold1_R",
+      "parent": "Grasper1_R",
+      "headBlenderMeters": [
+        0.6050000190734863,
+        0.35499998927116394,
+        1.4800000190734863
+      ],
+      "tailBlenderMeters": [
+        0.5759999752044678,
+        0.6499999761581421,
+        1.3270000219345093
+      ]
+    },
+    {
+      "name": "Palm1_R",
+      "parent": "Fold1_R",
+      "headBlenderMeters": [
+        0.5759999752044678,
+        0.6499999761581421,
+        1.3270000219345093
+      ],
+      "tailBlenderMeters": [
+        0.5389999747276306,
+        0.7789999842643738,
+        1.2549999952316284
+      ]
+    },
+    {
+      "name": "Upper_L",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        -0.1550000011920929,
+        -0.04500000178813934,
+        1.600000023841858
+      ],
+      "tailBlenderMeters": [
+        -0.2150000035762787,
+        0.4000000059604645,
+        0.9399999976158142
+      ]
+    },
+    {
+      "name": "Lower_L",
+      "parent": "Upper_L",
+      "headBlenderMeters": [
+        -0.2150000035762787,
+        0.4000000059604645,
+        0.9399999976158142
+      ],
+      "tailBlenderMeters": [
+        -0.25,
+        -0.2549999952316284,
+        0.1120000034570694
+      ]
+    },
+    {
+      "name": "Pad_L",
+      "parent": "Lower_L",
+      "headBlenderMeters": [
+        -0.25,
+        -0.2549999952316284,
+        0.1120000034570694
+      ],
+      "tailBlenderMeters": [
+        -0.25,
+        -0.07499998807907104,
+        0.020000003278255463
+      ]
+    },
+    {
+      "name": "Upper_R",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        0.1550000011920929,
+        -0.04500000178813934,
+        1.600000023841858
+      ],
+      "tailBlenderMeters": [
+        0.2150000035762787,
+        0.4000000059604645,
+        0.9399999976158142
+      ]
+    },
+    {
+      "name": "Lower_R",
+      "parent": "Upper_R",
+      "headBlenderMeters": [
+        0.2150000035762787,
+        0.4000000059604645,
+        0.9399999976158142
+      ],
+      "tailBlenderMeters": [
+        0.25,
+        -0.2549999952316284,
+        0.1120000034570694
+      ]
+    },
+    {
+      "name": "Pad_R",
+      "parent": "Lower_R",
+      "headBlenderMeters": [
+        0.25,
+        -0.2549999952316284,
+        0.1120000034570694
+      ],
+      "tailBlenderMeters": [
+        0.25,
+        -0.07499998807907104,
+        0.020000003278255463
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_Face",
+    "SOCKET_AttackOrigin",
+    "SOCKET_Body",
+    "SOCKET_Petiole_0_L",
+    "SOCKET_Petiole_0_R",
+    "SOCKET_Petiole_1_L",
+    "SOCKET_Petiole_1_R",
+    "SOCKET_Contact_L",
+    "SOCKET_Contact_R",
+    "SOCKET_Hip_L",
+    "SOCKET_Hip_R"
+  ],
+  "slots": {
+    "chassis": {
+      "ribbon-chest": {
+        "nodes": [
+          "PART__chassis__ribbon-chest__chassis_ribbon-chest"
+        ],
+        "default": false
+      },
+      "shutter-bell": {
+        "nodes": [
+          "PART__chassis__shutter-bell__chassis_shutter-bell"
+        ],
+        "default": false
+      },
+      "wasp-waist": {
+        "nodes": [
+          "PART__chassis__wasp-waist__chassis_wasp-waist"
+        ],
+        "default": true
+      }
+    },
+    "graspers": {
+      "mason-clamps": {
+        "nodes": [
+          "PART__graspers__mason-clamps__graspers_mason-clamps"
+        ],
+        "default": false
+      },
+      "needle-hands": {
+        "nodes": [
+          "PART__graspers__needle-hands__graspers_needle-hands"
+        ],
+        "default": true
+      },
+      "scoop-palms": {
+        "nodes": [
+          "PART__graspers__scoop-palms__graspers_scoop-palms"
+        ],
+        "default": false
+      }
+    },
+    "mask": {
+      "fork-lantern": {
+        "nodes": [
+          "PART__mask__fork-lantern__mask_fork-lantern"
+        ],
+        "default": false
+      },
+      "saucer-jaw": {
+        "nodes": [
+          "PART__mask__saucer-jaw__mask_saucer-jaw"
+        ],
+        "default": false
+      },
+      "sickle-mask": {
+        "nodes": [
+          "PART__mask__sickle-mask__mask_sickle-mask"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {},
+  "habitats": [
+    "dense vegetation",
+    "forest floor",
+    "mountain cliffs",
+    "open grassland"
+  ],
+  "ecologicalRole": "neutral",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit",
+    "Defeat",
+    "SeamSpin",
+    "Attack"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.5678048780487805,
+    "Run": 1.2553846153846155,
+    "Flee": 1.2553846153846155
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.17
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "socket": "SOCKET_Body",
+      "radiiGLTF": [
+        0.37,
+        0.49,
+        0.48
+      ],
+      "scaleWith": "uniformScale"
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "SKIN_SECONDARY",
+    "BELLY",
+    "SHELL",
+    "BIOLUMINESCENT",
+    "CLAW",
+    "EYE",
+    "PUPIL"
+  ],
+  "description": "Two spring-stilt legs suspend a segmented carapace, distinct mask shapes and four real independently articulated grasping arms. Long-jaw, split-prong, and broad cranial alternatives share the same neck socket.",
+  "sizeCategory": "medium",
+  "bodyPlanGroup": "bipedal",
+  "morphology": {
+    "signature": "four prehensile arms and two exceptionally long supporting legs",
+    "bodyLayout": [
+      "thorax hangs between forward knees, compressed petiole with a curved posterior abdomen",
+      "two grasping tiers, independently hinged mandibles"
+    ],
+    "supportLimbCount": 2
+  },
+  "geometryRules": {
+    "chassis": {
+      "structural": true,
+      "recipe": "Swept rings and branch construction at immutable bind joints; exported parameter presets only",
+      "controls": "abdominal keel and chest blade shape",
+      "safeExportedPresets": {
+        "wasp-waist": [
+          0.94,
+          0.16,
+          0.22
+        ],
+        "ribbon-chest": [
+          0.21,
+          1,
+          0.12
+        ],
+        "shutter-bell": [
+          0.58,
+          0.3,
+          1
+        ]
+      }
+    },
+    "mask": {
+      "structural": true,
+      "recipe": "Swept rings and branch construction at immutable bind joints; exported parameter presets only",
+      "controls": "sickle length, mandibular span and crown bulge",
+      "safeExportedPresets": {
+        "sickle-mask": [
+          1,
+          0.15,
+          0.2
+        ],
+        "fork-lantern": [
+          0.3,
+          1,
+          0.47
+        ],
+        "saucer-jaw": [
+          0.45,
+          0.52,
+          1
+        ]
+      }
+    },
+    "graspers": {
+      "structural": true,
+      "recipe": "Swept rings and branch construction at immutable bind joints; exported parameter presets only",
+      "controls": "arm sweep, palm sweep width and distal grasp profiles",
+      "safeExportedPresets": {
+        "needle-hands": [
+          0.21,
+          0.12,
+          1
+        ],
+        "mason-clamps": [
+          1,
+          0.28,
+          0.2
+        ],
+        "scoop-palms": [
+          0.56,
+          1,
+          0.4
+        ]
+      }
+    }
+  },
+  "spawnConstraints": {
+    "habitats": [
+      "dense vegetation",
+      "forest floor",
+      "mountain cliffs",
+      "open grassland"
+    ],
+    "maxSlopeDegrees": 16,
+    "minimumClearanceDiameterMeters": 2.6,
+    "rarity": 0.8,
+    "placementMedium": "ground"
+  },
+  "anatomyParameters": {
+    "chassis": {
+      "control": "abdominal keel and chest blade shape",
+      "coordinates": {
+        "wasp-waist": [
+          0.94,
+          0.16,
+          0.22
+        ],
+        "ribbon-chest": [
+          0.21,
+          1,
+          0.12
+        ],
+        "shutter-bell": [
+          0.58,
+          0.3,
+          1
+        ]
+      }
+    },
+    "mask": {
+      "control": "sickle length, mandibular span and crown bulge",
+      "coordinates": {
+        "sickle-mask": [
+          1,
+          0.15,
+          0.2
+        ],
+        "fork-lantern": [
+          0.3,
+          1,
+          0.47
+        ],
+        "saucer-jaw": [
+          0.45,
+          0.52,
+          1
+        ]
+      }
+    },
+    "graspers": {
+      "control": "arm sweep, palm sweep width and distal grasp profiles",
+      "coordinates": {
+        "needle-hands": [
+          0.21,
+          0.12,
+          1
+        ],
+        "mason-clamps": [
+          1,
+          0.28,
+          0.2
+        ],
+        "scoop-palms": [
+          0.56,
+          1,
+          0.4
+        ]
+      }
+    }
+  },
+  "geometryRecipe": {
+    "mode": "offline-parametric-with-exported-variants",
+    "seededRuntime": "Select supplied profile names deterministically, then hide nonselected tagged meshes. Do not ease between landmarks during gameplay."
+  },
+  "supportedLimbCount": 6,
+  "groundSupportLimbCount": 2,
+  "locomotionStyle": "two tall suspension legs, deliberate high step and four separately phased grasping arms",
+  "motionProfile": {
+    "type": "walk",
+    "primaryClip": "Walk",
+    "fastClip": "Run",
+    "referenceGroundHeight": 0,
+    "convention": "GLB in-place; apply recorded linear movement or yaw separately, not both on one standard turn segment."
+  },
+  "sizeRangeScale": [
+    0.88,
+    1.17
+  ],
+  "gaitContacts": {
+    "Walk": {
+      "stanceFraction": 0.7,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "referenceSpeedMps": 0.5678048780487805,
+      "strideMetersPerCycle": 0.97
+    },
+    "Run": {
+      "stanceFraction": 0.54,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "referenceSpeedMps": 1.2553846153846155,
+      "strideMetersPerCycle": 1.36
+    },
+    "Flee": {
+      "stanceFraction": 0.54,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "referenceSpeedMps": 1.2553846153846155,
+      "strideMetersPerCycle": 1.36
+    },
+    "TurnLeft": {
+      "stanceFraction": 0.72,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "turnYawRadiansPerCycle": 0.62
+    },
+    "TurnRight": {
+      "stanceFraction": 0.72,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "turnYawRadiansPerCycle": -0.62
+    }
+  },
+  "clipPolicy": {
+    "Idle": {
+      "durationSeconds": 2.6666666666666665,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Walk": {
+      "durationSeconds": 1.7083333333333333,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Run": {
+      "durationSeconds": 1.0833333333333333,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Flee": {
+      "durationSeconds": 1.0833333333333333,
+      "loop": true,
+      "rootMotion": false
+    },
+    "TurnLeft": {
+      "durationSeconds": 1.7083333333333333,
+      "loop": true,
+      "rootMotion": false,
+      "expectedTurnYawRadiansPerCycle": 0.62
+    },
+    "TurnRight": {
+      "durationSeconds": 1.7083333333333333,
+      "loop": true,
+      "rootMotion": false,
+      "expectedTurnYawRadiansPerCycle": -0.62
+    },
+    "Alert": {
+      "durationSeconds": 1.2916666666666667,
+      "loop": false,
+      "rootMotion": false
+    },
+    "Hit": {
+      "durationSeconds": 0.75,
+      "loop": false,
+      "rootMotion": false
+    },
+    "Defeat": {
+      "durationSeconds": 1.9166666666666667,
+      "loop": false,
+      "rootMotion": false
+    },
+    "SeamSpin": {
+      "durationSeconds": 2.5,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Attack": {
+      "durationSeconds": 1.2083333333333333,
+      "loop": false,
+      "rootMotion": false
+    }
+  },
+  "slotSocketMap": {
+    "chassis": "SOCKET_Body",
+    "mask": "SOCKET_Face",
+    "graspers": [
+      "SOCKET_Petiole_0_L",
+      "SOCKET_Petiole_0_R",
+      "SOCKET_Petiole_1_L",
+      "SOCKET_Petiole_1_R"
+    ]
+  },
+  "compatibility": {
+    "allowedChoicesPerSlot": {
+      "chassis": [
+        "wasp-waist",
+        "ribbon-chest",
+        "shutter-bell"
+      ],
+      "mask": [
+        "sickle-mask",
+        "fork-lantern",
+        "saucer-jaw"
+      ],
+      "graspers": [
+        "needle-hands",
+        "mason-clamps",
+        "scoop-palms"
+      ]
+    },
+    "allWithinRigCombinations": true
+  },
+  "structuralVariation": {
+    "exportedChoices": 9,
+    "class": "body topology, cross sections, proportions and specialized load geometry",
+    "slots": [
+      "chassis",
+      "mask",
+      "graspers"
+    ]
+  },
+  "modularity": "All combinations stay in their own rig at exact bind; real procedural sweep section output variants. Ship as independent members of one GLB for shared animation.",
+  "groundReference": "Place object origin at ground level; use SOCKET_Contact_L and SOCKET_Contact_R with cited phase timing/speed to drive terrain contacts.",
+  "individualColorConstraint": "Individuals retain anatomy; vary small pigments and uniform scale only. Eye colors/alloderm highlights should keep designed contrast."
+}

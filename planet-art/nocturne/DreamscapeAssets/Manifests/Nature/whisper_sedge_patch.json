@@ -1,0 +1,27 @@
+{
+  "id": "whisper_sedge_patch",
+  "name": "Whisper Sedge Patch",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/whisper_sedge_patch.blend",
+    "glb": "GLB/Nature/whisper_sedge_patch.glb",
+    "preview": "Previews/Nature/whisper_sedge_patch.png"
+  },
+  "dimensions_m": {
+    "width_x": 1.4094,
+    "depth_y_blender": 1.267,
+    "height_z_blender": 1.0168
+  },
+  "triangles": 1972,
+  "materials": [
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Seven low sedge tussocks with 63 folded, opaque blades and four bare seed wisps. Scatter several on open grassland at mixed rotations.",
+  "collision_notes": "Ground scatter, no collision or shadow from far LODs.",
+  "placement_clearance": "Allow a minimal 0.12 m radius exclusion for other things at each tuft; safe to run through.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source."
+}

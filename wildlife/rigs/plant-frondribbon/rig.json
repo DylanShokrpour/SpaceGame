@@ -1,0 +1,322 @@
+{
+  "id": "plant-frondribbon",
+  "displayName": "Frondribbon",
+  "family": "plants",
+  "archetype": "legless lateral-wave creeping vine",
+  "glb": "rigs/plant-frondribbon/plant-frondribbon.glb",
+  "blend": "../source/rigs/plant-frondribbon/plant-frondribbon.blend",
+  "skeletonId": "plant-frondribbon-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.07999999821186066
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        -0.0,
+        0.7699999809265137,
+        0.25
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        0.41999998688697815,
+        0.18000000715255737
+      ]
+    },
+    {
+      "name": "vine0",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.0,
+        0.41999998688697815,
+        0.18000000715255737
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        0.16500000655651093,
+        0.15000000596046448
+      ]
+    },
+    {
+      "name": "vine1",
+      "parent": "vine0",
+      "headBlenderMeters": [
+        -0.0,
+        0.16500000655651093,
+        0.15000000596046448
+      ],
+      "tailBlenderMeters": [
+        -0.023499807342886925,
+        -0.09000000357627869,
+        0.14632950723171234
+      ]
+    },
+    {
+      "name": "vine2",
+      "parent": "vine1",
+      "headBlenderMeters": [
+        -0.023499807342886925,
+        -0.09000000357627869,
+        0.14632950723171234
+      ],
+      "tailBlenderMeters": [
+        -0.029215428978204727,
+        -0.3449999988079071,
+        0.13681498169898987
+      ]
+    },
+    {
+      "name": "vine3",
+      "parent": "vine2",
+      "headBlenderMeters": [
+        -0.029215428978204727,
+        -0.3449999988079071,
+        0.13681498169898987
+      ],
+      "tailBlenderMeters": [
+        -0.012821396812796593,
+        -0.6000000238418579,
+        0.12533675134181976
+      ]
+    },
+    {
+      "name": "vine4",
+      "parent": "vine3",
+      "headBlenderMeters": [
+        -0.012821396812796593,
+        -0.6000000238418579,
+        0.12533675134181976
+      ],
+      "tailBlenderMeters": [
+        0.013275613076984882,
+        -0.8550000190734863,
+        0.11657600104808807
+      ]
+    },
+    {
+      "name": "vine5",
+      "parent": "vine4",
+      "headBlenderMeters": [
+        0.013275613076984882,
+        -0.8550000190734863,
+        0.11657600104808807
+      ],
+      "tailBlenderMeters": [
+        0.029325904324650764,
+        -1.1100000143051147,
+        0.11410566419363022
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_tail_extent",
+    "SOCKET_belly_skid",
+    "SOCKET_body",
+    "SOCKET_head",
+    "SOCKET_mod_crown",
+    "SOCKET_mod_frond",
+    "SOCKET_mouth"
+  ],
+  "slots": {
+    "crown": {
+      "fanface": {
+        "nodes": [
+          "PART__crown__fanface__fanface"
+        ],
+        "default": true
+      },
+      "trumpet": {
+        "nodes": [
+          "PART__crown__trumpet__trumpet"
+        ],
+        "default": false
+      }
+    },
+    "frond": {
+      "sails": {
+        "nodes": [
+          "PART__frond__sails__sails"
+        ],
+        "default": true
+      },
+      "tendrils": {
+        "nodes": [
+          "PART__frond__tendrils__tendrils"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "crown": {
+      "attachmentSocket": "SOCKET_mod_crown",
+      "socket": "SOCKET_mod_crown",
+      "bone": "body",
+      "choose": 1,
+      "allowedVariants": [
+        "fanface",
+        "trumpet"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "frond": {
+      "attachmentSocket": "SOCKET_mod_frond",
+      "socket": "SOCKET_mod_frond",
+      "bone": "body",
+      "choose": 1,
+      "allowedVariants": [
+        "sails",
+        "tendrils"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    }
+  },
+  "habitats": [
+    "forest floor",
+    "dense vegetation",
+    "wetland"
+  ],
+  "ecologicalRole": "peaceful pollen grazer",
+  "animations": [
+    "Idle",
+    "Creep",
+    "Surge",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Coil",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotionSpeedsMps": {
+    "Creep": 0.317,
+    "Surge": 0.6225,
+    "Flee": 0.6225
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.12
+    ],
+    "jointLengthScale": [
+      1,
+      1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "attachment": "SOCKET_body",
+      "centerGLTFLocal": [
+        0,
+        0.02,
+        0
+      ],
+      "radiiGLTF": [
+        0.15,
+        0.115,
+        0.79
+      ],
+      "rule": "Multiply radii and animated anchor location by uniform instance scale."
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "HORN",
+    "BIOLUMINESCENT",
+    "PUPIL",
+    "MEMBRANE",
+    "SCALE",
+    "SKIN_SECONDARY"
+  ],
+  "description": "A continuous skinned vine advances by a traveling lateral wave. Leaf fans or curved tendrils sprout over flexible, ribbed internodes; split floral masks share a single collar.",
+  "clipMetadata": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 3.0,
+      "nominalSpeedMps": 0
+    },
+    "Creep": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.2083333333333335,
+      "nominalSpeedMps": 0.317
+    },
+    "Surge": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0.6225
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.2083333333333335,
+      "nominalSpeedMps": 0
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.2083333333333335,
+      "nominalSpeedMps": 0
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Coil": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0.6225
+    },
+    "Defeat": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.6666666666666667,
+      "nominalSpeedMps": 0
+    }
+  },
+  "locomotionStyle": "traveling lateral wave with flexible alternating fronds",
+  "supportedLimbCount": 0,
+  "groundContactSockets": [
+    "SOCKET_belly_skid"
+  ],
+  "groundClearanceMeters": 0.02,
+  "attachmentConvention": "GLB variant meshes share full bind space. Socket is a reference only, not a reparent target. Distal foot kits are skinned to their individual foot bones.",
+  "articulation": "weighted segmented stem spanning seven pivots"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "waking_spindle",
+  "name": "Waking Spindle",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/waking_spindle.blend",
+    "glb": "GLB/Architecture/waking_spindle.glb",
+    "preview": "Previews/Architecture/waking_spindle.png"
+  },
+  "dimensions_m": {
+    "x": 3.28,
+    "y": 3.28,
+    "z": 7.87
+  },
+  "triangle_count": 3456,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Deep plum velvet",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass"
+  ],
+  "procedural_use": "A non-walkable six-storey observation tower. The open balconies rotate around a continuous spine; use as a medium-distance beacon, set dressing, or skyline marker. Leave space around the base.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [],
+  "colliders": [
+    {
+      "name": "solid tower footprint",
+      "type": "box",
+      "center": [
+        0,
+        0,
+        3.45
+      ],
+      "size": [
+        3.28,
+        3.28,
+        6.9
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 3456,
+    "round_trip_bounds_m": [
+      3.28,
+      3.28,
+      7.87
+    ],
+    "meshes": 1
+  }
+}

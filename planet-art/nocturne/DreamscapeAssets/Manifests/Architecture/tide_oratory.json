@@ -1,0 +1,151 @@
+{
+  "id": "tide_oratory",
+  "name": "Oratory of the Held Breath",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/tide_oratory.blend",
+    "glb": "GLB/Architecture/tide_oratory.glb",
+    "preview": "Previews/Architecture/tide_oratory.png"
+  },
+  "dimensions_m": {
+    "x": 4.0,
+    "y": 4.0,
+    "z": 5.11
+  },
+  "triangle_count": 2464,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "A small domed temple with a floating focusing seed on an altar. Approach the altar from the south; tag as a pause/destination rather than a through-route. The solid central altar is intentional.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [
+    {
+      "name": "approach",
+      "position": [
+        0,
+        -2,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        2
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "walk slab",
+      "type": "box",
+      "center": [
+        0,
+        0,
+        -0.14
+      ],
+      "size": [
+        4,
+        4,
+        0.28
+      ]
+    },
+    {
+      "name": "altar",
+      "type": "cylinder",
+      "center": [
+        0,
+        0.65,
+        0.56
+      ],
+      "radius": 0.7,
+      "height": 1.12
+    },
+    {
+      "name": "pier 0",
+      "type": "box",
+      "center": [
+        -1.49,
+        -1.35,
+        1.36
+      ],
+      "size": [
+        0.88,
+        0.88,
+        2.72
+      ]
+    },
+    {
+      "name": "pier 1",
+      "type": "box",
+      "center": [
+        -1.49,
+        1.35,
+        1.36
+      ],
+      "size": [
+        0.88,
+        0.88,
+        2.72
+      ]
+    },
+    {
+      "name": "pier 2",
+      "type": "box",
+      "center": [
+        1.49,
+        -1.35,
+        1.36
+      ],
+      "size": [
+        0.88,
+        0.88,
+        2.72
+      ]
+    },
+    {
+      "name": "pier 3",
+      "type": "box",
+      "center": [
+        1.49,
+        1.35,
+        1.36
+      ],
+      "size": [
+        0.88,
+        0.88,
+        2.72
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 2464,
+    "round_trip_bounds_m": [
+      4.0,
+      4.0,
+      5.11
+    ],
+    "meshes": 3,
+    "sampled_shrine_approach": "25/25 rays clear up to altar approach, 2.0 m wide x 2.5 m high"
+  }
+}

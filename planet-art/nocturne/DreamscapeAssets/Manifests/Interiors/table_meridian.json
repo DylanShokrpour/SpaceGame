@@ -1,0 +1,82 @@
+{
+  "id": "table_meridian",
+  "name": "Meridian Pedestal Table",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/table_meridian.blend",
+    "glb": "GLB/Interiors/table_meridian.glb",
+    "preview": "Previews/Interiors/table_meridian.png",
+    "manifest": "Manifests/Interiors/table_meridian.json"
+  },
+  "dimensions_m": {
+    "x_width": 1.3952,
+    "y_depth": 1.3952,
+    "z_height": 0.769
+  },
+  "triangles": 2200,
+  "materials": [
+    "Antique brass",
+    "Faded aubergine",
+    "Midnight lacquer",
+    "Plumwood",
+    "Wisteria silk"
+  ],
+  "procedural_use": "A four-foot pedestal reading or dining table with a clear 1.35 m circular top; pair with Tidefan chairs or small props.",
+  "collider_notes": "A circular top plus one narrower pedestal. A simple footprint cylinder is sufficient for navigation.",
+  "sockets": {
+    "TABLE_CENTER": {
+      "position_m": [
+        0,
+        0,
+        0.765
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Flat center for foreground props"
+    },
+    "PLACE_A": {
+      "position_m": [
+        0.33,
+        0,
+        0.765
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Left or right place setting"
+    },
+    "PLACE_B": {
+      "position_m": [
+        -0.33,
+        0,
+        0.765
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Opposite place setting"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 2200,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

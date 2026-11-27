@@ -1,0 +1,128 @@
+{
+  "id": "bedroom_tidechamber",
+  "name": "Tidechamber Bedroom",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/bedroom_tidechamber.blend",
+    "glb": "GLB/Interiors/bedroom_tidechamber.glb",
+    "preview": "Previews/Interiors/bedroom_tidechamber.png",
+    "manifest": "Manifests/Interiors/bedroom_tidechamber.json"
+  },
+  "dimensions_m": {
+    "x_width": 8.0,
+    "y_depth": 8.0,
+    "z_height": 3.68
+  },
+  "triangles": 7184,
+  "materials": [
+    "Antique brass",
+    "Distant island",
+    "Dusty periwinkle",
+    "Faded aubergine",
+    "Indigo glazing",
+    "Lilac distemper",
+    "Midnight lacquer",
+    "Moon-washed plaster",
+    "Plumwood",
+    "Warm organza",
+    "Waxed ivory"
+  ],
+  "procedural_use": "Empty two-exit bedroom. Align portals to corridors; place the bed and table on named anchors or rotate the set by quarter turns.",
+  "collider_notes": "Floor slab + wall segments with two clear apertures; ignore moldings, glazing and inlays. Ceiling is separate.",
+  "sockets": {
+    "PORT_N": {
+      "position_m": [
+        0,
+        4,
+        0
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "2.08 m x 2.58 m passage",
+      "width_m": 2.08,
+      "height_m": 2.58
+    },
+    "PORT_S": {
+      "position_m": [
+        0,
+        -4,
+        0
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "purpose": "2.08 m x 2.58 m passage",
+      "width_m": 2.08,
+      "height_m": 2.58
+    },
+    "BED_ANCHOR": {
+      "position_m": [
+        -2.56,
+        0.5,
+        0
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "purpose": "Place the bed centered here, pointing toward -Y"
+    },
+    "NIGHTSTAND_ANCHOR": {
+      "position_m": [
+        -1.18,
+        1.28,
+        0
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Companion table"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Applied unit scales; centered ground pivot, floor surface at z=0. Shell underfloor extends below the pivot.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 7184,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "clearance_tests": {
+      "longitudinal_rays_passed": 25,
+      "sampled_x_m": [
+        -0.99,
+        -0.5,
+        0,
+        0.5,
+        0.99
+      ],
+      "sampled_z_m": [
+        0.06,
+        0.58,
+        1.18,
+        1.85,
+        2.48
+      ],
+      "floor_probe_hits": 35,
+      "sampled_visual_floor_height_range_m": [
+        -0.01,
+        0.0065
+      ],
+      "recommended_collider_top_m": 0
+    },
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

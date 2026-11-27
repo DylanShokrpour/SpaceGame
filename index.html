@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planet Parade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./vendor/aframe.min.js"></script>
+  <script src="./vendor/p5.min.js"></script>
+  <script src="./aframep5.js"></script>
+  <script src="./planet-registry.js"></script>
+  <script src="./planet.js"></script>
+  <script src="./planet-art/trees/tree-factory.js"></script>
+  <script src="./planet-art/flora/flora.js"></script>
+  <script src="./planet-art/planet-paint.js"></script>
+  <script src="./planet-art/planet-art.js"></script>
+  <script src="./survey-drainage.js"></script>
+  <script src="./survey-palette.js"></script>
+  <script src="./survey-geography.js"></script>
+  <script src="./survey-water.js"></script>
+<script src="./survey-terrain.js"></script>
+  <script src="./survey-dressing.js"></script>
+  <script src="./survey-lighting.js"></script>
+  <script src="./exploration.js"></script>
+  <script src="./modular-wildlife.js"></script>
+  <script src="./survey-wildlife.js"></script>
+  <script src="./survey-orbital-art.js"></script>
+  <script src="./survey-flight.js"></script>
+  <script src="./survey-chart.js"></script>
+  <script src="./space-events.js"></script>
+  <script src="./discovery-atlas.js"></script>
+  <script src="./wildlife-activity.js"></script>
+  <script src="./sketch.js"></script>
+  <script src="./coin.js"></script>
+  <script src="./ship-assembly.js"></script>
+  <script src="./ground-combat.js"></script>
+  <script src="./ground-equipment.js"></script>
+  <script src="./planetary-upgrades.js"></script>
+  <script src="./premium-yards.js"></script>
+  <script src="./asterline.js"></script>
+  <script src="./shipyard.js"></script>
+</head>
+<body>
+  <a-scene id="space" background="color: black" webxr="referenceSpaceType: local-floor"></a-scene>
+  <nav id="hangar-tools"><button id="yard-controls">Ship controls</button> <button id="yard-return" hidden>Return to my shipyard</button> <button id="cancel-launch" hidden>Cancel launch</button><span>WASD to walk · Drag to look · Click a panel</span></nav>
+  <main id="shipyard">
+    <details><summary>Shipyard environments</summary><button id="yard-back" aria-label="Previous environment">Previous</button>
+      <strong id="yard-name">Asterline</strong> <button id="yard-forward" aria-label="Next environment">Next</button>
+      <img id="yard-preview" hidden width="248" alt="Selected shipyard preview"><span id="yard-price"></span>
+      <button id="yard-tour" disabled>Preview shipyard</button> <button id="yard-equip">Use Asterline</button> <span id="yard-message" role="status"></span></details>
+    <details><summary>Planetary upgrades</summary>
+      <button id="planetary-prev">Previous</button> <button id="planetary-inspect">Inspect upgrade</button> <button id="planetary-next">Next</button>
+      <button id="planetary-motion">Play next animation</button> <button id="planetary-host">Switch display ship</button> <span id="planetary-status" role="status"></span></details>
+    <details><summary>Ground equipment</summary>
+      <p>On foot, left click to attack and hold right click to guard. Hold and release an attack to charge. Keys 1 and 2 cycle owned equipment. In VR, use the triggers and grip buttons.</p>
+      <button id="gear-prev">Previous item</button> <button id="gear-show">Inspect in hangar</button> <button id="gear-next">Next item</button>
+      <button id="gear-craft" disabled>Craft / equip</button> <button id="meteor-inspect">Inspect Meteor Bloom</button> <span id="gear-status" role="status"></span></details>
+    <div class="yard-heading"><h1>Shipyard</h1><span id="yard-balance">0 coins</span><span id="yard-inventory"></span></div>
+    <div class="yard-layout">
+      <section class="ship-bay">
+        <header><h2 id="ship-title">Atlas Courier</h2><button id="camera-view">Cockpit view</button></header>
+        <canvas id="ship-view" aria-label="Ship preview. Drag to rotate."></canvas>
+        <p id="ship-status" role="status">Loading shipyard…</p>
+        <div class="yard-actions"><button id="reroll">Generate another ship</button><button id="paint">Reroll paint</button><button id="use-ship" disabled>Use this ship</button></div>
+        <fieldset class="survey-selection">
+          <legend>Planet survey</legend>
+          <label>Destination<select id="survey-world"></select></label>
+          <label>World seed<input id="survey-seed" value="Parade-01" maxlength="32" spellcheck="false"></label>
+          <button id="survey-ship" disabled>Explore selected planet</button>
+        </fieldset>
+      </section>
+      <section class="yard-shop"><h2>Upgrades</h2>
+        <label>Upgrade path<select id="upgrade-path"></select></label>
+        <label>Assembly<select id="upgrade-variant"></select></label>
+        <div class="yard-actions"><button id="preview-upgrade">Preview</button><button id="cancel-upgrade" disabled>Cancel preview</button></div>
+        <p id="upgrade-note"></p><button id="buy-upgrade" hidden>Buy &amp; equip</button>
+        <button id="play-ship" disabled>Mini-planet rush</button>
+      </section>
+    </div>
+  </main>
+  <aside id="survey-hud" hidden aria-label="Planet survey">
+    <strong id="survey-title"></strong>
+    <p id="survey-readout"></p>
+    <div id="survey-buttons">
+      <button id="survey-action" type="button"></button>
+      <button id="survey-foot" type="button">Explore on foot · F</button>
+      <button id="survey-exit" type="button"></button>
+    </div>
+  </aside>
+  <p id="distance" hidden>Health 3/3 · 0 m</p>
+  <section id="game-over" hidden aria-labelledby="end-title">
+    <h1 id="end-title">Game over</h1>
+    <p>Distance flown <strong id="final-distance"></strong></p>
+    <p id="final-score"></p>
+    <p id="final-coins"></p>
+    <p id="records"></p>
+    <strong id="record-message"></strong>
+    <p id="save-status" role="status"></p>
+    <button id="restart" type="button">Restart</button>
+    <button id="return-yard" type="button">Shipyard</button>
+  </section>
+</body>
+</html>

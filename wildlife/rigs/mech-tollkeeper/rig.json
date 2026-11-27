@@ -1,0 +1,383 @@
+{
+  "id": "mech-tollkeeper",
+  "displayName": "Tollkeeper",
+  "family": "mechanical",
+  "archetype": "two-legged industrial counterweight walker",
+  "glb": "rigs/mech-tollkeeper/mech-tollkeeper.glb",
+  "blend": "../source/rigs/mech-tollkeeper/mech-tollkeeper.blend",
+  "skeletonId": "mech-tollkeeper-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.23000000417232513
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        -0.0,
+        -0.019999999552965164,
+        1.0199999809265137
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        0.029999999329447746,
+        1.5099999904632568
+      ]
+    },
+    {
+      "name": "gimbal",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.0,
+        0.029999999329447746,
+        1.5
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        0.12999999523162842,
+        1.809999942779541
+      ]
+    },
+    {
+      "name": "leg0_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.3400000035762787,
+        -0.02500000037252903,
+        1.0499999523162842
+      ],
+      "tailBlenderMeters": [
+        0.3659999966621399,
+        0.18000000715255737,
+        0.5699999928474426
+      ]
+    },
+    {
+      "name": "leg0_lower",
+      "parent": "leg0_upper",
+      "headBlenderMeters": [
+        0.3659999966621399,
+        0.18000000715255737,
+        0.5699999928474426
+      ],
+      "tailBlenderMeters": [
+        0.36500000953674316,
+        -0.05999999865889549,
+        0.10499999672174454
+      ]
+    },
+    {
+      "name": "leg0_foot",
+      "parent": "leg0_lower",
+      "headBlenderMeters": [
+        0.36500000953674316,
+        -0.05999999865889549,
+        0.10499999672174454
+      ],
+      "tailBlenderMeters": [
+        0.36500000953674316,
+        0.12000000476837158,
+        0.10499999672174454
+      ]
+    },
+    {
+      "name": "leg1_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.3400000035762787,
+        -0.02500000037252903,
+        1.0499999523162842
+      ],
+      "tailBlenderMeters": [
+        -0.3659999966621399,
+        0.18000000715255737,
+        0.5699999928474426
+      ]
+    },
+    {
+      "name": "leg1_lower",
+      "parent": "leg1_upper",
+      "headBlenderMeters": [
+        -0.3659999966621399,
+        0.18000000715255737,
+        0.5699999928474426
+      ],
+      "tailBlenderMeters": [
+        -0.36500000953674316,
+        -0.05999999865889549,
+        0.10499999672174454
+      ]
+    },
+    {
+      "name": "leg1_foot",
+      "parent": "leg1_lower",
+      "headBlenderMeters": [
+        -0.36500000953674316,
+        -0.05999999865889549,
+        0.10499999672174454
+      ],
+      "tailBlenderMeters": [
+        -0.36500000953674316,
+        0.12000000476837158,
+        0.10499999672174454
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_attack",
+    "SOCKET_head",
+    "SOCKET_mod_sensor",
+    "SOCKET_foot0",
+    "SOCKET_foot1",
+    "SOCKET_body",
+    "SOCKET_mod_chassis",
+    "SOCKET_mod_foot"
+  ],
+  "slots": {
+    "chassis": {
+      "flywheel": {
+        "nodes": [
+          "PART__chassis__flywheel__flywheel"
+        ],
+        "default": false
+      },
+      "radiator": {
+        "nodes": [
+          "PART__chassis__radiator__radiator"
+        ],
+        "default": true
+      }
+    },
+    "foot": {
+      "talons": {
+        "nodes": [
+          "PART__foot__talons__talons"
+        ],
+        "default": true
+      },
+      "treads": {
+        "nodes": [
+          "PART__foot__treads__treads"
+        ],
+        "default": false
+      }
+    },
+    "sensor": {
+      "scope": {
+        "nodes": [
+          "PART__sensor__scope__scope"
+        ],
+        "default": false
+      },
+      "visor": {
+        "nodes": [
+          "PART__sensor__visor__visor"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {
+    "foot": {
+      "attachmentSocket": "SOCKET_mod_foot",
+      "socket": "SOCKET_mod_foot",
+      "bone": "body",
+      "choose": 1,
+      "allowedVariants": [
+        "talons",
+        "treads"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "sensor": {
+      "attachmentSocket": "SOCKET_mod_sensor",
+      "socket": "SOCKET_mod_sensor",
+      "bone": "gimbal",
+      "choose": 1,
+      "allowedVariants": [
+        "visor",
+        "scope"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "chassis": {
+      "attachmentSocket": "SOCKET_mod_chassis",
+      "socket": "SOCKET_mod_chassis",
+      "bone": "body",
+      "choose": 1,
+      "allowedVariants": [
+        "radiator",
+        "flywheel"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    }
+  },
+  "habitats": [
+    "mountain cliffs",
+    "volcanic terrain",
+    "desert"
+  ],
+  "ecologicalRole": "ancient mechanical protector",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Attack",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.6462,
+    "Run": 1.1538,
+    "Flee": 1.1538
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.12
+    ],
+    "jointLengthScale": [
+      1,
+      1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "attachment": "SOCKET_body",
+      "centerGLTFLocal": [
+        0,
+        0.02,
+        0
+      ],
+      "radiiGLTF": [
+        0.39,
+        0.36,
+        0.28
+      ],
+      "rule": "Multiply radii and animated anchor location by uniform instance scale."
+    }
+  ],
+  "materials": [
+    "PUPIL",
+    "SHELL",
+    "ARMOR",
+    "MECHANICAL",
+    "EMISSIVE",
+    "EYE"
+  ],
+  "description": "A counterweighted brass survey head on alternating, hard-hinged chamfered legs. Its independent optic gimbal tracks while the chassis shifts load.",
+  "clipMetadata": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 3.0,
+      "nominalSpeedMps": 0
+    },
+    "Walk": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.625,
+      "nominalSpeedMps": 0.6462,
+      "strideMeters": 1.05,
+      "stanceDuty": 0.58,
+      "footPhases": {
+        "leg0_foot": 0.0,
+        "leg1_foot": 0.5
+      }
+    },
+    "Run": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.0833333333333333,
+      "nominalSpeedMps": 1.1538,
+      "strideMeters": 1.25,
+      "stanceDuty": 0.58,
+      "footPhases": {
+        "leg0_foot": 0.0,
+        "leg1_foot": 0.5
+      }
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.625,
+      "nominalSpeedMps": 0
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.625,
+      "nominalSpeedMps": 0
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Attack": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.0833333333333333,
+      "nominalSpeedMps": 1.1538,
+      "strideMeters": 1.25,
+      "stanceDuty": 0.58,
+      "footPhases": {
+        "leg0_foot": 0.0,
+        "leg1_foot": 0.5
+      }
+    },
+    "Defeat": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.6666666666666667,
+      "nominalSpeedMps": 0
+    }
+  },
+  "locomotionStyle": "alternating knee-driven machine stride",
+  "supportedLimbCount": 2,
+  "groundContactSockets": [
+    "SOCKET_foot0",
+    "SOCKET_foot1"
+  ],
+  "groundClearanceMeters": 0,
+  "attachmentConvention": "GLB variant meshes share full bind space. Socket is a reference only, not a reparent target. Distal foot kits are skinned to their individual foot bones.",
+  "articulation": "rigid single influence per mechanical vertex"
+}

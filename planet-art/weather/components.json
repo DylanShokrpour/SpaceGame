@@ -1,0 +1,186 @@
+{
+  "pathBase": "planet-art/",
+  "units": "meters",
+  "up": "+Y",
+  "flow": "+Z",
+  "components": [
+    {
+      "id": "tidal-swell",
+      "description": "A pair of shoaling crests with broken foam caps.",
+      "glb": "weather/models/tidal-swell.glb",
+      "source": "weather/blender/tidal-swell.blend",
+      "triangles": 4400,
+      "boundsYUpMeters": [
+        [
+          -2.98,
+          0.0,
+          -2.493
+        ],
+        [
+          2.62,
+          0.75,
+          0.908
+        ]
+      ],
+      "anchor": "Waterline beneath the main crest.",
+      "materials": [
+        "WX_deep",
+        "WX_foam",
+        "WX_froth",
+        "WX_shallow",
+        "WX_water"
+      ]
+    },
+    {
+      "id": "river-reach",
+      "description": "Bending stream with shallows and bank streaks.",
+      "glb": "weather/models/river-reach.glb",
+      "source": "weather/blender/river-reach.blend",
+      "triangles": 3816,
+      "boundsYUpMeters": [
+        [
+          -0.89,
+          -0.024,
+          -2.0
+        ],
+        [
+          1.271,
+          0.057,
+          2.0
+        ]
+      ],
+      "anchor": "Tile center. Both ends meet at X=0 and Z=+/-2.",
+      "materials": [
+        "WX_deep",
+        "WX_foam",
+        "WX_froth",
+        "WX_shallow",
+        "WX_water"
+      ]
+    },
+    {
+      "id": "waterfall-curtain",
+      "description": "Fluted fall, spray and impact rings.",
+      "glb": "weather/models/waterfall-curtain.glb",
+      "source": "weather/blender/waterfall-curtain.blend",
+      "triangles": 9488,
+      "boundsYUpMeters": [
+        [
+          -1.233,
+          -0.047,
+          -0.764
+        ],
+        [
+          1.228,
+          2.608,
+          1.205
+        ]
+      ],
+      "anchor": "Bed at the plunge toe. Top lip is 2.6 m above grade.",
+      "materials": [
+        "WX_deep",
+        "WX_foam",
+        "WX_froth",
+        "WX_shallow",
+        "WX_water"
+      ]
+    },
+    {
+      "id": "lava-runnel",
+      "description": "Glowing fissures beneath irregular crust rafts.",
+      "glb": "weather/models/lava-runnel.glb",
+      "source": "weather/blender/lava-runnel.blend",
+      "triangles": 3190,
+      "boundsYUpMeters": [
+        [
+          -1.168,
+          -0.017,
+          -2.0
+        ],
+        [
+          1.454,
+          0.078,
+          2.0
+        ]
+      ],
+      "anchor": "Tile center. The four-metre channel flows along +Z.",
+      "materials": [
+        "WX_crust",
+        "WX_hot",
+        "WX_lava",
+        "WX_scoria"
+      ]
+    },
+    {
+      "id": "cumulus",
+      "description": "Fair-weather cumulus with a soft scalloped base.",
+      "glb": "weather/models/cumulus.glb",
+      "source": "weather/blender/cumulus.blend",
+      "triangles": 5522,
+      "boundsYUpMeters": [
+        [
+          -2.402,
+          -0.012,
+          -1.011
+        ],
+        [
+          2.38,
+          1.914,
+          0.961
+        ]
+      ],
+      "anchor": "Cloud base at nominal altitude.",
+      "materials": [
+        "WX_cloud"
+      ]
+    },
+    {
+      "id": "storm-shelf",
+      "description": "Rolled gust front with a broad dark underside.",
+      "glb": "weather/models/storm-shelf.glb",
+      "source": "weather/blender/storm-shelf.blend",
+      "triangles": 5126,
+      "boundsYUpMeters": [
+        [
+          -3.405,
+          0.114,
+          -1.027
+        ],
+        [
+          3.484,
+          1.844,
+          1.146
+        ]
+      ],
+      "anchor": "Cloud base at nominal altitude.",
+      "materials": [
+        "WX_storm"
+      ]
+    },
+    {
+      "id": "volcanic-plume",
+      "description": "Leaning volcanic plume with buoyant billows and cinders.",
+      "glb": "weather/models/volcanic-plume.glb",
+      "source": "weather/blender/volcanic-plume.blend",
+      "triangles": 7850,
+      "boundsYUpMeters": [
+        [
+          -0.334,
+          0.003,
+          -0.796
+        ],
+        [
+          1.894,
+          4.393,
+          0.878
+        ]
+      ],
+      "anchor": "Vent outlet at ground level.",
+      "materials": [
+        "WX_hot",
+        "WX_lava",
+        "WX_smoke"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "profileId": "aqua-reefscythe",
+  "legacyProfileId": "aqua-reefscythe",
+  "family": "aquatic",
+  "skeletonId": "aqua-reefscythe-bind-v1",
+  "near": "modular/aqua-reefscythe/near.glb",
+  "far": "modular/aqua-reefscythe/far.glb",
+  "source": "../source/modular/aqua-reefscythe/rig.blend",
+  "slots": {
+    "flank": {
+      "default": "tidal-stripe",
+      "options": [
+        {
+          "id": "deep-keel-darter",
+          "nodes": [
+            "PART__flank__deep-keel-darter__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "saddle",
+          "nodes": [
+            "PART__flank__saddle__retained"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "tidal-stripe",
+          "nodes": [
+            "PART__flank__tidal-stripe__retained"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "wide-dory-trunk",
+          "nodes": [
+            "PART__flank__wide-dory-trunk__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "head": {
+      "default": "needle",
+      "options": [
+        {
+          "id": "cleaver",
+          "nodes": [
+            "PART__head__cleaver__retained"
+          ],
+          "socket": "SOCKET_Mask",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "flared-fork-snout",
+          "nodes": [
+            "PART__head__flared-fork-snout__current"
+          ],
+          "socket": "SOCKET_Mask",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "forehead-hook-snout",
+          "nodes": [
+            "PART__head__forehead-hook-snout__current"
+          ],
+          "socket": "SOCKET_Mask",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "needle",
+          "nodes": [
+            "PART__head__needle__retained"
+          ],
+          "socket": "SOCKET_Mask",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "pectorals": {
+      "default": "legacy-paired-pectoral",
+      "options": [
+        {
+          "id": "broad-pelagic-paddle",
+          "nodes": [
+            "PART__pectorals__broad-pelagic-paddle__current"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "legacy-paired-pectoral",
+          "nodes": [
+            "PART__pectorals__legacy-paired-pectoral__retained"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "long-seeking-foil",
+          "nodes": [
+            "PART__pectorals__long-seeking-foil__current"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "sail": {
+      "default": "sundial",
+      "options": [
+        {
+          "id": "long-radiant-crest",
+          "nodes": [
+            "PART__sail__long-radiant-crest__current"
+          ],
+          "socket": "SOCKET_Sail",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "pennate",
+          "nodes": [
+            "PART__sail__pennate__retained"
+          ],
+          "socket": "SOCKET_Sail",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "short-arc-sail",
+          "nodes": [
+            "PART__sail__short-arc-sail__current"
+          ],
+          "socket": "SOCKET_Sail",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "sundial",
+          "nodes": [
+            "PART__sail__sundial__retained"
+          ],
+          "socket": "SOCKET_Sail",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "tail": {
+      "default": "lunate",
+      "options": [
+        {
+          "id": "lunate",
+          "nodes": [
+            "PART__tail__lunate__retained"
+          ],
+          "socket": "SOCKET_Fluke",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "lyretail",
+          "nodes": [
+            "PART__tail__lyretail__retained"
+          ],
+          "socket": "SOCKET_Fluke",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "split-sickle-fluke",
+          "nodes": [
+            "PART__tail__split-sickle-fluke__current"
+          ],
+          "socket": "SOCKET_Fluke",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "vertical-manta-fluke",
+          "nodes": [
+            "PART__tail__vertical-manta-fluke__current"
+          ],
+          "socket": "SOCKET_Fluke",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    }
+  },
+  "animations": [
+    "Idle",
+    "Swim",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Attack",
+    "Alert",
+    "Hit"
+  ],
+  "locomotion": {
+    "Idle": 0,
+    "Swim": 1.6,
+    "Flee": 3.9,
+    "TurnLeft": 0.9,
+    "TurnRight": 0.9,
+    "Attack": 0,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "clipPolicy": {},
+  "nativeMotionProfile": "Laterally compressed reef swimmer with caudal propulsion",
+  "sockets": [
+    "SOCKET_Body",
+    "SOCKET_Fin.L",
+    "SOCKET_Fin.R",
+    "SOCKET_Fluke",
+    "SOCKET_MODULAR_FIN_GIRDLE",
+    "SOCKET_Mask",
+    "SOCKET_Mouth",
+    "SOCKET_Sail",
+    "SOCKET_Tailtip"
+  ],
+  "materialRegions": {
+    "BELLY": [
+      "BELLY__MODULAR_CURRENT",
+      "BELLY"
+    ],
+    "SKIN_PRIMARY": [
+      "SKIN_PRIMARY__MODULAR_CURRENT",
+      "SKIN_PRIMARY"
+    ],
+    "SKIN_SECONDARY": [
+      "SKIN_SECONDARY__MODULAR_CURRENT",
+      "SKIN_SECONDARY"
+    ],
+    "BIOLUMINESCENT": [
+      "BIOLUMINESCENT__MODULAR_CURRENT",
+      "BIOLUMINESCENT"
+    ],
+    "ARMOR": [
+      "ARMOR__MODULAR_CURRENT",
+      "ARMOR"
+    ],
+    "SCALE": [
+      "SCALE"
+    ],
+    "MARKING": [
+      "MARKING"
+    ],
+    "EYE": [
+      "EYE",
+      "EYE__MODULAR_CURRENT"
+    ],
+    "PUPIL": [
+      "PUPIL",
+      "PUPIL__MODULAR_CURRENT"
+    ],
+    "MEMBRANE": [
+      "MEMBRANE__MODULAR_CURRENT"
+    ]
+  },
+  "testedConfigurations": [
+    {
+      "flank": "tidal-stripe",
+      "head": "needle",
+      "pectorals": "legacy-paired-pectoral",
+      "sail": "sundial",
+      "tail": "lunate"
+    }
+  ],
+  "compatibility": {
+    "requires": [],
+    "excludes": [],
+    "mode": "tested-only"
+  },
+  "description": "Complete anatomy overlays with exact legacy bind and timing; older geometry retained as selectable variants. All part IDs refer to complete validated assemblies on this rig; individual wings/fins are not standalone swappable bones.",
+  "notes": {
+    "lodTrianglesNearAllChoices": 10464,
+    "lodTrianglesFarAllChoices": 6440,
+    "regionalUV": "All new material slots have model-local UV0. Old materials and vertex indices retained in default LOD0; semantic eye and pupil colors remain protected."
+  },
+  "authoredHabitat": [
+    "shallow water",
+    "coastline",
+    "deep ocean"
+  ]
+}

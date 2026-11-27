@@ -1,0 +1,28 @@
+{
+  "id": "hushbell_flora",
+  "name": "Hushbell Flora",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/hushbell_flora.blend",
+    "glb": "GLB/Nature/hushbell_flora.glb",
+    "preview": "Previews/Nature/hushbell_flora.png"
+  },
+  "dimensions_m": {
+    "width_x": 0.8177,
+    "depth_y_blender": 0.8283,
+    "height_z_blender": 1.3487
+  },
+  "triangles": 1232,
+  "materials": [
+    "Phosphor | sea-glass",
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Four nodding seed lanterns opening about pale turquoise cores. Place beside traversal prompts without obscuring them.",
+  "collision_notes": "Decorative, disable pawn collision.",
+  "placement_clearance": "Reserve a 0.70 m radius planting patch. Allow at least 0.35 m clearance beside doorways.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source."
+}

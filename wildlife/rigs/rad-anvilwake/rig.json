@@ -1,0 +1,653 @@
+{
+  "id": "rad-anvilwake",
+  "displayName": "Anvilwake",
+  "family": "bipeds",
+  "archetype": "armless ballast biped with pendular tail",
+  "glb": "rigs/rad-anvilwake/rad-anvilwake.glb",
+  "blend": "../source/rigs/rad-anvilwake/rad-anvilwake.blend",
+  "skeletonId": "rad-anvilwake-bind-v1",
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.0,
+        0.17000000178813934
+      ]
+    },
+    {
+      "name": "Suspension",
+      "parent": "Root",
+      "headBlenderMeters": [
+        0.0,
+        -0.07000000029802322,
+        1.6299999952316284
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.07000000029802322,
+        1.8300000429153442
+      ]
+    },
+    {
+      "name": "Carapace",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        0.0,
+        0.4699999988079071,
+        1.840000033378601
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.7799999713897705,
+        1.9600000381469727
+      ]
+    },
+    {
+      "name": "Mask",
+      "parent": "Carapace",
+      "headBlenderMeters": [
+        0.0,
+        1.1150000095367432,
+        1.4600000381469727
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.3300000429153442,
+        1.4840000867843628
+      ]
+    },
+    {
+      "name": "Mandible",
+      "parent": "Mask",
+      "headBlenderMeters": [
+        0.0,
+        1.190000057220459,
+        1.4000000953674316
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.375,
+        1.3600000143051147
+      ]
+    },
+    {
+      "name": "Upper_L",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        -0.4300000071525574,
+        -0.07000000029802322,
+        1.6299999952316284
+      ],
+      "tailBlenderMeters": [
+        -0.4699999988079071,
+        0.4399999976158142,
+        0.9399999976158142
+      ]
+    },
+    {
+      "name": "Lower_L",
+      "parent": "Upper_L",
+      "headBlenderMeters": [
+        -0.4699999988079071,
+        0.4399999976158142,
+        0.9399999976158142
+      ],
+      "tailBlenderMeters": [
+        -0.49000000953674316,
+        -0.25,
+        0.1899999976158142
+      ]
+    },
+    {
+      "name": "Pad_L",
+      "parent": "Lower_L",
+      "headBlenderMeters": [
+        -0.49000000953674316,
+        -0.25,
+        0.1899999976158142
+      ],
+      "tailBlenderMeters": [
+        -0.49000000953674316,
+        0.0,
+        0.019999995827674866
+      ]
+    },
+    {
+      "name": "Upper_R",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        0.4300000071525574,
+        -0.07000000029802322,
+        1.6299999952316284
+      ],
+      "tailBlenderMeters": [
+        0.4699999988079071,
+        0.4399999976158142,
+        0.9399999976158142
+      ]
+    },
+    {
+      "name": "Lower_R",
+      "parent": "Upper_R",
+      "headBlenderMeters": [
+        0.4699999988079071,
+        0.4399999976158142,
+        0.9399999976158142
+      ],
+      "tailBlenderMeters": [
+        0.49000000953674316,
+        -0.25,
+        0.1899999976158142
+      ]
+    },
+    {
+      "name": "Pad_R",
+      "parent": "Lower_R",
+      "headBlenderMeters": [
+        0.49000000953674316,
+        -0.25,
+        0.1899999976158142
+      ],
+      "tailBlenderMeters": [
+        0.49000000953674316,
+        0.0,
+        0.019999995827674866
+      ]
+    },
+    {
+      "name": "Ballast0",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        0.0,
+        -0.30000001192092896,
+        1.690000057220459
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.9100000262260437,
+        1.8300000429153442
+      ]
+    },
+    {
+      "name": "Ballast1",
+      "parent": "Ballast0",
+      "headBlenderMeters": [
+        0.0,
+        -0.9100000262260437,
+        1.8300000429153442
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.5099999904632568,
+        1.7100000381469727
+      ]
+    },
+    {
+      "name": "Ballast2",
+      "parent": "Ballast1",
+      "headBlenderMeters": [
+        0.0,
+        -1.5099999904632568,
+        1.7100000381469727
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -2.0299999713897705,
+        1.3700000047683716
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_Face",
+    "SOCKET_Body",
+    "SOCKET_Contact_L",
+    "SOCKET_Contact_R",
+    "SOCKET_AttackOrigin",
+    "SOCKET_Ballast",
+    "SOCKET_Hip_L",
+    "SOCKET_Hip_R"
+  ],
+  "slots": {
+    "ballast": {
+      "fenestrated-loop": {
+        "nodes": [
+          "PART__ballast__fenestrated-loop__ballast_fenestrated-loop"
+        ],
+        "default": false
+      },
+      "maul": {
+        "nodes": [
+          "PART__ballast__maul__ballast_maul"
+        ],
+        "default": true
+      },
+      "moon-crescent": {
+        "nodes": [
+          "PART__ballast__moon-crescent__ballast_moon-crescent"
+        ],
+        "default": false
+      }
+    },
+    "body": {
+      "keel-chest": {
+        "nodes": [
+          "PART__body__keel-chest__body_keel-chest"
+        ],
+        "default": true
+      },
+      "lofted-shield": {
+        "nodes": [
+          "PART__body__lofted-shield__body_lofted-shield"
+        ],
+        "default": false
+      },
+      "rib-cask": {
+        "nodes": [
+          "PART__body__rib-cask__body_rib-cask"
+        ],
+        "default": false
+      }
+    },
+    "head": {
+      "boresnout": {
+        "nodes": [
+          "PART__head__boresnout__head_boresnout"
+        ],
+        "default": true
+      },
+      "chevron-scoop": {
+        "nodes": [
+          "PART__head__chevron-scoop__head_chevron-scoop"
+        ],
+        "default": false
+      },
+      "spoon-ram": {
+        "nodes": [
+          "PART__head__spoon-ram__head_spoon-ram"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {},
+  "habitats": [
+    "open grassland",
+    "desert",
+    "volcanic terrain",
+    "mountain cliffs"
+  ],
+  "ecologicalRole": "territorial",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit",
+    "Defeat",
+    "Sounding",
+    "Attack"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.6229787234042553,
+    "Run": 1.3275000000000001,
+    "Flee": 1.3275000000000001
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "socket": "SOCKET_Body",
+      "radiiGLTF": [
+        0.99,
+        0.69,
+        1.12
+      ],
+      "scaleWith": "uniformScale"
+    },
+    {
+      "shape": "sphere",
+      "socket": "SOCKET_Face",
+      "radius": 0.58,
+      "scaleWith": "uniformScale"
+    },
+    {
+      "shape": "ellipsoid",
+      "socket": "SOCKET_Ballast",
+      "radiiGLTF": [
+        0.95,
+        0.6,
+        0.55
+      ],
+      "scaleWith": "uniformScale",
+      "note": "Conservative contact envelope including the width of the Moon Crescent."
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "SKIN_SECONDARY",
+    "BELLY",
+    "SHELL",
+    "CLAW",
+    "EYE",
+    "PUPIL",
+    "BIOLUMINESCENT",
+    "MOUTH"
+  ],
+  "description": "Low armless head and wide torso balance against a long articulated suspended ballast. The terminal mass can be a long solid anvil, a two-wing crescent or a ring with a true through-opening.",
+  "sizeCategory": "large",
+  "bodyPlanGroup": "bipedal",
+  "morphology": {
+    "signature": "armless counterbalanced biped",
+    "bodyLayout": [
+      "low rostrum countered by a massive posterior pendulum",
+      "terminal ballast occupies a load-bearing sagittal hammer, bifurcated crescent or an open ring"
+    ],
+    "supportLimbCount": 2
+  },
+  "geometryRules": {
+    "body": {
+      "structural": true,
+      "recipe": "Swept rings and branch construction at immutable bind joints; exported parameter presets only",
+      "controls": "axial depth, shoulder vault and transverse bowl",
+      "safeExportedPresets": {
+        "keel-chest": [
+          1,
+          0.27,
+          0.19
+        ],
+        "rib-cask": [
+          0.35,
+          0.21,
+          1
+        ],
+        "lofted-shield": [
+          0.6,
+          1,
+          0.53
+        ]
+      }
+    },
+    "head": {
+      "structural": true,
+      "recipe": "Swept rings and branch construction at immutable bind joints; exported parameter presets only",
+      "controls": "rostrum taper, widen, and vertical rake",
+      "safeExportedPresets": {
+        "boresnout": [
+          1,
+          0.18,
+          0.05
+        ],
+        "spoon-ram": [
+          0.22,
+          1,
+          0.37
+        ],
+        "chevron-scoop": [
+          0.52,
+          0.7,
+          1
+        ]
+      }
+    },
+    "ballast": {
+      "structural": true,
+      "recipe": "Swept rings and branch construction at immutable bind joints; exported parameter presets only",
+      "controls": "sagittal hammer, bifurcation span, and circular fenestration",
+      "safeExportedPresets": {
+        "maul": [
+          1,
+          0.11,
+          0
+        ],
+        "moon-crescent": [
+          0.35,
+          1,
+          0
+        ],
+        "fenestrated-loop": [
+          0.42,
+          0.4,
+          1
+        ]
+      }
+    }
+  },
+  "spawnConstraints": {
+    "habitats": [
+      "open grassland",
+      "desert",
+      "volcanic terrain",
+      "mountain cliffs"
+    ],
+    "maxSlopeDegrees": 12,
+    "minimumClearanceDiameterMeters": 5.8,
+    "rarity": 0.45,
+    "placementMedium": "ground"
+  },
+  "anatomyParameters": {
+    "body": {
+      "control": "axial depth, shoulder vault and transverse bowl",
+      "coordinates": {
+        "keel-chest": [
+          1,
+          0.27,
+          0.19
+        ],
+        "rib-cask": [
+          0.35,
+          0.21,
+          1
+        ],
+        "lofted-shield": [
+          0.6,
+          1,
+          0.53
+        ]
+      }
+    },
+    "head": {
+      "control": "rostrum taper, widen, and vertical rake",
+      "coordinates": {
+        "boresnout": [
+          1,
+          0.18,
+          0.05
+        ],
+        "spoon-ram": [
+          0.22,
+          1,
+          0.37
+        ],
+        "chevron-scoop": [
+          0.52,
+          0.7,
+          1
+        ]
+      }
+    },
+    "ballast": {
+      "control": "sagittal hammer, bifurcation span, and circular fenestration",
+      "coordinates": {
+        "maul": [
+          1,
+          0.11,
+          0
+        ],
+        "moon-crescent": [
+          0.35,
+          1,
+          0
+        ],
+        "fenestrated-loop": [
+          0.42,
+          0.4,
+          1
+        ]
+      }
+    }
+  },
+  "geometryRecipe": {
+    "mode": "offline-parametric-with-exported-variants",
+    "seededRuntime": "Select supplied profile names deterministically, then hide nonselected tagged meshes. Do not ease between landmarks during gameplay."
+  },
+  "supportedLimbCount": 2,
+  "groundSupportLimbCount": 2,
+  "locomotionStyle": "ballast-biped, low scooping cranium, wide two-toed stance and delayed posterior counterweight",
+  "motionProfile": {
+    "type": "walk",
+    "primaryClip": "Walk",
+    "fastClip": "Run",
+    "referenceGroundHeight": 0,
+    "convention": "GLB in-place; apply recorded linear movement or yaw separately, not both on one standard turn segment."
+  },
+  "sizeRangeScale": [
+    0.88,
+    1.1
+  ],
+  "gaitContacts": {
+    "Walk": {
+      "stanceFraction": 0.74,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "referenceSpeedMps": 0.6229787234042553,
+      "strideMetersPerCycle": 1.22
+    },
+    "Run": {
+      "stanceFraction": 0.58,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "referenceSpeedMps": 1.3275000000000001,
+      "strideMetersPerCycle": 1.77
+    },
+    "Flee": {
+      "stanceFraction": 0.58,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "referenceSpeedMps": 1.3275000000000001,
+      "strideMetersPerCycle": 1.77
+    },
+    "TurnLeft": {
+      "stanceFraction": 0.72,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "turnYawRadiansPerCycle": 0.66
+    },
+    "TurnRight": {
+      "stanceFraction": 0.72,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "turnYawRadiansPerCycle": -0.66
+    }
+  },
+  "clipPolicy": {
+    "Idle": {
+      "durationSeconds": 2.6666666666666665,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Walk": {
+      "durationSeconds": 1.9583333333333333,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Run": {
+      "durationSeconds": 1.3333333333333333,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Flee": {
+      "durationSeconds": 1.3333333333333333,
+      "loop": true,
+      "rootMotion": false
+    },
+    "TurnLeft": {
+      "durationSeconds": 1.9583333333333333,
+      "loop": true,
+      "rootMotion": false,
+      "expectedTurnYawRadiansPerCycle": 0.66
+    },
+    "TurnRight": {
+      "durationSeconds": 1.9583333333333333,
+      "loop": true,
+      "rootMotion": false,
+      "expectedTurnYawRadiansPerCycle": -0.66
+    },
+    "Alert": {
+      "durationSeconds": 1.2916666666666667,
+      "loop": false,
+      "rootMotion": false
+    },
+    "Hit": {
+      "durationSeconds": 0.75,
+      "loop": false,
+      "rootMotion": false
+    },
+    "Defeat": {
+      "durationSeconds": 1.9166666666666667,
+      "loop": false,
+      "rootMotion": false
+    },
+    "Sounding": {
+      "durationSeconds": 2.5,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Attack": {
+      "durationSeconds": 1.5,
+      "loop": false,
+      "rootMotion": false
+    }
+  },
+  "slotSocketMap": {
+    "body": "SOCKET_Body",
+    "head": "SOCKET_Face",
+    "ballast": "SOCKET_Ballast"
+  },
+  "compatibility": {
+    "allowedChoicesPerSlot": {
+      "body": [
+        "keel-chest",
+        "rib-cask",
+        "lofted-shield"
+      ],
+      "head": [
+        "boresnout",
+        "spoon-ram",
+        "chevron-scoop"
+      ],
+      "ballast": [
+        "maul",
+        "moon-crescent",
+        "fenestrated-loop"
+      ]
+    },
+    "allWithinRigCombinations": true
+  },
+  "structuralVariation": {
+    "exportedChoices": 9,
+    "class": "body topology, cross sections, proportions and specialized load geometry",
+    "slots": [
+      "body",
+      "head",
+      "ballast"
+    ]
+  },
+  "modularity": "All combinations stay in their own rig at exact bind; real procedural sweep section output variants. Ship as independent members of one GLB for shared animation.",
+  "groundReference": "Place object origin at ground level; use SOCKET_Contact_L and SOCKET_Contact_R with cited phase timing/speed to drive terrain contacts.",
+  "individualColorConstraint": "Individuals retain anatomy; vary small pigments and uniform scale only. Eye colors/alloderm highlights should keep designed contrast."
+}

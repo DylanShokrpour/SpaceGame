@@ -1,0 +1,593 @@
+{
+  "id": "rad-dune-leviathan",
+  "displayName": "Dune Leviathan",
+  "family": "crawlers",
+  "archetype": "colossal limbless segmented auger",
+  "glb": "rigs/rad-dune-leviathan/rad-dune-leviathan.glb",
+  "blend": "../source/rigs/rad-dune-leviathan/rad-dune-leviathan.blend",
+  "skeletonId": "rad-dune-leviathan-bind-v1",
+  "bones": [
+    {
+      "name": "ROOT",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        1.7999999523162842
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.4000000059604645,
+        1.7999999523162842
+      ]
+    },
+    {
+      "name": "neural_head",
+      "parent": "ROOT",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        1.7999999523162842
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        2.4000000953674316,
+        1.7999999523162842
+      ]
+    },
+    {
+      "name": "jaw_0",
+      "parent": "neural_head",
+      "headBlenderMeters": [
+        0.9486614465713501,
+        1.3700000047683716,
+        2.0459189414978027
+      ],
+      "tailBlenderMeters": [
+        0.9486614465713501,
+        2.700000047683716,
+        2.0459189414978027
+      ]
+    },
+    {
+      "name": "jaw_1",
+      "parent": "neural_head",
+      "headBlenderMeters": [
+        -0.47693613171577454,
+        1.3700000047683716,
+        2.553623676300049
+      ],
+      "tailBlenderMeters": [
+        -0.47693613171577454,
+        2.700000047683716,
+        2.553623676300049
+      ]
+    },
+    {
+      "name": "jaw_2",
+      "parent": "neural_head",
+      "headBlenderMeters": [
+        -0.867543637752533,
+        1.3700000047683716,
+        1.3856918811798096
+      ],
+      "tailBlenderMeters": [
+        -0.867543637752533,
+        2.700000047683716,
+        1.3856918811798096
+      ]
+    },
+    {
+      "name": "jaw_3",
+      "parent": "neural_head",
+      "headBlenderMeters": [
+        0.4494505822658539,
+        1.3700000047683716,
+        1.0337344408035278
+      ],
+      "tailBlenderMeters": [
+        0.4494505822658539,
+        2.700000047683716,
+        1.0337344408035278
+      ]
+    },
+    {
+      "name": "segment_00",
+      "parent": "ROOT",
+      "headBlenderMeters": [
+        0.0,
+        -0.0,
+        1.7999999523162842
+      ],
+      "tailBlenderMeters": [
+        0.843480110168457,
+        -2.4600000381469727,
+        1.794718623161316
+      ]
+    },
+    {
+      "name": "segment_01",
+      "parent": "segment_00",
+      "headBlenderMeters": [
+        0.843480110168457,
+        -2.4600000381469727,
+        1.794718623161316
+      ],
+      "tailBlenderMeters": [
+        1.8155279159545898,
+        -4.920000076293945,
+        1.7747026681900024
+      ]
+    },
+    {
+      "name": "segment_02",
+      "parent": "segment_01",
+      "headBlenderMeters": [
+        1.8155279159545898,
+        -4.920000076293945,
+        1.7747026681900024
+      ],
+      "tailBlenderMeters": [
+        2.6535675525665283,
+        -7.380000114440918,
+        1.7367528676986694
+      ]
+    },
+    {
+      "name": "segment_03",
+      "parent": "segment_02",
+      "headBlenderMeters": [
+        2.6535675525665283,
+        -7.380000114440918,
+        1.7367528676986694
+      ],
+      "tailBlenderMeters": [
+        3.2174949645996094,
+        -9.84000015258789,
+        1.6788278818130493
+      ]
+    },
+    {
+      "name": "segment_04",
+      "parent": "segment_03",
+      "headBlenderMeters": [
+        3.2174949645996094,
+        -9.84000015258789,
+        1.6788278818130493
+      ],
+      "tailBlenderMeters": [
+        3.438573122024536,
+        -12.300000190734863,
+        1.5993592739105225
+      ]
+    },
+    {
+      "name": "segment_05",
+      "parent": "segment_04",
+      "headBlenderMeters": [
+        3.438573122024536,
+        -12.300000190734863,
+        1.5993592739105225
+      ],
+      "tailBlenderMeters": [
+        3.3146309852600098,
+        -14.760000228881836,
+        1.497051477432251
+      ]
+    },
+    {
+      "name": "segment_06",
+      "parent": "segment_05",
+      "headBlenderMeters": [
+        3.3146309852600098,
+        -14.760000228881836,
+        1.497051477432251
+      ],
+      "tailBlenderMeters": [
+        2.899275541305542,
+        -17.219999313354492,
+        1.3707913160324097
+      ]
+    },
+    {
+      "name": "segment_07",
+      "parent": "segment_06",
+      "headBlenderMeters": [
+        2.899275541305542,
+        -17.219999313354492,
+        1.3707913160324097
+      ],
+      "tailBlenderMeters": [
+        2.2839195728302,
+        -19.68000030517578,
+        1.2195961475372314
+      ]
+    },
+    {
+      "name": "segment_08",
+      "parent": "segment_07",
+      "headBlenderMeters": [
+        2.2839195728302,
+        -19.68000030517578,
+        1.2195961475372314
+      ],
+      "tailBlenderMeters": [
+        1.5768659114837646,
+        -22.139999389648438,
+        1.0425831079483032
+      ]
+    },
+    {
+      "name": "segment_09",
+      "parent": "segment_08",
+      "headBlenderMeters": [
+        1.5768659114837646,
+        -22.139999389648438,
+        1.0425831079483032
+      ],
+      "tailBlenderMeters": [
+        0.8855322003364563,
+        -24.600000381469727,
+        0.8389478921890259
+      ]
+    },
+    {
+      "name": "segment_10",
+      "parent": "segment_09",
+      "headBlenderMeters": [
+        0.8855322003364563,
+        -24.600000381469727,
+        0.8389478921890259
+      ],
+      "tailBlenderMeters": [
+        0.3103701174259186,
+        -27.059999465942383,
+        0.6079502105712891
+      ]
+    },
+    {
+      "name": "segment_11",
+      "parent": "segment_10",
+      "headBlenderMeters": [
+        0.3103701174259186,
+        -27.059999465942383,
+        0.6079502105712891
+      ],
+      "tailBlenderMeters": [
+        -0.0026181130670011044,
+        -29.520000457763672,
+        0.3489026427268982
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_attack",
+    "SOCKET_face",
+    "SOCKET_tunnel_origin",
+    "SOCKET_tail",
+    "SOCKET_body_10",
+    "SOCKET_body_8",
+    "SOCKET_body_6",
+    "SOCKET_body_4",
+    "SOCKET_body_2",
+    "SOCKET_body_0",
+    "SOCKET_substrate"
+  ],
+  "slots": {
+    "bodyArmor": {
+      "annular": {
+        "nodes": [
+          "PART__bodyArmor__annular__Abdominal silhouette \u00b7 annular"
+        ],
+        "default": false
+      },
+      "truss-backed": {
+        "nodes": [
+          "PART__bodyArmor__truss-backed__Abdominal silhouette \u00b7 truss-ba"
+        ],
+        "default": true
+      }
+    },
+    "burrowingHead": {
+      "shovel-mouth": {
+        "nodes": [
+          "PART__burrowingHead__shovel-mouth__Tectonic bore-head \u00b7 shovel"
+        ],
+        "default": false
+      },
+      "split-auger": {
+        "nodes": [
+          "PART__burrowingHead__split-auger__Tectonic bore-head \u00b7 split-a"
+        ],
+        "default": true
+      }
+    },
+    "caudalAnchor": {
+      "anchor-fluke": {
+        "nodes": [
+          "PART__caudalAnchor__anchor-fluke__Caudal morphology \u00b7 anchor-f"
+        ],
+        "default": true
+      },
+      "trailing-spine": {
+        "nodes": [
+          "PART__caudalAnchor__trailing-spine__Caudal morphology \u00b7 traili"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {},
+  "habitats": [
+    "dunes",
+    "desert",
+    "dry badlands",
+    "deep volcanic ash"
+  ],
+  "ecologicalRole": "territorial",
+  "animations": [
+    "Idle",
+    "Slither",
+    "FastSlither",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Attack",
+    "Hit",
+    "Flee",
+    "Defeat",
+    "Burrow",
+    "Emerge"
+  ],
+  "locomotionSpeedsMps": {
+    "Idle": 0,
+    "Slither": 3.75,
+    "FastSlither": 6.6,
+    "Flee": 8.1
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.97,
+      1.04
+    ]
+  },
+  "collision": [
+    {
+      "type": "sphere",
+      "center": [
+        0.0,
+        1.8,
+        -1.5
+      ],
+      "radius": 1.48
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.3295478220207022,
+        1.7991433941080663,
+        1.1
+      ],
+      "radius": 1.83
+    },
+    {
+      "type": "sphere",
+      "center": [
+        1.4972787130677023,
+        1.7832457456229227,
+        4.1
+      ],
+      "radius": 1.8
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.6002701043815195,
+        1.740185699156496,
+        7.2
+      ],
+      "radius": 1.74
+    },
+    {
+      "type": "sphere",
+      "center": [
+        3.2858279111623707,
+        1.6656475109729076,
+        10.3
+      ],
+      "radius": 1.62
+    },
+    {
+      "type": "sphere",
+      "center": [
+        3.4345117568170593,
+        1.568651484565503,
+        13.1
+      ],
+      "radius": 1.52
+    },
+    {
+      "type": "sphere",
+      "center": [
+        3.169933790070579,
+        1.446655280622907,
+        15.8
+      ],
+      "radius": 1.42
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.696646708370584,
+        1.3196175110367183,
+        18.1
+      ],
+      "radius": 1.29
+    },
+    {
+      "type": "sphere",
+      "center": [
+        2.0815407085777187,
+        1.1704970535972457,
+        20.4
+      ],
+      "radius": 1.17
+    },
+    {
+      "type": "sphere",
+      "center": [
+        1.5012612415563713,
+        1.0223322121167742,
+        22.4
+      ],
+      "radius": 1.02
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.9926542858631998,
+        0.8739033442634054,
+        24.2
+      ],
+      "radius": 0.88
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.5841579156194389,
+        0.7297280972939244,
+        25.8
+      ],
+      "radius": 0.71
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.3025685413058166,
+        0.603964180929004,
+        27.1
+      ],
+      "radius": 0.55
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0.11521572915334893,
+        0.49143116287207966,
+        28.2
+      ],
+      "radius": 0.43
+    }
+  ],
+  "materials": [
+    "ARMOR__strata",
+    "BELLY__crawlpad",
+    "SKIN_PRIMARY__warmrock",
+    "SHELL__cinnabar",
+    "SHELL__ochre",
+    "ARMOR__deep",
+    "MOUTH__inner",
+    "EYE__glow",
+    "PUPIL__fossil"
+  ],
+  "description": "A landmark-sized, fully articulated sandworm with four jaws, a 12-joint traveling body wave and two functional digging postures.",
+  "sizeCategory": "colossal",
+  "bodyPlanGroup": "serpentine limbless",
+  "morphology": "Thirty-plus meter tapering annulated trunk with 12 linked axial joints; four radial digging petals, no legs, forked ground anchor or trailing spine.",
+  "locomotionType": "slither",
+  "geometryRules": {
+    "bodyArmor": {
+      "choices": [
+        "truss-backed",
+        "annular"
+      ],
+      "recipe": "Radius and shell sweep vary per longitudinal station. Faceted tapered trusses vs radially expanded annuli; preserve weighted sockets and ventral slider floor.",
+      "bakedMeshChoicesOnly": true,
+      "jointInterface": "fixed validated same-bind"
+    },
+    "burrowingHead": {
+      "choices": [
+        "split-auger",
+        "shovel-mouth"
+      ],
+      "recipe": "Four radial jaw bones pinned; auger follows conic sweep peaking at +3.78 m; shorter shovel mouth flares to a broad nearly flat transverse edge. Length difference .99 m, no jaw swap across rigs.",
+      "bakedMeshChoicesOnly": true,
+      "jointInterface": "fixed validated same-bind"
+    },
+    "caudalAnchor": {
+      "choices": [
+        "anchor-fluke",
+        "trailing-spine"
+      ],
+      "recipe": "Two diverging 1.71 m transverse branches or one long axial keel; joints at shared tail stations.",
+      "bakedMeshChoicesOnly": true,
+      "jointInterface": "fixed validated same-bind"
+    }
+  },
+  "clipSemantics": {
+    "Idle": {
+      "loop": true,
+      "event": null
+    },
+    "Slither": {
+      "loop": true,
+      "event": null
+    },
+    "FastSlither": {
+      "loop": true,
+      "event": null
+    },
+    "TurnLeft": {
+      "loop": false,
+      "event": "biased-undulation"
+    },
+    "TurnRight": {
+      "loop": false,
+      "event": "biased-undulation"
+    },
+    "Alert": {
+      "loop": false,
+      "event": "head-rise"
+    },
+    "Attack": {
+      "loop": false,
+      "event": "jaw-fan"
+    },
+    "Hit": {
+      "loop": false,
+      "event": "recoil"
+    },
+    "Flee": {
+      "loop": true,
+      "event": null
+    },
+    "Defeat": {
+      "loop": false,
+      "event": "settle"
+    },
+    "Burrow": {
+      "loop": false,
+      "event": "sinks-to-depth"
+    },
+    "Emerge": {
+      "loop": false,
+      "event": "rises-from-depth"
+    }
+  },
+  "motionProfile": {
+    "groundDatumMeters": 0,
+    "steering": "actor translates/turns; model deforms in-place rather than root-moving",
+    "terrainAlignment": "spawn only on a largely planar stretch unless dynamic spline or projection is added by game; no baked terrain conformance",
+    "burrowMotion": "Burrow and Emerge shift only the animated ROOT bone ~5.35 m vertically. Suppress collision/visibility while submerged; no permanent game actor translation. Defeat settles ~0.47 m into a loose substrate; do not play on hard surfaces."
+  },
+  "spawnConstraints": {
+    "minFreeRadiusMeters": 37,
+    "maxSlopeDegrees": 3,
+    "substrateMeters": 6,
+    "substrate": "deep sand or loose dry volcanic ash",
+    "waterRequired": false,
+    "rarity": "legendary",
+    "populationCapHint": 1,
+    "turnRadiusMeters": 20
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "env_tideplain_tile_01",
+  "name": "Tideplain / Ammonite Survey Tile",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_tideplain_tile_01.blend",
+    "glb": "GLB/Environments/env_tideplain_tile_01.glb",
+    "preview": "Previews/Environments/env_tideplain_tile_01.png",
+    "manifest": "Manifests/Environments/env_tideplain_tile_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      1.3648
+    ],
+    "gltf_xyz": [
+      8.0,
+      1.3648,
+      8.0
+    ]
+  },
+  "triangle_count": 2802,
+  "materials": [
+    "LN_ENV_Foliage",
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Eight-meter walkable unit. Place centers 8m apart for seamless side joins, or align to four-meter modules. Quarter-turn variations change fossil and grass orientation. Flush flat edges, low details restricted to corners.",
+  "collision": {
+    "type": "box",
+    "box_center_blender_xyz": [
+      0,
+      0,
+      -0.35
+    ],
+    "size_blender_xyz": [
+      8,
+      8,
+      0.7
+    ],
+    "notes": "Gameplay support surface z=0; tiny corner vegetation/outcrops do not require colliders."
+  },
+  "sockets": {
+    "socket_east": {
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ],
+      "width_m": 8.0
+    },
+    "socket_north": {
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ],
+      "width_m": 8.0
+    },
+    "socket_west": {
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "width_m": 8.0
+    },
+    "socket_south": {
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ],
+      "width_m": 8.0
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root pivot (0,0,0) on walking surface. All mesh transforms identity, 1m units.",
+  "components": [
+    "01 \u2022 Tide-stone cutaway",
+    "02 \u2022 Ammonite survey",
+    "03 \u2022 Wind-cut cairns",
+    "04 \u2022 Frost sedges"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export and clean-scene GLB reimport; triangle and extents match, UV0 and vertex colors on all meshes, entry sockets present.",
+    "reimport_triangles": 2802,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      1.3648
+    ],
+    "png_rendered_from": "reimported GLB in temporary studio",
+    "glb_bytes": 243468
+  }
+}

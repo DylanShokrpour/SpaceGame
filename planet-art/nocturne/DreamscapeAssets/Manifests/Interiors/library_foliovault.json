@@ -1,0 +1,192 @@
+{
+  "id": "library_foliovault",
+  "name": "The Folio Vault Library",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/library_foliovault.blend",
+    "glb": "GLB/Interiors/library_foliovault.glb",
+    "preview": "Previews/Interiors/library_foliovault.png",
+    "manifest": "Manifests/Interiors/library_foliovault.json"
+  },
+  "dimensions_m": {
+    "x_width": 8.0,
+    "y_depth": 8.0,
+    "z_height": 5.55
+  },
+  "triangles": 9940,
+  "materials": [
+    "Antique brass",
+    "Dusty periwinkle",
+    "Faded aubergine",
+    "Indigo glazing",
+    "Lilac distemper",
+    "Lucent sea glass",
+    "Midnight lacquer",
+    "Moon-washed plaster",
+    "Plumwood",
+    "Waxed ivory"
+  ],
+  "procedural_use": "8 \u00d7 8 m axial library shell with a tall ribbed vault, double-sided folio seals, and six inward-facing shelf markers. Place bookshelf_folio on one to six shelf markers.",
+  "collider_notes": "8 \u00d7 8 m floor at z=0, side walls and separated end-wall segments keep centered portals clear. Treat vault as nonwalkable ceiling.",
+  "sockets": {
+    "PORT_N": {
+      "position_m": [
+        0,
+        4,
+        0
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "2.10 \u00d7 2.58 m passage",
+      "width_m": 2.1,
+      "height_m": 2.58
+    },
+    "PORT_S": {
+      "position_m": [
+        0,
+        -4,
+        0
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "purpose": "2.10 \u00d7 2.58 m passage",
+      "width_m": 2.1,
+      "height_m": 2.58
+    },
+    "W_STACK_1": {
+      "position_m": [
+        -3.49,
+        -2.5,
+        0
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ],
+      "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+    },
+    "W_STACK_2": {
+      "position_m": [
+        -3.49,
+        0,
+        0
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ],
+      "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+    },
+    "W_STACK_3": {
+      "position_m": [
+        -3.49,
+        2.5,
+        0
+      ],
+      "forward": [
+        1,
+        0,
+        0
+      ],
+      "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+    },
+    "E_STACK_1": {
+      "position_m": [
+        3.49,
+        -2.5,
+        0
+      ],
+      "forward": [
+        -1,
+        0,
+        0
+      ],
+      "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+    },
+    "E_STACK_2": {
+      "position_m": [
+        3.49,
+        0,
+        0
+      ],
+      "forward": [
+        -1,
+        0,
+        0
+      ],
+      "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+    },
+    "E_STACK_3": {
+      "position_m": [
+        3.49,
+        2.5,
+        0
+      ],
+      "forward": [
+        -1,
+        0,
+        0
+      ],
+      "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+    },
+    "DESK_ANCHOR": {
+      "position_m": [
+        2.48,
+        2.75,
+        0
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "purpose": "Place a reading or writing desk facing aisle"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Applied unit scales; centered ground pivot, floor surface at z=0. Shell underfloor extends below the pivot.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 9940,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "clearance_tests": {
+      "longitudinal_rays_passed": 25,
+      "sampled_x_m": [
+        -0.99,
+        -0.5,
+        0,
+        0.5,
+        0.99
+      ],
+      "sampled_z_m": [
+        0.06,
+        0.58,
+        1.18,
+        1.85,
+        2.48
+      ],
+      "floor_probe_hits": 35,
+      "sampled_visual_floor_height_range_m": [
+        -0.01,
+        0
+      ],
+      "recommended_collider_top_m": 0
+    },
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

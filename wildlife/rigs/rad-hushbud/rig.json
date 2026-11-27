@@ -1,0 +1,490 @@
+{
+  "id": "rad-hushbud",
+  "displayName": "Hushbud",
+  "family": "bipeds",
+  "archetype": "low elastic mantle hopper",
+  "glb": "rigs/rad-hushbud/rad-hushbud.glb",
+  "blend": "../source/rigs/rad-hushbud/rad-hushbud.blend",
+  "skeletonId": "rad-hushbud-bind-v1",
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.0,
+        0.17000000178813934
+      ]
+    },
+    {
+      "name": "Suspension",
+      "parent": "Root",
+      "headBlenderMeters": [
+        0.0,
+        -0.03999999910593033,
+        0.40700000524520874
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.03999999910593033,
+        0.6069999933242798
+      ]
+    },
+    {
+      "name": "Carapace",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        0.0,
+        -0.009999999776482582,
+        0.6100000143051147
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.30000001192092896,
+        0.7300000190734863
+      ]
+    },
+    {
+      "name": "Upper_L",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        -0.15299999713897705,
+        -0.03999999910593033,
+        0.40700000524520874
+      ],
+      "tailBlenderMeters": [
+        -0.1509999930858612,
+        0.08399999886751175,
+        0.25
+      ]
+    },
+    {
+      "name": "Lower_L",
+      "parent": "Upper_L",
+      "headBlenderMeters": [
+        -0.1509999930858612,
+        0.08399999886751175,
+        0.25
+      ],
+      "tailBlenderMeters": [
+        -0.15299999713897705,
+        -0.07199999690055847,
+        0.06400000303983688
+      ]
+    },
+    {
+      "name": "Pad_L",
+      "parent": "Lower_L",
+      "headBlenderMeters": [
+        -0.15299999713897705,
+        -0.07199999690055847,
+        0.06400000303983688
+      ],
+      "tailBlenderMeters": [
+        -0.15299999713897705,
+        0.08799999952316284,
+        0.020000003278255463
+      ]
+    },
+    {
+      "name": "Upper_R",
+      "parent": "Suspension",
+      "headBlenderMeters": [
+        0.15299999713897705,
+        -0.03999999910593033,
+        0.40700000524520874
+      ],
+      "tailBlenderMeters": [
+        0.1509999930858612,
+        0.08399999886751175,
+        0.25
+      ]
+    },
+    {
+      "name": "Lower_R",
+      "parent": "Upper_R",
+      "headBlenderMeters": [
+        0.1509999930858612,
+        0.08399999886751175,
+        0.25
+      ],
+      "tailBlenderMeters": [
+        0.15299999713897705,
+        -0.07199999690055847,
+        0.06400000303983688
+      ]
+    },
+    {
+      "name": "Pad_R",
+      "parent": "Lower_R",
+      "headBlenderMeters": [
+        0.15299999713897705,
+        -0.07199999690055847,
+        0.06400000303983688
+      ],
+      "tailBlenderMeters": [
+        0.15299999713897705,
+        0.08799999952316284,
+        0.020000003278255463
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_Body",
+    "SOCKET_Face",
+    "SOCKET_Contact_L",
+    "SOCKET_Contact_R",
+    "SOCKET_Hip_L",
+    "SOCKET_Hip_R"
+  ],
+  "slots": {
+    "mantle": {
+      "burrow-wedge": {
+        "nodes": [
+          "PART__mantle__burrow-wedge__mantle_burrow-wedge"
+        ],
+        "default": false
+      },
+      "mantis-fin": {
+        "nodes": [
+          "PART__mantle__mantis-fin__mantle_mantis-fin"
+        ],
+        "default": false
+      },
+      "vault": {
+        "nodes": [
+          "PART__mantle__vault__mantle_vault"
+        ],
+        "default": true
+      }
+    },
+    "traction": {
+      "mud-fluke": {
+        "nodes": [
+          "PART__traction__mud-fluke__traction_mud-fluke"
+        ],
+        "default": false
+      },
+      "spade-pad": {
+        "nodes": [
+          "PART__traction__spade-pad__traction_spade-pad"
+        ],
+        "default": false
+      },
+      "split-roots": {
+        "nodes": [
+          "PART__traction__split-roots__traction_split-roots"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {},
+  "habitats": [
+    "forest floor",
+    "dense vegetation",
+    "underground caves"
+  ],
+  "ecologicalRole": "peaceful",
+  "animations": [
+    "Idle",
+    "Hop",
+    "Bound",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit",
+    "Defeat",
+    "Snuffle"
+  ],
+  "locomotionSpeedsMps": {
+    "Hop": 0.34683870967741937,
+    "Bound": 0.7090909090909091,
+    "Flee": 0.7090909090909091
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.86,
+      1.13
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "socket": "SOCKET_Body",
+      "radiiGLTF": [
+        0.76,
+        0.49,
+        0.73
+      ],
+      "scaleWith": "uniformScale"
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "SKIN_SECONDARY",
+    "BELLY",
+    "SHELL",
+    "EYE",
+    "PUPIL",
+    "BIOLUMINESCENT",
+    "MOUTH",
+    "CLAW"
+  ],
+  "description": "Low soft biped with no distinct neck or arms. Eyes, mouth, belly and cheeks belong to one facial mantle profile. Three fundamentally different body envelopes pair with three grounded foot structures.",
+  "sizeCategory": "small",
+  "bodyPlanGroup": "bipedal",
+  "morphology": {
+    "signature": "headless pressure mantle with two opposing jumping feet",
+    "bodyLayout": [
+      "arched full dorsal chamber, broad median seam and an integrated facial field",
+      "no forelimbs or discrete neck"
+    ],
+    "supportLimbCount": 2
+  },
+  "geometryRules": {
+    "mantle": {
+      "structural": true,
+      "recipe": "Swept rings and branch construction at immutable bind joints; exported parameter presets only",
+      "controls": "dorsal seam tension / radial lateral fin / axial mantle bias",
+      "safeExportedPresets": {
+        "vault": [
+          0.72,
+          0.05,
+          0.0
+        ],
+        "mantis-fin": [
+          0.3,
+          1,
+          0.27
+        ],
+        "burrow-wedge": [
+          0.46,
+          0.18,
+          0.92
+        ]
+      }
+    },
+    "traction": {
+      "structural": true,
+      "recipe": "Swept rings and branch construction at immutable bind joints; exported parameter presets only",
+      "controls": "split toe / broad transverse pad / webbed fluke",
+      "safeExportedPresets": {
+        "split-roots": [
+          1,
+          0,
+          0
+        ],
+        "spade-pad": [
+          0,
+          1,
+          0
+        ],
+        "mud-fluke": [
+          0.13,
+          0.48,
+          1
+        ]
+      }
+    }
+  },
+  "spawnConstraints": {
+    "habitats": [
+      "forest floor",
+      "dense vegetation",
+      "underground caves"
+    ],
+    "maxSlopeDegrees": 18,
+    "minimumClearanceDiameterMeters": 1.8,
+    "rarity": 1.0,
+    "placementMedium": "ground"
+  },
+  "anatomyParameters": {
+    "mantle": {
+      "control": "dorsal seam tension / radial lateral fin / axial mantle bias",
+      "coordinates": {
+        "vault": [
+          0.72,
+          0.05,
+          0.0
+        ],
+        "mantis-fin": [
+          0.3,
+          1,
+          0.27
+        ],
+        "burrow-wedge": [
+          0.46,
+          0.18,
+          0.92
+        ]
+      }
+    },
+    "traction": {
+      "control": "split toe / broad transverse pad / webbed fluke",
+      "coordinates": {
+        "split-roots": [
+          1,
+          0,
+          0
+        ],
+        "spade-pad": [
+          0,
+          1,
+          0
+        ],
+        "mud-fluke": [
+          0.13,
+          0.48,
+          1
+        ]
+      }
+    }
+  },
+  "geometryRecipe": {
+    "mode": "offline-parametric-with-exported-variants",
+    "seededRuntime": "Select supplied profile names deterministically, then hide nonselected tagged meshes. Do not ease between landmarks during gameplay."
+  },
+  "supportedLimbCount": 2,
+  "groundSupportLimbCount": 2,
+  "locomotionStyle": "synchronous crouch, double-foot rebound, elastic bell recovery",
+  "motionProfile": {
+    "type": "hop",
+    "primaryClip": "Hop",
+    "fastClip": "Bound",
+    "referenceGroundHeight": 0,
+    "convention": "GLB in-place; apply recorded linear movement or yaw separately, not both on one standard turn segment."
+  },
+  "sizeRangeScale": [
+    0.86,
+    1.13
+  ],
+  "gaitContacts": {
+    "Hop": {
+      "stanceFraction": 0.52,
+      "leftPhase": 0.0,
+      "rightPhase": 0.0,
+      "referenceSpeedMps": 0.34683870967741937,
+      "strideMetersPerCycle": 0.448
+    },
+    "Bound": {
+      "stanceFraction": 0.4,
+      "leftPhase": 0.0,
+      "rightPhase": 0.0,
+      "referenceSpeedMps": 0.7090909090909091,
+      "strideMetersPerCycle": 0.65
+    },
+    "Flee": {
+      "stanceFraction": 0.4,
+      "leftPhase": 0.0,
+      "rightPhase": 0.0,
+      "referenceSpeedMps": 0.7090909090909091,
+      "strideMetersPerCycle": 0.65
+    },
+    "TurnLeft": {
+      "stanceFraction": 0.6,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "turnYawRadiansPerCycle": 0.55
+    },
+    "TurnRight": {
+      "stanceFraction": 0.6,
+      "leftPhase": 0.0,
+      "rightPhase": 0.5,
+      "turnYawRadiansPerCycle": -0.55
+    }
+  },
+  "clipPolicy": {
+    "Idle": {
+      "durationSeconds": 2.6666666666666665,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Hop": {
+      "durationSeconds": 1.2916666666666667,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Bound": {
+      "durationSeconds": 0.9166666666666666,
+      "loop": true,
+      "rootMotion": false
+    },
+    "Flee": {
+      "durationSeconds": 0.9166666666666666,
+      "loop": true,
+      "rootMotion": false
+    },
+    "TurnLeft": {
+      "durationSeconds": 1.2916666666666667,
+      "loop": true,
+      "rootMotion": false,
+      "expectedTurnYawRadiansPerCycle": 0.55
+    },
+    "TurnRight": {
+      "durationSeconds": 1.2916666666666667,
+      "loop": true,
+      "rootMotion": false,
+      "expectedTurnYawRadiansPerCycle": -0.55
+    },
+    "Alert": {
+      "durationSeconds": 1.2916666666666667,
+      "loop": false,
+      "rootMotion": false
+    },
+    "Hit": {
+      "durationSeconds": 0.75,
+      "loop": false,
+      "rootMotion": false
+    },
+    "Defeat": {
+      "durationSeconds": 1.9166666666666667,
+      "loop": false,
+      "rootMotion": false
+    },
+    "Snuffle": {
+      "durationSeconds": 2.5,
+      "loop": true,
+      "rootMotion": false
+    }
+  },
+  "slotSocketMap": {
+    "mantle": "SOCKET_Body",
+    "traction": [
+      "SOCKET_Hip_L",
+      "SOCKET_Hip_R"
+    ]
+  },
+  "compatibility": {
+    "allowedChoicesPerSlot": {
+      "mantle": [
+        "vault",
+        "mantis-fin",
+        "burrow-wedge"
+      ],
+      "traction": [
+        "split-roots",
+        "spade-pad",
+        "mud-fluke"
+      ]
+    },
+    "allWithinRigCombinations": true
+  },
+  "structuralVariation": {
+    "exportedChoices": 6,
+    "class": "body topology, cross sections, proportions and specialized load geometry",
+    "slots": [
+      "mantle",
+      "traction"
+    ]
+  },
+  "modularity": "All combinations stay in their own rig at exact bind; real procedural sweep section output variants. Ship as independent members of one GLB for shared animation.",
+  "groundReference": "Place object origin at ground level; use SOCKET_Contact_L and SOCKET_Contact_R with cited phase timing/speed to drive terrain contacts.",
+  "individualColorConstraint": "Individuals retain anatomy; vary small pigments and uniform scale only. Eye colors/alloderm highlights should keep designed contrast."
+}

@@ -1,0 +1,137 @@
+{
+  "id": "tidal_stair",
+  "name": "Tidal Stair",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/tidal_stair.blend",
+    "glb": "GLB/Architecture/tidal_stair.glb",
+    "preview": "Previews/Architecture/tidal_stair.png"
+  },
+  "dimensions_m": {
+    "x": 3.2,
+    "y": 8.0,
+    "z": 5.659
+  },
+  "triangle_count": 6032,
+  "materials": [
+    "Bone porcelain",
+    "Champagne brass",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "Two-cell staircase ascends 4 m across 8 m of run toward +Y Blender. 24 treads, each 0.167 m rise and 0.333 m going. Use the continuous ramp for smooth first-person movement instead of colliding individual steps.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Center in plan, at the elevation of the foot socket.",
+  "sockets": [
+    {
+      "name": "foot",
+      "position": [
+        0,
+        -4,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        4
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "landing",
+      "position": [
+        0,
+        4,
+        4
+      ],
+      "outward": [
+        0,
+        1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        4,
+        -4
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "walk ramp",
+      "type": "ramp",
+      "start": [
+        0,
+        -4,
+        0
+      ],
+      "end": [
+        0,
+        4,
+        4
+      ],
+      "width": 2.82
+    },
+    {
+      "type": "slopedRail",
+      "start": [
+        -1.51,
+        -4,
+        0
+      ],
+      "end": [
+        -1.51,
+        4,
+        4
+      ],
+      "width": 0.16,
+      "height": 1.1
+    },
+    {
+      "type": "slopedRail",
+      "start": [
+        1.51,
+        -4,
+        0
+      ],
+      "end": [
+        1.51,
+        4,
+        4
+      ],
+      "width": 0.16,
+      "height": 1.1
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 6032,
+    "round_trip_bounds_m": [
+      3.2,
+      8.0,
+      5.659
+    ],
+    "meshes": 2,
+    "sampled_treads": "24/24 centerline treads at prescribed elevations, monotone 4 m climb"
+  }
+}

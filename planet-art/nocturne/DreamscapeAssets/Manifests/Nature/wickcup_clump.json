@@ -1,0 +1,28 @@
+{
+  "id": "wickcup_clump",
+  "name": "Wickcup Clump",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/wickcup_clump.blend",
+    "glb": "GLB/Nature/wickcup_clump.glb",
+    "preview": "Previews/Nature/wickcup_clump.png"
+  },
+  "dimensions_m": {
+    "width_x": 0.5148,
+    "depth_y_blender": 0.451,
+    "height_z_blender": 0.4413
+  },
+  "triangles": 426,
+  "materials": [
+    "Phosphor | sea-glass",
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Small, sparse, upright flowers with three pearls of light. Scatter as a ground signal between taller Hushbell clumps.",
+  "collision_notes": "Cosmetic; no collision.",
+  "placement_clearance": "Allow a 0.32 m radius planting patch outside the visible seam of a doorway.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source."
+}

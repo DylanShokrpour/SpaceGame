@@ -1,0 +1,258 @@
+{
+  "profileId": "fly-veilglass",
+  "legacyProfileId": "fly-veilglass",
+  "family": "flying",
+  "skeletonId": "fly-veilglass-bind-v1",
+  "near": "modular/fly-veilglass/near.glb",
+  "far": "modular/fly-veilglass/far.glb",
+  "source": "../source/modular/fly-veilglass/rig.blend",
+  "slots": {
+    "abdomen": {
+      "default": "snub",
+      "options": [
+        {
+          "id": "petal-abdomen",
+          "nodes": [
+            "PART__abdomen__petal-abdomen__current"
+          ],
+          "socket": "SOCKET_Abdomen",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "snub",
+          "nodes": [
+            "PART__abdomen__snub__retained"
+          ],
+          "socket": "SOCKET_Abdomen",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "taper",
+          "nodes": [
+            "PART__abdomen__taper__retained"
+          ],
+          "socket": "SOCKET_Abdomen",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "two-wing-ovipositor",
+          "nodes": [
+            "PART__abdomen__two-wing-ovipositor__current"
+          ],
+          "socket": "SOCKET_Abdomen",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "crown": {
+      "default": "plume",
+      "options": [
+        {
+          "id": "bifurcated-sensory-mask",
+          "nodes": [
+            "PART__crown__bifurcated-sensory-mask__current"
+          ],
+          "socket": "SOCKET_Head",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "plume",
+          "nodes": [
+            "PART__crown__plume__retained"
+          ],
+          "socket": "SOCKET_Head",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "sentinel-hook-mask",
+          "nodes": [
+            "PART__crown__sentinel-hook-mask__current"
+          ],
+          "socket": "SOCKET_Head",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "wire",
+          "nodes": [
+            "PART__crown__wire__retained"
+          ],
+          "socket": "SOCKET_Head",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "thorax": {
+      "default": "legacy-pollinator-thorax",
+      "options": [
+        {
+          "id": "legacy-pollinator-thorax",
+          "nodes": [
+            "PART__thorax__legacy-pollinator-thorax__retained"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "pillar-thorax",
+          "nodes": [
+            "PART__thorax__pillar-thorax__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "ribbon-thorax",
+          "nodes": [
+            "PART__thorax__ribbon-thorax__current"
+          ],
+          "socket": "SOCKET_Body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "wings": {
+      "default": "ocellus",
+      "options": [
+        {
+          "id": "flying-orchid-quartet",
+          "nodes": [
+            "PART__wings__flying-orchid-quartet__current"
+          ],
+          "socket": "SOCKET_WingRoot",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "narrow-needle-quartet",
+          "nodes": [
+            "PART__wings__narrow-needle-quartet__current"
+          ],
+          "socket": "SOCKET_WingRoot",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "ocellus",
+          "nodes": [
+            "PART__wings__ocellus__retained"
+          ],
+          "socket": "SOCKET_WingRoot",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "swallow",
+          "nodes": [
+            "PART__wings__swallow__retained"
+          ],
+          "socket": "SOCKET_WingRoot",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    }
+  },
+  "animations": [
+    "Idle",
+    "Hover",
+    "Flap",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit"
+  ],
+  "locomotion": {
+    "Idle": 0,
+    "Hover": 0,
+    "Flap": 1.4,
+    "Flee": 3.1,
+    "TurnLeft": 0.7,
+    "TurnRight": 0.7,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "clipPolicy": {},
+  "nativeMotionProfile": "Four-wing nocturnal pollinator",
+  "sockets": [
+    "SOCKET_Abdomen",
+    "SOCKET_Body",
+    "SOCKET_Head",
+    "SOCKET_Mouth",
+    "SOCKET_WingRoot",
+    "SOCKET_Wingtip.L",
+    "SOCKET_Wingtip.R"
+  ],
+  "materialRegions": {
+    "BELLY": [
+      "BELLY__MODULAR_CURRENT",
+      "BELLY"
+    ],
+    "SKIN_PRIMARY": [
+      "SKIN_PRIMARY__MODULAR_CURRENT",
+      "SKIN_PRIMARY"
+    ],
+    "SKIN_SECONDARY": [
+      "SKIN_SECONDARY__MODULAR_CURRENT",
+      "SKIN_SECONDARY"
+    ],
+    "BIOLUMINESCENT": [
+      "BIOLUMINESCENT__MODULAR_CURRENT",
+      "BIOLUMINESCENT"
+    ],
+    "MEMBRANE": [
+      "MEMBRANE__MODULAR_CURRENT",
+      "MEMBRANE"
+    ],
+    "MARKING": [
+      "MARKING"
+    ],
+    "ARMOR": [
+      "ARMOR__MODULAR_CURRENT",
+      "ARMOR"
+    ],
+    "EYE": [
+      "EYE__MODULAR_CURRENT",
+      "EYE"
+    ],
+    "PUPIL": [
+      "PUPIL__MODULAR_CURRENT",
+      "PUPIL"
+    ]
+  },
+  "testedConfigurations": [
+    {
+      "abdomen": "snub",
+      "crown": "plume",
+      "thorax": "legacy-pollinator-thorax",
+      "wings": "ocellus"
+    }
+  ],
+  "compatibility": {
+    "requires": [],
+    "excludes": [],
+    "mode": "tested-only"
+  },
+  "description": "Complete anatomy overlays with exact legacy bind and timing; older geometry retained as selectable variants. All part IDs refer to complete validated assemblies on this rig; individual wings/fins are not standalone swappable bones.",
+  "notes": {
+    "lodTrianglesNearAllChoices": 14912,
+    "lodTrianglesFarAllChoices": 8834,
+    "regionalUV": "All new material slots have model-local UV0. Old materials and vertex indices retained in default LOD0; semantic eye and pupil colors remain protected."
+  },
+  "authoredHabitat": [
+    "dense vegetation",
+    "forest canopy",
+    "open sky"
+  ]
+}

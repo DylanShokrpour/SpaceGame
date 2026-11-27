@@ -1,0 +1,836 @@
+{
+  "version": 1,
+  "themeSource": "Planet-Parade-Orbital-Planet-Art.zip/runtime/presets/planet-art-styles.json, SHA-256 75f79490bf24a683e67fb1da87f730cd4d8b91beb01a8722cb892212893f27ae",
+  "manifestRoot": "relative to runtime/",
+  "maskColorSpace": "linearData",
+  "maskChannels": {
+    "R": "visible surface marking coverage",
+    "G": "secondary pigmentation coverage",
+    "B": "emission coverage, never emitted directly as blue"
+  },
+  "roleSets": {
+    "albedo": [
+      "SKIN_PRIMARY",
+      "SKIN_SECONDARY",
+      "SHELL",
+      "ARMOR",
+      "SCALE",
+      "FEATHER",
+      "FUR",
+      "MEMBRANE",
+      "MARKING",
+      "BELLY",
+      "MECHANICAL"
+    ],
+    "overlay": [
+      "REGION_MARKING",
+      "REGION_EMISSION",
+      "REGION_HOT_CORE"
+    ],
+    "nativeEmission": [
+      "BIOLUMINESCENT",
+      "EMISSIVE"
+    ],
+    "protected": [
+      "EYE",
+      "EYES",
+      "PUPIL",
+      "MOUTH",
+      "TEETH",
+      "CLAW",
+      "HORN"
+    ]
+  },
+  "projection": {
+    "default": "normalized rest-space XZ (dorsal paint continuous through seams), older untextured GLBs need no UV0 input. Largest-body reference excludes head/limbs/tails and hidden options. Side-only subjects can use ZY after validation. Additional UV set or private cloned geometry, never modify cached original mesh/skin. Reuse that same frame on far model. Use UV sampling shader only when custom untouched material path already needs it; this reference adapter uses ordinary mapped Three materials.",
+    "vary": [
+      "mirror U (optional, chosen once for species)",
+      "small UV offset within safe range",
+      "palette rows and tint independent"
+    ],
+    "safeUvWrap": "ClampToEdge; no tile repetition across boundaries unless a selected map supports it."
+  },
+  "recipes": {
+    "lush-forest": {
+      "shortName": "Woodland",
+      "artistNotes": "Canopy-broken fern strokes and darker shoulder leaflets; moss greens carry small cream or cacao marks.",
+      "surfaceFocus": [
+        "Skin",
+        "Shell",
+        "Foliage"
+      ],
+      "roughnessRange": [
+        0.58,
+        0.76
+      ],
+      "emissionIntensityRange": [
+        0,
+        0
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#293D32",
+          "#508065",
+          "#684D39"
+        ],
+        "secondary": [
+          "#608A71",
+          "#C6AB60",
+          "#8B7391"
+        ],
+        "mark": [
+          "#CFD5A2",
+          "#E4B879",
+          "#AFD3BA"
+        ],
+        "emission": [
+          "#F1EAB4",
+          "#F7D69A",
+          "#B8E1BF"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "leaf-ladder",
+          "mask": "regions/masks/lush-forest--leaf-ladder.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.06742,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "fern-mottle",
+          "mask": "regions/masks/lush-forest--fern-mottle.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.17456,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "bark-crescents",
+          "mask": "regions/masks/lush-forest--bark-crescents.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.08385,
+            "emission": 0.0
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": null
+    },
+    "tropical-coast": {
+      "shortName": "Coastal",
+      "artistNotes": "Foam-blue bars, mint lagoon fields and occasional salmon flecks; tide pigments only, not fluorescent surf.",
+      "surfaceFocus": [
+        "Skin",
+        "Shell",
+        "Fins"
+      ],
+      "roughnessRange": [
+        0.34,
+        0.56
+      ],
+      "emissionIntensityRange": [
+        0,
+        0
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#174D62",
+          "#1C6C72",
+          "#26546C"
+        ],
+        "secondary": [
+          "#49A9A8",
+          "#589CCA",
+          "#EB876A"
+        ],
+        "mark": [
+          "#E5FAE3",
+          "#F6D5A3",
+          "#FDB6A3"
+        ],
+        "emission": [
+          "#D4FAF3",
+          "#A0D7DA",
+          "#F5E9CD"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "tide-bands",
+          "mask": "regions/masks/tropical-coast--tide-bands.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.22071,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "foam-pools",
+          "mask": "regions/masks/tropical-coast--foam-pools.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.09554,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "coral-flecks",
+          "mask": "regions/masks/tropical-coast--coral-flecks.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.16934,
+            "emission": 0.0
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": null
+    },
+    "bioluminescent-forest": {
+      "shortName": "Luminous",
+      "artistNotes": "Midnight plum and teal tissue with sparse stationary photophores and thin glowing pathways. No flashing.",
+      "surfaceFocus": [
+        "Skin",
+        "Shell",
+        "Lamellae",
+        "Fins"
+      ],
+      "roughnessRange": [
+        0.41,
+        0.62
+      ],
+      "emissionIntensityRange": [
+        0.36,
+        0.74
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#201D40",
+          "#222A50",
+          "#14444A"
+        ],
+        "secondary": [
+          "#5858A0",
+          "#6652A2",
+          "#2E8C79"
+        ],
+        "mark": [
+          "#A195CE",
+          "#69DCCB",
+          "#E6A5CF"
+        ],
+        "emission": [
+          "#62F4D9",
+          "#C19AFF",
+          "#DAF2AE"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "lumen-channels",
+          "mask": "regions/masks/bioluminescent-forest--lumen-channels.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.16648,
+            "emission": 0.03832
+          }
+        },
+        {
+          "id": "lantern-spots",
+          "mask": "regions/masks/bioluminescent-forest--lantern-spots.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.07139,
+            "emission": 0.04739
+          }
+        },
+        {
+          "id": "mycelial-lattice",
+          "mask": "regions/masks/bioluminescent-forest--mycelial-lattice.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.112,
+            "emission": 0.03529
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": null
+    },
+    "romantic-haven": {
+      "shortName": "Rose Hour",
+      "artistNotes": "Pearl rose, eucalyptus, and periwinkle with light contrasting petal rhythms, not glowing or heart decals.",
+      "surfaceFocus": [
+        "Skin",
+        "Shell",
+        "Foliage"
+      ],
+      "roughnessRange": [
+        0.49,
+        0.65
+      ],
+      "emissionIntensityRange": [
+        0,
+        0
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#79475C",
+          "#4B637B",
+          "#575E64"
+        ],
+        "secondary": [
+          "#D6869A",
+          "#9FA9CB",
+          "#629289"
+        ],
+        "mark": [
+          "#FFDDD6",
+          "#ECD6CF",
+          "#D7DFBA"
+        ],
+        "emission": [
+          "#FFDAD3",
+          "#E8F0FD",
+          "#F6DEA9"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "blush-scales",
+          "mask": "regions/masks/romantic-haven--blush-scales.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.05294,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "rose-ribbons",
+          "mask": "regions/masks/romantic-haven--rose-ribbons.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.1248,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "petal-scallops",
+          "mask": "regions/masks/romantic-haven--petal-scallops.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.0191,
+            "emission": 0.0
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": null
+    },
+    "alien-wilderness": {
+      "shortName": "Xenowild",
+      "artistNotes": "Unfamiliar split-stripes and fluid chromatophore patches distinguish species. Quiet, sparse luminous dots are optional.",
+      "surfaceFocus": [
+        "Skin",
+        "Shell",
+        "Fins",
+        "Foliage"
+      ],
+      "roughnessRange": [
+        0.41,
+        0.58
+      ],
+      "emissionIntensityRange": [
+        0.07,
+        0.25
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#302654",
+          "#406045",
+          "#2C395E"
+        ],
+        "secondary": [
+          "#6A56AB",
+          "#CD8C4B",
+          "#507CA2"
+        ],
+        "mark": [
+          "#E4A46E",
+          "#A9DB61",
+          "#BEA1DB"
+        ],
+        "emission": [
+          "#A3EEDD",
+          "#D2F49C",
+          "#FAD49B"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "ink-weave",
+          "mask": "regions/masks/alien-wilderness--ink-weave.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.367,
+            "emission": 0.06344
+          }
+        },
+        {
+          "id": "chromatic-rings",
+          "mask": "regions/masks/alien-wilderness--chromatic-rings.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.31422,
+            "emission": 0.05214
+          }
+        },
+        {
+          "id": "spine-veins",
+          "mask": "regions/masks/alien-wilderness--spine-veins.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.32574,
+            "emission": 0.05091
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": null
+    },
+    "storybook-sweetlands": {
+      "shortName": "Sweetlands",
+      "artistNotes": "Inventive citrus/glaze patterns on broad color blocks. Carefully bounded saturation keeps colors readable at Atlas size.",
+      "surfaceFocus": [
+        "Skin",
+        "Shell",
+        "Foliage"
+      ],
+      "roughnessRange": [
+        0.44,
+        0.67
+      ],
+      "emissionIntensityRange": [
+        0,
+        0
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#6A486F",
+          "#A65067",
+          "#477F7F"
+        ],
+        "secondary": [
+          "#D488AA",
+          "#F3BB66",
+          "#79BDB0"
+        ],
+        "mark": [
+          "#FFE0A8",
+          "#F9EBCA",
+          "#FFC3EC"
+        ],
+        "emission": [
+          "#FFEDAE",
+          "#F8DBE8",
+          "#A5E7D7"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "sherbet-streaks",
+          "mask": "regions/masks/storybook-sweetlands--sherbet-streaks.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.17738,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "sugar-specks",
+          "mask": "regions/masks/storybook-sweetlands--sugar-specks.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.03114,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "glazed-ripples",
+          "mask": "regions/masks/storybook-sweetlands--glazed-ripples.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.17875,
+            "emission": 0.0
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": null
+    },
+    "stormlands": {
+      "shortName": "Storm",
+      "artistNotes": "Cold slate, tungsten and mist off an angular wind line. Slashes look like pigmentation, not animated electricity.",
+      "surfaceFocus": [
+        "Skin",
+        "Shell",
+        "Feathers",
+        "Fins"
+      ],
+      "roughnessRange": [
+        0.39,
+        0.6
+      ],
+      "emissionIntensityRange": [
+        0,
+        0
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#29364C",
+          "#313B5A",
+          "#364C58"
+        ],
+        "secondary": [
+          "#617694",
+          "#677F9E",
+          "#648987"
+        ],
+        "mark": [
+          "#BFCEDE",
+          "#A0C9D8",
+          "#D3C1BB"
+        ],
+        "emission": [
+          "#C0E3F5",
+          "#BCDDEA",
+          "#B8D7DD"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "squall-streaks",
+          "mask": "regions/masks/stormlands--squall-streaks.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.08134,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "front-bands",
+          "mask": "regions/masks/stormlands--front-bands.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.13799,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "hail-crescents",
+          "mask": "regions/masks/stormlands--hail-crescents.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.18469,
+            "emission": 0.0
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": null
+    },
+    "garden-after-rain": {
+      "shortName": "Rain Garden",
+      "artistNotes": "Rain-soft jade and blue-grey with tiny dew dimples or staggered leaf-veins. Cream accents avoid puddle-like reflections.",
+      "surfaceFocus": [
+        "Skin",
+        "Shell",
+        "Foliage"
+      ],
+      "roughnessRange": [
+        0.32,
+        0.53
+      ],
+      "emissionIntensityRange": [
+        0,
+        0
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#3D5851",
+          "#394B62",
+          "#4B6146"
+        ],
+        "secondary": [
+          "#6D9A79",
+          "#7093A1",
+          "#A2A368"
+        ],
+        "mark": [
+          "#BCE7BA",
+          "#D6D7BD",
+          "#D0DEAC"
+        ],
+        "emission": [
+          "#BFF0DF",
+          "#DBF4C6",
+          "#D4E7DD"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "dew-rings",
+          "mask": "regions/masks/garden-after-rain--dew-rings.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.09115,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "lichen-dapple",
+          "mask": "regions/masks/garden-after-rain--lichen-dapple.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.15802,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "rain-veins",
+          "mask": "regions/masks/garden-after-rain--rain-veins.png",
+          "projection": "dorsalXZ",
+          "emissive": false,
+          "coverage": {
+            "marking": 0.06916,
+            "emission": 0.0
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": null
+    },
+    "volcanic-badlands": {
+      "shortName": "Volcanic",
+      "artistNotes": "Basalt body with red-orange fault edges and sparse hotter centers. Fitted plates own the effect where supported.",
+      "surfaceFocus": [
+        "Shell",
+        "Armor"
+      ],
+      "roughnessRange": [
+        0.65,
+        0.84
+      ],
+      "emissionIntensityRange": [
+        0.33,
+        0.7
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#302D32",
+          "#292E37",
+          "#352D2A"
+        ],
+        "secondary": [
+          "#584751",
+          "#4B4856",
+          "#654B45"
+        ],
+        "mark": [
+          "#D9482C",
+          "#E85B28",
+          "#F0864A"
+        ],
+        "emission": [
+          "#FFBE65",
+          "#FFC05E",
+          "#FFE3A9"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "caldera-branches",
+          "mask": "regions/masks/volcanic-badlands--caldera-branches.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.12887,
+            "emission": 0.05647
+          }
+        },
+        {
+          "id": "rift-threads",
+          "mask": "regions/masks/volcanic-badlands--rift-threads.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.10924,
+            "emission": 0.04662
+          }
+        },
+        {
+          "id": "scoria-web",
+          "mask": "regions/masks/volcanic-badlands--scoria-web.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.12529,
+            "emission": 0.05499
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": "ARMOR and SHELL only; other regions tint without visible crack texture"
+    },
+    "drowned-kingdom": {
+      "shortName": "Drowned",
+      "artistNotes": "Petrol-blue depths, patina greens and muted fossil scallops; a low-intensity organ signal remains scarce.",
+      "surfaceFocus": [
+        "Skin",
+        "Shell",
+        "Fins"
+      ],
+      "roughnessRange": [
+        0.36,
+        0.58
+      ],
+      "emissionIntensityRange": [
+        0.04,
+        0.18
+      ],
+      "paletteSRGB": {
+        "body": [
+          "#153743",
+          "#183245",
+          "#244655"
+        ],
+        "secondary": [
+          "#376F69",
+          "#385C75",
+          "#497A78"
+        ],
+        "mark": [
+          "#85AFA5",
+          "#A7B9BD",
+          "#CCD7AF"
+        ],
+        "emission": [
+          "#83E1C5",
+          "#86BFEE",
+          "#D5E6AA"
+        ]
+      },
+      "layouts": [
+        {
+          "id": "pressure-bars",
+          "mask": "regions/masks/drowned-kingdom--pressure-bars.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.22299,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "brine-rosettes",
+          "mask": "regions/masks/drowned-kingdom--brine-rosettes.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.0747,
+            "emission": 0.0
+          }
+        },
+        {
+          "id": "drowned-ribs",
+          "mask": "regions/masks/drowned-kingdom--drowned-ribs.png",
+          "projection": "dorsalXZ",
+          "emissive": true,
+          "coverage": {
+            "marking": 0.16804,
+            "emission": 0.0
+          }
+        }
+      ],
+      "maxEmissionCoverageFraction": 0.15,
+      "volcanicMaskRolePolicy": null
+    }
+  },
+  "integrationNotes": [
+    "All texture controls are independent. Base pigment, secondary pigment, visible mark and emissive hue each have separately seeded coordinates in a coordinated palette, plus roughness and marking strength.",
+    "Use stable saved exact resolved profile/part IDs and region layout/appearance values; never reselect on load or when LOD changes.",
+    "Fitted emissive fissures take precedence for the exact torso. Never add generic shader cracks or regional texture cracks on the fitted torso; preserve other parts original normals/material assignments.",
+    "No claiming universal physical grafts. The ten paint families are reusable; fitted physical adaptation is selectively enabled only where declared and tested. Unknown theme => original art unchanged."
+  ],
+  "fittedModules": {
+    "rule": "Only same bind, exact selected torso; optionally select a fitted variant independent of painted layout. Required node extras: regionTheme, regionLayout, requiresTorso, bodyFitted. fittedFissures true suppresses all legacy procedural cracks on that torso.",
+    "profile": "mod-scarab-hexapod",
+    "variants": {
+      "volcanic-badlands": {
+        "glbRegionTheme": "volcanic",
+        "layouts": [
+          "fissure-ash",
+          "fissure-mantle"
+        ]
+      },
+      "tropical-coast": {
+        "glbRegionTheme": "coastal",
+        "layouts": [
+          "tide-bands"
+        ]
+      },
+      "bioluminescent-forest": {
+        "glbRegionTheme": "luminous",
+        "layouts": [
+          "lumen-channels"
+        ]
+      }
+    },
+    "allowedTorsos": [
+      "reed-core",
+      "shield-vault",
+      "leaf-glider",
+      "spindle-ribs"
+    ],
+    "noCrossRigAttachments": true,
+    "sameBoundLODs": true,
+    "patternNode": "REGION__{torso}__{fittedLayout}",
+    "alternatePaintRoles": [
+      "REGION_MARKING",
+      "REGION_EMISSION",
+      "REGION_HOT_CORE"
+    ],
+    "legacyCrackSuppression": "Apply to the fitted torso only. If the existing effect cannot be scoped to that torso, disable it on the fitted instance and preserve noncrack pigmentation."
+  },
+  "sourceLibrary": "../source/regions/regional-materials.blend",
+  "referenceAdapter": "../integration/regional-material-reference.mjs",
+  "workedExample": "regions/scarab-regional-worked-example.json"
+}

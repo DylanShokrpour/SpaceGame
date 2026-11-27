@@ -1,0 +1,31 @@
+{
+  "id": "hollow_ring_trunk",
+  "name": "Hollow Ring Trunk",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/hollow_ring_trunk.blend",
+    "glb": "GLB/Nature/hollow_ring_trunk.glb",
+    "preview": "Previews/Nature/hollow_ring_trunk.png"
+  },
+  "dimensions_m": {
+    "width_x": 2.5664,
+    "depth_y_blender": 4.049,
+    "height_z_blender": 2.4121
+  },
+  "triangles": 2008,
+  "materials": [
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "A fallen, two-ended hollow tree of carved ringwood. Framed negative space, bracket fungi and exposed end grain replace a solid log.",
+  "collision_notes": "Treat as a nonwalkable obstacle by default. If a crawl is intentional, use authored side-shell hulls with the interior empty and test the player controller.",
+  "placement_clearance": "Lay across forest floor, keeping both mouths unobstructed for visual reads. Centerline runs along Blender \u00b1Y; do not use as a standing corridor.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source.",
+  "hollow_check": {
+    "through_view": true,
+    "method": "Nine test rays along Blender +Y between X=0\u20130.34 m and Z=0.81\u20131.44 m crossed the reimported GLB without hitting interior geometry. This certifies sight lines, not player fit."
+  }
+}

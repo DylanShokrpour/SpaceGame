@@ -1,0 +1,182 @@
+{
+  "id": "lm_key_of_oblivion",
+  "name": "The Key of Oblivion",
+  "category": "Landmarks",
+  "worker": "dream_landmarks",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Landmarks/lm_key_of_oblivion.blend",
+    "glb": "GLB/Landmarks/lm_key_of_oblivion.glb",
+    "preview": "Previews/Landmarks/lm_key_of_oblivion.png",
+    "manifest": "Manifests/Landmarks/lm_key_of_oblivion.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      3.63885,
+      1.03354,
+      8.94191
+    ],
+    "gltf_xyz": [
+      3.63885,
+      8.94191,
+      1.03354
+    ]
+  },
+  "triangle_count": 5816,
+  "material_names": [
+    "Nocturne \u2022 aged brass",
+    "Nocturne \u2022 bone porcelain",
+    "Nocturne \u2022 lavender stone",
+    "Nocturne \u2022 moonline",
+    "Nocturne \u2022 plum basalt",
+    "Nocturne \u2022 slate ceramic"
+  ],
+  "procedural_use": "Suspend the key at the ceiling socket or above an inaccessible ravine. Animate the swivel as one assembly, the ward shaft about its length, and the inner cipher charm about its own center. Use the ward-tip socket for a dream-lock cue.",
+  "colliders": {
+    "description": "No collider by default. If low enough to interact with, use a coarse proxy and keep clear of the narrow ornamental bittings."
+  },
+  "sockets": [
+    "SOCKET_ceiling",
+    "SOCKET_ward_tip"
+  ],
+  "pivot_names": [
+    "lm_key_of_oblivion",
+    "PIVOT_suspended_swivel",
+    "PIVOT_cipher_charm",
+    "PIVOT_bitted_shaft"
+  ],
+  "qa": {
+    "actual_blender_glb_reimport": true,
+    "roundtrip_triangles": 5816,
+    "all_meshes_have_uvs": true,
+    "model_only": true,
+    "glb_bytes": 384416,
+    "no_external_textures": true,
+    "all_pivots_have_geometry": true,
+    "nested_hierarchy_roundtrip": true,
+    "triangle_degeneracy_count": 0
+  },
+  "bounds_m": {
+    "blender_xyz": {
+      "min": [
+        -1.0355,
+        -0.5446,
+        -8.94191
+      ],
+      "max": [
+        2.60334,
+        0.48894,
+        0.0
+      ]
+    },
+    "gltf_xyz": {
+      "min": [
+        -1.0355,
+        -8.94191,
+        -0.48894
+      ],
+      "max": [
+        2.60334,
+        0.0,
+        0.5446
+      ]
+    }
+  },
+  "sockets_local_m": {
+    "SOCKET_ceiling": {
+      "parent": "lm_key_of_oblivion",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gltf_xyz": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "SOCKET_ward_tip": {
+      "parent": "PIVOT_bitted_shaft",
+      "blender_xyz": [
+        0.0,
+        -0.0,
+        -5.65
+      ],
+      "gltf_xyz": [
+        0.0,
+        -5.65,
+        0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        1.67067,
+        -8.78281,
+        0.17376
+      ]
+    }
+  },
+  "pivot_details": {
+    "PIVOT_suspended_swivel": {
+      "parent": "lm_key_of_oblivion",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        -0.91
+      ],
+      "gltf_xyz": [
+        0.0,
+        -0.91,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        -0.91,
+        -0.0
+      ],
+      "motion": "gentle swing about X or local glTF Z; rotate around Blender Z / glTF Y for slow spin"
+    },
+    "PIVOT_cipher_charm": {
+      "parent": "PIVOT_suspended_swivel",
+      "blender_xyz": [
+        -0.0,
+        0.0,
+        -1.28
+      ],
+      "gltf_xyz": [
+        -0.0,
+        -1.28,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.26565,
+        -2.16183,
+        0.02763
+      ],
+      "motion": "inner charm spins on dowel along Blender vertical Z / glTF Y"
+    },
+    "PIVOT_bitted_shaft": {
+      "parent": "PIVOT_suspended_swivel",
+      "blender_xyz": [
+        -0.0,
+        0.0,
+        -2.4
+      ],
+      "gltf_xyz": [
+        -0.0,
+        -2.4,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.49809,
+        -3.25717,
+        0.0518
+      ],
+      "motion": "ward shaft spins about length along Blender Z / glTF Y"
+    }
+  }
+}

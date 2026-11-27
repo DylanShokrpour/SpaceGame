@@ -1,0 +1,3217 @@
+{
+  "schemaVersion": 1,
+  "units": "m",
+  "axes": {
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "shipForward": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "matrixConvention": "glTF / THREE column major: target anchor matrix × inverse child mounting anchor matrix",
+  "sourcePolicy": "Ship profiles point to exact external models, never repackage original ships. Enabling another hull or cosmetic requires new actual fit.",
+  "mountRows": [
+    {
+      "id": "atlas-magma",
+      "upgradeId": "magma-lobber",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "volcanic/magma-lobber-fallback.glb",
+        "sha256": "05790dabf5a076af4d67f6197c7842f9f8991c625229a9c15bdd06b9f2ccff03",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "fore-weapon",
+      "virtualRoleSocket": "SLOT_PP_WEAPON",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/atlas-bow-key.glb",
+        "sha256": "eae6fe1d20be372a47a42aee1847aa6e41d9b90f61ec827764505181e84c2390",
+        "shipLocalPosition": [
+          0,
+          1.028,
+          -2.065
+        ],
+        "source": "../source/adapters/atlas-bow-key.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.028,
+        -2.065,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.028,
+        -2.065,
+        1
+      ],
+      "authoredOverlapBoundary": "Fallback art only; never override existing live Magma art or saved ID without verifying it is unavailable.",
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 21,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.3096,
+            0.04,
+            -2.73455
+          ],
+          "max": [
+            1.3096,
+            2.064,
+            2.61913
+          ],
+          "extentsM": [
+            2.6192,
+            2.024,
+            5.35368
+          ]
+        },
+        "outerAABBFootprintRadiusM": 3.032,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.73499,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "ember-magma",
+      "upgradeId": "magma-lobber",
+      "fixture": {
+        "shipId": "ember-dart",
+        "hullId": "hull-slipstream",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/ember-dart/ember-dart.glb",
+        "externalSha256": "9c816a7c3b4261064bdcfaef57a96c8adfe22e25bea2e334f9f6d2dbe6b617d9"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "volcanic/magma-lobber-fallback.glb",
+        "sha256": "05790dabf5a076af4d67f6197c7842f9f8991c625229a9c15bdd06b9f2ccff03",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "fore-weapon",
+      "virtualRoleSocket": "SLOT_PP_WEAPON",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/ember-bow-key.glb",
+        "sha256": "a1a9df282277c8146da804f6a8ca2ac4b98b269c1ce81ed0ef49c8aac09858a9",
+        "shipLocalPosition": [
+          0,
+          1.028,
+          -2.065
+        ],
+        "source": "../source/adapters/ember-bow-key.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.028,
+        -2.065,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.028,
+        -2.065,
+        1
+      ],
+      "authoredOverlapBoundary": "Fallback art only; never override existing live Magma art or saved ID without verifying it is unavailable.",
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 21,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.4896,
+            0.04,
+            -2.73455
+          ],
+          "max": [
+            1.4896,
+            2.114,
+            2.61913
+          ],
+          "extentsM": [
+            2.9792,
+            2.074,
+            5.35368
+          ]
+        },
+        "outerAABBFootprintRadiusM": 3.1139,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.80829,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "atlas-lumen",
+      "upgradeId": "lumen-beam",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "xeno/lumen-beam.glb",
+        "sha256": "dcc3de423922753a3e6491c610c985ab373cb7f64974e48425f72c14213fde89",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "fore-weapon",
+      "virtualRoleSocket": "SLOT_PP_WEAPON",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/atlas-bow-key.glb",
+        "sha256": "eae6fe1d20be372a47a42aee1847aa6e41d9b90f61ec827764505181e84c2390",
+        "shipLocalPosition": [
+          0,
+          1.028,
+          -2.065
+        ],
+        "source": "../source/adapters/atlas-bow-key.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.028,
+        -2.065,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.028,
+        -2.065,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 31,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.3096,
+            0.04,
+            -2.869
+          ],
+          "max": [
+            1.3096,
+            2.064,
+            2.61913
+          ],
+          "extentsM": [
+            2.6192,
+            2.024,
+            5.48813
+          ]
+        },
+        "outerAABBFootprintRadiusM": 3.1538,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.8713,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "ember-lumen",
+      "upgradeId": "lumen-beam",
+      "fixture": {
+        "shipId": "ember-dart",
+        "hullId": "hull-slipstream",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/ember-dart/ember-dart.glb",
+        "externalSha256": "9c816a7c3b4261064bdcfaef57a96c8adfe22e25bea2e334f9f6d2dbe6b617d9"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "xeno/lumen-beam.glb",
+        "sha256": "dcc3de423922753a3e6491c610c985ab373cb7f64974e48425f72c14213fde89",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "fore-weapon",
+      "virtualRoleSocket": "SLOT_PP_WEAPON",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/ember-bow-key.glb",
+        "sha256": "a1a9df282277c8146da804f6a8ca2ac4b98b269c1ce81ed0ef49c8aac09858a9",
+        "shipLocalPosition": [
+          0,
+          1.028,
+          -2.065
+        ],
+        "source": "../source/adapters/ember-bow-key.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.028,
+        -2.065,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.028,
+        -2.065,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 31,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.4896,
+            0.04,
+            -2.869
+          ],
+          "max": [
+            1.4896,
+            2.114,
+            2.61913
+          ],
+          "extentsM": [
+            2.9792,
+            2.074,
+            5.48813
+          ]
+        },
+        "outerAABBFootprintRadiusM": 3.2327,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.8713,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "atlas-living",
+      "upgradeId": "living-hullflower",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "volcanic/living-hullflower.glb",
+        "sha256": "d7fefbfb7015eed72a45012ccca270a6cf4a54143eab5ff712488201ec7917b4",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "botanical-tier",
+      "virtualRoleSocket": "SLOT_PP_BOTANICAL_PORT",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/atlas-port-root.glb",
+        "sha256": "4d9d1e3c6d80c5b000362d985280b6148b6f1b117bc51ea66aac528653f4f409",
+        "shipLocalPosition": [
+          -0.935,
+          1.02,
+          -1.555
+        ],
+        "source": "../source/adapters/atlas-port-root.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.935,
+        1.02,
+        -1.555,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.935,
+        1.02,
+        -1.555,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 26,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.37623,
+            0.04,
+            -2.59
+          ],
+          "max": [
+            1.3096,
+            2.064,
+            2.61913
+          ],
+          "extentsM": [
+            2.68583,
+            2.024,
+            5.20912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 2.9587,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.67012,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "atlas-flourishing",
+      "upgradeId": "flourishing-hullflower",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "volcanic/flourishing-hullflower.glb",
+        "sha256": "f422f8f137f33f9e8061810296eda24d837a65ad4cdab9d6d4ec41a752e96aeb",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "botanical-tier",
+      "virtualRoleSocket": "SLOT_PP_BOTANICAL_PORT",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/atlas-port-root.glb",
+        "sha256": "4d9d1e3c6d80c5b000362d985280b6148b6f1b117bc51ea66aac528653f4f409",
+        "shipLocalPosition": [
+          -0.935,
+          1.02,
+          -1.555
+        ],
+        "source": "../source/adapters/atlas-port-root.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.935,
+        1.02,
+        -1.555,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.935,
+        1.02,
+        -1.555,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 26,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.46765,
+            0.04,
+            -2.59
+          ],
+          "max": [
+            1.3096,
+            2.064,
+            2.61913
+          ],
+          "extentsM": [
+            2.77725,
+            2.024,
+            5.20912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 3.0023,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.67012,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "warden-living",
+      "upgradeId": "living-hullflower",
+      "fixture": {
+        "shipId": "verdant-warden",
+        "hullId": "verdant-warden",
+        "externalPath": "Planet-Parade-Specialized-Ships/runtime/ships/verdant-warden/verdant-warden.glb",
+        "externalSha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "volcanic/living-hullflower.glb",
+        "sha256": "d7fefbfb7015eed72a45012ccca270a6cf4a54143eab5ff712488201ec7917b4",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "botanical-tier",
+      "virtualRoleSocket": "SLOT_PP_BOTANICAL_PORT",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/verdant-bow-root.glb",
+        "sha256": "93a0c5ecac7f9882369d150fae7c06f616ac6b64f61453f888ea12b81a8a2de7",
+        "shipLocalPosition": [
+          0,
+          0.928,
+          -3.225
+        ],
+        "source": "../source/adapters/verdant-bow-root.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.928,
+        -3.225,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.928,
+        -3.225,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 26,
+        "sampledHostPoses": 5,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -4.40481,
+            0.04,
+            -4.32
+          ],
+          "max": [
+            4.40481,
+            2.05,
+            4.15
+          ],
+          "extentsM": [
+            8.80962,
+            2.01,
+            8.47
+          ]
+        },
+        "outerAABBFootprintRadiusM": 6.1697,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": false,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 4.59103,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": true
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "warden-flourishing",
+      "upgradeId": "flourishing-hullflower",
+      "fixture": {
+        "shipId": "verdant-warden",
+        "hullId": "verdant-warden",
+        "externalPath": "Planet-Parade-Specialized-Ships/runtime/ships/verdant-warden/verdant-warden.glb",
+        "externalSha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "volcanic/flourishing-hullflower.glb",
+        "sha256": "f422f8f137f33f9e8061810296eda24d837a65ad4cdab9d6d4ec41a752e96aeb",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "botanical-tier",
+      "virtualRoleSocket": "SLOT_PP_BOTANICAL_PORT",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/verdant-bow-root.glb",
+        "sha256": "93a0c5ecac7f9882369d150fae7c06f616ac6b64f61453f888ea12b81a8a2de7",
+        "shipLocalPosition": [
+          0,
+          0.928,
+          -3.225
+        ],
+        "source": "../source/adapters/verdant-bow-root.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.928,
+        -3.225,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.928,
+        -3.225,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 26,
+        "sampledHostPoses": 5,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -4.40481,
+            0.04,
+            -4.32
+          ],
+          "max": [
+            4.40481,
+            2.05,
+            4.15
+          ],
+          "extentsM": [
+            8.80962,
+            2.01,
+            8.47
+          ]
+        },
+        "outerAABBFootprintRadiusM": 6.1697,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": false,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 4.59103,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": true
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "atlas-xeno",
+      "upgradeId": "xeno-blink-drive",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "xeno/xeno-blink-drive.glb",
+        "sha256": "c6e29958931c53688323ec86be0cc6f400695ad48946eb95079800ee0180f4f9",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "xeno-blink-drive",
+      "virtualRoleSocket": "SLOT_PP_UTILITY_STARBOARD",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/atlas-starboard-spatial.glb",
+        "sha256": "d3ff7e74cea48ff7098cbca845cd747cd507816fa73fe781603a8b82b6b17a59",
+        "shipLocalPosition": [
+          0.935,
+          1.031,
+          -1.561
+        ],
+        "source": "../source/adapters/atlas-starboard-spatial.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.935,
+        1.031,
+        -1.561,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.935,
+        1.031,
+        -1.561,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 31,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.3096,
+            0.04,
+            -2.59
+          ],
+          "max": [
+            1.3096,
+            2.064,
+            2.61913
+          ],
+          "extentsM": [
+            2.6192,
+            2.024,
+            5.20912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 2.9283,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.67012,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "atlas-tidal",
+      "upgradeId": "tidal-aegis",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "native-socket",
+      "asset": {
+        "path": "defense/tidal-aegis.glb",
+        "sha256": "c89fce030052675231bd8db6721bdf215bd441257e1d681f5772285dbec3adc3",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "defense",
+      "virtualRoleSocket": "SLOT_SHIELD",
+      "actualShipNode": "SLOT_SHIELD",
+      "adapter": null,
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.0199999809265137,
+        1.3200000524520874,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.0199999809265137,
+        1.3200000524520874,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 36,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 0
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.3096,
+            0.04,
+            -2.59
+          ],
+          "max": [
+            1.3096,
+            2.064,
+            2.61913
+          ],
+          "extentsM": [
+            2.6192,
+            2.024,
+            5.20912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 2.9283,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.67012,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "ember-tidal",
+      "upgradeId": "tidal-aegis",
+      "fixture": {
+        "shipId": "ember-dart",
+        "hullId": "hull-slipstream",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/ember-dart/ember-dart.glb",
+        "externalSha256": "9c816a7c3b4261064bdcfaef57a96c8adfe22e25bea2e334f9f6d2dbe6b617d9"
+      },
+      "mountKind": "native-socket",
+      "asset": {
+        "path": "defense/tidal-aegis.glb",
+        "sha256": "c89fce030052675231bd8db6721bdf215bd441257e1d681f5772285dbec3adc3",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "defense",
+      "virtualRoleSocket": "SLOT_SHIELD",
+      "actualShipNode": "SLOT_SHIELD",
+      "adapter": null,
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.0199999809265137,
+        1.3200000524520874,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.0199999809265137,
+        1.3200000524520874,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 36,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 0
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.4896,
+            0.04,
+            -2.6
+          ],
+          "max": [
+            1.4896,
+            2.114,
+            2.61913
+          ],
+          "extentsM": [
+            2.9792,
+            2.074,
+            5.21912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 3.0131,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.80829,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "nebula-tidal",
+      "upgradeId": "tidal-aegis",
+      "fixture": {
+        "shipId": "nebula-manta",
+        "hullId": "nebula-manta",
+        "externalPath": "Planet-Parade-Specialized-Ships/runtime/ships/nebula-manta/nebula-manta.glb",
+        "externalSha256": "78162a2777bf6fbc119852367f805251781e398ee1b237feadfcfabbadcaf4b7"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "defense/tidal-aegis.glb",
+        "sha256": "c89fce030052675231bd8db6721bdf215bd441257e1d681f5772285dbec3adc3",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "defense",
+      "virtualRoleSocket": "SLOT_PP_SHIELD_STARBOARD",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/nebula-aegis-keel.glb",
+        "sha256": "ba63b23867b2728706aca8bf2c6fa1ab8f1efc35c6c481a4085961571d31aabf",
+        "shipLocalPosition": [
+          1.41,
+          1.098,
+          1.327
+        ],
+        "source": "../source/adapters/nebula-aegis-keel.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1.41,
+        1.098,
+        1.327,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1.41,
+        1.098,
+        1.327,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 36,
+        "sampledHostPoses": 5,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -5.72,
+            -0.22507,
+            -2.72
+          ],
+          "max": [
+            5.72,
+            2.08,
+            4.44
+          ],
+          "extentsM": [
+            11.44,
+            2.30507,
+            7.16
+          ]
+        },
+        "outerAABBFootprintRadiusM": 7.241,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": false,
+          "withinRecommendedAABBRadius": false,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 6.15766,
+          "withinRecommendedSampledVertexRadius": false,
+          "removeChocksForThisFixture": true
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "atlas-petalguard",
+      "upgradeId": "petalguard",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "native-socket",
+      "asset": {
+        "path": "defense/petalguard.glb",
+        "sha256": "b56719cb77983dce9fc7fce5c570cc9fa9044bdd0bd638ee371737445c59c505",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "defense",
+      "virtualRoleSocket": "SLOT_SHIELD",
+      "actualShipNode": "SLOT_SHIELD",
+      "adapter": null,
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.0199999809265137,
+        1.3200000524520874,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.0199999809265137,
+        1.3200000524520874,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 26,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 0
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.3096,
+            0.04,
+            -2.59
+          ],
+          "max": [
+            1.3096,
+            2.064,
+            2.61913
+          ],
+          "extentsM": [
+            2.6192,
+            2.024,
+            5.20912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 2.9283,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.67012,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "ember-petalguard",
+      "upgradeId": "petalguard",
+      "fixture": {
+        "shipId": "ember-dart",
+        "hullId": "hull-slipstream",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/ember-dart/ember-dart.glb",
+        "externalSha256": "9c816a7c3b4261064bdcfaef57a96c8adfe22e25bea2e334f9f6d2dbe6b617d9"
+      },
+      "mountKind": "native-socket",
+      "asset": {
+        "path": "defense/petalguard.glb",
+        "sha256": "b56719cb77983dce9fc7fce5c570cc9fa9044bdd0bd638ee371737445c59c505",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "defense",
+      "virtualRoleSocket": "SLOT_SHIELD",
+      "actualShipNode": "SLOT_SHIELD",
+      "adapter": null,
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.0199999809265137,
+        1.3200000524520874,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.0199999809265137,
+        1.3200000524520874,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 26,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 0
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.4896,
+            0.04,
+            -2.6
+          ],
+          "max": [
+            1.4896,
+            2.114,
+            2.61913
+          ],
+          "extentsM": [
+            2.9792,
+            2.074,
+            5.21912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 3.0131,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.80829,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "atlas-renewal",
+      "upgradeId": "renewal-core",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "exact-host-additive-adapter",
+      "asset": {
+        "path": "defense/renewal-core.glb",
+        "sha256": "fe50b99da5204dc8e81a809d25f44b6a19c740aa80ae599945395b15cc1f1e44",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "renewal-core",
+      "virtualRoleSocket": "SLOT_PP_SUPPORT_PORT",
+      "actualShipNode": "SHIP_ROOT",
+      "adapter": {
+        "path": "adapters/atlas-aft-renewal.glb",
+        "sha256": "96dbcbc8a59582b78193df9e386ee8d5863d6605b3ee6fe75c27c3d2c37905a1",
+        "shipLocalPosition": [
+          -0.98,
+          1.102,
+          0.988
+        ],
+        "source": "../source/adapters/atlas-aft-renewal.blend",
+        "parent": "SHIP_ROOT",
+        "receiver": "SOCKET_INSTALLED",
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1
+      },
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.98,
+        1.102,
+        0.988,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.98,
+        1.102,
+        0.988,
+        1
+      ],
+      "authoredOverlapBoundary": null,
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 26,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 12
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.3096,
+            0.04,
+            -2.59
+          ],
+          "max": [
+            1.3096,
+            2.064,
+            2.61913
+          ],
+          "extentsM": [
+            2.6192,
+            2.024,
+            5.20912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 2.9283,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 2.67012,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "atlas-thunder",
+      "upgradeId": "thunderdrive-thrusters",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "replace-one-prior-slot-art",
+      "asset": {
+        "path": "propulsion/thunderdrive-thrusters.glb",
+        "sha256": "0adeaa1f3535bfc9cf4e142e87647cf96bf009fb592abbb29760e53907bceb42",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "thunderdrive-thrusters",
+      "virtualRoleSocket": "SLOT_ENGINE_CENTER",
+      "actualShipNode": "SLOT_ENGINE_CENTER",
+      "adapter": null,
+      "removeOnlyNamedArtChildren": [
+        {
+          "slot": "SLOT_ENGINE_CENTER",
+          "child": "Installed_·_Standard_Runabout_Drive"
+        }
+      ],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        -1.3435883843274957e-07,
+        0.9999999999999911,
+        0,
+        0,
+        -0.9999999999999911,
+        -1.3435883843274957e-07,
+        0,
+        0,
+        0.49000000953674316,
+        2.049999952316284,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9999998656411528,
+        2.6469779601696886e-23,
+        0,
+        0,
+        -2.6469779601696886e-23,
+        0.9999998656411528,
+        0,
+        0,
+        0.49000000953674316,
+        2.049999952316284,
+        1
+      ],
+      "authoredOverlapBoundary": "Only basalt-free fixed starter transom contact with stock Pressure Tub and Motor Socket Bellmouth at retained aft-lip interval; blade/exhaust/weapon mounts unaffected.",
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 31,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 0
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.3096,
+            0.04,
+            -2.59
+          ],
+          "max": [
+            1.3096,
+            2.064,
+            3.735
+          ],
+          "extentsM": [
+            2.6192,
+            2.024,
+            6.325
+          ]
+        },
+        "outerAABBFootprintRadiusM": 3.9579,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 3.76346,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": true
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "atlas-reefglider",
+      "upgradeId": "reefglider-wings",
+      "fixture": {
+        "shipId": "atlas-courier",
+        "hullId": "hull-sonata",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/atlas-courier/atlas-courier.glb",
+        "externalSha256": "9563e4b9b44bec6d75d80e85c7c6ab90519c94e20436e6f7f8408e69408b8893"
+      },
+      "mountKind": "native-socket",
+      "asset": {
+        "path": "propulsion/reefglider-wings.glb",
+        "sha256": "118b7b0e0abbb49872b3ae930ac383394e277224539fa0844b56aafcd648ff0a",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "reefglider-wings",
+      "virtualRoleSocket": "SLOT_WINGS",
+      "actualShipNode": "SLOT_WINGS",
+      "adapter": null,
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.6000000238418579,
+        0.47999998927116394,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.6000000238418579,
+        0.47999998927116394,
+        1
+      ],
+      "authoredOverlapBoundary": "Only HINGE material datum against stock pressure-tub boundary and port/starboard wing mount. Paired module always replaces old legacy stability module only if a separately verified saved fit calls for it.",
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 21,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 0
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -3.26301,
+            0.04,
+            -2.59
+          ],
+          "max": [
+            3.26301,
+            2.064,
+            2.61913
+          ],
+          "extentsM": [
+            6.52602,
+            2.024,
+            5.20912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 4.1841,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 3.32139,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "ember-thunder",
+      "upgradeId": "thunderdrive-thrusters",
+      "fixture": {
+        "shipId": "ember-dart",
+        "hullId": "hull-slipstream",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/ember-dart/ember-dart.glb",
+        "externalSha256": "9c816a7c3b4261064bdcfaef57a96c8adfe22e25bea2e334f9f6d2dbe6b617d9"
+      },
+      "mountKind": "replace-one-prior-slot-art",
+      "asset": {
+        "path": "propulsion/thunderdrive-thrusters.glb",
+        "sha256": "0adeaa1f3535bfc9cf4e142e87647cf96bf009fb592abbb29760e53907bceb42",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "thunderdrive-thrusters",
+      "virtualRoleSocket": "SLOT_ENGINE_CENTER",
+      "actualShipNode": "SLOT_ENGINE_CENTER",
+      "adapter": null,
+      "removeOnlyNamedArtChildren": [
+        {
+          "slot": "SLOT_ENGINE_CENTER",
+          "child": "Installed_·_Standard_Runabout_Drive"
+        }
+      ],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        -1.3435883843274957e-07,
+        0.9999999999999911,
+        0,
+        0,
+        -0.9999999999999911,
+        -1.3435883843274957e-07,
+        0,
+        0,
+        0.49000000953674316,
+        2.049999952316284,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0.9999998656411528,
+        2.6469779601696886e-23,
+        0,
+        0,
+        -2.6469779601696886e-23,
+        0.9999998656411528,
+        0,
+        0,
+        0.49000000953674316,
+        2.049999952316284,
+        1
+      ],
+      "authoredOverlapBoundary": "Only basalt-free fixed starter transom contact with stock Pressure Tub and Motor Socket Bellmouth at retained aft-lip interval; blade/exhaust/weapon mounts unaffected.",
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 31,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 0
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -1.4896,
+            0.04,
+            -2.6
+          ],
+          "max": [
+            1.4896,
+            2.114,
+            3.735
+          ],
+          "extentsM": [
+            2.9792,
+            2.074,
+            6.335
+          ]
+        },
+        "outerAABBFootprintRadiusM": 4.0211,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 3.76346,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": true
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    },
+    {
+      "id": "ember-reefglider",
+      "upgradeId": "reefglider-wings",
+      "fixture": {
+        "shipId": "ember-dart",
+        "hullId": "hull-slipstream",
+        "externalPath": "Planet-Parade-Modular-Shipyard/examples/ember-dart/ember-dart.glb",
+        "externalSha256": "9c816a7c3b4261064bdcfaef57a96c8adfe22e25bea2e334f9f6d2dbe6b617d9"
+      },
+      "mountKind": "native-socket",
+      "asset": {
+        "path": "propulsion/reefglider-wings.glb",
+        "sha256": "118b7b0e0abbb49872b3ae930ac383394e277224539fa0844b56aafcd648ff0a",
+        "anchor": "MOUNT_BASE"
+      },
+      "exclusiveEquippedVisualGroup": "reefglider-wings",
+      "virtualRoleSocket": "SLOT_WINGS",
+      "actualShipNode": "SLOT_WINGS",
+      "adapter": null,
+      "removeOnlyNamedArtChildren": [],
+      "receiverShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.6000000238418579,
+        0.47999998927116394,
+        1
+      ],
+      "finalModuleRootShipLocalMatrixColMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.6000000238418579,
+        0.47999998927116394,
+        1
+      ],
+      "authoredOverlapBoundary": "Only HINGE material datum against stock pressure-tub boundary and port/starboard wing mount. Paired module always replaces old legacy stability module only if a separately verified saved fit calls for it.",
+      "proof": {
+        "testResult": "verified-sampled-install",
+        "sampledModulePoses": 21,
+        "sampledHostPoses": 15,
+        "measuredMountAnchorStationaryDriftM": 0,
+        "unplannedIntersectingTrianglePairs": 0,
+        "coveredAdapterSolePoints": 0
+      },
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -3.26301,
+            0.04,
+            -2.6
+          ],
+          "max": [
+            3.26301,
+            2.114,
+            2.61913
+          ],
+          "extentsM": [
+            6.52602,
+            2.074,
+            5.21912
+          ]
+        },
+        "outerAABBFootprintRadiusM": 4.1841,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": true,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 3.32139,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": false
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Exact loaded assembled ship fixture. No wildcard procedural hull or future cosmetics approval."
+    }
+  ],
+  "verifiedCoEquipmentSets": [
+    {
+      "id": "atlas-seven-with-lumen",
+      "fitRows": [
+        "atlas-lumen",
+        "atlas-flourishing",
+        "atlas-xeno",
+        "atlas-tidal",
+        "atlas-renewal",
+        "atlas-thunder",
+        "atlas-reefglider"
+      ],
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -3.252,
+            0.04,
+            -2.869
+          ],
+          "max": [
+            3.252,
+            2.064,
+            3.735
+          ],
+          "extentsM": [
+            6.504,
+            2.024,
+            6.604
+          ]
+        },
+        "outerAABBFootprintRadiusM": 4.9523,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": false,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 3.76346,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": true
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Endpoint and midpoint geometry sampling of each module independently; does not advertise every random cosmetic or runtime gameplay combination."
+    },
+    {
+      "id": "atlas-seven-with-magma",
+      "fitRows": [
+        "atlas-magma",
+        "atlas-flourishing",
+        "atlas-xeno",
+        "atlas-tidal",
+        "atlas-renewal",
+        "atlas-thunder",
+        "atlas-reefglider"
+      ],
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -3.252,
+            0.04,
+            -2.73406
+          ],
+          "max": [
+            3.252,
+            2.064,
+            3.735
+          ],
+          "extentsM": [
+            6.504,
+            2.024,
+            6.46906
+          ]
+        },
+        "outerAABBFootprintRadiusM": 4.9523,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": false,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 3.76346,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": true
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Endpoint and midpoint geometry sampling of each module independently; does not advertise every random cosmetic or runtime gameplay combination."
+    },
+    {
+      "id": "ember-lumen-thunder-reef-tidal",
+      "fitRows": [
+        "ember-lumen",
+        "ember-thunder",
+        "ember-reefglider",
+        "ember-tidal"
+      ],
+      "dockPreview": {
+        "poseBoundsM": {
+          "min": [
+            -3.252,
+            0.04,
+            -2.869
+          ],
+          "max": [
+            3.252,
+            2.114,
+            3.735
+          ],
+          "extentsM": [
+            6.504,
+            2.074,
+            6.604
+          ]
+        },
+        "outerAABBFootprintRadiusM": 4.9523,
+        "asterline": {
+          "fitsDeclaredPreviewEnvelope": true,
+          "withinRecommendedAABBRadius": false,
+          "removeChocksIfActualFootprintRadiusAboveM": 3.55,
+          "scope": "Saved Asterline published footprint; no doorway and no colliders claimed.",
+          "sampledVertexRadiusM": 3.76346,
+          "withinRecommendedSampledVertexRadius": true,
+          "removeChocksForThisFixture": true
+        },
+        "premiumYards": [
+          {
+            "environment": "lush-forest",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "volcanic",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "tropical-coast",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "bioluminescent",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "alien-wilderness",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "stormlands",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "drowned-kingdom",
+            "fitsPublishedStaticBerth": true
+          },
+          {
+            "environment": "sweetlands",
+            "fitsPublishedStaticBerth": true
+          }
+        ]
+      },
+      "scope": "Endpoint and midpoint geometry sampling of each module independently; does not advertise every random cosmetic or runtime gameplay combination."
+    }
+  ],
+  "hybridSubassemblyRows": [
+    {
+      "id": "thunderforge-cannon",
+      "base": "volcanic/magma-lobber-fallback.glb",
+      "baseSha256": "05790dabf5a076af4d67f6197c7842f9f8991c625229a9c15bdd06b9f2ccff03",
+      "child": "volcanic/thunderforge-cannon.glb",
+      "childSha256": "8c8cc5e88303b0181a60548405fba2cd7516cc54d698285d4167c3c4529a8e3c",
+      "receiver": "HYBRID_THUNDERFORGE",
+      "sourceAnchor": "MOUNT_BASE",
+      "neutralLocalMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.5740000009536743,
+        0.13600000739097595,
+        1
+      ],
+      "fitTests": 169,
+      "notes": "Exact optional Magma fallback only. Existing game Magma visual model unknown.",
+      "status": "verified-sampled-subassembly"
+    },
+    {
+      "id": "phase-lance",
+      "base": "xeno/lumen-beam.glb",
+      "baseSha256": "dcc3de423922753a3e6491c610c985ab373cb7f64974e48425f72c14213fde89",
+      "child": "xeno/phase-lance.glb",
+      "childSha256": "88582db1580749e25d24fc867f08c6bad0ac83a432fcda05b06d66310df3c8e8",
+      "receiver": "HYBRID_LUMEN_MODE",
+      "sourceAnchor": "MOUNT_BASE",
+      "neutralLocalMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.26499998569488525,
+        -0.6679999828338623,
+        1
+      ],
+      "fitTests": 361,
+      "notes": "One Lumen accessory mode installed at once.",
+      "status": "verified-sampled-subassembly"
+    },
+    {
+      "id": "overcharged-lumen-beam",
+      "base": "xeno/lumen-beam.glb",
+      "baseSha256": "dcc3de423922753a3e6491c610c985ab373cb7f64974e48425f72c14213fde89",
+      "child": "xeno/overcharged-lumen-beam.glb",
+      "childSha256": "55f84294351404296fce65499e193cb498b2ef575f276b86c893a1bed5327055",
+      "receiver": "HYBRID_LUMEN_MODE",
+      "sourceAnchor": "MOUNT_BASE",
+      "neutralLocalMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.26499998569488525,
+        -0.6679999828338623,
+        1
+      ],
+      "fitTests": 361,
+      "notes": "One Lumen accessory mode installed at once.",
+      "status": "verified-sampled-subassembly"
+    },
+    {
+      "id": "flourishing-aegis",
+      "base": "defense/tidal-aegis.glb",
+      "baseSha256": "c89fce030052675231bd8db6721bdf215bd441257e1d681f5772285dbec3adc3",
+      "child": "defense/flourishing-aegis.glb",
+      "childSha256": "ad0cd7f874abb28538e9976b2a221e559e717d93d4c127a2e52af2acf6a5ea71",
+      "receiver": "HYBRID_FLOURISH",
+      "sourceAnchor": "MOUNT_BASE",
+      "neutralLocalMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.3109999895095825,
+        0,
+        1
+      ],
+      "fitTests": 352,
+      "notes": "One decorative Tidal cap per emitter.",
+      "status": "verified-sampled-subassembly"
+    },
+    {
+      "id": "prismatic-reef-shield",
+      "base": "defense/tidal-aegis.glb",
+      "baseSha256": "c89fce030052675231bd8db6721bdf215bd441257e1d681f5772285dbec3adc3",
+      "child": "defense/prismatic-reef-shield.glb",
+      "childSha256": "66cafa861c9ce50c5779167ef548ae20e0a6022281a804e58a789a16f36db8c5",
+      "receiver": "HYBRID_PRISM",
+      "sourceAnchor": "MOUNT_BASE",
+      "neutralLocalMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.3109999895095825,
+        0,
+        1
+      ],
+      "fitTests": 352,
+      "notes": "One decorative Tidal cap per emitter.",
+      "status": "verified-sampled-subassembly"
+    },
+    {
+      "id": "tidal-jetstream-left",
+      "base": "propulsion/reefglider-wings.glb",
+      "baseSha256": "118b7b0e0abbb49872b3ae930ac383394e277224539fa0844b56aafcd648ff0a",
+      "child": "propulsion/tidal-jetstream.glb",
+      "childSha256": "df5a74df97006d9a69e5bafc1d2f83263d47154ee443a726dd9964cbe28a5af9",
+      "receiver": "HYBRID_JETSTREAM_L",
+      "sourceAnchor": "MOUNT_BASE",
+      "neutralLocalMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2.240000009536743,
+        0.3100000135600567,
+        0.33500000834465027,
+        1
+      ],
+      "fitTests": 169,
+      "notes": "Part belongs to the exact Reefglider left animated cuff; Thunderdrive independently required.",
+      "status": "verified-sampled-subassembly"
+    },
+    {
+      "id": "tidal-jetstream-right",
+      "base": "propulsion/reefglider-wings.glb",
+      "baseSha256": "118b7b0e0abbb49872b3ae930ac383394e277224539fa0844b56aafcd648ff0a",
+      "child": "propulsion/tidal-jetstream.glb",
+      "childSha256": "df5a74df97006d9a69e5bafc1d2f83263d47154ee443a726dd9964cbe28a5af9",
+      "receiver": "HYBRID_JETSTREAM_R",
+      "sourceAnchor": "MOUNT_BASE",
+      "neutralLocalMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2.240000009536743,
+        0.3100000135600567,
+        0.33500000834465027,
+        1
+      ],
+      "fitTests": 169,
+      "notes": "Part belongs to the exact Reefglider right animated cuff; Thunderdrive independently required.",
+      "status": "verified-sampled-subassembly"
+    },
+    {
+      "id": "sweetstep-teleporter-left",
+      "base": "propulsion/sugar-rush-boots-left.glb",
+      "baseSha256": "494195ec5d08966c266b7ffadfa9bb157e75f0205057d68912ff8066bd503bb0",
+      "child": "propulsion/sweetstep-teleporter.glb",
+      "childSha256": "9f2c17eef96966373497ee704ea8fc84d4ef8f32f41fb3288b834a4f15952385",
+      "receiver": "HYBRID_SWEETSTEP_L",
+      "sourceAnchor": "MOUNT_BASE",
+      "neutralLocalMatrix": [
+        -1.3435885648505064e-07,
+        1.0000001343588565,
+        0,
+        0,
+        -1.0000001343588565,
+        -1.3435885648505064e-07,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -0.0729999989271164,
+        0.14000000059604645,
+        0.054999999701976776,
+        1
+      ],
+      "fitTests": 304,
+      "notes": "Existing left boot remains, footwear visual only.",
+      "status": "verified-sampled-subassembly"
+    },
+    {
+      "id": "sweetstep-teleporter-right",
+      "base": "propulsion/sugar-rush-boots-right.glb",
+      "baseSha256": "c086aa75793bec2933475d379f95506108af5777307469af6460c51c510e1efd",
+      "child": "propulsion/sweetstep-teleporter.glb",
+      "childSha256": "9f2c17eef96966373497ee704ea8fc84d4ef8f32f41fb3288b834a4f15952385",
+      "receiver": "HYBRID_SWEETSTEP_R",
+      "sourceAnchor": "MOUNT_BASE",
+      "neutralLocalMatrix": [
+        -1.3435885648505064e-07,
+        -1.0000001343588565,
+        0,
+        0,
+        1.0000001343588565,
+        -1.3435885648505064e-07,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.0729999989271164,
+        0.14000000059604645,
+        0.054999999701976776,
+        1
+      ],
+      "fitTests": 304,
+      "notes": "Existing right boot remains, footwear visual only.",
+      "status": "verified-sampled-subassembly"
+    }
+  ],
+  "victoryShipPreservation": {
+    "id": "celestial-sovereign",
+    "displayName": "Celestial Sovereign",
+    "externalGlb": "ships/celestial-sovereign/celestial-sovereign.glb",
+    "externalSha256": "1dd940760dce5166d1f92064438a639dcf22e1f79c04f872f41ab741043b5282",
+    "preserveAuthoredPalette": true,
+    "defaultPaintLocked": true,
+    "originalEquippedUpgradePaths": [
+      "engine",
+      "stability",
+      "maneuverability",
+      "hull",
+      "shield",
+      "cargo",
+      "cockpit-tech"
+    ],
+    "additiveUpgradeRows": [],
+    "validationScope": "Existing full gold-and-white authored model. No new equipment automatically fitted or assumed owned.",
+    "note": "Use existing as-authored visual route, not any fallback mount or generic starter sockets."
+  }
+}

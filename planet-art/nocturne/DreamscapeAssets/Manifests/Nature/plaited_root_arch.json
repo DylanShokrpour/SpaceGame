@@ -1,0 +1,33 @@
+{
+  "id": "plaited_root_arch",
+  "name": "Plaited Root Arch",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/plaited_root_arch.blend",
+    "glb": "GLB/Nature/plaited_root_arch.glb",
+    "preview": "Previews/Nature/plaited_root_arch.png"
+  },
+  "dimensions_m": {
+    "width_x": 5.8792,
+    "depth_y_blender": 1.3611,
+    "height_z_blender": 4.018
+  },
+  "triangles": 2038,
+  "materials": [
+    "Phosphor | sea-glass",
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Organic forest gateway. A freestanding braided arch frames a walk-through air gap and sparse hanging leaves.",
+  "collision_notes": "Use side-post capsules, optionally an overhead capsule; never close the gap with a box or convex hull of the complete mesh.",
+  "placement_clearance": "Reserve a centered 2 m wide \u00d7 2.5 m tall passage along Blender \u00b1Y. Base-to-base span 4.52 m.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source.",
+  "walkthrough_verification": {
+    "centered_width_m": 2,
+    "measured_min_headroom_m": 2.879,
+    "method": "Clip every imported triangle to Blender -1 <= X <= 1 and find the lowest Z. Entire through passage is clear."
+  }
+}

@@ -1,0 +1,3663 @@
+{
+  "id": "lush-forest",
+  "name": "Verdant Canopy Sanctuary",
+  "unlock": {
+    "resourceName": "Living Vines",
+    "resourceId": null,
+    "quantity": 50,
+    "coins": 0
+  },
+  "architecture": "environments/lush-forest/architecture.glb",
+  "blender": "../source/environments/lush-forest.blend",
+  "metersPerUnit": 1,
+  "anchors": {
+    "player_spawn": {
+      "node": "player_spawn",
+      "position": [
+        0.0,
+        0.0,
+        15.15
+      ],
+      "yawDegrees": 0.0
+    },
+    "ship_spawn": {
+      "node": "ship_spawn",
+      "position": [
+        0.0,
+        0.26,
+        0.0
+      ],
+      "yawDegrees": 0.0
+    },
+    "display_camera": {
+      "node": "display_camera",
+      "position": [
+        0.0,
+        2.45,
+        14.05
+      ],
+      "yawDegrees": 0.0,
+      "purpose": "preview hint only; no live XR transform"
+    },
+    "ship_inspection_area": {
+      "node": "ship_inspection_area",
+      "position": [
+        0.0,
+        0.26,
+        7.39
+      ],
+      "yawDegrees": 0.0,
+      "purpose": "front walking arc vertically grounded on round deck"
+    },
+    "ship_terminal": {
+      "node": "ship_terminal",
+      "position": [
+        -5.32,
+        0.0,
+        12.76
+      ],
+      "yawDegrees": -10.8862,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "upgrade_terminal": {
+      "node": "upgrade_terminal",
+      "position": [
+        7.37,
+        0.0,
+        12.1
+      ],
+      "yawDegrees": 17.18873,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "crafting_terminal": {
+      "node": "crafting_terminal",
+      "position": [
+        10.86,
+        0.0,
+        8.1
+      ],
+      "yawDegrees": -75.63043,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "atlas_terminal": {
+      "node": "atlas_terminal",
+      "position": [
+        -10.9,
+        0.0,
+        6.53
+      ],
+      "yawDegrees": 75.05747,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "launch_terminal": {
+      "node": "launch_terminal",
+      "position": [
+        8.28,
+        0.0,
+        -12.04
+      ],
+      "yawDegrees": -81.36001,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "ship_terminal_stand": {
+      "node": "ship_terminal_stand",
+      "position": [
+        -5.476753,
+        0.0,
+        13.575064
+      ],
+      "yawDegrees": -10.8862,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    },
+    "upgrade_terminal_stand": {
+      "node": "upgrade_terminal_stand",
+      "position": [
+        7.615282,
+        0.0,
+        12.89293
+      ],
+      "yawDegrees": 17.18873,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    },
+    "crafting_terminal_stand": {
+      "node": "crafting_terminal_stand",
+      "position": [
+        10.055966,
+        0.0,
+        8.305986
+      ],
+      "yawDegrees": -75.63043,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    },
+    "atlas_terminal_stand": {
+      "node": "atlas_terminal_stand",
+      "position": [
+        -10.098066,
+        0.0,
+        6.744016
+      ],
+      "yawDegrees": 75.05747,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    },
+    "launch_terminal_stand": {
+      "node": "launch_terminal_stand",
+      "position": [
+        7.459419,
+        0.0,
+        -11.915313
+      ],
+      "yawDegrees": -81.36001,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    },
+    "launch_portal": {
+      "node": "launch_portal",
+      "position": [
+        0.0,
+        0.0,
+        -16.13
+      ],
+      "yawDegrees": 0.0,
+      "purpose": "fixed headings -Z glTF/Blender +Y; transition after launch command; carve clear portal"
+    },
+    "ENV_FOREST_FALLS": {
+      "node": "ENV_FOREST_FALLS",
+      "position": [
+        -12.91,
+        1.8,
+        -8.94
+      ],
+      "yawDegrees": 0.0
+    }
+  },
+  "shipFit": {
+    "deckYMeters": 0.26,
+    "clearWidthMeters": 15.0,
+    "clearLengthMeters": 17.0,
+    "clearHeightMeters": 7.0,
+    "departureClearWidthMeters": 12.1,
+    "departureClearHeadroomMeters": 6.5
+  },
+  "sharedPlacements": [
+    {
+      "id": "ds3_lush_maidenhair_drift-0",
+      "assetId": "ds3_lush_maidenhair_drift",
+      "position": [
+        10.9,
+        0.01,
+        10.55
+      ],
+      "yawDegrees": 0.0,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_maidenhair_drift-1",
+      "assetId": "ds3_lush_maidenhair_drift",
+      "position": [
+        -12.53,
+        0.1,
+        -1.1
+      ],
+      "yawDegrees": 62.4524,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_maidenhair_drift-2",
+      "assetId": "ds3_lush_maidenhair_drift",
+      "position": [
+        -13.59,
+        0.1,
+        4.73
+      ],
+      "yawDegrees": 124.9048,
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_maidenhair_drift-3",
+      "assetId": "ds3_lush_maidenhair_drift",
+      "position": [
+        12.48,
+        0.04,
+        -12.9
+      ],
+      "yawDegrees": 187.3572,
+      "scale": [
+        1.13,
+        1.13,
+        1.13
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_waxleaf_rosettes-0",
+      "assetId": "ds3_lush_waxleaf_rosettes",
+      "position": [
+        -10.76,
+        0.08,
+        13.31
+      ],
+      "yawDegrees": 0.0,
+      "scale": [
+        1.02,
+        1.02,
+        1.02
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_waxleaf_rosettes-1",
+      "assetId": "ds3_lush_waxleaf_rosettes",
+      "position": [
+        11.9,
+        0.09,
+        8.22
+      ],
+      "yawDegrees": 62.4524,
+      "scale": [
+        0.91,
+        0.91,
+        0.91
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_waxleaf_rosettes-2",
+      "assetId": "ds3_lush_waxleaf_rosettes",
+      "position": [
+        -12.55,
+        0.12,
+        -12.3
+      ],
+      "yawDegrees": 124.9048,
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_waxleaf_rosettes-3",
+      "assetId": "ds3_lush_waxleaf_rosettes",
+      "position": [
+        12.48,
+        0.085,
+        3.65
+      ],
+      "yawDegrees": 187.3572,
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_layered_pine-0",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -14.98,
+        -2.01,
+        -17.38
+      ],
+      "yawDegrees": 0.0,
+      "scale": [
+        1.21,
+        1.21,
+        1.21
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_layered_pine-1",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        16.9,
+        -2.12,
+        -14.81
+      ],
+      "yawDegrees": 62.4524,
+      "scale": [
+        1.6,
+        1.6,
+        1.6
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_layered_pine-2",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -17.3,
+        -2.1,
+        -8.14
+      ],
+      "yawDegrees": 124.9048,
+      "scale": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "ds3_lush_layered_pine-3",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        18.7,
+        -2.1,
+        -9.14
+      ],
+      "yawDegrees": 187.3572,
+      "scale": [
+        1.11,
+        1.11,
+        1.11
+      ],
+      "optional": true,
+      "role": "shared forest flora, loaded only for this room"
+    },
+    {
+      "id": "outer-tree-0",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        19.705298,
+        -2.95,
+        -3.028086
+      ],
+      "yawDegrees": 0.0,
+      "scale": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-1",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        18.885668,
+        -2.613412,
+        -10.417007
+      ],
+      "yawDegrees": 46.40958,
+      "scale": [
+        1.79,
+        1.79,
+        1.79
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-2",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        15.63957,
+        -2.586281,
+        -17.412134
+      ],
+      "yawDegrees": 92.81916,
+      "scale": [
+        2.13,
+        2.13,
+        2.13
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-3",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        8.453042,
+        -2.893552,
+        -23.094164
+      ],
+      "yawDegrees": 139.22874,
+      "scale": [
+        2.4699999999999998,
+        2.4699999999999998,
+        2.4699999999999998
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-6",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -10.458546,
+        -3.061766,
+        -19.541947
+      ],
+      "yawDegrees": 278.45749,
+      "scale": [
+        2.13,
+        2.13,
+        2.13
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-7",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -16.386656,
+        -2.687205,
+        -15.368538
+      ],
+      "yawDegrees": 324.86707,
+      "scale": [
+        2.4699999999999998,
+        2.4699999999999998,
+        2.4699999999999998
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-8",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -21.070148,
+        -2.554257,
+        -8.891924
+      ],
+      "yawDegrees": 371.27665,
+      "scale": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-9",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -19.893608,
+        -2.785153,
+        -0.678719
+      ],
+      "yawDegrees": 417.68623,
+      "scale": [
+        1.79,
+        1.79,
+        1.79
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-10",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -20.209808,
+        -3.167608,
+        6.523544
+      ],
+      "yawDegrees": 464.09581,
+      "scale": [
+        2.13,
+        2.13,
+        2.13
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-11",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -18.084121,
+        -3.349996,
+        13.64453
+      ],
+      "yawDegrees": 510.5054,
+      "scale": [
+        2.4699999999999998,
+        2.4699999999999998,
+        2.4699999999999998
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-12",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -11.302998,
+        -3.164629,
+        19.950382
+      ],
+      "yawDegrees": 556.91498,
+      "scale": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-13",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        -5.720778,
+        -2.781933,
+        24.562743
+      ],
+      "yawDegrees": 603.32456,
+      "scale": [
+        1.79,
+        1.79,
+        1.79
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-14",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        1.287994,
+        -2.553757,
+        26.736008
+      ],
+      "yawDegrees": 649.73414,
+      "scale": [
+        2.13,
+        2.13,
+        2.13
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-15",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        7.5293,
+        -2.689885,
+        20.086819
+      ],
+      "yawDegrees": 696.14372,
+      "scale": [
+        2.4699999999999998,
+        2.4699999999999998,
+        2.4699999999999998
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-16",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        13.95187,
+        -3.065161,
+        17.288435
+      ],
+      "yawDegrees": 742.5533,
+      "scale": [
+        1.45,
+        1.45,
+        1.45
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-17",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        19.493053,
+        -3.334559,
+        12.073559
+      ],
+      "yawDegrees": 788.96288,
+      "scale": [
+        1.79,
+        1.79,
+        1.79
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "outer-tree-18",
+      "assetId": "ds3_lush_layered_pine",
+      "position": [
+        19.539271,
+        -3.250395,
+        4.835174
+      ],
+      "yawDegrees": 835.37247,
+      "scale": [
+        2.13,
+        2.13,
+        2.13
+      ],
+      "optional": true,
+      "role": "distant forest; same cached donor mesh"
+    },
+    {
+      "id": "ship_terminal-shared",
+      "assetId": "terminal-core",
+      "position": [
+        -5.32,
+        0.0,
+        12.76
+      ],
+      "yawDegrees": -10.8862,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "ship_terminal"
+    },
+    {
+      "id": "upgrade_terminal-shared",
+      "assetId": "terminal-core",
+      "position": [
+        7.37,
+        0.0,
+        12.1
+      ],
+      "yawDegrees": 17.18873,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "upgrade_terminal"
+    },
+    {
+      "id": "crafting_terminal-shared",
+      "assetId": "terminal-aux",
+      "position": [
+        10.86,
+        0.0,
+        8.1
+      ],
+      "yawDegrees": -75.63043,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "crafting_terminal"
+    },
+    {
+      "id": "atlas_terminal-shared",
+      "assetId": "terminal-aux",
+      "position": [
+        -10.9,
+        0.0,
+        6.53
+      ],
+      "yawDegrees": 75.05747,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "atlas_terminal"
+    },
+    {
+      "id": "launch_terminal-shared",
+      "assetId": "terminal-core",
+      "position": [
+        8.28,
+        0.0,
+        -12.04
+      ],
+      "yawDegrees": -81.36001,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "launch_terminal"
+    }
+  ],
+  "uniqueAssets": [],
+  "optionalAssets": [
+    "ds3_lush_layered_pine",
+    "ds3_lush_maidenhair_drift",
+    "ds3_lush_waxleaf_rosettes"
+  ],
+  "collision": {
+    "walkable": [
+      {
+        "id": "Living oval ground deck",
+        "type": "polygon",
+        "boundary": [
+          [
+            -9.5,
+            16.2
+          ],
+          [
+            -14.3,
+            13.0
+          ],
+          [
+            -15.49,
+            8.2
+          ],
+          [
+            -15.5,
+            -0.4
+          ],
+          [
+            -15.2,
+            -7.4
+          ],
+          [
+            -13.7,
+            -13.6
+          ],
+          [
+            -10.1,
+            -17.95
+          ],
+          [
+            -6.87,
+            -19.0
+          ],
+          [
+            6.87,
+            -19.0
+          ],
+          [
+            11.0,
+            -17.43
+          ],
+          [
+            14.7,
+            -11.72
+          ],
+          [
+            15.7,
+            -6.45
+          ],
+          [
+            16.1,
+            1.8
+          ],
+          [
+            15.0,
+            9.82
+          ],
+          [
+            12.6,
+            14.5
+          ],
+          [
+            8.9,
+            16.05
+          ],
+          [
+            2.4,
+            17.8
+          ],
+          [
+            -3.5,
+            17.6
+          ]
+        ],
+        "surfaceY": 0
+      },
+      {
+        "id": "Circular growth-core landing dais",
+        "type": "polygon",
+        "boundary": [
+          [
+            10.07,
+            -0.0
+          ],
+          [
+            9.98385,
+            -1.314399
+          ],
+          [
+            9.726873,
+            -2.606308
+          ],
+          [
+            9.303467,
+            -3.853622
+          ],
+          [
+            8.720876,
+            -5.035
+          ],
+          [
+            7.989068,
+            -6.130228
+          ],
+          [
+            7.120565,
+            -7.120565
+          ],
+          [
+            6.130228,
+            -7.989068
+          ],
+          [
+            5.035,
+            -8.720876
+          ],
+          [
+            3.853622,
+            -9.303467
+          ],
+          [
+            2.606308,
+            -9.726873
+          ],
+          [
+            1.314399,
+            -9.98385
+          ],
+          [
+            0.0,
+            -10.07
+          ],
+          [
+            -1.314399,
+            -9.98385
+          ],
+          [
+            -2.606308,
+            -9.726873
+          ],
+          [
+            -3.853622,
+            -9.303467
+          ],
+          [
+            -5.035,
+            -8.720876
+          ],
+          [
+            -6.130228,
+            -7.989068
+          ],
+          [
+            -7.120565,
+            -7.120565
+          ],
+          [
+            -7.989068,
+            -6.130228
+          ],
+          [
+            -8.720876,
+            -5.035
+          ],
+          [
+            -9.303467,
+            -3.853622
+          ],
+          [
+            -9.726873,
+            -2.606308
+          ],
+          [
+            -9.98385,
+            -1.314399
+          ],
+          [
+            -10.07,
+            -0.0
+          ],
+          [
+            -9.98385,
+            1.314399
+          ],
+          [
+            -9.726873,
+            2.606308
+          ],
+          [
+            -9.303467,
+            3.853622
+          ],
+          [
+            -8.720876,
+            5.035
+          ],
+          [
+            -7.989068,
+            6.130228
+          ],
+          [
+            -7.120565,
+            7.120565
+          ],
+          [
+            -6.130228,
+            7.989068
+          ],
+          [
+            -5.035,
+            8.720876
+          ],
+          [
+            -3.853622,
+            9.303467
+          ],
+          [
+            -2.606308,
+            9.726873
+          ],
+          [
+            -1.314399,
+            9.98385
+          ],
+          [
+            -0.0,
+            10.07
+          ],
+          [
+            1.314399,
+            9.98385
+          ],
+          [
+            2.606308,
+            9.726873
+          ],
+          [
+            3.853622,
+            9.303467
+          ],
+          [
+            5.035,
+            8.720876
+          ],
+          [
+            6.130228,
+            7.989068
+          ],
+          [
+            7.120565,
+            7.120565
+          ],
+          [
+            7.989068,
+            6.130228
+          ],
+          [
+            8.720876,
+            5.035
+          ],
+          [
+            9.303467,
+            3.853622
+          ],
+          [
+            9.726873,
+            2.606308
+          ],
+          [
+            9.98385,
+            1.314399
+          ]
+        ],
+        "surfaceY": 0.26
+      }
+    ],
+    "blockers": [
+      {
+        "id": "left_treeline_guard_0",
+        "type": "box",
+        "center": [
+          -11.5668,
+          0.4876,
+          14.2058
+        ],
+        "size": [
+          5.609129,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 146.2827,
+        "role": "rail"
+      },
+      {
+        "id": "left_treeline_guard_1",
+        "type": "box",
+        "center": [
+          -14.47794,
+          0.4876,
+          10.3138
+        ],
+        "size": [
+          4.811501,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 103.9101,
+        "role": "rail"
+      },
+      {
+        "id": "left_treeline_guard_2",
+        "type": "box",
+        "center": [
+          -15.06114,
+          0.4876,
+          3.7947
+        ],
+        "size": [
+          8.367805,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 90.0666,
+        "role": "rail"
+      },
+      {
+        "id": "left_treeline_guard_3",
+        "type": "box",
+        "center": [
+          -14.9202,
+          0.4876,
+          -3.7947
+        ],
+        "size": [
+          6.817239,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 87.5485,
+        "role": "rail"
+      },
+      {
+        "id": "left_treeline_guard_4",
+        "type": "box",
+        "center": [
+          -14.0454,
+          0.4876,
+          -10.216499
+        ],
+        "size": [
+          6.206289,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 76.4129,
+        "role": "rail"
+      },
+      {
+        "id": "left_treeline_guard_5",
+        "type": "box",
+        "center": [
+          -11.566799,
+          0.4876,
+          -15.349074
+        ],
+        "size": [
+          5.49171,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 50.4182,
+        "role": "rail"
+      },
+      {
+        "id": "left_treeline_guard_6",
+        "type": "box",
+        "center": [
+          -8.247419,
+          0.4876,
+          -17.976173
+        ],
+        "size": [
+          3.301606,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 18.0255,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_0",
+        "type": "box",
+        "center": [
+          8.61334,
+          0.4876,
+          -17.704979
+        ],
+        "size": [
+          4.263767,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -20.9718,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_1",
+        "type": "box",
+        "center": [
+          12.3874,
+          0.4876,
+          -14.1669
+        ],
+        "size": [
+          6.597415,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -57.2731,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_2",
+        "type": "box",
+        "center": [
+          14.6528,
+          0.4876,
+          -8.83062
+        ],
+        "size": [
+          5.212359,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -79.3421,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_3",
+        "type": "box",
+        "center": [
+          15.3276,
+          0.4876,
+          -2.2599
+        ],
+        "size": [
+          8.028265,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -87.247,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_4",
+        "type": "box",
+        "center": [
+          14.9902,
+          0.4876,
+          5.64732
+        ],
+        "size": [
+          7.867232,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -97.7463,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_5",
+        "type": "box",
+        "center": [
+          13.3032,
+          0.4876,
+          11.81952
+        ],
+        "size": [
+          5.103506,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -116.9579,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_6",
+        "type": "box",
+        "center": [
+          10.363001,
+          0.4876,
+          14.8473
+        ],
+        "size": [
+          3.871939,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -157.101,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_7",
+        "type": "box",
+        "center": [
+          5.4466,
+          0.4876,
+          16.451099
+        ],
+        "size": [
+          6.492777,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -164.8122,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_8",
+        "type": "box",
+        "center": [
+          -0.5302,
+          0.4876,
+          17.204399
+        ],
+        "size": [
+          5.690922,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 178.0424,
+        "role": "rail"
+      },
+      {
+        "id": "right_treeline_guard_9",
+        "type": "box",
+        "center": [
+          -6.266,
+          0.4876,
+          16.4268
+        ],
+        "size": [
+          5.941922,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 166.7608,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk -1_rail_0_0",
+        "type": "box",
+        "center": [
+          -14.215548,
+          0.5576,
+          -5.655353
+        ],
+        "size": [
+          1.884948,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 137.0328,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk -1_rail_0_1",
+        "type": "box",
+        "center": [
+          -15.616936,
+          0.7426,
+          -7.394929
+        ],
+        "size": [
+          2.630792,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 122.9984,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk -1_rail_0_2",
+        "type": "box",
+        "center": [
+          -16.505283,
+          0.9576,
+          -9.684443
+        ],
+        "size": [
+          2.414863,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 98.3483,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk -1_rail_0_3",
+        "type": "box",
+        "center": [
+          -16.524517,
+          1.1376,
+          -11.951297
+        ],
+        "size": [
+          2.180862,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 81.7806,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk -1_rail_1_0",
+        "type": "box",
+        "center": [
+          -12.764452,
+          0.5576,
+          -7.024647
+        ],
+        "size": [
+          1.608256,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 137.674,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk -1_rail_1_1",
+        "type": "box",
+        "center": [
+          -13.913064,
+          0.7426,
+          -8.39507
+        ],
+        "size": [
+          2.013308,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 123.8018,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk -1_rail_1_2",
+        "type": "box",
+        "center": [
+          -14.574717,
+          0.9576,
+          -10.045557
+        ],
+        "size": [
+          1.664468,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 97.322,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk -1_rail_1_3",
+        "type": "box",
+        "center": [
+          -14.535484,
+          1.1376,
+          -11.798703
+        ],
+        "size": [
+          1.896359,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 81.2008,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_-1_0",
+        "type": "box",
+        "center": [
+          -15.400001,
+          1.2176,
+          -12.46
+        ],
+        "size": [
+          1.516001,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 0.0,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_-1_1",
+        "type": "box",
+        "center": [
+          -14.226,
+          1.2176,
+          -12.875999
+        ],
+        "size": [
+          1.176625,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 45.0,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_-1_2",
+        "type": "box",
+        "center": [
+          -13.81,
+          1.2176,
+          -13.5
+        ],
+        "size": [
+          0.416,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 90.0,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_-1_3",
+        "type": "box",
+        "center": [
+          -14.226,
+          1.2176,
+          -14.124001
+        ],
+        "size": [
+          1.176625,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 135.0,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_-1_4",
+        "type": "box",
+        "center": [
+          -15.400001,
+          1.2176,
+          -14.54
+        ],
+        "size": [
+          1.516001,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 180.0,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_-1_5",
+        "type": "box",
+        "center": [
+          -16.574001,
+          1.2176,
+          -14.124001
+        ],
+        "size": [
+          1.176625,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -135.0,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk 1_rail_0_0",
+        "type": "box",
+        "center": [
+          12.764452,
+          0.5576,
+          -5.124647
+        ],
+        "size": [
+          1.608256,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 42.3261,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk 1_rail_0_1",
+        "type": "box",
+        "center": [
+          13.913064,
+          0.7426,
+          -6.49507
+        ],
+        "size": [
+          2.013308,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 56.1982,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk 1_rail_0_2",
+        "type": "box",
+        "center": [
+          14.574717,
+          0.9576,
+          -8.145557
+        ],
+        "size": [
+          1.664468,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 82.678,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk 1_rail_0_3",
+        "type": "box",
+        "center": [
+          14.535484,
+          1.1376,
+          -9.898703
+        ],
+        "size": [
+          1.896358,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 98.7992,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk 1_rail_1_0",
+        "type": "box",
+        "center": [
+          14.215548,
+          0.5576,
+          -3.755353
+        ],
+        "size": [
+          1.884948,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 42.9672,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk 1_rail_1_1",
+        "type": "box",
+        "center": [
+          15.616936,
+          0.7426,
+          -5.49493
+        ],
+        "size": [
+          2.630792,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 57.0016,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk 1_rail_1_2",
+        "type": "box",
+        "center": [
+          16.505283,
+          0.9576,
+          -7.784442
+        ],
+        "size": [
+          2.414863,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 81.6517,
+        "role": "rail"
+      },
+      {
+        "id": "Canopy upper botany walk 1_rail_1_3",
+        "type": "box",
+        "center": [
+          16.524517,
+          1.1376,
+          -10.051296
+        ],
+        "size": [
+          2.180861,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 98.2194,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_1_0",
+        "type": "box",
+        "center": [
+          15.400001,
+          1.2176,
+          -10.56
+        ],
+        "size": [
+          1.516001,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 0.0,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_1_1",
+        "type": "box",
+        "center": [
+          16.574001,
+          1.2176,
+          -10.976
+        ],
+        "size": [
+          1.176625,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 45.0,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_1_2",
+        "type": "box",
+        "center": [
+          16.99,
+          1.2176,
+          -11.6
+        ],
+        "size": [
+          0.415999,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 90.0,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_1_3",
+        "type": "box",
+        "center": [
+          16.574001,
+          1.2176,
+          -12.224
+        ],
+        "size": [
+          1.176625,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 134.9999,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_1_4",
+        "type": "box",
+        "center": [
+          15.400001,
+          1.2176,
+          -12.64
+        ],
+        "size": [
+          1.516001,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 180.0,
+        "role": "rail"
+      },
+      {
+        "id": "leaf_alert_1_5",
+        "type": "box",
+        "center": [
+          14.226,
+          1.2176,
+          -12.224
+        ],
+        "size": [
+          1.176626,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -135.0,
+        "role": "rail"
+      },
+      {
+        "id": "basin_-12.94_8.6",
+        "type": "box",
+        "center": [
+          -12.94,
+          0.37,
+          -8.6
+        ],
+        "size": [
+          2.1948,
+          0.74,
+          2.1855
+        ],
+        "yawDegrees": 0.0,
+        "role": "no-wade"
+      },
+      {
+        "id": "basin_12.76_9.81",
+        "type": "box",
+        "center": [
+          12.76,
+          0.37,
+          -9.81
+        ],
+        "size": [
+          2.9972,
+          0.74,
+          2.9845
+        ],
+        "yawDegrees": 0.0,
+        "role": "no-wade"
+      },
+      {
+        "id": "basin_-12.94_-6.2",
+        "type": "box",
+        "center": [
+          -12.94,
+          0.37,
+          6.2
+        ],
+        "size": [
+          2.006,
+          0.74,
+          1.9975
+        ],
+        "yawDegrees": 0.0,
+        "role": "no-wade"
+      },
+      {
+        "id": "basin_12.79_-6.45",
+        "type": "box",
+        "center": [
+          12.79,
+          0.37,
+          6.45
+        ],
+        "size": [
+          2.5016,
+          0.74,
+          2.491
+        ],
+        "yawDegrees": 0.0,
+        "role": "no-wade"
+      },
+      {
+        "id": "oak_column_0",
+        "type": "box",
+        "center": [
+          -12.84,
+          1.21,
+          10.41
+        ],
+        "size": [
+          2.55,
+          2.52,
+          2.6
+        ],
+        "yawDegrees": -7.4485,
+        "role": "root"
+      },
+      {
+        "id": "oak_column_1",
+        "type": "box",
+        "center": [
+          -14.07,
+          1.21,
+          3.89
+        ],
+        "size": [
+          2.55,
+          2.52,
+          2.6
+        ],
+        "yawDegrees": -7.4485,
+        "role": "root"
+      },
+      {
+        "id": "oak_column_2",
+        "type": "box",
+        "center": [
+          -13.35,
+          1.21,
+          -5.05
+        ],
+        "size": [
+          2.55,
+          2.52,
+          2.6
+        ],
+        "yawDegrees": -7.4485,
+        "role": "root"
+      },
+      {
+        "id": "oak_column_3",
+        "type": "box",
+        "center": [
+          -10.7,
+          1.21,
+          -12.93
+        ],
+        "size": [
+          2.55,
+          2.52,
+          2.6
+        ],
+        "yawDegrees": -7.4485,
+        "role": "root"
+      },
+      {
+        "id": "oak_column_4",
+        "type": "box",
+        "center": [
+          13.11,
+          1.21,
+          9.16
+        ],
+        "size": [
+          2.55,
+          2.52,
+          2.6
+        ],
+        "yawDegrees": 7.4485,
+        "role": "root"
+      },
+      {
+        "id": "oak_column_6",
+        "type": "box",
+        "center": [
+          13.16,
+          1.21,
+          -6.2
+        ],
+        "size": [
+          2.55,
+          2.52,
+          2.6
+        ],
+        "yawDegrees": 7.4485,
+        "role": "root"
+      },
+      {
+        "id": "oak_column_7",
+        "type": "box",
+        "center": [
+          11.24,
+          1.21,
+          -12.0
+        ],
+        "size": [
+          2.55,
+          2.52,
+          2.6
+        ],
+        "yawDegrees": 7.4485,
+        "role": "root"
+      },
+      {
+        "id": "ship_terminal_pedestal",
+        "type": "box",
+        "center": [
+          -5.32,
+          0.43,
+          12.76
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": -10.8862,
+        "role": "shared-device-base"
+      },
+      {
+        "id": "upgrade_terminal_pedestal",
+        "type": "box",
+        "center": [
+          7.37,
+          0.43,
+          12.1
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": 17.1887,
+        "role": "shared-device-base"
+      },
+      {
+        "id": "crafting_terminal_pedestal",
+        "type": "box",
+        "center": [
+          10.86,
+          0.43,
+          8.1
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": -75.6304,
+        "role": "shared-device-base"
+      },
+      {
+        "id": "atlas_terminal_pedestal",
+        "type": "box",
+        "center": [
+          -10.9,
+          0.43,
+          6.53
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": 75.0575,
+        "role": "shared-device-base"
+      },
+      {
+        "id": "launch_terminal_pedestal",
+        "type": "box",
+        "center": [
+          8.28,
+          0.43,
+          -12.04
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": -81.36,
+        "role": "shared-device-base"
+      }
+    ],
+    "ramps": [
+      {
+        "id": "tree-ring-slope-0",
+        "type": "wedge",
+        "boundary": [
+          [
+            10.054,
+            0.259,
+            -0.0
+          ],
+          [
+            9.967987,
+            0.259,
+            -1.31231
+          ],
+          [
+            10.985209,
+            0.0,
+            -1.44623
+          ],
+          [
+            11.08,
+            0.0,
+            -0.0
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-1",
+        "type": "wedge",
+        "boundary": [
+          [
+            9.967987,
+            0.259,
+            -1.31231
+          ],
+          [
+            9.711418,
+            0.259,
+            -2.602167
+          ],
+          [
+            10.702458,
+            0.0,
+            -2.867715
+          ],
+          [
+            10.985209,
+            0.0,
+            -1.44623
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-2",
+        "type": "wedge",
+        "boundary": [
+          [
+            9.711418,
+            0.259,
+            -2.602167
+          ],
+          [
+            9.288685,
+            0.259,
+            -3.847499
+          ],
+          [
+            10.236585,
+            0.0,
+            -4.240132
+          ],
+          [
+            10.702458,
+            0.0,
+            -2.867715
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-3",
+        "type": "wedge",
+        "boundary": [
+          [
+            9.288685,
+            0.259,
+            -3.847499
+          ],
+          [
+            8.707019,
+            0.259,
+            -5.027
+          ],
+          [
+            9.595561,
+            0.0,
+            -5.54
+          ],
+          [
+            10.236585,
+            0.0,
+            -4.240132
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-4",
+        "type": "wedge",
+        "boundary": [
+          [
+            8.707019,
+            0.259,
+            -5.027
+          ],
+          [
+            7.976374,
+            0.259,
+            -6.120487
+          ],
+          [
+            8.790355,
+            0.0,
+            -6.745077
+          ],
+          [
+            9.595561,
+            0.0,
+            -5.54
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-5",
+        "type": "wedge",
+        "boundary": [
+          [
+            7.976374,
+            0.259,
+            -6.120487
+          ],
+          [
+            7.109252,
+            0.259,
+            -7.109252
+          ],
+          [
+            7.834743,
+            0.0,
+            -7.834743
+          ],
+          [
+            8.790355,
+            0.0,
+            -6.745077
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-6",
+        "type": "wedge",
+        "boundary": [
+          [
+            7.109252,
+            0.259,
+            -7.109252
+          ],
+          [
+            6.120487,
+            0.259,
+            -7.976374
+          ],
+          [
+            6.745077,
+            0.0,
+            -8.790355
+          ],
+          [
+            7.834743,
+            0.0,
+            -7.834743
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-7",
+        "type": "wedge",
+        "boundary": [
+          [
+            6.120487,
+            0.259,
+            -7.976374
+          ],
+          [
+            5.027,
+            0.259,
+            -8.707019
+          ],
+          [
+            5.54,
+            0.0,
+            -9.595561
+          ],
+          [
+            6.745077,
+            0.0,
+            -8.790355
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-8",
+        "type": "wedge",
+        "boundary": [
+          [
+            5.027,
+            0.259,
+            -8.707019
+          ],
+          [
+            3.847499,
+            0.259,
+            -9.288685
+          ],
+          [
+            4.240132,
+            0.0,
+            -10.236585
+          ],
+          [
+            5.54,
+            0.0,
+            -9.595561
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-9",
+        "type": "wedge",
+        "boundary": [
+          [
+            3.847499,
+            0.259,
+            -9.288685
+          ],
+          [
+            2.602167,
+            0.259,
+            -9.711418
+          ],
+          [
+            2.867715,
+            0.0,
+            -10.702458
+          ],
+          [
+            4.240132,
+            0.0,
+            -10.236585
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-10",
+        "type": "wedge",
+        "boundary": [
+          [
+            2.602167,
+            0.259,
+            -9.711418
+          ],
+          [
+            1.31231,
+            0.259,
+            -9.967987
+          ],
+          [
+            1.44623,
+            0.0,
+            -10.985209
+          ],
+          [
+            2.867715,
+            0.0,
+            -10.702458
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-11",
+        "type": "wedge",
+        "boundary": [
+          [
+            1.31231,
+            0.259,
+            -9.967987
+          ],
+          [
+            0.0,
+            0.259,
+            -10.054
+          ],
+          [
+            0.0,
+            0.0,
+            -11.08
+          ],
+          [
+            1.44623,
+            0.0,
+            -10.985209
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-12",
+        "type": "wedge",
+        "boundary": [
+          [
+            0.0,
+            0.259,
+            -10.054
+          ],
+          [
+            -1.31231,
+            0.259,
+            -9.967987
+          ],
+          [
+            -1.44623,
+            0.0,
+            -10.985209
+          ],
+          [
+            0.0,
+            0.0,
+            -11.08
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-13",
+        "type": "wedge",
+        "boundary": [
+          [
+            -1.31231,
+            0.259,
+            -9.967987
+          ],
+          [
+            -2.602167,
+            0.259,
+            -9.711418
+          ],
+          [
+            -2.867715,
+            0.0,
+            -10.702458
+          ],
+          [
+            -1.44623,
+            0.0,
+            -10.985209
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-14",
+        "type": "wedge",
+        "boundary": [
+          [
+            -2.602167,
+            0.259,
+            -9.711418
+          ],
+          [
+            -3.847499,
+            0.259,
+            -9.288685
+          ],
+          [
+            -4.240132,
+            0.0,
+            -10.236585
+          ],
+          [
+            -2.867715,
+            0.0,
+            -10.702458
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-15",
+        "type": "wedge",
+        "boundary": [
+          [
+            -3.847499,
+            0.259,
+            -9.288685
+          ],
+          [
+            -5.027,
+            0.259,
+            -8.707019
+          ],
+          [
+            -5.54,
+            0.0,
+            -9.595561
+          ],
+          [
+            -4.240132,
+            0.0,
+            -10.236585
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-16",
+        "type": "wedge",
+        "boundary": [
+          [
+            -5.027,
+            0.259,
+            -8.707019
+          ],
+          [
+            -6.120487,
+            0.259,
+            -7.976374
+          ],
+          [
+            -6.745077,
+            0.0,
+            -8.790355
+          ],
+          [
+            -5.54,
+            0.0,
+            -9.595561
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-17",
+        "type": "wedge",
+        "boundary": [
+          [
+            -6.120487,
+            0.259,
+            -7.976374
+          ],
+          [
+            -7.109252,
+            0.259,
+            -7.109252
+          ],
+          [
+            -7.834743,
+            0.0,
+            -7.834743
+          ],
+          [
+            -6.745077,
+            0.0,
+            -8.790355
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-18",
+        "type": "wedge",
+        "boundary": [
+          [
+            -7.109252,
+            0.259,
+            -7.109252
+          ],
+          [
+            -7.976374,
+            0.259,
+            -6.120487
+          ],
+          [
+            -8.790355,
+            0.0,
+            -6.745077
+          ],
+          [
+            -7.834743,
+            0.0,
+            -7.834743
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-19",
+        "type": "wedge",
+        "boundary": [
+          [
+            -7.976374,
+            0.259,
+            -6.120487
+          ],
+          [
+            -8.707019,
+            0.259,
+            -5.027
+          ],
+          [
+            -9.595561,
+            0.0,
+            -5.54
+          ],
+          [
+            -8.790355,
+            0.0,
+            -6.745077
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-20",
+        "type": "wedge",
+        "boundary": [
+          [
+            -8.707019,
+            0.259,
+            -5.027
+          ],
+          [
+            -9.288685,
+            0.259,
+            -3.847499
+          ],
+          [
+            -10.236585,
+            0.0,
+            -4.240132
+          ],
+          [
+            -9.595561,
+            0.0,
+            -5.54
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-21",
+        "type": "wedge",
+        "boundary": [
+          [
+            -9.288685,
+            0.259,
+            -3.847499
+          ],
+          [
+            -9.711418,
+            0.259,
+            -2.602167
+          ],
+          [
+            -10.702458,
+            0.0,
+            -2.867715
+          ],
+          [
+            -10.236585,
+            0.0,
+            -4.240132
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-22",
+        "type": "wedge",
+        "boundary": [
+          [
+            -9.711418,
+            0.259,
+            -2.602167
+          ],
+          [
+            -9.967987,
+            0.259,
+            -1.31231
+          ],
+          [
+            -10.985209,
+            0.0,
+            -1.44623
+          ],
+          [
+            -10.702458,
+            0.0,
+            -2.867715
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-23",
+        "type": "wedge",
+        "boundary": [
+          [
+            -9.967987,
+            0.259,
+            -1.31231
+          ],
+          [
+            -10.054,
+            0.259,
+            -0.0
+          ],
+          [
+            -11.08,
+            0.0,
+            -0.0
+          ],
+          [
+            -10.985209,
+            0.0,
+            -1.44623
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-24",
+        "type": "wedge",
+        "boundary": [
+          [
+            -10.054,
+            0.259,
+            -0.0
+          ],
+          [
+            -9.967987,
+            0.259,
+            1.31231
+          ],
+          [
+            -10.985209,
+            0.0,
+            1.44623
+          ],
+          [
+            -11.08,
+            0.0,
+            -0.0
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-25",
+        "type": "wedge",
+        "boundary": [
+          [
+            -9.967987,
+            0.259,
+            1.31231
+          ],
+          [
+            -9.711418,
+            0.259,
+            2.602167
+          ],
+          [
+            -10.702458,
+            0.0,
+            2.867715
+          ],
+          [
+            -10.985209,
+            0.0,
+            1.44623
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-26",
+        "type": "wedge",
+        "boundary": [
+          [
+            -9.711418,
+            0.259,
+            2.602167
+          ],
+          [
+            -9.288685,
+            0.259,
+            3.847499
+          ],
+          [
+            -10.236585,
+            0.0,
+            4.240132
+          ],
+          [
+            -10.702458,
+            0.0,
+            2.867715
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-27",
+        "type": "wedge",
+        "boundary": [
+          [
+            -9.288685,
+            0.259,
+            3.847499
+          ],
+          [
+            -8.707019,
+            0.259,
+            5.027
+          ],
+          [
+            -9.595561,
+            0.0,
+            5.54
+          ],
+          [
+            -10.236585,
+            0.0,
+            4.240132
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-28",
+        "type": "wedge",
+        "boundary": [
+          [
+            -8.707019,
+            0.259,
+            5.027
+          ],
+          [
+            -7.976374,
+            0.259,
+            6.120487
+          ],
+          [
+            -8.790355,
+            0.0,
+            6.745077
+          ],
+          [
+            -9.595561,
+            0.0,
+            5.54
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-29",
+        "type": "wedge",
+        "boundary": [
+          [
+            -7.976374,
+            0.259,
+            6.120487
+          ],
+          [
+            -7.109252,
+            0.259,
+            7.109252
+          ],
+          [
+            -7.834743,
+            0.0,
+            7.834743
+          ],
+          [
+            -8.790355,
+            0.0,
+            6.745077
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-30",
+        "type": "wedge",
+        "boundary": [
+          [
+            -7.109252,
+            0.259,
+            7.109252
+          ],
+          [
+            -6.120487,
+            0.259,
+            7.976374
+          ],
+          [
+            -6.745077,
+            0.0,
+            8.790355
+          ],
+          [
+            -7.834743,
+            0.0,
+            7.834743
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-31",
+        "type": "wedge",
+        "boundary": [
+          [
+            -6.120487,
+            0.259,
+            7.976374
+          ],
+          [
+            -5.027,
+            0.259,
+            8.707019
+          ],
+          [
+            -5.54,
+            0.0,
+            9.595561
+          ],
+          [
+            -6.745077,
+            0.0,
+            8.790355
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-32",
+        "type": "wedge",
+        "boundary": [
+          [
+            -5.027,
+            0.259,
+            8.707019
+          ],
+          [
+            -3.847499,
+            0.259,
+            9.288685
+          ],
+          [
+            -4.240132,
+            0.0,
+            10.236585
+          ],
+          [
+            -5.54,
+            0.0,
+            9.595561
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-33",
+        "type": "wedge",
+        "boundary": [
+          [
+            -3.847499,
+            0.259,
+            9.288685
+          ],
+          [
+            -2.602167,
+            0.259,
+            9.711418
+          ],
+          [
+            -2.867715,
+            0.0,
+            10.702458
+          ],
+          [
+            -4.240132,
+            0.0,
+            10.236585
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-34",
+        "type": "wedge",
+        "boundary": [
+          [
+            -2.602167,
+            0.259,
+            9.711418
+          ],
+          [
+            -1.31231,
+            0.259,
+            9.967987
+          ],
+          [
+            -1.44623,
+            0.0,
+            10.985209
+          ],
+          [
+            -2.867715,
+            0.0,
+            10.702458
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-35",
+        "type": "wedge",
+        "boundary": [
+          [
+            -1.31231,
+            0.259,
+            9.967987
+          ],
+          [
+            -0.0,
+            0.259,
+            10.054
+          ],
+          [
+            -0.0,
+            0.0,
+            11.08
+          ],
+          [
+            -1.44623,
+            0.0,
+            10.985209
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-36",
+        "type": "wedge",
+        "boundary": [
+          [
+            -0.0,
+            0.259,
+            10.054
+          ],
+          [
+            1.31231,
+            0.259,
+            9.967987
+          ],
+          [
+            1.44623,
+            0.0,
+            10.985209
+          ],
+          [
+            -0.0,
+            0.0,
+            11.08
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-37",
+        "type": "wedge",
+        "boundary": [
+          [
+            1.31231,
+            0.259,
+            9.967987
+          ],
+          [
+            2.602167,
+            0.259,
+            9.711418
+          ],
+          [
+            2.867715,
+            0.0,
+            10.702458
+          ],
+          [
+            1.44623,
+            0.0,
+            10.985209
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-38",
+        "type": "wedge",
+        "boundary": [
+          [
+            2.602167,
+            0.259,
+            9.711418
+          ],
+          [
+            3.847499,
+            0.259,
+            9.288685
+          ],
+          [
+            4.240132,
+            0.0,
+            10.236585
+          ],
+          [
+            2.867715,
+            0.0,
+            10.702458
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-39",
+        "type": "wedge",
+        "boundary": [
+          [
+            3.847499,
+            0.259,
+            9.288685
+          ],
+          [
+            5.027,
+            0.259,
+            8.707019
+          ],
+          [
+            5.54,
+            0.0,
+            9.595561
+          ],
+          [
+            4.240132,
+            0.0,
+            10.236585
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-40",
+        "type": "wedge",
+        "boundary": [
+          [
+            5.027,
+            0.259,
+            8.707019
+          ],
+          [
+            6.120487,
+            0.259,
+            7.976374
+          ],
+          [
+            6.745077,
+            0.0,
+            8.790355
+          ],
+          [
+            5.54,
+            0.0,
+            9.595561
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-41",
+        "type": "wedge",
+        "boundary": [
+          [
+            6.120487,
+            0.259,
+            7.976374
+          ],
+          [
+            7.109252,
+            0.259,
+            7.109252
+          ],
+          [
+            7.834743,
+            0.0,
+            7.834743
+          ],
+          [
+            6.745077,
+            0.0,
+            8.790355
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-42",
+        "type": "wedge",
+        "boundary": [
+          [
+            7.109252,
+            0.259,
+            7.109252
+          ],
+          [
+            7.976374,
+            0.259,
+            6.120487
+          ],
+          [
+            8.790355,
+            0.0,
+            6.745077
+          ],
+          [
+            7.834743,
+            0.0,
+            7.834743
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-43",
+        "type": "wedge",
+        "boundary": [
+          [
+            7.976374,
+            0.259,
+            6.120487
+          ],
+          [
+            8.707019,
+            0.259,
+            5.027
+          ],
+          [
+            9.595561,
+            0.0,
+            5.54
+          ],
+          [
+            8.790355,
+            0.0,
+            6.745077
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-44",
+        "type": "wedge",
+        "boundary": [
+          [
+            8.707019,
+            0.259,
+            5.027
+          ],
+          [
+            9.288685,
+            0.259,
+            3.847499
+          ],
+          [
+            10.236585,
+            0.0,
+            4.240132
+          ],
+          [
+            9.595561,
+            0.0,
+            5.54
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-45",
+        "type": "wedge",
+        "boundary": [
+          [
+            9.288685,
+            0.259,
+            3.847499
+          ],
+          [
+            9.711418,
+            0.259,
+            2.602167
+          ],
+          [
+            10.702458,
+            0.0,
+            2.867715
+          ],
+          [
+            10.236585,
+            0.0,
+            4.240132
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-46",
+        "type": "wedge",
+        "boundary": [
+          [
+            9.711418,
+            0.259,
+            2.602167
+          ],
+          [
+            9.967987,
+            0.259,
+            1.31231
+          ],
+          [
+            10.985209,
+            0.0,
+            1.44623
+          ],
+          [
+            10.702458,
+            0.0,
+            2.867715
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      },
+      {
+        "id": "tree-ring-slope-47",
+        "type": "wedge",
+        "boundary": [
+          [
+            9.967987,
+            0.259,
+            1.31231
+          ],
+          [
+            10.054,
+            0.259,
+            0.0
+          ],
+          [
+            11.08,
+            0.0,
+            0.0
+          ],
+          [
+            10.985209,
+            0.0,
+            1.44623
+          ]
+        ],
+        "riseMeters": 0.259,
+        "preferredRoute": "either side of outbound axis"
+      }
+    ],
+    "capsuleRadiusMeters": 0.27,
+    "standingHeightMeters": 1.8,
+    "optionalDonorPolicy": "decorative non-walkable only",
+    "scenicStructurePolicy": {
+      "excludedFromWalkable": [
+        "Canopy upper botany walk -1_0",
+        "Canopy upper botany walk -1_1",
+        "Canopy upper botany walk -1_2",
+        "Canopy upper botany walk -1_3",
+        "Canopy upper botany walk 1_0",
+        "Canopy upper botany walk 1_1",
+        "Canopy upper botany walk 1_2",
+        "Canopy upper botany walk 1_3",
+        "Leaf lookout platform-1",
+        "Leaf lookout platform1"
+      ],
+      "reason": "Outboard upper crown and horticultural spurs are decorative, not intended walk or teleport surfaces. Use verified main route."
+    }
+  },
+  "routes": [
+    {
+      "id": "approach-main-terminal",
+      "points": [
+        [
+          0.0,
+          0.0,
+          15.15
+        ],
+        [
+          -2.5,
+          0.0,
+          14.55
+        ],
+        [
+          -5.13,
+          0.0,
+          13.58
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "center-ship-inspection-loop",
+      "points": [
+        [
+          0.0,
+          0.0,
+          13.8
+        ],
+        [
+          0.0,
+          0.0,
+          11.07
+        ],
+        [
+          0.0,
+          0.26,
+          10.05
+        ],
+        [
+          0.0,
+          0.26,
+          8.12
+        ],
+        [
+          -6.58,
+          0.26,
+          5.48
+        ],
+        [
+          -7.9,
+          0.26,
+          0.0
+        ],
+        [
+          -6.4,
+          0.26,
+          -5.13
+        ],
+        [
+          0.0,
+          0.26,
+          -8.21
+        ],
+        [
+          6.19,
+          0.26,
+          -5.29
+        ],
+        [
+          7.88,
+          0.26,
+          0.0
+        ],
+        [
+          6.41,
+          0.26,
+          5.26
+        ],
+        [
+          0.0,
+          0.26,
+          8.12
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "crafting-terminal",
+      "points": [
+        [
+          6.9,
+          0.0,
+          10.8
+        ],
+        [
+          8.76,
+          0.0,
+          9.74
+        ],
+        [
+          9.4,
+          0.0,
+          9.09
+        ],
+        [
+          10.08,
+          0.0,
+          8.306
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "upgrade-terminal",
+      "points": [
+        [
+          5.38,
+          0.0,
+          13.51
+        ],
+        [
+          7.61,
+          0.0,
+          12.89
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "archive-terminal",
+      "points": [
+        [
+          -5.27,
+          0.0,
+          13.63
+        ],
+        [
+          -8.1,
+          0.0,
+          12.36
+        ],
+        [
+          -9.42,
+          0.0,
+          10.48
+        ],
+        [
+          -9.76,
+          0.0,
+          7.5
+        ],
+        [
+          -10.1,
+          0.0,
+          6.744
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "launch-terminal",
+      "points": [
+        [
+          0.0,
+          0.26,
+          -8.2
+        ],
+        [
+          0.0,
+          0.26,
+          -10.05
+        ],
+        [
+          0.0,
+          0.0,
+          -11.07
+        ],
+        [
+          0.0,
+          0.0,
+          -13.1
+        ],
+        [
+          5.56,
+          0.0,
+          -13.34
+        ],
+        [
+          6.99,
+          0.0,
+          -12.55
+        ],
+        [
+          7.46,
+          0.0,
+          -11.916
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "launch-aperture-straight",
+      "points": [
+        [
+          -0.0,
+          0.26,
+          -8.52
+        ],
+        [
+          0.0,
+          0.26,
+          -10.05
+        ],
+        [
+          0.0,
+          0.0,
+          -11.08
+        ],
+        [
+          0.0,
+          0.0,
+          -18.02
+        ]
+      ],
+      "policy": "main player route"
+    }
+  ],
+  "animations": [
+    {
+      "clip": "ForestCanopySway",
+      "loop": true,
+      "asset": "environments/lush-forest/architecture.glb",
+      "purpose": "restrained local ambience; not a player/camera or collision animation",
+      "durationSeconds": 8
+    }
+  ],
+  "lighting": {
+    "ambientColor": "#d9ead3",
+    "ambientIntensity": 0.7,
+    "skyColor": "#d4e9cb",
+    "key": {
+      "color": "#ffdc9c",
+      "direction": [
+        -0.6,
+        -0.7,
+        0.5
+      ],
+      "recommendedMaxLights": 2
+    }
+  },
+  "effects": [
+    {
+      "id": "forest-falls",
+      "anchor": "ENV_FOREST_FALLS",
+      "type": "physical opaque three-sheet visual",
+      "motion": "Static shaped geometry in this delivery; optional future runtime spatial-UV drift after plumbing the layer. Independent canopy vine loop is baked.",
+      "safe": "outboard basin; never load as floor"
+    }
+  ],
+  "architectureType": "Open timber cathedra, ring of live branching boles, circular growth platform and outboard elevated visitor walks",
+  "runtimeNotes": "Warm skylight through an open canopy, optional root galleries; grounded main access. Existing ship anchor and external current ship retained. Duplicate source-side fixture geometry is not embedded in architecture GLB. Outside canopy walk-like spurs and perches are scenic only, excluded from runtime collidable floor.",
+  "stats": {
+    "architectureGLBBytes": 2013040,
+    "triangles": 38672,
+    "textures": 0,
+    "actual3DBlendCollections": [
+      "AUTHORED_ARCHITECTURE",
+      "SHARED ASSET PLACEMENTS",
+      "PREVIEW_SHIP (optional, not shipped in runtime)"
+    ]
+  }
+}

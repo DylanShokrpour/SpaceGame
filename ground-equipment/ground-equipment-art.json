@@ -1,0 +1,5200 @@
+{
+  "schemaVersion": 1,
+  "id": "pp-ground-equipment-art-v1",
+  "purpose": "Nonfunctional fictional game art only. The game provides all interaction.",
+  "coordinateSystem": {
+    "units": "virtual metres",
+    "handedness": "right",
+    "up": "+Y",
+    "visualEmitterForward": "+Z",
+    "shieldNormal": "+Z",
+    "swordAxis": "+Y generally, named endpoints authoritative",
+    "angles": "quaternion xyzw; use actual exported anchors"
+  },
+  "items": [
+    {
+      "id": "cinder-cleaver",
+      "name": "Cinder Cleaver",
+      "category": "sword",
+      "world": "Volcanic Badlands",
+      "label": "Forged volcanic • polished basalt and molten seams",
+      "crafting": {
+        "resourceName": "Ember Cores",
+        "quantity": 8,
+        "coins": null,
+        "resourceId": null
+      },
+      "effectIds": [
+        "fx-cinder-contact",
+        "fx-cinder-molten-impact"
+      ],
+      "collision": {
+        "type": "capsule-art-reference",
+        "startAnchor": "blade_start",
+        "endAnchor": "blade_end",
+        "radiusM": 0.081
+      },
+      "materialRegions": {
+        "basalt": [
+          "Obsidian • deep fracture",
+          "Obsidian • silver-edge facet",
+          "Obsidian • smoky glass"
+        ],
+        "reinforcement": [
+          "Reinforcement • tempered red copper",
+          "Reinforcement • copper hammer edge",
+          "Reinforcement • warm graphite"
+        ],
+        "grip": [
+          "Grip • braided dark ceramic",
+          "Grip • warm ceramic braid"
+        ],
+        "magma": [
+          "Magma seam • orange flow",
+          "Magma seam • hottest interior",
+          "Magma seam • cindered banks"
+        ]
+      },
+      "paletteReuse": [
+        {
+          "id": "ds3_volcanic_hammered_obsidian_sliver",
+          "mode": "exact existing linear color, metallic, and roughness on three hero surface materials; no full donor mesh or texture embedded",
+          "source": "DreamscapeDensityKits/VolcanicBadlands/GLB/ds3_volcanic_hammered_obsidian_sliver.glb"
+        }
+      ],
+      "preview": {
+        "lookAtM": [
+          0,
+          0.277,
+          0.007
+        ],
+        "yawDegrees": -25,
+        "pitchDegrees": 8,
+        "mode": "yaw-orbit",
+        "path": "../qa/cinder-cleaver.jpg",
+        "hero": "../qa/cinder-cleaver.jpg",
+        "neutral": "../qa/cinder-cleaver-neutral.jpg",
+        "profile": "../qa/cinder-cleaver-profile.jpg",
+        "localQA": "qa/swords/cinder-cleaver.jpg",
+        "defaultPresentation": "Standalone centered art, no baked pedestal"
+      },
+      "internalAnimationNotes": {
+        "Idle": "Slow reservoir lens breath.",
+        "Charge": "Lens and orange blade fissure cells visibly swell; copper vent flanges move a few millimeters.",
+        "MoltenImpact": "Lens recovers internally; detached ground burst separately anchored in world-space."
+      },
+      "glb": "equipment/cinder-cleaver.glb",
+      "source": "../source/equipment/cinder-cleaver.blend",
+      "anchors": {
+        "grip_right": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "grip_left": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "blade_start": {
+          "position": [
+            0,
+            0.146,
+            0.01
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "blade_end": {
+          "position": [
+            0,
+            0.75,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "charge_origin": {
+          "position": [
+            0,
+            0.114,
+            0.005
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "effect_origin": {
+          "position": [
+            0,
+            0.672,
+            0.067
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "clip": "Idle",
+          "loop": true,
+          "playback": "repeat",
+          "holdFinalPose": false,
+          "description": "Slow reservoir lens breath.",
+          "durationSeconds": 2.5
+        },
+        {
+          "name": "Charge",
+          "clip": "Charge",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Lens and orange blade fissure cells visibly swell; copper vent flanges move a few millimeters.",
+          "durationSeconds": 0.833333
+        },
+        {
+          "name": "MoltenImpact",
+          "clip": "MoltenImpact",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": false,
+          "description": "Lens recovers internally; detached ground burst separately anchored in world-space.",
+          "durationSeconds": 0.708333
+        }
+      ],
+      "animationDurationsS": {
+        "Idle": 2.5,
+        "Charge": 0.8333333333333334,
+        "MoltenImpact": 0.7083333333333334
+      },
+      "dimensionsM": {
+        "widthX": 0.12,
+        "heightY": 0.937,
+        "depthZ": 0.302
+      },
+      "approxNeutralBoundsM": {
+        "min": [
+          -0.06,
+          -0.187,
+          -0.14
+        ],
+        "max": [
+          0.06,
+          0.75,
+          0.162
+        ]
+      },
+      "projectileIds": [],
+      "orientation": {
+        "rightHanded": true,
+        "up": "+Y",
+        "bladeToTip": "+Y",
+        "artEdge": "+Z",
+        "swordControllerAnchor": [
+          "grip_right",
+          "grip_left"
+        ],
+        "eulerOrMirror": "Both neutral grip poses use world origin with positive scale and no baked hand, swing, controller, or camera."
+      },
+      "runtimeAssemblyRequirements": [],
+      "runtimeBytes": 159096,
+      "sourceBytes": 1204384,
+      "worldKey": "volcanic-badlands",
+      "dimensionsMeters": {
+        "widthX": 0.12,
+        "heightY": 0.937,
+        "depthZ": 0.302
+      },
+      "bytes": 159096,
+      "sha256": "8ef78ddef4272e58b307dabb7f22b6651fc4c1960ceb64777ced1de6b79ab219",
+      "exportedClips": [
+        "Idle",
+        "Charge",
+        "MoltenImpact"
+      ],
+      "clipTiming": {
+        "Idle": {
+          "startSeconds": 0,
+          "durationSeconds": 2.5,
+          "tracks": 7
+        },
+        "Charge": {
+          "startSeconds": 0,
+          "durationSeconds": 0.833333,
+          "tracks": 7
+        },
+        "MoltenImpact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.708333,
+          "tracks": 7
+        }
+      },
+      "materialNameList": [
+        "Grip • braided dark ceramic",
+        "Grip • warm ceramic braid",
+        "Magma seam • cindered banks",
+        "Magma seam • hottest interior",
+        "Magma seam • orange flow",
+        "Obsidian • deep fracture",
+        "Obsidian • silver-edge facet",
+        "Obsidian • smoky glass",
+        "Reinforcement • copper hammer edge",
+        "Reinforcement • tempered red copper",
+        "Reinforcement • warm graphite"
+      ]
+    },
+    {
+      "id": "thornweaver-blade",
+      "name": "Thornweaver Blade",
+      "category": "sword",
+      "world": "Lush Forest",
+      "label": "Living ivory jade crescents • braided calyx",
+      "crafting": {
+        "resourceName": "Living Vines",
+        "quantity": 8,
+        "coins": null,
+        "resourceId": null
+      },
+      "effectIds": [
+        "fx-thorn-contact",
+        "fx-thorn-vine-span",
+        "fx-thorn-snare"
+      ],
+      "collision": {
+        "type": "piecewise-capsule-art-reference",
+        "startAnchor": "blade_start",
+        "midpointsM": [
+          [
+            0,
+            0.379,
+            -0.023
+          ],
+          [
+            0,
+            0.561,
+            0.039
+          ]
+        ],
+        "endAnchor": "blade_end",
+        "radiusM": 0.053
+      },
+      "materialRegions": {
+        "cellulose": [
+          "Blade • ivory living cellulose",
+          "Blade • young growth contour"
+        ],
+        "heartwood": [
+          "Heartwood • shaded green lignin",
+          "Heartwood • warm amber root"
+        ],
+        "vine": [
+          "Blade • malachite outer tissue",
+          "Blade • turquoise wet edge",
+          "Vine • hunter green rind",
+          "Vine • mint high-shine peel"
+        ],
+        "petal": [
+          "Petal • fist-sized rose calyx",
+          "Petal • orchard violet tip",
+          "Petal • maroon underside"
+        ],
+        "nectar": [
+          "Glow • turquoise meristem",
+          "Glow • sugar-lime nectar"
+        ]
+      },
+      "paletteReuse": [],
+      "preview": {
+        "lookAtM": [
+          0,
+          0.276,
+          0.005
+        ],
+        "yawDegrees": -25,
+        "pitchDegrees": 8,
+        "mode": "yaw-orbit",
+        "path": "../qa/thornweaver-blade.jpg",
+        "hero": "../qa/thornweaver-blade.jpg",
+        "neutral": "../qa/thornweaver-blade-neutral.jpg",
+        "profile": "../qa/thornweaver-blade-profile.jpg",
+        "localQA": "qa/swords/thornweaver-blade.jpg",
+        "defaultPresentation": "Standalone centered art, no baked pedestal"
+      },
+      "internalAnimationNotes": {
+        "Idle": "Small live-calyx hinge movement.",
+        "Charge": "Calyx opens to show independent nectar pistil; fitted blade vein cells swell from root toward tip.",
+        "VineRelease": "Calyx opens then recovers; runtime span recipe originates at vine_origin. Target snare overlay is detached."
+      },
+      "glb": "equipment/thornweaver-blade.glb",
+      "source": "../source/equipment/thornweaver-blade.blend",
+      "anchors": {
+        "grip_right": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "grip_left": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "blade_start": {
+          "position": [
+            0,
+            0.13,
+            0.006
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "blade_end": {
+          "position": [
+            0,
+            0.727,
+            0.18
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "charge_origin": {
+          "position": [
+            0.027,
+            0.101,
+            0.015
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "effect_origin": {
+          "position": [
+            0,
+            0.643,
+            0.112
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "vine_origin": {
+          "position": [
+            0,
+            0.717,
+            0.17
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "clip": "Idle",
+          "loop": true,
+          "playback": "repeat",
+          "holdFinalPose": false,
+          "description": "Small live-calyx hinge movement.",
+          "durationSeconds": 3.0
+        },
+        {
+          "name": "Charge",
+          "clip": "Charge",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Calyx opens to show independent nectar pistil; fitted blade vein cells swell from root toward tip.",
+          "durationSeconds": 0.916667
+        },
+        {
+          "name": "VineRelease",
+          "clip": "VineRelease",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": false,
+          "description": "Calyx opens then recovers; runtime span recipe originates at vine_origin. Target snare overlay is detached.",
+          "durationSeconds": 0.75
+        }
+      ],
+      "animationDurationsS": {
+        "Idle": 3.0,
+        "Charge": 0.9166666666666666,
+        "VineRelease": 0.75
+      },
+      "dimensionsM": {
+        "widthX": 0.073249,
+        "heightY": 0.902075,
+        "depthZ": 0.292872
+      },
+      "approxNeutralBoundsM": {
+        "min": [
+          -0.036624,
+          -0.175075,
+          -0.107872
+        ],
+        "max": [
+          0.036624,
+          0.727,
+          0.185
+        ]
+      },
+      "projectileIds": [],
+      "orientation": {
+        "rightHanded": true,
+        "up": "+Y",
+        "bladeToTip": "+Y",
+        "artEdge": "+Z",
+        "swordControllerAnchor": [
+          "grip_right",
+          "grip_left"
+        ],
+        "eulerOrMirror": "Both neutral grip poses use world origin with positive scale and no baked hand, swing, controller, or camera."
+      },
+      "runtimeAssemblyRequirements": [],
+      "runtimeBytes": 268484,
+      "sourceBytes": 1310216,
+      "worldKey": "lush-forest",
+      "dimensionsMeters": {
+        "widthX": 0.073249,
+        "heightY": 0.902075,
+        "depthZ": 0.292872
+      },
+      "bytes": 268484,
+      "sha256": "d0afb2a5691a3348a1142bc9a34333fb11a601b8b2b102d94ab794432e46a71b",
+      "exportedClips": [
+        "Idle",
+        "Charge",
+        "VineRelease"
+      ],
+      "clipTiming": {
+        "Idle": {
+          "startSeconds": 0,
+          "durationSeconds": 3,
+          "tracks": 10
+        },
+        "Charge": {
+          "startSeconds": 0,
+          "durationSeconds": 0.916667,
+          "tracks": 16
+        },
+        "VineRelease": {
+          "startSeconds": 0,
+          "durationSeconds": 0.75,
+          "tracks": 16
+        }
+      },
+      "materialNameList": [
+        "Blade • ivory living cellulose",
+        "Blade • malachite outer tissue",
+        "Blade • turquoise wet edge",
+        "Blade • young growth contour",
+        "Glow • sugar-lime nectar",
+        "Glow • turquoise meristem",
+        "Heartwood • shaded green lignin",
+        "Heartwood • warm amber root",
+        "Petal • fist-sized rose calyx",
+        "Petal • maroon underside",
+        "Petal • orchard violet tip",
+        "Vine • hunter green rind",
+        "Vine • mint high-shine peel"
+      ]
+    },
+    {
+      "id": "stormglass-saber",
+      "name": "Stormglass Saber",
+      "category": "sword",
+      "world": "Stormlands",
+      "label": "Twin discharge rails • crystal-fork cradle",
+      "crafting": {
+        "resourceName": "Stormglass",
+        "quantity": 8,
+        "coins": null,
+        "resourceId": null
+      },
+      "effectIds": [
+        "fx-storm-swing-ribbon",
+        "fx-storm-contact",
+        "fx-storm-chain-span",
+        "fx-storm-static-crown"
+      ],
+      "collision": {
+        "type": "capsule-art-reference",
+        "startAnchor": "blade_start",
+        "endAnchor": "blade_end",
+        "radiusM": 0.029
+      },
+      "materialRegions": {
+        "chassis": [
+          "Chassis • dark indigo anodized shell",
+          "Chassis • midnight socket recess",
+          "Chassis • ultraviolet facet"
+        ],
+        "trim": [
+          "Trim • polished anodized lavender",
+          "Trim • glacial silver insulator"
+        ],
+        "grip": [
+          "Grip • matte violet wrap",
+          "Grip • near-black violet stitch"
+        ],
+        "stormglass": [
+          "Stormglass • aquamarine face",
+          "Stormglass • cobalt facet",
+          "Stormglass • pale edge",
+          "Stormglass • channel cyan",
+          "Stormglass • bright plasma line"
+        ]
+      },
+      "paletteReuse": [],
+      "preview": {
+        "lookAtM": [
+          0,
+          0.282,
+          0
+        ],
+        "yawDegrees": -25,
+        "pitchDegrees": 8,
+        "mode": "yaw-orbit",
+        "path": "../qa/stormglass-saber.jpg",
+        "hero": "../qa/stormglass-saber.jpg",
+        "neutral": "../qa/stormglass-saber-neutral.jpg",
+        "profile": "../qa/stormglass-saber-profile.jpg",
+        "localQA": "qa/swords/stormglass-saber.jpg",
+        "defaultPresentation": "Standalone centered art, no baked pedestal"
+      },
+      "internalAnimationNotes": {
+        "Idle": "Subtle resonator breathing and separator prisms.",
+        "Charge": "Prisms travel less than 15 mm on their rails; steady emission, no rapid flashing.",
+        "Discharge": "Local reset; supply detached sparks and optional arcs from FX catalog."
+      },
+      "glb": "equipment/stormglass-saber.glb",
+      "source": "../source/equipment/stormglass-saber.blend",
+      "anchors": {
+        "grip_right": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "grip_left": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "blade_start": {
+          "position": [
+            0,
+            0.169,
+            0.005
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "blade_end": {
+          "position": [
+            0,
+            0.719,
+            0.045
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "charge_origin": {
+          "position": [
+            0,
+            0.107,
+            0.006
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "effect_origin": {
+          "position": [
+            0,
+            0.681,
+            0.041
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "clip": "Idle",
+          "loop": true,
+          "playback": "repeat",
+          "holdFinalPose": false,
+          "description": "Subtle resonator breathing and separator prisms.",
+          "durationSeconds": 2.0
+        },
+        {
+          "name": "Charge",
+          "clip": "Charge",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Prisms travel less than 15 mm on their rails; steady emission, no rapid flashing.",
+          "durationSeconds": 0.833333
+        },
+        {
+          "name": "Discharge",
+          "clip": "Discharge",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": false,
+          "description": "Local reset; supply detached sparks and optional arcs from FX catalog.",
+          "durationSeconds": 0.541667
+        }
+      ],
+      "animationDurationsS": {
+        "Idle": 2.0,
+        "Charge": 0.8333333333333334,
+        "Discharge": 0.5416666666666666
+      },
+      "dimensionsM": {
+        "widthX": 0.075506,
+        "heightY": 0.87272,
+        "depthZ": 0.167
+      },
+      "approxNeutralBoundsM": {
+        "min": [
+          -0.037753,
+          -0.15372,
+          -0.089
+        ],
+        "max": [
+          0.037753,
+          0.719,
+          0.078
+        ]
+      },
+      "projectileIds": [],
+      "orientation": {
+        "rightHanded": true,
+        "up": "+Y",
+        "bladeToTip": "+Y",
+        "artEdge": "+Z",
+        "swordControllerAnchor": [
+          "grip_right",
+          "grip_left"
+        ],
+        "eulerOrMirror": "Both neutral grip poses use world origin with positive scale and no baked hand, swing, controller, or camera."
+      },
+      "runtimeAssemblyRequirements": [],
+      "runtimeBytes": 131760,
+      "sourceBytes": 1015900,
+      "worldKey": "stormlands",
+      "dimensionsMeters": {
+        "widthX": 0.075506,
+        "heightY": 0.87272,
+        "depthZ": 0.167
+      },
+      "bytes": 131760,
+      "sha256": "bcbbdf908095ba463f9cfa154ae6276e741b7fc74047ef679cd0fca5cf7d4f9b",
+      "exportedClips": [
+        "Idle",
+        "Charge",
+        "Discharge"
+      ],
+      "clipTiming": {
+        "Idle": {
+          "startSeconds": 0,
+          "durationSeconds": 2,
+          "tracks": 14
+        },
+        "Charge": {
+          "startSeconds": 0,
+          "durationSeconds": 0.833333,
+          "tracks": 14
+        },
+        "Discharge": {
+          "startSeconds": 0,
+          "durationSeconds": 0.541667,
+          "tracks": 14
+        }
+      },
+      "materialNameList": [
+        "Chassis • dark indigo anodized shell",
+        "Chassis • midnight socket recess",
+        "Chassis • ultraviolet facet",
+        "Grip • matte violet wrap",
+        "Grip • near-black violet stitch",
+        "Stormglass • aquamarine face",
+        "Stormglass • bright plasma line",
+        "Stormglass • channel cyan",
+        "Stormglass • cobalt facet",
+        "Stormglass • pale edge",
+        "Trim • glacial silver insulator",
+        "Trim • polished anodized lavender"
+      ]
+    },
+    {
+      "id": "sporelight-carbine",
+      "name": "Sporelight Carbine",
+      "category": "energy-emitter",
+      "world": "Bioluminescent Forest",
+      "glb": "equipment/sporelight-carbine.glb",
+      "source": "../source/equipment/sporelight-carbine.blend",
+      "orientation": {
+        "forward": [
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "units": "meter",
+        "gripAnchorDefault": "grip_right",
+        "alternateGripAnchor": "grip_left",
+        "rigAttachment": "identity local rotation on either primary virtual controller, no mirror scaling"
+      },
+      "dimensionsM": [
+        0.161626,
+        0.302406,
+        0.625
+      ],
+      "neutralBoundsM": [
+        [
+          -0.080813,
+          0.080813
+        ],
+        [
+          -0.117735,
+          0.184671
+        ],
+        [
+          -0.224,
+          0.401
+        ]
+      ],
+      "anchors": {
+        "grip_right": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "primary controller pivot; palm center"
+        },
+        "grip_left": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "alternate primary controller pivot; same palm center"
+        },
+        "support_grip": {
+          "position": [
+            0,
+            0.018,
+            0.182
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "optional lower-hand visual support"
+        },
+        "muzzle": {
+          "position": [
+            0,
+            0.078,
+            0.407
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "external sealed-catkin visual launch origin; +Z glTF"
+        },
+        "charge_origin": {
+          "position": [
+            0,
+            0.091,
+            0.099
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "chamber visual center"
+        },
+        "effect_origin": {
+          "position": [
+            0,
+            0.078,
+            0.407
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "external flash origin; +Z glTF"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "loop": true,
+          "durationSeconds": 4,
+          "role": "subtle internal ambient animation"
+        },
+        {
+          "name": "Charge",
+          "loop": false,
+          "durationSeconds": 1.1,
+          "role": "one-shot visual transition from neutral; keep last frame until Fire or cross-fade back to Idle"
+        },
+        {
+          "name": "Fire",
+          "loop": false,
+          "durationSeconds": 0.566667,
+          "role": "internal confirmation motion; no controller displacement, world shot, or gameplay"
+        }
+      ],
+      "crafting": {
+        "resourceName": "Lumen Spores",
+        "resourceIdHint": "lumen-spores",
+        "quantity": 8,
+        "coins": null,
+        "resourceId": null
+      },
+      "materialRegions": [
+        "Velvet violet",
+        "Orchid edge",
+        "Blueberry cuticle",
+        "Heart cyan",
+        "Mycelium teal",
+        "Muted gill",
+        "Spore pink",
+        "Velvet palm",
+        "Lumen mint",
+        "Chamber membrane"
+      ],
+      "collision": {
+        "kind": "box",
+        "center": [
+          0.0,
+          0.033468,
+          0.0885
+        ],
+        "size": [
+          0.161626,
+          0.302406,
+          0.625
+        ],
+        "scope": "preview, culling or selection proxy only; no gameplay geometry or physical engineering claim"
+      },
+      "projectileIds": [
+        "fx-spore-bolt"
+      ],
+      "effectIds": [
+        "fx-spore-muzzle",
+        "fx-spore-impact",
+        "fx-spore-mark"
+      ],
+      "effectBindings": {
+        "Fire": {
+          "muzzle": "fx-spore-muzzle"
+        },
+        "contact": "fx-spore-impact",
+        "mark": "fx-spore-mark"
+      },
+      "preview": {
+        "center": [
+          0.0,
+          0.033468,
+          0.0885
+        ],
+        "orientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "animation": "Idle",
+        "image": "qa/sporelight-carbine.jpg",
+        "localQA": "qa/emitters/sporelight-carbine.jpg",
+        "defaultPresentation": "Standalone centered art, no baked pedestal"
+      },
+      "donorGeometry": [
+        {
+          "sourceFile": "extwave/input/originals/public/assets/models/BioluminescentForest/bf_mycelium_pinweb.glb",
+          "component": "one cyan spore head from Mycelium Pinweb",
+          "verticesAfterWeld": 21,
+          "faces": 38,
+          "use": "trimmed connected source topology; resized and recolored, not a duplicate standalone world asset"
+        }
+      ],
+      "worldKey": "bioluminescent-forest",
+      "dimensionsMeters": [
+        0.161626,
+        0.302406,
+        0.625
+      ],
+      "bytes": 265312,
+      "sha256": "d50a2bcb8069c519a01a200facb940cd9420588fb471c9c84dfe39832cacbb65",
+      "exportedClips": [
+        "Idle",
+        "Charge",
+        "Fire"
+      ],
+      "clipTiming": {
+        "Idle": {
+          "startSeconds": 0,
+          "durationSeconds": 4,
+          "tracks": 4
+        },
+        "Charge": {
+          "startSeconds": 0,
+          "durationSeconds": 1.1,
+          "tracks": 4
+        },
+        "Fire": {
+          "startSeconds": 0,
+          "durationSeconds": 0.566667,
+          "tracks": 4
+        }
+      },
+      "materialNameList": [
+        "Blueberry cuticle",
+        "Chamber membrane",
+        "Heart cyan",
+        "Lumen mint",
+        "Muted gill",
+        "Mycelium teal",
+        "Orchid edge",
+        "Spore pink",
+        "Velvet palm",
+        "Velvet violet"
+      ]
+    },
+    {
+      "id": "xeno-displacer",
+      "name": "Xeno Displacer",
+      "category": "energy-emitter",
+      "world": "Alien Wilderness",
+      "glb": "equipment/xeno-displacer.glb",
+      "source": "../source/equipment/xeno-displacer.blend",
+      "orientation": {
+        "forward": [
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "units": "meter",
+        "gripAnchorDefault": "grip_right",
+        "alternateGripAnchor": "grip_left",
+        "rigAttachment": "identity local rotation on either primary virtual controller, no mirror scaling"
+      },
+      "dimensionsM": [
+        0.229592,
+        0.345896,
+        0.533963
+      ],
+      "neutralBoundsM": [
+        [
+          -0.129899,
+          0.099693
+        ],
+        [
+          -0.128368,
+          0.217528
+        ],
+        [
+          -0.170463,
+          0.3635
+        ]
+      ],
+      "anchors": {
+        "grip_right": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "primary right-hand controller pivot; palm center"
+        },
+        "grip_left": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "alternate left-hand controller pivot; same palm center"
+        },
+        "muzzle": {
+          "position": [
+            0,
+            0.098,
+            0.375
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "external closed gemstone visual origin; +Z glTF"
+        },
+        "charge_origin": {
+          "position": [
+            0,
+            0.1,
+            0.162
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "fixed cradle center independent of rotating core"
+        },
+        "effect_origin": {
+          "position": [
+            0,
+            0.098,
+            0.375
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "external spatial ripple origin; +Z glTF"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "loop": true,
+          "durationSeconds": 4,
+          "role": "subtle internal ambient animation"
+        },
+        {
+          "name": "Charge",
+          "loop": false,
+          "durationSeconds": 1.1,
+          "role": "one-shot visual transition from neutral; keep last frame until Fire or cross-fade back to Idle"
+        },
+        {
+          "name": "Fire",
+          "loop": false,
+          "durationSeconds": 0.566667,
+          "role": "internal confirmation motion; no controller displacement, world shot, or gameplay"
+        }
+      ],
+      "crafting": {
+        "resourceName": "Ancient Minerals",
+        "resourceIdHint": "ancient-minerals",
+        "quantity": 8,
+        "coins": null,
+        "resourceId": null
+      },
+      "materialRegions": [
+        "Ancient fired copper",
+        "Terracotta facet",
+        "Sandstone flare",
+        "Rare lattice orange",
+        "Fossil obsidian",
+        "Shadow plum",
+        "Crystal throat",
+        "Amber interval",
+        "Fold violet",
+        "Basalt palm",
+        "Insulator mauve",
+        "Fold ice"
+      ],
+      "collision": {
+        "kind": "box",
+        "center": [
+          -0.015103,
+          0.04458,
+          0.096518
+        ],
+        "size": [
+          0.229592,
+          0.345896,
+          0.533963
+        ],
+        "scope": "preview, culling or selection proxy only; no gameplay geometry or physical engineering claim"
+      },
+      "projectileIds": [
+        "fx-xeno-bolt"
+      ],
+      "effectIds": [
+        "fx-xeno-fold",
+        "fx-xeno-impact",
+        "fx-xeno-afterimage"
+      ],
+      "effectBindings": {
+        "Charge": {
+          "charge_origin": "fx-xeno-fold"
+        },
+        "chargedConfirm": {
+          "muzzle": "fx-xeno-fold"
+        },
+        "contact": "fx-xeno-impact",
+        "afterimage": "fx-xeno-afterimage"
+      },
+      "preview": {
+        "center": [
+          -0.015103,
+          0.04458,
+          0.096518
+        ],
+        "orientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "animation": "Idle",
+        "image": "qa/xeno-displacer.jpg",
+        "localQA": "qa/emitters/xeno-displacer.jpg",
+        "defaultPresentation": "Standalone centered art, no baked pedestal"
+      },
+      "donorGeometry": [
+        {
+          "sourceFile": "extwave/input/originals/public/models/phase6/AlienWilderness/ds6_alien_copper_calyx.glb",
+          "component": "orange Brineglass calyx blade from first copper calyx",
+          "verticesAfterWeld": 30,
+          "faces": 40,
+          "use": "trimmed connected source topology; resized and recolored, not a duplicate standalone world asset"
+        }
+      ],
+      "worldKey": "alien-wilderness",
+      "dimensionsMeters": [
+        0.229592,
+        0.345896,
+        0.533963
+      ],
+      "bytes": 214976,
+      "sha256": "a61d065ba67999396893238792272b6aec7a2c69f7f183dd09f60e6b4181537d",
+      "exportedClips": [
+        "Idle",
+        "Charge",
+        "Fire"
+      ],
+      "clipTiming": {
+        "Idle": {
+          "startSeconds": 0,
+          "durationSeconds": 4,
+          "tracks": 2
+        },
+        "Charge": {
+          "startSeconds": 0,
+          "durationSeconds": 1.1,
+          "tracks": 2
+        },
+        "Fire": {
+          "startSeconds": 0,
+          "durationSeconds": 0.566667,
+          "tracks": 2
+        }
+      },
+      "materialNameList": [
+        "Amber interval",
+        "Ancient fired copper",
+        "Basalt palm",
+        "Crystal throat",
+        "Fold ice",
+        "Fold violet",
+        "Fossil obsidian",
+        "Insulator mauve",
+        "Rare lattice orange",
+        "Sandstone flare",
+        "Shadow plum",
+        "Terracotta facet"
+      ]
+    },
+    {
+      "id": "tideburst-cannon",
+      "name": "Tideburst Cannon",
+      "category": "energy-emitter",
+      "world": "Drowned Kingdom",
+      "glb": "equipment/tideburst-cannon.glb",
+      "source": "../source/equipment/tideburst-cannon.blend",
+      "orientation": {
+        "forward": [
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "units": "meter",
+        "gripAnchorDefault": "grip_right",
+        "alternateGripAnchor": "grip_left",
+        "rigAttachment": "identity local rotation on either primary virtual controller, no mirror scaling"
+      },
+      "dimensionsM": [
+        0.216144,
+        0.344499,
+        0.72
+      ],
+      "neutralBoundsM": [
+        [
+          -0.108072,
+          0.108072
+        ],
+        [
+          -0.133347,
+          0.211152
+        ],
+        [
+          -0.247,
+          0.473
+        ]
+      ],
+      "anchors": {
+        "grip_right": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "primary right-hand controller pivot; palm center"
+        },
+        "grip_left": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "alternate left-hand controller pivot; same palm center"
+        },
+        "support_grip": {
+          "position": [
+            0,
+            0.011,
+            0.183
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "optional palm saddle center under the reservoir"
+        },
+        "muzzle": {
+          "position": [
+            0,
+            0.105,
+            0.482
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "external sealed lens visual origin; +Z glTF"
+        },
+        "charge_origin": {
+          "position": [
+            0,
+            0.094,
+            0.143
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "center of painted translucent reservoir"
+        },
+        "effect_origin": {
+          "position": [
+            0,
+            0.105,
+            0.482
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "external splash FX origin; +Z glTF"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "loop": true,
+          "durationSeconds": 4,
+          "role": "subtle internal ambient animation"
+        },
+        {
+          "name": "Charge",
+          "loop": false,
+          "durationSeconds": 1.1,
+          "role": "one-shot visual transition from neutral; keep last frame until Fire or cross-fade back to Idle"
+        },
+        {
+          "name": "Fire",
+          "loop": false,
+          "durationSeconds": 0.566667,
+          "role": "internal confirmation motion; no controller displacement, world shot, or gameplay"
+        }
+      ],
+      "crafting": {
+        "resourceName": "Tidal Glass",
+        "resourceIdHint": "tidal-glass",
+        "quantity": 8,
+        "coins": null,
+        "resourceId": null
+      },
+      "materialRegions": [
+        "Nacre ivory",
+        "Rose nacre",
+        "Soft aquamarine nacre",
+        "Bathyal blue",
+        "Depth prism",
+        "Cyan capillary",
+        "Sea-salt gleam",
+        "Gilt",
+        "Light gold",
+        "Foam pearl",
+        "Blue jetsam",
+        "Seafoam",
+        "Tinted chamber wall"
+      ],
+      "collision": {
+        "kind": "box",
+        "center": [
+          0.0,
+          0.038903,
+          0.113
+        ],
+        "size": [
+          0.216144,
+          0.344499,
+          0.72
+        ],
+        "scope": "preview, culling or selection proxy only; no gameplay geometry or physical engineering claim"
+      },
+      "projectileIds": [
+        "fx-tide-bolt"
+      ],
+      "effectIds": [
+        "fx-tide-impact",
+        "fx-tide-wide-splash"
+      ],
+      "effectBindings": {
+        "contact": "fx-tide-impact",
+        "chargedContact": "fx-tide-wide-splash"
+      },
+      "preview": {
+        "center": [
+          0.0,
+          0.038903,
+          0.113
+        ],
+        "orientation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "animation": "Idle",
+        "image": "qa/tideburst-cannon.jpg",
+        "localQA": "qa/emitters/tideburst-cannon.jpg",
+        "defaultPresentation": "Standalone centered art, no baked pedestal"
+      },
+      "donorGeometry": [
+        {
+          "sourceFile": "extwave/input/originals/public/models/expansion/DrownedKingdom/ds4_drown_nautilus_reliquary.glb",
+          "component": "continuous pearl nautilus sculpture from Nautilus Reliquary",
+          "verticesAfterWeld": 324,
+          "faces": 644,
+          "use": "trimmed connected source topology; resized and recolored, not a duplicate standalone world asset"
+        }
+      ],
+      "worldKey": "drowned-kingdom",
+      "dimensionsMeters": [
+        0.216144,
+        0.344499,
+        0.72
+      ],
+      "bytes": 416780,
+      "sha256": "c1fe042675c6e9540ad68575fa38710e2a31848a5a0747b6ed8e09baa7e80014",
+      "exportedClips": [
+        "Idle",
+        "Charge",
+        "Fire"
+      ],
+      "clipTiming": {
+        "Idle": {
+          "startSeconds": 0,
+          "durationSeconds": 4,
+          "tracks": 2
+        },
+        "Charge": {
+          "startSeconds": 0,
+          "durationSeconds": 1.1,
+          "tracks": 2
+        },
+        "Fire": {
+          "startSeconds": 0,
+          "durationSeconds": 0.566667,
+          "tracks": 2
+        }
+      },
+      "materialNameList": [
+        "Bathyal blue",
+        "Blue jetsam",
+        "Cyan capillary",
+        "Depth prism",
+        "Foam pearl",
+        "Gilt",
+        "Light gold",
+        "Nacre ivory",
+        "Rose nacre",
+        "Sea-salt gleam",
+        "Seafoam",
+        "Soft aquamarine nacre",
+        "Tinted chamber wall"
+      ]
+    },
+    {
+      "id": "reefguard-buckler",
+      "name": "Reefguard Buckler",
+      "category": "shield",
+      "world": "Tropical Coast",
+      "glb": "equipment/reefguard-buckler.glb",
+      "source": "../source/equipment/reefguard-buckler.blend",
+      "anchors": {
+        "grip_left": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Tracked off-hand controller attach. Preserve scene-local +Z art face. Grip witness is at origin."
+        },
+        "forearm_visual": {
+          "position": [
+            0,
+            -0.1,
+            -0.013
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Optional noninteractive sleeve clearance witness, behind shield. No attached avatar."
+        },
+        "shield_center": {
+          "position": [
+            0,
+            0,
+            0.118
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Centre of nominal game-facing visual surface; not a physical hardware or material claim."
+        },
+        "shield_normal": {
+          "position": [
+            0,
+            0,
+            0.226
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Sightward point; direction from shield_center is native +Z."
+        },
+        "effect_origin": {
+          "position": [
+            0,
+            -0.017,
+            0.226
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Spawn authored decorative reef responses, not projectiles or gameplay."
+        },
+        "charge_origin": {
+          "position": [
+            0,
+            -0.019,
+            0.189
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Brocaded center of contained energy gem."
+        }
+      },
+      "orientation": {
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "face": [
+          0,
+          0,
+          1
+        ],
+        "hold": "grip_left",
+        "rotateWrapperOnly": true
+      },
+      "dimensionsMeters": [
+        0.554967,
+        0.660601,
+        0.281479
+      ],
+      "animations": [
+        {
+          "name": "PerfectDeflection",
+          "clip": "PerfectDeflection",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Short sparse inlay sweep at the face; no detached hit/response logic.",
+          "durationSeconds": 1.25
+        },
+        {
+          "name": "Idle",
+          "clip": "Idle",
+          "loop": true,
+          "playback": "repeat",
+          "holdFinalPose": false,
+          "description": "Subtle aquamarine breathing; the shield art never rotates the controller.",
+          "durationSeconds": 3.333333
+        },
+        {
+          "name": "Activate",
+          "clip": "Activate",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Core advances slightly; inlaid guard petals unfold toward its active state.",
+          "durationSeconds": 1
+        },
+        {
+          "name": "Impact",
+          "clip": "Impact",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Subtle spring in the visible core only; pair with localized reef impact FX.",
+          "durationSeconds": 0.833333
+        },
+        {
+          "name": "Recharge",
+          "clip": "Recharge",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Gentle recharge aurora traced by geometry; no material flashing or global effects.",
+          "durationSeconds": 2.166667
+        }
+      ],
+      "crafting": {
+        "resourceName": "Reef Pearls",
+        "quantity": 8,
+        "coins": null,
+        "runtimeResourceId": null,
+        "resourceId": null
+      },
+      "materialRegions": {
+        "shell": [
+          "PearlNacre",
+          "PearlCool",
+          "PorcelainSea",
+          "BathyalTeal"
+        ],
+        "inlay": [
+          "GoldCoral",
+          "PetalCoral",
+          "SignalMint",
+          "QuietGoldLight"
+        ],
+        "protectedCore": [
+          "PowerAquamarine",
+          "ReefAccent"
+        ],
+        "carrier": [
+          "DarkHandle",
+          "SoftGrip"
+        ]
+      },
+      "collision": {
+        "kind": "cosmetic-scale stylized scallop footprint; gameplay logic not supplied",
+        "shape": "outlineVisualReference",
+        "centerAnchor": "shield_center",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "dimensionsBasis": "GLB model axes, m",
+        "suggestedVisualPlaneThicknessMeters": 0.03,
+        "outlineXYGlTFMeters": [
+          [
+            0.27383,
+            0.005
+          ],
+          [
+            0.26332,
+            0.06455
+          ],
+          [
+            0.27076,
+            0.12566
+          ],
+          [
+            0.26137,
+            0.18422
+          ],
+          [
+            0.21084,
+            0.21109
+          ],
+          [
+            0.18087,
+            0.26313
+          ],
+          [
+            0.12847,
+            0.29586
+          ],
+          [
+            0.05947,
+            0.28348
+          ],
+          [
+            -0.00209,
+            0.31593
+          ],
+          [
+            -0.06845,
+            0.30996
+          ],
+          [
+            -0.12056,
+            0.26868
+          ],
+          [
+            -0.18564,
+            0.26813
+          ],
+          [
+            -0.22454,
+            0.22582
+          ],
+          [
+            -0.23923,
+            0.16908
+          ],
+          [
+            -0.27586,
+            0.12946
+          ],
+          [
+            -0.2705,
+            0.06714
+          ],
+          [
+            -0.25189,
+            0.005
+          ],
+          [
+            -0.2499,
+            -0.06027
+          ],
+          [
+            -0.21548,
+            -0.12022
+          ],
+          [
+            -0.18076,
+            -0.17542
+          ],
+          [
+            -0.15411,
+            -0.23686
+          ],
+          [
+            -0.11316,
+            -0.27326
+          ],
+          [
+            -0.07586,
+            -0.30397
+          ],
+          [
+            -0.0404,
+            -0.33418
+          ],
+          [
+            -0.00209,
+            -0.33208
+          ],
+          [
+            0.03537,
+            -0.32528
+          ],
+          [
+            0.07565,
+            -0.31382
+          ],
+          [
+            0.11063,
+            -0.27122
+          ],
+          [
+            0.14919,
+            -0.2299
+          ],
+          [
+            0.19165,
+            -0.18391
+          ],
+          [
+            0.21374,
+            -0.11765
+          ],
+          [
+            0.24536,
+            -0.05815
+          ]
+        ],
+        "widthHeightMeters": [
+          0.54969,
+          0.65011
+        ]
+      },
+      "projectileIds": [],
+      "effectIds": [
+        "fx-reef-impact",
+        "fx-reef-perfect",
+        "fx-reef-deflect-span",
+        "fx-reef-recharge"
+      ],
+      "preview": {
+        "path": "../qa/reefguard-buckler.jpg",
+        "targetOffset": [
+          0,
+          0,
+          0.055
+        ],
+        "suggestedViewDirection": [
+          -0.49,
+          0.27,
+          1
+        ],
+        "nativeGripCenter": [
+          0,
+          0,
+          0
+        ],
+        "localQA": "qa/shields/reefguard-buckler.jpg",
+        "defaultPresentation": "Standalone centered art, no baked pedestal"
+      },
+      "description": "A tapered tropical nautilus fan with nacre facets, coral inlays, warm-gold mantle and luminous aquamarine jewel. All motion is inside this virtual wearable silhouette.",
+      "runtimeNotes": "Virtual prop only. Attach equivalent neutral transform to tracked off-hand controller; no tracked player or camera in this file. No world-space block outcomes or inventories are defined.",
+      "measurements": {
+        "triangles": 9234,
+        "glbBytes": 515336,
+        "sourceBytes": 200299,
+        "texturesBytes": 0,
+        "sha256": "5af5c869a04c9bded4438f711eeffcce058d4cd4a077afcfcfacdb15145e4cee"
+      },
+      "mountPolicy": {
+        "controller": "off-hand",
+        "trackingFrame": "Attach a parent wrapper to the tracked grip pose. Keep grip_left local identity; apply only device-family calibration transform to the wrapper. No part or clip owns the tracked controller object.",
+        "authoredFacing": [
+          0,
+          0,
+          1
+        ],
+        "authoredUp": [
+          0,
+          1,
+          0
+        ]
+      },
+      "visualStates": {
+        "default": "Idle",
+        "activation": "Activate",
+        "contact": "Impact and fx-reef-impact",
+        "perfect": "PerfectDeflection and fx-reef-perfect; attach optional recipe effect fx-reef-deflect-span to game-owned observed effect endpoints",
+        "recharge": "Recharge and fx-reef-recharge",
+        "constraint": "Do not stack conflicting keyframe tracks of the same internal pivot."
+      },
+      "worldKey": "tropical-coast",
+      "bytes": 515336,
+      "sha256": "5af5c869a04c9bded4438f711eeffcce058d4cd4a077afcfcfacdb15145e4cee",
+      "exportedClips": [
+        "PerfectDeflection",
+        "Idle",
+        "Activate",
+        "Impact",
+        "Recharge"
+      ],
+      "clipTiming": {
+        "PerfectDeflection": {
+          "startSeconds": 0,
+          "durationSeconds": 1.25,
+          "tracks": 2
+        },
+        "Idle": {
+          "startSeconds": 0,
+          "durationSeconds": 3.333333,
+          "tracks": 1
+        },
+        "Activate": {
+          "startSeconds": 0,
+          "durationSeconds": 1,
+          "tracks": 2
+        },
+        "Impact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.833333,
+          "tracks": 2
+        },
+        "Recharge": {
+          "startSeconds": 0,
+          "durationSeconds": 2.166667,
+          "tracks": 2
+        }
+      },
+      "materialNameList": [
+        "BathyalTeal",
+        "DarkHandle",
+        "GoldCoral",
+        "PearlCool",
+        "PearlNacre",
+        "PetalCoral",
+        "PorcelainSea",
+        "PowerAquamarine",
+        "QuietGoldLight",
+        "ReefAccent",
+        "SignalMint",
+        "SoftGrip"
+      ]
+    },
+    {
+      "id": "taffy-bulwark",
+      "name": "Taffy Bulwark",
+      "category": "shield",
+      "world": "Storybook Sweetlands",
+      "glb": "equipment/taffy-bulwark.glb",
+      "source": "../source/equipment/taffy-bulwark.blend",
+      "anchors": {
+        "grip_left": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Tracked off-hand controller attach. Preserve scene-local +Z art face. Grip witness is at origin."
+        },
+        "forearm_visual": {
+          "position": [
+            0,
+            -0.1,
+            -0.013
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Optional noninteractive sleeve clearance witness, behind shield. No attached avatar."
+        },
+        "shield_center": {
+          "position": [
+            0,
+            0,
+            0.106
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Nominal in-game guard surface center."
+        },
+        "shield_normal": {
+          "position": [
+            0,
+            0,
+            0.216
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Forward GLB +Z direction witness."
+        },
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0.216
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Attach localized social-sized decorative pulse visual."
+        },
+        "expand_origin": {
+          "position": [
+            0,
+            0,
+            0.086
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Local midpoint of the stowed/expanded translucent appearance."
+        },
+        "charge_origin": {
+          "position": [
+            0,
+            0,
+            0.212
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "purpose": "Center star charge guide."
+        }
+      },
+      "orientation": {
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "face": [
+          0,
+          0,
+          1
+        ],
+        "hold": "grip_left",
+        "rotateWrapperOnly": true
+      },
+      "dimensionsMeters": [
+        0.580726,
+        0.526622,
+        0.288589
+      ],
+      "animations": [
+        {
+          "name": "Deplete",
+          "clip": "Deplete",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Perimeter sinks and charge witnesses shrink; values and hit tests stay in game.",
+          "durationSeconds": 1.208333
+        },
+        {
+          "name": "CollapseDepleted",
+          "clip": "CollapseDepleted",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Continuous close from the actual Deplete exit state. Charge witnesses settle at depleted size until Recharge begins.",
+          "durationSeconds": 0.916667
+        },
+        {
+          "name": "Recharge",
+          "clip": "Recharge",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Charging inlaid mint candy. Keep barrier stowed or let the game play the arming state later.",
+          "durationSeconds": 2.208333
+        },
+        {
+          "name": "Expand",
+          "clip": "Expand",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Growth from embedded origin to the full transparent soft perimeter without camera motion.",
+          "durationSeconds": 1.208333
+        },
+        {
+          "name": "BarrierHold",
+          "clip": "BarrierHold",
+          "loop": true,
+          "playback": "repeat",
+          "holdFinalPose": false,
+          "description": "Full barrier silhouette with a tiny visual breathe and no head-facing shock.",
+          "durationSeconds": 3.416667
+        },
+        {
+          "name": "Collapse",
+          "clip": "Collapse",
+          "loop": false,
+          "playback": "once",
+          "holdFinalPose": true,
+          "description": "Close from full shield. For depleted state choose CollapseDepleted or transition with mixer crossfade.",
+          "durationSeconds": 0.958333
+        },
+        {
+          "name": "Idle",
+          "clip": "Idle",
+          "loop": true,
+          "playback": "repeat",
+          "holdFinalPose": false,
+          "description": "Restrained star soothes in place; translucent early-stage bubble remains stowed.",
+          "durationSeconds": 3.416667
+        }
+      ],
+      "crafting": {
+        "resourceName": "Star Sap",
+        "quantity": 8,
+        "coins": null,
+        "runtimeResourceId": null,
+        "resourceId": null
+      },
+      "materialRegions": {
+        "softCushion": [
+          "SoftPink",
+          "BerryRibbon",
+          "MarshLavender",
+          "MidnightLilac"
+        ],
+        "detail": [
+          "CandyCream",
+          "CandyMint",
+          "GoldenIcing",
+          "SatinOrchid"
+        ],
+        "status": [
+          "PaleGlow",
+          "SleepingMint"
+        ],
+        "expansion": [
+          "CandyGlass",
+          "ClearMintGlass",
+          "GlassyViolet"
+        ]
+      },
+      "collision": {
+        "kind": "cosmetic game-space silhouette references",
+        "shape": "roundedOutlineVisualReference",
+        "centerAnchor": "shield_center",
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "baseWidthHeightMeters": [
+          0.580726,
+          0.526622
+        ],
+        "expandedWidthHeightMeters": [
+          0.87768,
+          0.795637
+        ],
+        "expandedFaceExtentFromGripMeters": 0.192,
+        "expandedOrigin": "expand_origin",
+        "scope": "Approximate visual footprint; gameplay-owned dimensions and outcomes."
+      },
+      "projectileIds": [],
+      "effectIds": [
+        "fx-taffy-pulse"
+      ],
+      "preview": {
+        "path": "../qa/taffy-bulwark.jpg",
+        "targetOffset": [
+          0,
+          0,
+          0.055
+        ],
+        "suggestedViewDirection": [
+          -0.49,
+          0.27,
+          1
+        ],
+        "nativeGripCenter": [
+          0,
+          0,
+          0
+        ],
+        "localQA": "qa/shields/taffy-bulwark.jpg",
+        "defaultPresentation": "Standalone centered art, no baked pedestal"
+      },
+      "description": "A rounder molded candy cloud with quiet mint stripes and a star-shaped gem. The soft transparent expansion enlivens a sparse perimeter instead of filling camera-space with opacity.",
+      "runtimeNotes": "Virtual prop only. Attach equivalent neutral transform to tracked off-hand controller; no tracked player or camera in this file. No world-space block outcomes or inventories are defined.",
+      "measurements": {
+        "triangles": 7972,
+        "glbBytes": 329400,
+        "sourceBytes": 185413,
+        "texturesBytes": 0,
+        "sha256": "9d57f3bb776d818a2a227451aa9b0287cf31bbb79927ffbc8dea018c216b123a"
+      },
+      "mountPolicy": {
+        "controller": "off-hand",
+        "trackingFrame": "Attach a parent wrapper to the tracked grip pose. Keep grip_left local identity; apply only device-family calibration transform to the wrapper. No part or clip owns the tracked controller object.",
+        "authoredFacing": [
+          0,
+          0,
+          1
+        ],
+        "authoredUp": [
+          0,
+          1,
+          0
+        ]
+      },
+      "visualStates": {
+        "default": "Idle",
+        "arming": "Expand",
+        "expanded": "BarrierHold",
+        "spent": "Deplete",
+        "closeFull": "Collapse",
+        "closeDepleted": "CollapseDepleted",
+        "recharge": "Recharge",
+        "locallyTriggeredResponse": "fx-taffy-pulse",
+        "constraint": "Preserve a short visual crossfade on clip interruptions; do not pin Expand and Collapse on one mixer pivot simultaneously. Transparent mesh is authored iconography and not a gameplay collider."
+      },
+      "worldKey": "storybook-sweetlands",
+      "bytes": 329400,
+      "sha256": "9d57f3bb776d818a2a227451aa9b0287cf31bbb79927ffbc8dea018c216b123a",
+      "exportedClips": [
+        "Deplete",
+        "CollapseDepleted",
+        "Recharge",
+        "Expand",
+        "BarrierHold",
+        "Collapse",
+        "Idle"
+      ],
+      "clipTiming": {
+        "Deplete": {
+          "startSeconds": 0,
+          "durationSeconds": 1.208333,
+          "tracks": 2
+        },
+        "CollapseDepleted": {
+          "startSeconds": 0,
+          "durationSeconds": 0.916667,
+          "tracks": 2
+        },
+        "Recharge": {
+          "startSeconds": 0,
+          "durationSeconds": 2.208333,
+          "tracks": 2
+        },
+        "Expand": {
+          "startSeconds": 0,
+          "durationSeconds": 1.208333,
+          "tracks": 2
+        },
+        "BarrierHold": {
+          "startSeconds": 0,
+          "durationSeconds": 3.416667,
+          "tracks": 1
+        },
+        "Collapse": {
+          "startSeconds": 0,
+          "durationSeconds": 0.958333,
+          "tracks": 1
+        },
+        "Idle": {
+          "startSeconds": 0,
+          "durationSeconds": 3.416667,
+          "tracks": 1
+        }
+      },
+      "materialNameList": [
+        "BerryRibbon",
+        "CandyCream",
+        "CandyGlass",
+        "CandyMint",
+        "ClearMintGlass",
+        "GlassyViolet",
+        "GoldenIcing",
+        "MarshLavender",
+        "MidnightLilac",
+        "PaleGlow",
+        "SatinOrchid",
+        "SleepingMint",
+        "SoftPink"
+      ]
+    }
+  ],
+  "effects": [
+    {
+      "id": "fx-cinder-contact",
+      "name": "Basalt splinter contact",
+      "role": "impact",
+      "glb": "fx/fx-cinder-contact.glb",
+      "source": "../source/fx/fx-cinder-contact.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Impact",
+          "durationSeconds": 0.63333,
+          "loop": false
+        }
+      ],
+      "placement": "surface",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "cinder • Forged plum",
+        "cinder • Magma orange",
+        "cinder • Basalt edge",
+        "cinder • Hot amber"
+      ],
+      "runtimeNotes": "Orient +Y to the contact surface normal; discrete rust-orange rock splinters, not a flash plane.",
+      "placementVisualExtentMeters": 0.42,
+      "runtimeBytes": 58820,
+      "sourceBytes": 108460,
+      "triangles": 592,
+      "drawPrimitiveCount": 14,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-cinder-contact.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "cinder-cleaver"
+      ],
+      "playAtRest": false,
+      "bytes": 58820,
+      "sha256": "988b581462b2b3931d7d2b59bdff5f430d79f823c33078b365c78f8a7a5a9485",
+      "exportedClips": [
+        "Impact"
+      ],
+      "clipTiming": {
+        "Impact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.633333,
+          "tracks": 33
+        }
+      },
+      "materialNameList": [
+        "cinder • Basalt edge",
+        "cinder • Forged plum",
+        "cinder • Hot amber",
+        "cinder • Magma orange"
+      ]
+    },
+    {
+      "id": "fx-cinder-molten-impact",
+      "name": "Molten impact field",
+      "role": "groundBurst",
+      "glb": "fx/fx-cinder-molten-impact.glb",
+      "source": "../source/fx/fx-cinder-molten-impact.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "MoltenImpact",
+          "durationSeconds": 0.93333,
+          "loop": false
+        },
+        {
+          "name": "HotCracks",
+          "durationSeconds": 1.5,
+          "loop": true
+        },
+        {
+          "name": "CoolFade",
+          "durationSeconds": 1.1,
+          "loop": false
+        }
+      ],
+      "placement": "surface",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "cinder • Forged plum",
+        "cinder • Magma orange",
+        "cinder • Cooling crust",
+        "cinder • Basalt edge",
+        "cinder • Hot amber"
+      ],
+      "runtimeNotes": "Place at terrain contact +Y up. Burst, simmer and cooling are distinct manually triggered visuals; preview states never implement hazard.",
+      "placementVisualExtentMeters": 1.42,
+      "runtimeBytes": 103816,
+      "sourceBytes": 124870,
+      "triangles": 1168,
+      "drawPrimitiveCount": 19,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-cinder-molten-impact.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "cinder-cleaver"
+      ],
+      "playAtRest": false,
+      "bytes": 103816,
+      "sha256": "a753a204b287d4bcd1d344d1358d105ea38dca19aa5d66cc7155215e74b55052",
+      "exportedClips": [
+        "MoltenImpact",
+        "HotCracks",
+        "CoolFade"
+      ],
+      "clipTiming": {
+        "MoltenImpact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.933333,
+          "tracks": 37
+        },
+        "HotCracks": {
+          "startSeconds": 0,
+          "durationSeconds": 1.5,
+          "tracks": 1
+        },
+        "CoolFade": {
+          "startSeconds": 0,
+          "durationSeconds": 1.1,
+          "tracks": 3
+        }
+      },
+      "materialNameList": [
+        "cinder • Basalt edge",
+        "cinder • Cooling crust",
+        "cinder • Forged plum",
+        "cinder • Hot amber",
+        "cinder • Magma orange"
+      ]
+    },
+    {
+      "id": "fx-reef-deflect-span",
+      "name": "Reefguard foam rebound arc",
+      "role": "endpointSpan",
+      "glb": "fx/fx-reef-deflect-span.glb",
+      "source": "../source/fx/fx-reef-deflect-span.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "span_start": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "span_end": {
+          "position": [
+            0,
+            0,
+            1
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Deflection",
+          "durationSeconds": 0.63333,
+          "loop": false
+        }
+      ],
+      "placement": "span",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "reef • Reef viridian",
+        "reef • Lagoon turquoise",
+        "reef • Foam mint",
+        "reef • Seashell white",
+        "reef • Sunlit gold"
+      ],
+      "runtimeNotes": "Visual span joins two supplied arbitrary endpoints, not a simulated reflection or trajectory. Unit reference uses a locally bent arc.",
+      "placementVisualExtentMeters": 1.0,
+      "runtimeBytes": 51904,
+      "sourceBytes": 104681,
+      "triangles": 856,
+      "drawPrimitiveCount": 5,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-reef-deflect-span.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "endpointRecipe": {
+        "version": 1,
+        "kind": "unit-endpoint-asset",
+        "startNode": "span_start",
+        "endNode": "span_end",
+        "units": "meters",
+        "fit": {
+          "longitudinalAxis": [
+            0,
+            0,
+            1
+          ],
+          "nativeLength": 1,
+          "transverseScale": "1 at a 1m link; choose lesser Y spread near eye level or close surfaces; local +Y is the drawn bend",
+          "forwardOrigin": "local (0,0,0)"
+        },
+        "phases": [
+          "Deflection"
+        ],
+        "endpointBehavior": "both endpoints preserved; transverse pulse arch and localized beads only",
+        "minVisibleSpanMeters": 0.06
+      },
+      "equipmentCompatibility": [
+        "reefguard-buckler"
+      ],
+      "playAtRest": false,
+      "bytes": 51904,
+      "sha256": "1ba92102b0fc22b6ec0f24c25fb93435396897cd95c5e9432dd882ee7d7156ec",
+      "exportedClips": [
+        "Deflection"
+      ],
+      "clipTiming": {
+        "Deflection": {
+          "startSeconds": 0,
+          "durationSeconds": 0.633333,
+          "tracks": 2
+        }
+      },
+      "materialNameList": [
+        "reef • Foam mint",
+        "reef • Lagoon turquoise",
+        "reef • Reef viridian",
+        "reef • Seashell white",
+        "reef • Sunlit gold"
+      ]
+    },
+    {
+      "id": "fx-reef-impact",
+      "name": "Reefguard shell ripple",
+      "role": "shieldContact",
+      "glb": "fx/fx-reef-impact.glb",
+      "source": "../source/fx/fx-reef-impact.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Contact",
+          "durationSeconds": 0.63333,
+          "loop": false
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "reef • Lagoon turquoise",
+        "reef • Foam mint",
+        "reef • Seashell white",
+        "reef • Sunlit gold",
+        "reef • Reef viridian"
+      ],
+      "runtimeNotes": "Anchor to provided contact or effect_origin with +Z outward. The gold/seafoam shell profile is open, with no mask plane.",
+      "placementVisualExtentMeters": 0.35,
+      "runtimeBytes": 70028,
+      "sourceBytes": 109795,
+      "triangles": 1084,
+      "drawPrimitiveCount": 8,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-reef-impact.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "reefguard-buckler"
+      ],
+      "playAtRest": false,
+      "bytes": 70028,
+      "sha256": "f10446725b2b144877aecfce367ef9fb0c4f9208cf2c7beafe3e83272afb8421",
+      "exportedClips": [
+        "Contact"
+      ],
+      "clipTiming": {
+        "Contact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.633333,
+          "tracks": 6
+        }
+      },
+      "materialNameList": [
+        "reef • Foam mint",
+        "reef • Lagoon turquoise",
+        "reef • Reef viridian",
+        "reef • Seashell white",
+        "reef • Sunlit gold"
+      ]
+    },
+    {
+      "id": "fx-reef-perfect",
+      "name": "Reefguard golden nautilus deflection",
+      "role": "shieldDeflection",
+      "glb": "fx/fx-reef-perfect.glb",
+      "source": "../source/fx/fx-reef-perfect.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "PerfectDeflection",
+          "durationSeconds": 0.93333,
+          "loop": false
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "reef • Sunlit gold",
+        "reef • Foam mint",
+        "reef • Seashell white",
+        "reef • Lagoon turquoise",
+        "reef • Reef viridian"
+      ],
+      "runtimeNotes": "Orient +Z out of shield. Graduated shells trace golden tip annotations in world geometry; no headset flash.",
+      "placementVisualExtentMeters": 0.48,
+      "runtimeBytes": 175480,
+      "sourceBytes": 131339,
+      "triangles": 2616,
+      "drawPrimitiveCount": 18,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-reef-perfect.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "reefguard-buckler"
+      ],
+      "playAtRest": false,
+      "bytes": 175480,
+      "sha256": "4e5e4e7e14b3c16562d6f2a21efa8e12a980942b1b9e2f7a87576f6bf6bbd669",
+      "exportedClips": [
+        "PerfectDeflection"
+      ],
+      "clipTiming": {
+        "PerfectDeflection": {
+          "startSeconds": 0,
+          "durationSeconds": 0.933333,
+          "tracks": 30
+        }
+      },
+      "materialNameList": [
+        "reef • Foam mint",
+        "reef • Lagoon turquoise",
+        "reef • Reef viridian",
+        "reef • Seashell white",
+        "reef • Sunlit gold"
+      ]
+    },
+    {
+      "id": "fx-reef-recharge",
+      "name": "Reefguard pearl recharge orbit",
+      "role": "shieldStatus",
+      "glb": "fx/fx-reef-recharge.glb",
+      "source": "../source/fx/fx-reef-recharge.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Refill",
+          "durationSeconds": 1.33333,
+          "loop": false
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "reef • Lagoon turquoise",
+        "reef • Foam mint",
+        "reef • Seashell white",
+        "reef • Sunlit gold",
+        "reef • Reef viridian"
+      ],
+      "runtimeNotes": "Optional low-brightness external recharge status around the shield core; native structural item clips remain authoritative for the piece itself.",
+      "placementVisualExtentMeters": 0.32,
+      "runtimeBytes": 100480,
+      "sourceBytes": 117877,
+      "triangles": 1652,
+      "drawPrimitiveCount": 9,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-reef-recharge.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "reefguard-buckler"
+      ],
+      "playAtRest": false,
+      "bytes": 100480,
+      "sha256": "105ccf822b53493026a7ce47a554676fa71a5b582358434af21fce3c9462b40f",
+      "exportedClips": [
+        "Refill"
+      ],
+      "clipTiming": {
+        "Refill": {
+          "startSeconds": 0,
+          "durationSeconds": 1.333333,
+          "tracks": 6
+        }
+      },
+      "materialNameList": [
+        "reef • Foam mint",
+        "reef • Lagoon turquoise",
+        "reef • Reef viridian",
+        "reef • Seashell white",
+        "reef • Sunlit gold"
+      ]
+    },
+    {
+      "id": "fx-spore-bolt",
+      "name": "Sporelight germinal dart",
+      "role": "projectile",
+      "glb": "fx/fx-spore-bolt.glb",
+      "source": "../source/fx/fx-spore-bolt.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Flight",
+          "durationSeconds": 1.0,
+          "loop": true
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "spore • Carapace violet",
+        "spore • Spore purple",
+        "spore • Biolume turquoise",
+        "spore • Seed mucilage",
+        "spore • Violet-pink gill"
+      ],
+      "runtimeNotes": "Attach at muzzle then move only the parent from gameplay. Positive local Z is forward; the braided wakes extend behind origin.",
+      "placementVisualExtentMeters": 0.53,
+      "runtimeBytes": 90088,
+      "sourceBytes": 112840,
+      "triangles": 1400,
+      "drawPrimitiveCount": 14,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-spore-bolt.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "sporelight-carbine"
+      ],
+      "playAtRest": false,
+      "visualFlightControl": "Move only the parent; play Flight geometry loop. Wake extends behind root and is not a footprint/collision reference.",
+      "bytes": 90088,
+      "sha256": "d2e44486cc87411c1ed63711066b752bbb3fb8eb8524f002e58bd6b0415154bf",
+      "exportedClips": [
+        "Flight"
+      ],
+      "clipTiming": {
+        "Flight": {
+          "startSeconds": 0,
+          "durationSeconds": 1,
+          "tracks": 4
+        }
+      },
+      "materialNameList": [
+        "spore • Biolume turquoise",
+        "spore • Carapace violet",
+        "spore • Seed mucilage",
+        "spore • Spore purple",
+        "spore • Violet-pink gill"
+      ]
+    },
+    {
+      "id": "fx-spore-impact",
+      "name": "Sporelight scatter rosette",
+      "role": "impact",
+      "glb": "fx/fx-spore-impact.glb",
+      "source": "../source/fx/fx-spore-impact.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Impact",
+          "durationSeconds": 0.86667,
+          "loop": false
+        }
+      ],
+      "placement": "surface",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "spore • Spore purple",
+        "spore • Biolume turquoise",
+        "spore • Seed mucilage",
+        "spore • Violet-pink gill",
+        "spore • Carapace violet"
+      ],
+      "runtimeNotes": "Place +Y along contact normal; a few tiny spore seeds separate from the leaflike fan and disperse.",
+      "placementVisualExtentMeters": 0.38,
+      "runtimeBytes": 99856,
+      "sourceBytes": 118553,
+      "triangles": 1142,
+      "drawPrimitiveCount": 18,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-spore-impact.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "sporelight-carbine"
+      ],
+      "playAtRest": false,
+      "bytes": 99856,
+      "sha256": "7ba3b4b5d70c104be9644bfde7795774009fb3683f661fdbd7a5642f7ecff0f4",
+      "exportedClips": [
+        "Impact"
+      ],
+      "clipTiming": {
+        "Impact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.866667,
+          "tracks": 33
+        }
+      },
+      "materialNameList": [
+        "spore • Biolume turquoise",
+        "spore • Carapace violet",
+        "spore • Seed mucilage",
+        "spore • Spore purple",
+        "spore • Violet-pink gill"
+      ]
+    },
+    {
+      "id": "fx-spore-mark",
+      "name": "Sporelight luminous mark",
+      "role": "targetWrap",
+      "glb": "fx/fx-spore-mark.glb",
+      "source": "../source/fx/fx-spore-mark.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "target_center": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "MarkOn",
+          "durationSeconds": 0.43333,
+          "loop": false
+        },
+        {
+          "name": "LuminousMark",
+          "durationSeconds": 1.5,
+          "loop": true
+        },
+        {
+          "name": "MarkFade",
+          "durationSeconds": 0.73333,
+          "loop": false
+        }
+      ],
+      "placement": "target",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "spore • Carapace violet",
+        "spore • Spore purple",
+        "spore • Biolume turquoise",
+        "spore • Seed mucilage",
+        "spore • Violet-pink gill"
+      ],
+      "runtimeNotes": "Use broad target center or an accessible visual socket. Geometry is open, does not tint actor globally, and needs no dynamic light.",
+      "placementVisualExtentMeters": 0.42,
+      "runtimeBytes": 69436,
+      "sourceBytes": 110904,
+      "triangles": 970,
+      "drawPrimitiveCount": 9,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-spore-mark.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "sporelight-carbine"
+      ],
+      "playAtRest": false,
+      "bytes": 69436,
+      "sha256": "6248862d8fd5125ac21d81c5454c050bb8863aac05bd5cd4703b1e022c7cd219",
+      "exportedClips": [
+        "MarkOn",
+        "LuminousMark",
+        "MarkFade"
+      ],
+      "clipTiming": {
+        "MarkOn": {
+          "startSeconds": 0,
+          "durationSeconds": 0.433333,
+          "tracks": 4
+        },
+        "LuminousMark": {
+          "startSeconds": 0,
+          "durationSeconds": 1.5,
+          "tracks": 4
+        },
+        "MarkFade": {
+          "startSeconds": 0,
+          "durationSeconds": 0.733333,
+          "tracks": 5
+        }
+      },
+      "materialNameList": [
+        "spore • Biolume turquoise",
+        "spore • Carapace violet",
+        "spore • Seed mucilage",
+        "spore • Spore purple",
+        "spore • Violet-pink gill"
+      ]
+    },
+    {
+      "id": "fx-spore-muzzle",
+      "name": "Sporelight release petals",
+      "role": "muzzle",
+      "glb": "fx/fx-spore-muzzle.glb",
+      "source": "../source/fx/fx-spore-muzzle.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Release",
+          "durationSeconds": 0.43333,
+          "loop": false
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "spore • Carapace violet",
+        "spore • Spore purple",
+        "spore • Biolume turquoise",
+        "spore • Seed mucilage",
+        "spore • Violet-pink gill"
+      ],
+      "runtimeNotes": "Anchor origin to muzzle +Z; outward increase is a luminous opening petal effect, never player-facing flash.",
+      "placementVisualExtentMeters": 0.24,
+      "runtimeBytes": 48128,
+      "sourceBytes": 103658,
+      "triangles": 684,
+      "drawPrimitiveCount": 9,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-spore-muzzle.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "sporelight-carbine"
+      ],
+      "playAtRest": false,
+      "bytes": 48128,
+      "sha256": "94eea2eb9902aa54c78aaceed096327c666d89e54f6d9965dff4a6f32ece72fe",
+      "exportedClips": [
+        "Release"
+      ],
+      "clipTiming": {
+        "Release": {
+          "startSeconds": 0,
+          "durationSeconds": 0.433333,
+          "tracks": 6
+        }
+      },
+      "materialNameList": [
+        "spore • Biolume turquoise",
+        "spore • Carapace violet",
+        "spore • Seed mucilage",
+        "spore • Spore purple",
+        "spore • Violet-pink gill"
+      ]
+    },
+    {
+      "id": "fx-storm-chain-span",
+      "name": "Stormglass chain spark",
+      "role": "endpointSpan",
+      "glb": "fx/fx-storm-chain-span.glb",
+      "source": "../source/fx/fx-storm-chain-span.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "span_start": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "span_end": {
+          "position": [
+            0,
+            0,
+            1
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "ChainSpark",
+          "durationSeconds": 0.6,
+          "loop": false
+        }
+      ],
+      "placement": "span",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "storm • Indigo voltage",
+        "storm • Charged ultramarine",
+        "storm • Ion cyan",
+        "storm • White-blue edge",
+        "storm • Violet flare"
+      ],
+      "runtimeNotes": "One span per game-supplied pair of anchors. Geometry is local between +Z endpoints, fixed seed while visible, no on/off flicker.",
+      "placementVisualExtentMeters": 1.0,
+      "runtimeBytes": 28116,
+      "sourceBytes": 98513,
+      "triangles": 412,
+      "drawPrimitiveCount": 5,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-storm-chain-span.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "endpointRecipe": {
+        "version": 1,
+        "kind": "unit-endpoint-asset",
+        "startNode": "span_start",
+        "endNode": "span_end",
+        "units": "meters",
+        "fit": {
+          "longitudinalAxis": [
+            0,
+            0,
+            1
+          ],
+          "nativeLength": 1,
+          "transverseScale": "intended 0.65–1.20 for typical distances; preserve lateral arc aesthetic",
+          "forwardOrigin": "local (0,0,0)"
+        },
+        "phases": [
+          "ChainSpark"
+        ],
+        "endpointBehavior": "both silhouette ends stay located; transverse-only scale during pulse; links get distinct stable azimuths, never flickering",
+        "minVisibleSpanMeters": 0.08
+      },
+      "equipmentCompatibility": [
+        "stormglass-saber"
+      ],
+      "playAtRest": false,
+      "bytes": 28116,
+      "sha256": "6891c8b293d3c2e118460ae86b4f0841643a42b806f6fdc6e85d703cad021678",
+      "exportedClips": [
+        "ChainSpark"
+      ],
+      "clipTiming": {
+        "ChainSpark": {
+          "startSeconds": 0,
+          "durationSeconds": 0.6,
+          "tracks": 2
+        }
+      },
+      "materialNameList": [
+        "storm • Charged ultramarine",
+        "storm • Indigo voltage",
+        "storm • Ion cyan",
+        "storm • Violet flare",
+        "storm • White-blue edge"
+      ]
+    },
+    {
+      "id": "fx-storm-contact",
+      "name": "Ion contact sparks",
+      "role": "impact",
+      "glb": "fx/fx-storm-contact.glb",
+      "source": "../source/fx/fx-storm-contact.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Impact",
+          "durationSeconds": 0.56667,
+          "loop": false
+        }
+      ],
+      "placement": "surface",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "storm • Indigo voltage",
+        "storm • Charged ultramarine",
+        "storm • Ion cyan",
+        "storm • White-blue edge",
+        "storm • Violet flare"
+      ],
+      "runtimeNotes": "Oriented surface spark crown stays localized and uses continuous size transitions with no strobe.",
+      "placementVisualExtentMeters": 0.3,
+      "runtimeBytes": 76880,
+      "sourceBytes": 110434,
+      "triangles": 988,
+      "drawPrimitiveCount": 17,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-storm-contact.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "stormglass-saber"
+      ],
+      "playAtRest": false,
+      "bytes": 76880,
+      "sha256": "da343478375a3158dad00ef5fddbb9f39231a3bacced4acdcfa96813f69a5596",
+      "exportedClips": [
+        "Impact"
+      ],
+      "clipTiming": {
+        "Impact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.566667,
+          "tracks": 27
+        }
+      },
+      "materialNameList": [
+        "storm • Charged ultramarine",
+        "storm • Indigo voltage",
+        "storm • Ion cyan",
+        "storm • Violet flare",
+        "storm • White-blue edge"
+      ]
+    },
+    {
+      "id": "fx-storm-static-crown",
+      "name": "Residual Stormglass crown",
+      "role": "targetWrap",
+      "glb": "fx/fx-storm-static-crown.glb",
+      "source": "../source/fx/fx-storm-static-crown.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "target_center": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "StaticCrown",
+          "durationSeconds": 0.76667,
+          "loop": false
+        }
+      ],
+      "placement": "target",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "storm • Indigo voltage",
+        "storm • Ion cyan",
+        "storm • White-blue edge",
+        "storm • Violet flare",
+        "storm • Charged ultramarine"
+      ],
+      "runtimeNotes": "Attach a thin open crown around a compatible target upper torso; choose radius at caller. No status logic.",
+      "placementVisualExtentMeters": 0.4,
+      "runtimeBytes": 52448,
+      "sourceBytes": 103696,
+      "triangles": 804,
+      "drawPrimitiveCount": 9,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-storm-static-crown.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "stormglass-saber"
+      ],
+      "playAtRest": false,
+      "bytes": 52448,
+      "sha256": "d3013f6d647002c2db89d543bc525900b83c6ce45a5f9d26091d15adec01ef5a",
+      "exportedClips": [
+        "StaticCrown"
+      ],
+      "clipTiming": {
+        "StaticCrown": {
+          "startSeconds": 0,
+          "durationSeconds": 0.766667,
+          "tracks": 5
+        }
+      },
+      "materialNameList": [
+        "storm • Charged ultramarine",
+        "storm • Indigo voltage",
+        "storm • Ion cyan",
+        "storm • Violet flare",
+        "storm • White-blue edge"
+      ]
+    },
+    {
+      "id": "fx-storm-swing-ribbon",
+      "name": "Stormglass blade echo",
+      "role": "bladeTrail",
+      "glb": "fx/fx-storm-swing-ribbon.glb",
+      "source": "../source/fx/fx-storm-swing-ribbon.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "blade_base_reference": {
+          "position": [
+            -0.622812358035024,
+            0.27847205283654974,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "blade_tip_reference": {
+          "position": [
+            -0.6652686051957245,
+            0.28459843799895385,
+            0.039
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Dissipate",
+          "durationSeconds": 0.46667,
+          "loop": false
+        }
+      ],
+      "placement": "span",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "storm • Indigo voltage",
+        "storm • Charged ultramarine",
+        "storm • Ion cyan",
+        "storm • White-blue edge",
+        "storm • haze ultraviolet film",
+        "storm • haze ice film"
+      ],
+      "runtimeNotes": "Use world-space blade start/end history as stencil, or baked review strip. Do not bake controller swing or tint camera.",
+      "placementVisualExtentMeters": 1.0,
+      "runtimeBytes": 42688,
+      "sourceBytes": 104473,
+      "triangles": 656,
+      "drawPrimitiveCount": 6,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-storm-swing-ribbon.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "endpointRecipe": {
+        "version": 1,
+        "kind": "blade-history-strip",
+        "sampleSpace": "world",
+        "noPoseAuthoring": true,
+        "minPairToDraw": 2,
+        "recommendedSamplePairs": 12,
+        "maxHistorySeconds": 0.105,
+        "input": [
+          "blade_start position at each sample",
+          "blade_end position at each sample"
+        ],
+        "quad": [
+          "sample[i].blade_start",
+          "sample[i].blade_end",
+          "sample[i+1].blade_end",
+          "sample[i+1].blade_start"
+        ],
+        "widthFractions": [
+          0.03,
+          0.97
+        ],
+        "ageScale": "smooth falloff proportional to history age; discard near-stationary sample pairs",
+        "baseColor": "#3674e0",
+        "edgeColor": "#49d8f2",
+        "emissiveStrength": 0.23,
+        "culling": "world-only; off for reduced-motion option",
+        "notes": "The baked GLB is a portable reference and third-person visual; do not attach it directly as a frozen actual player swing.",
+        "meshOpacityRange": [
+          0.24,
+          0.31
+        ],
+        "transparentFilmNode": "WAKE • linked length and bright leading edge",
+        "recommendedTrailOpacity": 0.26
+      },
+      "equipmentCompatibility": [
+        "stormglass-saber"
+      ],
+      "playAtRest": false,
+      "bytes": 42688,
+      "sha256": "4e8d9edc99ca0c08117300b4f594ff31b1146ab2f0747a014a1af4f96877edea",
+      "exportedClips": [
+        "Dissipate"
+      ],
+      "clipTiming": {
+        "Dissipate": {
+          "startSeconds": 0,
+          "durationSeconds": 0.466667,
+          "tracks": 3
+        }
+      },
+      "materialNameList": [
+        "storm • Charged ultramarine",
+        "storm • Indigo voltage",
+        "storm • Ion cyan",
+        "storm • White-blue edge",
+        "storm • haze ice film",
+        "storm • haze ultraviolet film"
+      ]
+    },
+    {
+      "id": "fx-taffy-pulse",
+      "name": "Taffy Bulwark star snap pulse",
+      "role": "shieldPulse",
+      "glb": "fx/fx-taffy-pulse.glb",
+      "source": "../source/fx/fx-taffy-pulse.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "StarPulse",
+          "durationSeconds": 0.93333,
+          "loop": false
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "taffy • Berry taffy",
+        "taffy • Strawberry taffy",
+        "taffy • Mint taffy",
+        "taffy • Sugar lavender",
+        "taffy • Gold star syrup"
+      ],
+      "runtimeNotes": "Expands several thin pastel star tips outward from effect_origin, leaving interior and sightline open. No opaque full barrier or runtime knockback logic.",
+      "placementVisualExtentMeters": 0.76,
+      "runtimeBytes": 98852,
+      "sourceBytes": 118090,
+      "triangles": 1124,
+      "drawPrimitiveCount": 21,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-taffy-pulse.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "taffy-bulwark"
+      ],
+      "playAtRest": false,
+      "bytes": 98852,
+      "sha256": "d5fd72e5437918f7d66ff7b65a7faa14ac5ed8e1f9918351a9f18d24acc26131",
+      "exportedClips": [
+        "StarPulse"
+      ],
+      "clipTiming": {
+        "StarPulse": {
+          "startSeconds": 0,
+          "durationSeconds": 0.933333,
+          "tracks": 36
+        }
+      },
+      "materialNameList": [
+        "taffy • Berry taffy",
+        "taffy • Gold star syrup",
+        "taffy • Mint taffy",
+        "taffy • Strawberry taffy",
+        "taffy • Sugar lavender"
+      ]
+    },
+    {
+      "id": "fx-thorn-contact",
+      "name": "Orchid seed contact",
+      "role": "impact",
+      "glb": "fx/fx-thorn-contact.glb",
+      "source": "../source/fx/fx-thorn-contact.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Impact",
+          "durationSeconds": 0.76667,
+          "loop": false
+        }
+      ],
+      "placement": "surface",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "thorn • Bark heart",
+        "thorn • Deep jade",
+        "thorn • Young vine",
+        "thorn • Seed cream",
+        "thorn • Orchid petal"
+      ],
+      "runtimeNotes": "Place at contact with local +Y normal to surface. Opening magenta orchid scales and jade needle leaves.",
+      "placementVisualExtentMeters": 0.32,
+      "runtimeBytes": 37984,
+      "sourceBytes": 103087,
+      "triangles": 288,
+      "drawPrimitiveCount": 11,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-thorn-contact.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "thornweaver-blade"
+      ],
+      "playAtRest": false,
+      "bytes": 37984,
+      "sha256": "2d3800527c54ebc2ed7012da85fcbcbfaf6c7bb2136c13c373db3b9b6d793b70",
+      "exportedClips": [
+        "Impact"
+      ],
+      "clipTiming": {
+        "Impact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.766667,
+          "tracks": 21
+        }
+      },
+      "materialNameList": [
+        "thorn • Bark heart",
+        "thorn • Deep jade",
+        "thorn • Orchid petal",
+        "thorn • Seed cream",
+        "thorn • Young vine"
+      ]
+    },
+    {
+      "id": "fx-thorn-snare",
+      "name": "Living thorn snare",
+      "role": "targetWrap",
+      "glb": "fx/fx-thorn-snare.glb",
+      "source": "../source/fx/fx-thorn-snare.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "target_center": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Entangle",
+          "durationSeconds": 0.66667,
+          "loop": false
+        },
+        {
+          "name": "Entangled",
+          "durationSeconds": 1.4,
+          "loop": true
+        },
+        {
+          "name": "Retract",
+          "durationSeconds": 0.63333,
+          "loop": false
+        }
+      ],
+      "placement": "target",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "thorn • Bark heart",
+        "thorn • Deep jade",
+        "thorn • Young vine",
+        "thorn • Seed cream",
+        "thorn • Orchid petal"
+      ],
+      "runtimeNotes": "Parent to target center height, floor not required. Use horizontal/vertical scaling to fit supplied art extent; leave interior open.",
+      "placementVisualExtentMeters": 0.86,
+      "runtimeBytes": 100076,
+      "sourceBytes": 110086,
+      "triangles": 1314,
+      "drawPrimitiveCount": 15,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-thorn-snare.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "thornweaver-blade"
+      ],
+      "playAtRest": false,
+      "bytes": 100076,
+      "sha256": "d459b1f80e6cb0152f7cb98fbe62d86548e9779d8cd6befaf09892f12b11610c",
+      "exportedClips": [
+        "Entangle",
+        "Entangled",
+        "Retract"
+      ],
+      "clipTiming": {
+        "Entangle": {
+          "startSeconds": 0,
+          "durationSeconds": 0.666667,
+          "tracks": 6
+        },
+        "Entangled": {
+          "startSeconds": 0,
+          "durationSeconds": 1.4,
+          "tracks": 6
+        },
+        "Retract": {
+          "startSeconds": 0,
+          "durationSeconds": 0.633333,
+          "tracks": 9
+        }
+      },
+      "materialNameList": [
+        "thorn • Bark heart",
+        "thorn • Deep jade",
+        "thorn • Orchid petal",
+        "thorn • Seed cream",
+        "thorn • Young vine"
+      ]
+    },
+    {
+      "id": "fx-thorn-vine-span",
+      "name": "Braided thorn span",
+      "role": "endpointSpan",
+      "glb": "fx/fx-thorn-vine-span.glb",
+      "source": "../source/fx/fx-thorn-vine-span.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "span_start": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "span_end": {
+          "position": [
+            0,
+            0,
+            1
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Extend",
+          "durationSeconds": 0.46667,
+          "loop": false
+        },
+        {
+          "name": "Hold",
+          "durationSeconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "Retract",
+          "durationSeconds": 0.5,
+          "loop": false
+        }
+      ],
+      "placement": "span",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "thorn • Bark heart",
+        "thorn • Deep jade",
+        "thorn • Young vine",
+        "thorn • Seed cream",
+        "thorn • Orchid petal"
+      ],
+      "runtimeNotes": "Bind start to the blade vine/effect socket and target to supplied endpoint. Use baked model or procedural path, not both. No rope solver.",
+      "placementVisualExtentMeters": 1.0,
+      "runtimeBytes": 51056,
+      "sourceBytes": 105394,
+      "triangles": 728,
+      "drawPrimitiveCount": 5,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-thorn-vine-span.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "endpointRecipe": {
+        "version": 1,
+        "kind": "unit-endpoint-asset",
+        "startNode": "span_start",
+        "endNode": "span_end",
+        "units": "meters",
+        "fit": {
+          "longitudinalAxis": [
+            0,
+            0,
+            1
+          ],
+          "nativeLength": 1,
+          "transverseScale": "keep near 1 and scale by apparent-width requirement; do not scale uniformly by endpoint distance",
+          "forwardOrigin": "local (0,0,0)"
+        },
+        "phases": [
+          "Extend",
+          "Hold",
+          "Retract"
+        ],
+        "endpointBehavior": "tip grows or shrinks along local Z in Extend/Retract, reaches the endpoint in Hold",
+        "minVisibleSpanMeters": 0.06
+      },
+      "equipmentCompatibility": [
+        "thornweaver-blade"
+      ],
+      "playAtRest": false,
+      "bytes": 51056,
+      "sha256": "90b3e1c16527fd84b97ffae8cd953136cce33ffa2d82cc2a19d33b3b8fb6c95a",
+      "exportedClips": [
+        "Extend",
+        "Hold",
+        "Retract"
+      ],
+      "clipTiming": {
+        "Extend": {
+          "startSeconds": 0,
+          "durationSeconds": 0.466667,
+          "tracks": 2
+        },
+        "Hold": {
+          "startSeconds": 0,
+          "durationSeconds": 1.2,
+          "tracks": 2
+        },
+        "Retract": {
+          "startSeconds": 0,
+          "durationSeconds": 0.5,
+          "tracks": 2
+        }
+      },
+      "materialNameList": [
+        "thorn • Bark heart",
+        "thorn • Deep jade",
+        "thorn • Orchid petal",
+        "thorn • Seed cream",
+        "thorn • Young vine"
+      ]
+    },
+    {
+      "id": "fx-tide-bolt",
+      "name": "Tideburst crescent slug",
+      "role": "projectile",
+      "glb": "fx/fx-tide-bolt.glb",
+      "source": "../source/fx/fx-tide-bolt.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Flight",
+          "durationSeconds": 0.93333,
+          "loop": true
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "tide • Cobalt underside",
+        "tide • Flow teal",
+        "tide • Aqua fillet",
+        "tide • Nacre edge"
+      ],
+      "runtimeNotes": "The aqua pressure dart is a swept tapered liquid crescent with pearlescent fronts and two raised flow streams. Game moves the root.",
+      "placementVisualExtentMeters": 0.6,
+      "runtimeBytes": 124940,
+      "sourceBytes": 121421,
+      "triangles": 2160,
+      "drawPrimitiveCount": 8,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-tide-bolt.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "tideburst-cannon"
+      ],
+      "playAtRest": false,
+      "visualFlightControl": "Move only the parent; play Flight geometry loop. Wake extends behind root and is not a footprint/collision reference.",
+      "bytes": 124940,
+      "sha256": "1e91993e8ea121ea7199a98db3fd98ee13e008de1afad1ca68621b5dbb99bbfd",
+      "exportedClips": [
+        "Flight"
+      ],
+      "clipTiming": {
+        "Flight": {
+          "startSeconds": 0,
+          "durationSeconds": 0.933333,
+          "tracks": 4
+        }
+      },
+      "materialNameList": [
+        "tide • Aqua fillet",
+        "tide • Cobalt underside",
+        "tide • Flow teal",
+        "tide • Nacre edge"
+      ]
+    },
+    {
+      "id": "fx-tide-impact",
+      "name": "Tideburst rolling splash",
+      "role": "impact",
+      "glb": "fx/fx-tide-impact.glb",
+      "source": "../source/fx/fx-tide-impact.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Splash",
+          "durationSeconds": 0.9,
+          "loop": false
+        }
+      ],
+      "placement": "surface",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "tide • Cobalt underside",
+        "tide • Flow teal",
+        "tide • Aqua fillet",
+        "tide • Nacre edge"
+      ],
+      "runtimeNotes": "Place +Y to contact normal. Thin curling crests and spray; no physical surface simulation.",
+      "placementVisualExtentMeters": 0.54,
+      "runtimeBytes": 141248,
+      "sourceBytes": 128399,
+      "triangles": 2040,
+      "drawPrimitiveCount": 20,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-tide-impact.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "tideburst-cannon"
+      ],
+      "playAtRest": false,
+      "bytes": 141248,
+      "sha256": "c6d4b8ce9b686d3a63aa26d95f45f930b5ed4de2e2c24e2bd67192272c91ab1a",
+      "exportedClips": [
+        "Splash"
+      ],
+      "clipTiming": {
+        "Splash": {
+          "startSeconds": 0,
+          "durationSeconds": 0.9,
+          "tracks": 31
+        }
+      },
+      "materialNameList": [
+        "tide • Aqua fillet",
+        "tide • Cobalt underside",
+        "tide • Flow teal",
+        "tide • Nacre edge"
+      ]
+    },
+    {
+      "id": "fx-tide-wide-splash",
+      "name": "Tideburst open fan splash",
+      "role": "groundBurst",
+      "glb": "fx/fx-tide-wide-splash.glb",
+      "source": "../source/fx/fx-tide-wide-splash.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "WideSplash",
+          "durationSeconds": 1.13333,
+          "loop": false
+        }
+      ],
+      "placement": "surface",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "tide • Cobalt underside",
+        "tide • Flow teal",
+        "tide • Aqua fillet",
+        "tide • Nacre edge"
+      ],
+      "runtimeNotes": "Charged hit: localized fan has a shallow, visibly open silhouette. No camera occlusion, refraction or persistent water overlay.",
+      "placementVisualExtentMeters": 1.05,
+      "runtimeBytes": 191756,
+      "sourceBytes": 143395,
+      "triangles": 2784,
+      "drawPrimitiveCount": 23,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-tide-wide-splash.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "tideburst-cannon"
+      ],
+      "playAtRest": false,
+      "bytes": 191756,
+      "sha256": "a74e242eae41c5a0b18237b6d3ce3c2e1d7742de4024734c317ea12abedda0a8",
+      "exportedClips": [
+        "WideSplash"
+      ],
+      "clipTiming": {
+        "WideSplash": {
+          "startSeconds": 0,
+          "durationSeconds": 1.133333,
+          "tracks": 40
+        }
+      },
+      "materialNameList": [
+        "tide • Aqua fillet",
+        "tide • Cobalt underside",
+        "tide • Flow teal",
+        "tide • Nacre edge"
+      ]
+    },
+    {
+      "id": "fx-xeno-afterimage",
+      "name": "Xeno residual outline",
+      "role": "afterimage",
+      "glb": "fx/fx-xeno-afterimage.glb",
+      "source": "../source/fx/fx-xeno-afterimage.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Afterimage",
+          "durationSeconds": 0.76667,
+          "loop": false
+        }
+      ],
+      "placement": "target",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "xeno • Mineral wine",
+        "xeno • Burnt amber",
+        "xeno • Inversion coral",
+        "xeno • Fold halo"
+      ],
+      "runtimeNotes": "A stylized phased displacement outline, not a copy of the actual creature or a screen ghost. Bind to past position if wanted.",
+      "placementVisualExtentMeters": 0.44,
+      "runtimeBytes": 39748,
+      "sourceBytes": 100534,
+      "triangles": 546,
+      "drawPrimitiveCount": 10,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-xeno-afterimage.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "xeno-displacer"
+      ],
+      "playAtRest": false,
+      "bytes": 39748,
+      "sha256": "3a02046d6f1350885d52dd9be4a969e9ebb1ca359766037f800e27e7298bcd5a",
+      "exportedClips": [
+        "Afterimage"
+      ],
+      "clipTiming": {
+        "Afterimage": {
+          "startSeconds": 0,
+          "durationSeconds": 0.766667,
+          "tracks": 7
+        }
+      },
+      "materialNameList": [
+        "xeno • Burnt amber",
+        "xeno • Fold halo",
+        "xeno • Inversion coral",
+        "xeno • Mineral wine"
+      ]
+    },
+    {
+      "id": "fx-xeno-bolt",
+      "name": "Xeno split-prism bolt",
+      "role": "projectile",
+      "glb": "fx/fx-xeno-bolt.glb",
+      "source": "../source/fx/fx-xeno-bolt.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Flight",
+          "durationSeconds": 1.13333,
+          "loop": true
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "xeno • Mineral wine",
+        "xeno • Burnt amber",
+        "xeno • Inversion coral",
+        "xeno • Fold halo",
+        "xeno • Core ochre"
+      ],
+      "runtimeNotes": "Local +Z points from muzzle. Independent alternating angular sleeves circle an orange floating prism; no screen warp.",
+      "placementVisualExtentMeters": 0.44,
+      "runtimeBytes": 64080,
+      "sourceBytes": 105881,
+      "triangles": 832,
+      "drawPrimitiveCount": 20,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-xeno-bolt.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "xeno-displacer"
+      ],
+      "playAtRest": false,
+      "visualFlightControl": "Move only the parent; play Flight geometry loop. Wake extends behind root and is not a footprint/collision reference.",
+      "bytes": 64080,
+      "sha256": "b49b86f1b519ef4e3aa0ea7d2b5ae477575d6446978612965c56937f581f2929",
+      "exportedClips": [
+        "Flight"
+      ],
+      "clipTiming": {
+        "Flight": {
+          "startSeconds": 0,
+          "durationSeconds": 1.133333,
+          "tracks": 8
+        }
+      },
+      "materialNameList": [
+        "xeno • Burnt amber",
+        "xeno • Core ochre",
+        "xeno • Fold halo",
+        "xeno • Inversion coral",
+        "xeno • Mineral wine"
+      ]
+    },
+    {
+      "id": "fx-xeno-fold",
+      "name": "Xeno spatial ring fold",
+      "role": "muzzle",
+      "glb": "fx/fx-xeno-fold.glb",
+      "source": "../source/fx/fx-xeno-fold.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "ChargeFold",
+          "durationSeconds": 0.96667,
+          "loop": false
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "xeno • Mineral wine",
+        "xeno • Burnt amber",
+        "xeno • Inversion coral",
+        "xeno • Fold halo",
+        "xeno • Core ochre"
+      ],
+      "runtimeNotes": "Attach to charge_origin or muzzle +Z. The distortion illusion is a pair of hollow rotating silhouettes; no postprocessing.",
+      "placementVisualExtentMeters": 0.43,
+      "runtimeBytes": 71976,
+      "sourceBytes": 106624,
+      "triangles": 1048,
+      "drawPrimitiveCount": 15,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-xeno-fold.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "xeno-displacer"
+      ],
+      "playAtRest": false,
+      "bytes": 71976,
+      "sha256": "bef3eaeed30e2c2833a7866c5ab92ecae2a841327014d7991f158459dbc0a3bb",
+      "exportedClips": [
+        "ChargeFold"
+      ],
+      "clipTiming": {
+        "ChargeFold": {
+          "startSeconds": 0,
+          "durationSeconds": 0.966667,
+          "tracks": 9
+        }
+      },
+      "materialNameList": [
+        "xeno • Burnt amber",
+        "xeno • Core ochre",
+        "xeno • Fold halo",
+        "xeno • Inversion coral",
+        "xeno • Mineral wine"
+      ]
+    },
+    {
+      "id": "fx-xeno-impact",
+      "name": "Xeno directional inversion pulse",
+      "role": "directionalPulse",
+      "glb": "fx/fx-xeno-impact.glb",
+      "source": "../source/fx/fx-xeno-impact.blend",
+      "anchors": {
+        "effect_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "DirectionalImpact",
+          "durationSeconds": 0.8,
+          "loop": false
+        }
+      ],
+      "placement": "axial",
+      "localForward": [
+        0,
+        0,
+        1
+      ],
+      "localUp": [
+        0,
+        1,
+        0
+      ],
+      "materialRegions": [
+        "xeno • Fold halo",
+        "xeno • Mineral wine",
+        "xeno • Inversion coral",
+        "xeno • Core ochre",
+        "xeno • Burnt amber"
+      ],
+      "runtimeNotes": "Orient +Z along the game-supplied impact vector. Arcs remain lightweight real geometry; gameplay displacement is not included.",
+      "placementVisualExtentMeters": 0.59,
+      "runtimeBytes": 82284,
+      "sourceBytes": 114865,
+      "triangles": 900,
+      "drawPrimitiveCount": 19,
+      "collision": false,
+      "lumens": 0,
+      "preview": "qa/fx/fx-xeno-impact.jpg",
+      "reducedMotionRecommendation": "Use the holdable internal effect only for the lowest-motion display; all detached visual shapes can be omitted independently of gameplay.",
+      "equipmentCompatibility": [
+        "xeno-displacer"
+      ],
+      "playAtRest": false,
+      "bytes": 82284,
+      "sha256": "54a16ea4556db3b3a22a523f044a15675710f67bdcdee43f1c15667dce5d54be",
+      "exportedClips": [
+        "DirectionalImpact"
+      ],
+      "clipTiming": {
+        "DirectionalImpact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.8,
+          "tracks": 33
+        }
+      },
+      "materialNameList": [
+        "xeno • Burnt amber",
+        "xeno • Core ochre",
+        "xeno • Fold halo",
+        "xeno • Inversion coral",
+        "xeno • Mineral wine"
+      ]
+    },
+    {
+      "id": "meteor-bloom-seed",
+      "name": "Meteor Bloom Molten Seed",
+      "glb": "meteor/meteor-bloom-seed.glb",
+      "source": "../source/meteor/meteor-bloom-seed.blend",
+      "anchors": {
+        "flight_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "flight_forward": {
+          "position": [
+            0,
+            0,
+            0.54
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "trail_origin": {
+          "position": [
+            0,
+            0,
+            -0.34
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        "Flight"
+      ],
+      "animationDetails": {
+        "Flight": {
+          "seconds": 1,
+          "loop": true
+        }
+      },
+      "role": "fictional-projectile-visual",
+      "runtimeNotes": "Loop Flight. Align local +Z with the existing shot direction. The shot actor owns all translation, speed, contact and lifetime. Trail curls are attached ornament, not a baked trajectory. Do not render the old flight mesh underneath.",
+      "orientation": {
+        "forward": [
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "origin": "flight_origin"
+      },
+      "materialRegions": [
+        "MB_HotVein",
+        "MB_EmberDeep",
+        "MB_EmberCitrine",
+        "MB_Basalt",
+        "MB_Crust",
+        "MB_AmethystGlass",
+        "MB_CrimsonRind",
+        "MB_MoltenCore",
+        "MB_IvoryPollen"
+      ],
+      "dimensionsM": [
+        0.4111,
+        0.411094,
+        1.278094
+      ],
+      "visualBounds": {
+        "aabb": [
+          -0.20555,
+          -0.205547,
+          -0.846884,
+          0.20555,
+          0.205547,
+          0.43121
+        ],
+        "maxHorizontalRadius": 0.846891,
+        "originSphere": 0.846893
+      },
+      "preview": "../qa/meteor-bloom-seed.jpg",
+      "glbBytes": 137460,
+      "sourceBytes": 117297,
+      "sha256": "41464c0a8119d24effee78b1d1bf18f33e14dd8aff31a8461a80cf92c1eda63c",
+      "skinned": true,
+      "cullingSphereM": 0.86,
+      "bytes": 137460,
+      "exportedClips": [
+        "Flight"
+      ],
+      "clipTiming": {
+        "Flight": {
+          "startSeconds": 0,
+          "durationSeconds": 1,
+          "tracks": 27
+        }
+      },
+      "materialNameList": [
+        "MB_AmethystGlass",
+        "MB_Basalt",
+        "MB_CrimsonRind",
+        "MB_Crust",
+        "MB_EmberCitrine",
+        "MB_EmberDeep",
+        "MB_HotVein",
+        "MB_IvoryPollen",
+        "MB_MoltenCore"
+      ]
+    },
+    {
+      "id": "meteor-bloom-impact",
+      "name": "Meteor Bloom Botanical Impact",
+      "glb": "meteor/meteor-bloom-impact.glb",
+      "source": "../source/meteor/meteor-bloom-impact.blend",
+      "anchors": {
+        "impact_origin": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "bloom_center": {
+          "position": [
+            0,
+            0.41,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "visual_radius": {
+          "position": [
+            1.77,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "animations": [
+        "Impact",
+        "Grow",
+        "Bloom",
+        "Active",
+        "Retract",
+        "Embers"
+      ],
+      "animationDetails": {
+        "Impact": {
+          "seconds": 0.3,
+          "loop": false
+        },
+        "Grow": {
+          "seconds": 0.533333,
+          "loop": false
+        },
+        "Bloom": {
+          "seconds": 0.533333,
+          "loop": false
+        },
+        "Active": {
+          "seconds": 1,
+          "loop": true
+        },
+        "Retract": {
+          "seconds": 0.733333,
+          "loop": false
+        },
+        "Embers": {
+          "seconds": 0.966667,
+          "loop": false
+        }
+      },
+      "role": "fictional-impact-visual",
+      "runtimeNotes": "Place at the confirmed visual contact, local +Y toward the surface normal. For freely suspended contacts use a stable cached impact-up. Stop and reset the previous phase, play the next named clip from time zero, and retire the pooled instance after Embers. Some roots sit less than 0.04 virtual metres under the contact plane. These bounds are renderer/collision references only, not gameplay.",
+      "orientation": {
+        "surfaceNormal": [
+          0,
+          1,
+          0
+        ],
+        "origin": "impact_origin"
+      },
+      "materialRegions": [
+        "MB_IvoryPollen",
+        "MB_HotVein",
+        "MB_FlamePetal",
+        "MB_CrimsonRind",
+        "MB_GoldTip",
+        "MB_RedFilament",
+        "MB_Crust",
+        "MB_Basalt",
+        "MB_EmberDeep",
+        "MB_EmberCitrine",
+        "MB_LivingGreen",
+        "MB_CoolingCarmine",
+        "Obsidian • deep fracture",
+        "Obsidian • silver-edge facet",
+        "Obsidian • smoky glass"
+      ],
+      "dimensionsM": [
+        2.955593,
+        1.189164,
+        2.67705
+      ],
+      "visualBounds": {
+        "aabb": [
+          -1.385728,
+          -0.037303,
+          -1.263003,
+          1.569865,
+          1.151861,
+          1.414047
+        ],
+        "maxHorizontalRadius": 1.637493,
+        "originSphere": 1.690437
+      },
+      "preview": "../qa/meteor-bloom-impact.jpg",
+      "glbBytes": 900044,
+      "sourceBytes": 311763,
+      "sha256": "2696e2fb8f7ecf7b14559106bcfd9f5f8b691b70e87f4ef45670e0165fc9e9af",
+      "skinned": true,
+      "cullingSphereM": 1.71,
+      "bytes": 900044,
+      "exportedClips": [
+        "Impact",
+        "Grow",
+        "Bloom",
+        "Active",
+        "Retract",
+        "Embers"
+      ],
+      "clipTiming": {
+        "Impact": {
+          "startSeconds": 0,
+          "durationSeconds": 0.3,
+          "tracks": 120
+        },
+        "Grow": {
+          "startSeconds": 0,
+          "durationSeconds": 0.533333,
+          "tracks": 120
+        },
+        "Bloom": {
+          "startSeconds": 0,
+          "durationSeconds": 0.533333,
+          "tracks": 120
+        },
+        "Active": {
+          "startSeconds": 0,
+          "durationSeconds": 1,
+          "tracks": 120
+        },
+        "Retract": {
+          "startSeconds": 0,
+          "durationSeconds": 0.733333,
+          "tracks": 120
+        },
+        "Embers": {
+          "startSeconds": 0,
+          "durationSeconds": 0.966667,
+          "tracks": 120
+        }
+      },
+      "materialNameList": [
+        "MB_Basalt",
+        "MB_CoolingCarmine",
+        "MB_CrimsonRind",
+        "MB_Crust",
+        "MB_EmberCitrine",
+        "MB_EmberDeep",
+        "MB_FlamePetal",
+        "MB_GoldTip",
+        "MB_HotVein",
+        "MB_IvoryPollen",
+        "MB_LivingGreen",
+        "MB_RedFilament",
+        "Obsidian • deep fracture",
+        "Obsidian • silver-edge facet",
+        "Obsidian • smoky glass"
+      ]
+    }
+  ],
+  "enhancements": [
+    {
+      "id": "meteor-bloom",
+      "name": "Meteor Bloom",
+      "category": "ship-enhancement-visual",
+      "world": "Volcanic Badlands + Lush Forest",
+      "compatibleExistingItem": "Magma Lobber",
+      "notes": "Resolve the Magma Lobber display name to the current authoritative equipment ID. No original model, exact attachment or live checkout confirmation was available in the supplied asset files. No cannon geometry is added or changed.",
+      "crafting": {
+        "resourceName": "Living Vines",
+        "resourceId": null,
+        "quantity": 6,
+        "coins": null,
+        "requiresMagmaLobberOwnership": true
+      },
+      "projectileIds": [
+        "meteor-bloom-seed"
+      ],
+      "effectIds": [
+        "meteor-bloom-impact"
+      ],
+      "optionalCompatibleAttachments": [],
+      "orientation": {
+        "travelForward": [
+          0,
+          0,
+          1
+        ],
+        "impactUp": [
+          0,
+          1,
+          0
+        ]
+      },
+      "collision": {
+        "role": "visual-fit-reference-only",
+        "shape": "surface-disc",
+        "space": "impact_origin; radius along local XZ and height along Y",
+        "maxActiveRadiusM": 1.61422,
+        "maxActiveVisibleHeightM": 0.719051,
+        "measuredOverallRadiusM": 1.637493,
+        "runtimeNotes": "Not a gameplay damage radius, hit box, timeline or contact predicate. Tune those in the project. Art scale may be set independently of gameplay."
+      },
+      "flight": {
+        "assetId": "meteor-bloom-seed",
+        "clip": "Flight",
+        "trigger": "existing shot visual spawn",
+        "space": "flight_origin, local +Z along travel",
+        "loop": true
+      },
+      "impactPhases": [
+        {
+          "assetId": "meteor-bloom-impact",
+          "clip": "Impact",
+          "seconds": 0.3,
+          "loop": false,
+          "cue": "Seed shell opens with a fractured rim, glass chips and radiant pollen."
+        },
+        {
+          "assetId": "meteor-bloom-impact",
+          "clip": "Grow",
+          "seconds": 0.533333,
+          "loop": false,
+          "cue": "Seven branching vines unfurl across the surface over a calyx."
+        },
+        {
+          "assetId": "meteor-bloom-impact",
+          "clip": "Bloom",
+          "seconds": 0.533333,
+          "loop": false,
+          "cue": "Thirteen luminous petals fan open around the fireheart."
+        },
+        {
+          "assetId": "meteor-bloom-impact",
+          "clip": "Active",
+          "seconds": 1,
+          "loop": true,
+          "cue": "Petals and roots breathe slowly; loop while the game owns the short active window."
+        },
+        {
+          "assetId": "meteor-bloom-impact",
+          "clip": "Retract",
+          "seconds": 0.733333,
+          "loop": false,
+          "cue": "Calyx and tendrils fold inward; the remaining pollen rises."
+        },
+        {
+          "assetId": "meteor-bloom-impact",
+          "clip": "Embers",
+          "seconds": 0.966667,
+          "loop": false,
+          "cue": "Residual airborne pollen lifts and shrinks before recycle."
+        }
+      ],
+      "runtimeAssembly": {
+        "preserveExistingActor": true,
+        "usesExistingProjectileSimulation": true,
+        "scaleUniform": true,
+        "culling": "For the small pooled visual, either install authored conservative local culling spheres on each SkinnedMesh or disable frustum culling on those meshes only. glTF bind bounds alone do not cover every phase.",
+        "phasePolicy": "Use the game events to start each independent visual clip. Active is an integer number of loops at native speed if convenient; for an earlier exit without pose snapping, briefly blend into Retract or finish an Active loop. No cross-phase timer in asset.",
+        "projectileClone": "Clone the skinned GLTF with SkeletonUtils.clone or reload/instantiate independently; cached geometries and materials can be shared but skeleton state must not be shared.",
+        "xr": "No lights/particles pass/screen distortion, no camera animation; actual headset unverified. Avoid spawning at the player eye or mounting impact to the camera."
+      },
+      "preview": "../qa/meteor-bloom-impact.jpg",
+      "reuse": {
+        "instances": 5,
+        "uniqueGLBTriangles": 258,
+        "normalizedTriangleGeometryMatch": true,
+        "source": "DreamscapeBiomeExpansion/GLB/VolcanicBadlands/vb_ember_spall.glb",
+        "materialNames": [
+          "Obsidian • deep fracture",
+          "Obsidian • silver-edge facet",
+          "Obsidian • smoky glass"
+        ],
+        "sha256": "5a1e190a1350d1bdea8a55a2c7330e146352554e44631137b443e6d1547fdab6"
+      }
+    }
+  ],
+  "assetReuse": [
+    {
+      "id": "ds3_volcanic_hammered_obsidian_sliver",
+      "mode": "exact existing linear color, metallic, and roughness on three hero surface materials; no full donor mesh or texture embedded",
+      "source": "DreamscapeDensityKits/VolcanicBadlands/GLB/ds3_volcanic_hammered_obsidian_sliver.glb"
+    }
+  ]
+}

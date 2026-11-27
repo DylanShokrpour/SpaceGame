@@ -1,0 +1,28 @@
+{
+  "id": "inward_prism_cluster",
+  "name": "Inward Prism Cluster",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/inward_prism_cluster.blend",
+    "glb": "GLB/Nature/inward_prism_cluster.glb",
+    "preview": "Previews/Nature/inward_prism_cluster.png"
+  },
+  "dimensions_m": {
+    "width_x": 1.6783,
+    "depth_y_blender": 1.4536,
+    "height_z_blender": 1.9076
+  },
+  "triangles": 976,
+  "materials": [
+    "Phosphor | sea-glass",
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Tall mint-gray and wild amethyst crystals split from low slate bedrock; a concentrated visual reward without uniform emissive edge outlines.",
+  "collision_notes": "A merged static convex prism around the footprint is enough; keep the visible shards nonwalkable.",
+  "placement_clearance": "Allow a 1.15 m radius around the highest cluster; keep it 1.25 m off a narrow path center.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source."
+}

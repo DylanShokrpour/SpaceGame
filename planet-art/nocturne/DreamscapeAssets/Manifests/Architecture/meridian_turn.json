@@ -1,0 +1,135 @@
+{
+  "id": "meridian_turn",
+  "name": "Meridian Turn",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/meridian_turn.blend",
+    "glb": "GLB/Architecture/meridian_turn.glb",
+    "preview": "Previews/Architecture/meridian_turn.png"
+  },
+  "dimensions_m": {
+    "x": 4.0,
+    "y": 4.0,
+    "z": 4.09
+  },
+  "triangle_count": 5008,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "A 4 m elbow matching Gallery of Sleep. The brass arc guides players from the south opening to the east opening; rotate in quarter turns for other orientations. Use logical side colliders even where a clerestory looks open.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [
+    {
+      "name": "south",
+      "position": [
+        0,
+        -2,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        2
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "east",
+      "position": [
+        2,
+        0,
+        0
+      ],
+      "outward": [
+        1,
+        0,
+        0
+      ],
+      "gltf_position": [
+        2,
+        0,
+        0
+      ],
+      "gltf_outward": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "walk slab",
+      "type": "box",
+      "center": [
+        0,
+        0,
+        -0.14
+      ],
+      "size": [
+        4,
+        4,
+        0.28
+      ]
+    },
+    {
+      "name": "west side",
+      "type": "box",
+      "center": [
+        -1.85,
+        0,
+        1.88
+      ],
+      "size": [
+        0.3,
+        4,
+        3.76
+      ]
+    },
+    {
+      "name": "north side",
+      "type": "box",
+      "center": [
+        0,
+        1.85,
+        1.88
+      ],
+      "size": [
+        4,
+        0.3,
+        3.76
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 5008,
+    "round_trip_bounds_m": [
+      4.0,
+      4.0,
+      4.09
+    ],
+    "meshes": 2,
+    "sampled_corner_support": "22/22 downward rays follow the marked quarter-circle route"
+  }
+}

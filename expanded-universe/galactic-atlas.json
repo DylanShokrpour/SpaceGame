@@ -1,0 +1,2149 @@
+{
+  "schemaVersion": 1,
+  "description": "Physical Discovery Atlas, screen geometry, and holograms",
+  "coordinateSystem": {
+    "units": "meters",
+    "gltf": "+X right, +Y up, -Z forward",
+    "blender": "+X right, +Y forward, +Z up"
+  },
+  "assetIds": [
+    "atlas-asterline-discovery-desk",
+    "atlas-card-ancient",
+    "atlas-card-cosmic",
+    "atlas-card-neutral",
+    "atlas-card-planet",
+    "atlas-card-resource",
+    "atlas-card-special",
+    "atlas-card-wildlife",
+    "atlas-globe-cage",
+    "atlas-selection-brackets",
+    "atlas-species-cradle",
+    "atlas-star-map-projector"
+  ],
+  "assets": [
+    {
+      "id": "atlas-asterline-discovery-desk",
+      "displayName": "Asterline Discovery Atlas",
+      "glb": "atlas/atlas-asterline-discovery-desk/atlas-asterline-discovery-desk.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ATLAS_RECORD_01": {
+          "translation": [
+            -0.511,
+            0.9546738,
+            0.241179
+          ],
+          "rotation": [
+            -0.551937,
+            0,
+            0,
+            0.8338858
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_ATLAS_RECORD_02": {
+          "translation": [
+            -0.383,
+            0.9546738,
+            0.241179
+          ],
+          "rotation": [
+            -0.551937,
+            0,
+            0,
+            0.8338858
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_ATLAS_RECORD_03": {
+          "translation": [
+            -0.255,
+            0.9546738,
+            0.241179
+          ],
+          "rotation": [
+            -0.551937,
+            0,
+            0,
+            0.8338858
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_ATLAS_RECORD_04": {
+          "translation": [
+            0.255,
+            0.9546738,
+            0.241179
+          ],
+          "rotation": [
+            -0.551937,
+            0,
+            0,
+            0.8338858
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_ATLAS_RECORD_05": {
+          "translation": [
+            0.383,
+            0.9546738,
+            0.241179
+          ],
+          "rotation": [
+            -0.551937,
+            0,
+            0,
+            0.8338858
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_ATLAS_RECORD_06": {
+          "translation": [
+            0.511,
+            0.9546738,
+            0.241179
+          ],
+          "rotation": [
+            -0.551937,
+            0,
+            0,
+            0.8338858
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_ATLAS_FLOOR_CENTER": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ATLAS_NEUTRAL_REACH": {
+          "translation": [
+            0,
+            1.274,
+            0.75
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ATLAS_SELECT_MAIN": {
+          "translation": [
+            0,
+            1.206,
+            0.145
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ATLAS_STANDING_EYE": {
+          "translation": [
+            0,
+            1.65,
+            0.93
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ATLAS_MAIN": {
+          "translation": [
+            0,
+            1.169181,
+            -0.0307007
+          ],
+          "rotation": [
+            -0.1478094,
+            0,
+            0,
+            0.9890159
+          ],
+          "scale": [
+            1,
+            1.0000002,
+            1.0000002
+          ]
+        },
+        "SCREEN_ATLAS_MAIN": {
+          "translation": [
+            0,
+            1.1684501,
+            -0.0330915
+          ],
+          "rotation": [
+            0.5948228,
+            0,
+            0,
+            0.8038568
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ATLAS_PLANET_PREVIEW": {
+          "translation": [
+            0.88,
+            1.5700001,
+            -0.146
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_ATLAS_SPECIES_PREVIEW": {
+          "translation": [
+            0.88,
+            1.2980001,
+            -0.146
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ROOT__VISUALS": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_ATLAS_PROJECTOR": {
+          "translation": [
+            0.88,
+            1.046,
+            -0.146
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "TerminalWake",
+          "seconds": 1.3333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TerminalSleep",
+          "seconds": 1.3333334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "SelectionConfirm",
+          "seconds": 0.9583333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "HologramReveal",
+          "seconds": 1.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "HologramHide",
+          "seconds": 1.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "HologramOrbit",
+          "seconds": 25.625,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "box",
+          "centerGLTF": [
+            0,
+            0.096,
+            0
+          ],
+          "halfExtentsMeters": [
+            0.74,
+            0.096,
+            0.46
+          ],
+          "purpose": "solid plinth"
+        },
+        {
+          "shape": "box",
+          "centerGLTF": [
+            0,
+            0.561,
+            -0.13
+          ],
+          "halfExtentsMeters": [
+            0.61,
+            0.42,
+            0.2
+          ],
+          "purpose": "solid substructure, conservative static approximation"
+        },
+        {
+          "shape": "box",
+          "centerGLTF": [
+            0,
+            1.15,
+            -0.07
+          ],
+          "halfExtentsMeters": [
+            0.63,
+            0.25,
+            0.21
+          ],
+          "purpose": "solid upper housing; gameplay should maintain own physical bounds"
+        }
+      ]
+    },
+    {
+      "id": "atlas-card-ancient",
+      "displayName": "Ancient Discoveries",
+      "glb": "atlas/atlas-card-ancient/atlas-card-ancient.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_CARD_TAP": {
+          "translation": [
+            0,
+            -0.04,
+            0.018
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "ANCHOR_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.0115
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "SCREEN_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.009
+          ],
+          "rotation": [
+            0.7071068,
+            0,
+            0,
+            0.7071067
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SelectFrame",
+          "seconds": 0.8333333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-card-cosmic",
+      "displayName": "Cosmic Encounters",
+      "glb": "atlas/atlas-card-cosmic/atlas-card-cosmic.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_CARD_TAP": {
+          "translation": [
+            0,
+            -0.04,
+            0.018
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "ANCHOR_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.0115
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "SCREEN_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.009
+          ],
+          "rotation": [
+            0.7071068,
+            0,
+            0,
+            0.7071067
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SelectFrame",
+          "seconds": 0.8333333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-card-neutral",
+      "displayName": "Discovery Record Panel",
+      "glb": "atlas/atlas-card-neutral/atlas-card-neutral.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_CARD_TAP": {
+          "translation": [
+            0,
+            -0.04,
+            0.018
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "ANCHOR_CARD_SURFACE": {
+          "translation": [
+            0,
+            0,
+            0.0115
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "SCREEN_CARD_SURFACE": {
+          "translation": [
+            0,
+            0,
+            0.009
+          ],
+          "rotation": [
+            0.7071068,
+            0,
+            0,
+            0.7071067
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SelectFrame",
+          "seconds": 0.8333333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-card-planet",
+      "displayName": "Planet Records",
+      "glb": "atlas/atlas-card-planet/atlas-card-planet.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_CARD_TAP": {
+          "translation": [
+            0,
+            -0.04,
+            0.018
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "ANCHOR_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.0115
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "SCREEN_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.009
+          ],
+          "rotation": [
+            0.7071068,
+            0,
+            0,
+            0.7071067
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SelectFrame",
+          "seconds": 0.8333333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-card-resource",
+      "displayName": "Resource Findings",
+      "glb": "atlas/atlas-card-resource/atlas-card-resource.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_CARD_TAP": {
+          "translation": [
+            0,
+            -0.04,
+            0.018
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "ANCHOR_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.0115
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "SCREEN_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.009
+          ],
+          "rotation": [
+            0.7071068,
+            0,
+            0,
+            0.7071067
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SelectFrame",
+          "seconds": 0.8333333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-card-special",
+      "displayName": "Special Discoveries",
+      "glb": "atlas/atlas-card-special/atlas-card-special.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_CARD_TAP": {
+          "translation": [
+            0,
+            -0.04,
+            0.018
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "ANCHOR_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.0115
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "SCREEN_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.009
+          ],
+          "rotation": [
+            0.7071068,
+            0,
+            0,
+            0.7071067
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SelectFrame",
+          "seconds": 0.8333333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-card-wildlife",
+      "displayName": "Wildlife Records",
+      "glb": "atlas/atlas-card-wildlife/atlas-card-wildlife.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_CARD_TAP": {
+          "translation": [
+            0,
+            -0.04,
+            0.018
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "ANCHOR_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.0115
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        },
+        "SCREEN_CARD_SURFACE": {
+          "translation": [
+            0.065,
+            0,
+            0.009
+          ],
+          "rotation": [
+            0.7071068,
+            0,
+            0,
+            0.7071067
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "SelectFrame",
+          "seconds": 0.8333333,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-globe-cage",
+      "displayName": "Holographic Globe Cage",
+      "glb": "atlas/atlas-globe-cage/atlas-globe-cage.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_GLOBE_MODEL": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "OrbitPreview",
+          "seconds": 30.416666,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-selection-brackets",
+      "displayName": "Selection Confirmation Corners",
+      "glb": "atlas/atlas-selection-brackets/atlas-selection-brackets.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_FRAME_CENTER": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000003,
+            1.0000003
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Confirm",
+          "seconds": 1,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-species-cradle",
+      "displayName": "Holographic Species Cradle",
+      "glb": "atlas/atlas-species-cradle/atlas-species-cradle.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_SPECIES_GROUND": {
+          "translation": [
+            0,
+            0.069,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ROOT__VISUALS": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "PedestalReady",
+          "seconds": 1.2916666,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "atlas-star-map-projector",
+      "displayName": "Star-Map Acquisition Projector",
+      "glb": "atlas/atlas-star-map-projector/atlas-star-map-projector.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_STAR_MAP_CONTENT": {
+          "translation": [
+            0,
+            0.5,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "ProjectorAcquire",
+          "seconds": 1.2916666,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    }
+  ],
+  "authoredGroups": {
+    "atlas": {
+      "category": "galactic-atlas",
+      "coordinateSystem": "+X right, +Y up, −Z forward; front panel local +Z",
+      "assets": [
+        {
+          "id": "atlas-asterline-discovery-desk",
+          "displayName": "Asterline Discovery Atlas",
+          "description": "Touch-ready navy, light cyan and golden-orange research console with physical bank of six reachable record controls. Holographic rings skirt a planet volume or species display; the blank UV face is an actual in-game canvas. Variable entries are never baked into the model.",
+          "glb": "atlas/atlas-asterline-discovery-desk/atlas-asterline-discovery-desk.glb",
+          "blend": "../source/atlas/atlas-asterline-discovery-desk/atlas-asterline-discovery-desk.blend",
+          "colliders": [
+            {
+              "shape": "box",
+              "centerGLTF": [
+                0,
+                0.096,
+                0
+              ],
+              "halfExtentsMeters": [
+                0.74,
+                0.096,
+                0.46
+              ],
+              "purpose": "solid plinth"
+            },
+            {
+              "shape": "box",
+              "centerGLTF": [
+                0,
+                0.561,
+                -0.13
+              ],
+              "halfExtentsMeters": [
+                0.61,
+                0.42,
+                0.2
+              ],
+              "purpose": "solid substructure, conservative static approximation"
+            },
+            {
+              "shape": "box",
+              "centerGLTF": [
+                0,
+                1.15,
+                -0.07
+              ],
+              "halfExtentsMeters": [
+                0.63,
+                0.25,
+                0.21
+              ],
+              "purpose": "solid upper housing; gameplay should maintain own physical bounds"
+            }
+          ],
+          "environment": {
+            "placement": "physical hangar or exploration lounge; floor datum at Z=0 in Blender; face player toward +Z in glTF",
+            "clearance": "Reserve full width for east projector and head clearance around moving screen",
+            "recommendedControl": "World-space A-Frame collider/hits at actual anchors/screens; do not move HMD or paste entire GLB into a camera object."
+          },
+          "animations": [
+            {
+              "name": "TerminalWake",
+              "durationSeconds": 1.3333333333333333,
+              "loop": false,
+              "clampEnd": true
+            },
+            {
+              "name": "TerminalSleep",
+              "durationSeconds": 1.3333333333333333,
+              "loop": false,
+              "clampEnd": true
+            },
+            {
+              "name": "SelectionConfirm",
+              "durationSeconds": 0.9583333333333334,
+              "loop": false,
+              "clampEnd": true
+            },
+            {
+              "name": "HologramReveal",
+              "durationSeconds": 1.25,
+              "loop": false,
+              "clampEnd": true
+            },
+            {
+              "name": "HologramHide",
+              "durationSeconds": 1.25,
+              "loop": false,
+              "clampEnd": true
+            },
+            {
+              "name": "HologramOrbit",
+              "durationSeconds": 25.625,
+              "loop": true,
+              "clampEnd": false
+            }
+          ],
+          "anchors": {
+            "ANCHOR_ATLAS_MAIN": {
+              "glTFPositionMeters": [
+                0.0,
+                1.169180989265442,
+                -0.03070070594549179
+              ]
+            },
+            "ANCHOR_ATLAS_RECORD_01": {
+              "glTFPositionMeters": [
+                -0.5109999775886536,
+                0.9546738266944885,
+                0.2411789894104004
+              ]
+            },
+            "ANCHOR_ATLAS_RECORD_02": {
+              "glTFPositionMeters": [
+                -0.382999986410141,
+                0.9546738266944885,
+                0.2411789894104004
+              ]
+            },
+            "ANCHOR_ATLAS_RECORD_03": {
+              "glTFPositionMeters": [
+                -0.2549999952316284,
+                0.9546738266944885,
+                0.2411789894104004
+              ]
+            },
+            "ANCHOR_ATLAS_RECORD_04": {
+              "glTFPositionMeters": [
+                0.2549999952316284,
+                0.9546738266944885,
+                0.2411789894104004
+              ]
+            },
+            "ANCHOR_ATLAS_RECORD_05": {
+              "glTFPositionMeters": [
+                0.382999986410141,
+                0.9546738266944885,
+                0.2411789894104004
+              ]
+            },
+            "ANCHOR_ATLAS_RECORD_06": {
+              "glTFPositionMeters": [
+                0.5109999775886536,
+                0.9546738266944885,
+                0.2411789894104004
+              ]
+            },
+            "EMITTER_HOLOGRAM": {
+              "glTFPositionMeters": [
+                0.8799999952316284,
+                1.203320026397705,
+                -0.1459999978542328
+              ]
+            },
+            "ANCHOR_ATLAS_PLANET_PREVIEW": {
+              "glTFPositionMeters": [
+                0.8799999952316284,
+                1.5700000524520874,
+                -0.1459999978542328
+              ]
+            },
+            "ANCHOR_ATLAS_SPECIES_PREVIEW": {
+              "glTFPositionMeters": [
+                0.8799999952316284,
+                1.2980000972747803,
+                -0.1459999978542328
+              ]
+            },
+            "SOCKET_ATLAS_PROJECTOR": {
+              "glTFPositionMeters": [
+                0.8799999952316284,
+                1.0460000038146973,
+                -0.1459999978542328
+              ]
+            },
+            "ANCHOR_ATLAS_NEUTRAL_REACH": {
+              "glTFPositionMeters": [
+                0.0,
+                1.2740000486373901,
+                0.75
+              ]
+            },
+            "ANCHOR_ATLAS_STANDING_EYE": {
+              "glTFPositionMeters": [
+                0.0,
+                1.649999976158142,
+                0.9300000071525574
+              ]
+            },
+            "ANCHOR_ATLAS_FLOOR_CENTER": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            },
+            "ANCHOR_ATLAS_SELECT_MAIN": {
+              "glTFPositionMeters": [
+                0.0,
+                1.2059999704360962,
+                0.14499999582767487
+              ]
+            }
+          },
+          "materialRegions": [
+            "STRUCTURE_TRIM__MarineAlloy",
+            "STRUCTURE_NAVY__NightInk",
+            "STRUCTURE_SECONDARY__TechnicalSlate",
+            "STRUCTURE_SECONDARY__HarborSteel",
+            "ACCENT__AsterlineOrange",
+            "EMISSIVE__InterfaceCyan",
+            "EMISSIVE__DiscoveryLight",
+            "RECORD_ACCENT__Wildlife",
+            "MONUMENT_ACCENT__HoneyAlloy",
+            "RECORD_ACCENT__Ruin",
+            "RECORD_ACCENT__Mineral",
+            "EMISSIVE__CosmicLilac",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "EMISSIVE__LowGuide",
+            "STRUCTURE_TRIM__IceAlloy",
+            "EMISSIVE__SelectedMint",
+            "SCREEN_SURFACE__DisplayGlass",
+            "HOLOGRAPHIC_TINT__Horizon"
+          ],
+          "screens": [
+            {
+              "node": "SCREEN_ATLAS_MAIN",
+              "anchor": "ANCHOR_ATLAS_MAIN",
+              "sizeMeters": [
+                1.104,
+                0.472
+              ],
+              "face": "glTF +Z of ANCHOR_ATLAS_MAIN, not the mesh node. At awake state Z-forward with approx 17° upward pitch in glTF. Preserve assembly transform and rotation of the moving carrier."
+            }
+          ],
+          "ui": {
+            "categories": {
+              "planet": "ANCHOR_ATLAS_RECORD_01",
+              "wildlife": "ANCHOR_ATLAS_RECORD_02",
+              "ancient": "ANCHOR_ATLAS_RECORD_03",
+              "resource": "ANCHOR_ATLAS_RECORD_04",
+              "cosmic": "ANCHOR_ATLAS_RECORD_05",
+              "special": "ANCHOR_ATLAS_RECORD_06"
+            },
+            "recommendedMaxGlobeDiameterMeters": 0.604,
+            "recommendedSpeciesProxyEnvelopeMeters": [
+              0.55,
+              0.52,
+              0.37
+            ],
+            "previewSpace": "Place saved orbital planet or selected wildlife model at the scoreless anchors. Normalize actual bounds; use the glTF posture-scaled wrapper. Neutral view eye is an interaction guide, not camera override. Coordinates measured after source glTF conversion.",
+            "modelDefault": "terminal awake, orbit preview cage visible, no stored records",
+            "animateVisibility": "Runtime enables/disables the inserted content and app shell; Insert content as a child of the cage preview anchors to share reveal/hide scaling. Cage and console animate independently."
+          }
+        },
+        {
+          "id": "atlas-star-map-projector",
+          "displayName": "Star-Map Acquisition Projector",
+          "description": "Portable visual support. No fixed object, entry, labels, camera, or gameplay. Model actual record geometry as a separately inserted child.",
+          "glb": "atlas/atlas-star-map-projector/atlas-star-map-projector.glb",
+          "blend": "../source/atlas/atlas-star-map-projector/atlas-star-map-projector.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "Asterline terminal socket, Atlas pedestal or dynamic world-anchored discovery UI"
+          },
+          "animations": [
+            {
+              "name": "ProjectorAcquire",
+              "durationSeconds": 1.2916666666666667,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "EMITTER_HOLOGRAM": {
+              "glTFPositionMeters": [
+                0.0,
+                0.17100000381469727,
+                -0.0
+              ]
+            },
+            "ANCHOR_STAR_MAP_CONTENT": {
+              "glTFPositionMeters": [
+                0.0,
+                0.5,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__LowGuide",
+            "EMISSIVE__InterfaceCyan",
+            "HOLOGRAPHIC_TINT__Horizon",
+            "STRUCTURE_NAVY__NightInk",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "STRUCTURE_TRIM__IceAlloy",
+            "ACCENT__AsterlineOrange",
+            "STRUCTURE_SECONDARY__HarborSteel"
+          ]
+        },
+        {
+          "id": "atlas-globe-cage",
+          "displayName": "Holographic Globe Cage",
+          "description": "Portable visual support. No fixed object, entry, labels, camera, or gameplay. Model actual record geometry as a separately inserted child.",
+          "glb": "atlas/atlas-globe-cage/atlas-globe-cage.glb",
+          "blend": "../source/atlas/atlas-globe-cage/atlas-globe-cage.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "Asterline terminal socket, Atlas pedestal or dynamic world-anchored discovery UI"
+          },
+          "animations": [
+            {
+              "name": "OrbitPreview",
+              "durationSeconds": 30.416666666666668,
+              "loop": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_GLOBE_MODEL": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__InterfaceCyan",
+            "EMISSIVE__LowGuide",
+            "ACCENT__AsterlineOrange"
+          ],
+          "maxGlobeDiameterMeters": 0.7
+        },
+        {
+          "id": "atlas-species-cradle",
+          "displayName": "Holographic Species Cradle",
+          "description": "Portable visual support. No fixed object, entry, labels, camera, or gameplay. Model actual record geometry as a separately inserted child.",
+          "glb": "atlas/atlas-species-cradle/atlas-species-cradle.glb",
+          "blend": "../source/atlas/atlas-species-cradle/atlas-species-cradle.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "Asterline terminal socket, Atlas pedestal or dynamic world-anchored discovery UI"
+          },
+          "animations": [
+            {
+              "name": "PedestalReady",
+              "durationSeconds": 1.2916666666666667,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_SPECIES_GROUND": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0689999982714653,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__InterfaceCyan",
+            "EMISSIVE__LowGuide",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "STRUCTURE_TRIM__MarineAlloy",
+            "STRUCTURE_SECONDARY__HarborSteel",
+            "STRUCTURE_NAVY__NightInk"
+          ],
+          "recommendedScale": "Fit model to maximum 0.58 m wide and 0.63 m high; anchor feet or documented neutral hover datum."
+        },
+        {
+          "id": "atlas-selection-brackets",
+          "displayName": "Selection Confirmation Corners",
+          "description": "Portable visual support. No fixed object, entry, labels, camera, or gameplay. Model actual record geometry as a separately inserted child.",
+          "glb": "atlas/atlas-selection-brackets/atlas-selection-brackets.glb",
+          "blend": "../source/atlas/atlas-selection-brackets/atlas-selection-brackets.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "Asterline terminal socket, Atlas pedestal or dynamic world-anchored discovery UI"
+          },
+          "animations": [
+            {
+              "name": "Confirm",
+              "durationSeconds": 1,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_FRAME_CENTER": {
+              "glTFPositionMeters": [
+                0.0,
+                0.0,
+                -0.0
+              ]
+            }
+          },
+          "materialRegions": [
+            "EMISSIVE__SelectedMint"
+          ]
+        },
+        {
+          "id": "atlas-card-neutral",
+          "displayName": "Discovery Record Panel",
+          "description": "Portable interactive holo record panel. Clean untitled UV region accepts dynamic CanvasTexture or separately placed UI plane. Category icon geometry is the only baked content.",
+          "glb": "atlas/atlas-card-neutral/atlas-card-neutral.glb",
+          "blend": "../source/atlas/atlas-card-neutral/atlas-card-neutral.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "atlas +Z facing local panel; root pivot centered"
+          },
+          "animations": [
+            {
+              "name": "SelectFrame",
+              "durationSeconds": 0.8333333333333334,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_CARD_SURFACE": {
+              "glTFPositionMeters": [
+                0.0,
+                -5.026809524188991e-10,
+                0.011499999091029167
+              ]
+            },
+            "ANCHOR_CARD_TAP": {
+              "glTFPositionMeters": [
+                0.0,
+                -0.03999999910593033,
+                0.01799999736249447
+              ]
+            }
+          },
+          "materialRegions": [
+            "SCREEN_SURFACE__DisplayGlass",
+            "EMISSIVE__SelectedMint",
+            "STRUCTURE_NAVY__NightInk",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "STRUCTURE_TRIM__MarineAlloy",
+            "STRUCTURE_SECONDARY__HarborSteel",
+            "EMISSIVE__LowGuide"
+          ],
+          "recordCategory": "neutral",
+          "screens": [
+            {
+              "node": "SCREEN_CARD_SURFACE",
+              "anchor": "ANCHOR_CARD_SURFACE",
+              "sizeMeters": [
+                0.443,
+                0.231
+              ],
+              "localNormal": [
+                0,
+                0,
+                1
+              ],
+              "texture": "Replace only this material with a dynamic canvas. Do not bake record labels."
+            }
+          ]
+        },
+        {
+          "id": "atlas-card-planet",
+          "displayName": "Planet Records",
+          "description": "Portable interactive holo record panel. Clean untitled UV region accepts dynamic CanvasTexture or separately placed UI plane. Category icon geometry is the only baked content.",
+          "glb": "atlas/atlas-card-planet/atlas-card-planet.glb",
+          "blend": "../source/atlas/atlas-card-planet/atlas-card-planet.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "atlas +Z facing local panel; root pivot centered"
+          },
+          "animations": [
+            {
+              "name": "SelectFrame",
+              "durationSeconds": 0.8333333333333334,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_CARD_SURFACE": {
+              "glTFPositionMeters": [
+                0.06499999761581421,
+                -5.026809524188991e-10,
+                0.011499999091029167
+              ]
+            },
+            "ANCHOR_CARD_TAP": {
+              "glTFPositionMeters": [
+                0.0,
+                -0.03999999910593033,
+                0.01799999736249447
+              ]
+            }
+          },
+          "materialRegions": [
+            "SCREEN_SURFACE__DisplayGlass",
+            "EMISSIVE__InterfaceCyan",
+            "EMISSIVE__DiscoveryLight",
+            "EMISSIVE__SelectedMint",
+            "STRUCTURE_NAVY__NightInk",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "STRUCTURE_TRIM__MarineAlloy",
+            "STRUCTURE_SECONDARY__HarborSteel"
+          ],
+          "recordCategory": "planet",
+          "screens": [
+            {
+              "node": "SCREEN_CARD_SURFACE",
+              "anchor": "ANCHOR_CARD_SURFACE",
+              "sizeMeters": [
+                0.319,
+                0.231
+              ],
+              "localNormal": [
+                0,
+                0,
+                1
+              ],
+              "texture": "Replace only this material with a dynamic canvas. Do not bake record labels."
+            }
+          ]
+        },
+        {
+          "id": "atlas-card-wildlife",
+          "displayName": "Wildlife Records",
+          "description": "Portable interactive holo record panel. Clean untitled UV region accepts dynamic CanvasTexture or separately placed UI plane. Category icon geometry is the only baked content.",
+          "glb": "atlas/atlas-card-wildlife/atlas-card-wildlife.glb",
+          "blend": "../source/atlas/atlas-card-wildlife/atlas-card-wildlife.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "atlas +Z facing local panel; root pivot centered"
+          },
+          "animations": [
+            {
+              "name": "SelectFrame",
+              "durationSeconds": 0.8333333333333334,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_CARD_SURFACE": {
+              "glTFPositionMeters": [
+                0.06499999761581421,
+                -5.026809524188991e-10,
+                0.011499999091029167
+              ]
+            },
+            "ANCHOR_CARD_TAP": {
+              "glTFPositionMeters": [
+                0.0,
+                -0.03999999910593033,
+                0.01799999736249447
+              ]
+            }
+          },
+          "materialRegions": [
+            "SCREEN_SURFACE__DisplayGlass",
+            "RECORD_ACCENT__Wildlife",
+            "EMISSIVE__DiscoveryLight",
+            "EMISSIVE__SelectedMint",
+            "STRUCTURE_NAVY__NightInk",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "STRUCTURE_TRIM__MarineAlloy",
+            "STRUCTURE_SECONDARY__HarborSteel"
+          ],
+          "recordCategory": "wildlife",
+          "screens": [
+            {
+              "node": "SCREEN_CARD_SURFACE",
+              "anchor": "ANCHOR_CARD_SURFACE",
+              "sizeMeters": [
+                0.319,
+                0.231
+              ],
+              "localNormal": [
+                0,
+                0,
+                1
+              ],
+              "texture": "Replace only this material with a dynamic canvas. Do not bake record labels."
+            }
+          ]
+        },
+        {
+          "id": "atlas-card-ancient",
+          "displayName": "Ancient Discoveries",
+          "description": "Portable interactive holo record panel. Clean untitled UV region accepts dynamic CanvasTexture or separately placed UI plane. Category icon geometry is the only baked content.",
+          "glb": "atlas/atlas-card-ancient/atlas-card-ancient.glb",
+          "blend": "../source/atlas/atlas-card-ancient/atlas-card-ancient.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "atlas +Z facing local panel; root pivot centered"
+          },
+          "animations": [
+            {
+              "name": "SelectFrame",
+              "durationSeconds": 0.8333333333333334,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_CARD_SURFACE": {
+              "glTFPositionMeters": [
+                0.06499999761581421,
+                -5.026809524188991e-10,
+                0.011499999091029167
+              ]
+            },
+            "ANCHOR_CARD_TAP": {
+              "glTFPositionMeters": [
+                0.0,
+                -0.03999999910593033,
+                0.01799999736249447
+              ]
+            }
+          },
+          "materialRegions": [
+            "SCREEN_SURFACE__DisplayGlass",
+            "MONUMENT_ACCENT__HoneyAlloy",
+            "RECORD_ACCENT__Ruin",
+            "EMISSIVE__SelectedMint",
+            "STRUCTURE_NAVY__NightInk",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "STRUCTURE_TRIM__MarineAlloy",
+            "STRUCTURE_SECONDARY__HarborSteel"
+          ],
+          "recordCategory": "ancient",
+          "screens": [
+            {
+              "node": "SCREEN_CARD_SURFACE",
+              "anchor": "ANCHOR_CARD_SURFACE",
+              "sizeMeters": [
+                0.319,
+                0.231
+              ],
+              "localNormal": [
+                0,
+                0,
+                1
+              ],
+              "texture": "Replace only this material with a dynamic canvas. Do not bake record labels."
+            }
+          ]
+        },
+        {
+          "id": "atlas-card-resource",
+          "displayName": "Resource Findings",
+          "description": "Portable interactive holo record panel. Clean untitled UV region accepts dynamic CanvasTexture or separately placed UI plane. Category icon geometry is the only baked content.",
+          "glb": "atlas/atlas-card-resource/atlas-card-resource.glb",
+          "blend": "../source/atlas/atlas-card-resource/atlas-card-resource.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "atlas +Z facing local panel; root pivot centered"
+          },
+          "animations": [
+            {
+              "name": "SelectFrame",
+              "durationSeconds": 0.8333333333333334,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_CARD_SURFACE": {
+              "glTFPositionMeters": [
+                0.06499999761581421,
+                -5.026809524188991e-10,
+                0.011499999091029167
+              ]
+            },
+            "ANCHOR_CARD_TAP": {
+              "glTFPositionMeters": [
+                0.0,
+                -0.03999999910593033,
+                0.01799999736249447
+              ]
+            }
+          },
+          "materialRegions": [
+            "SCREEN_SURFACE__DisplayGlass",
+            "RECORD_ACCENT__Mineral",
+            "EMISSIVE__DiscoveryLight",
+            "EMISSIVE__SelectedMint",
+            "STRUCTURE_NAVY__NightInk",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "STRUCTURE_TRIM__MarineAlloy",
+            "STRUCTURE_SECONDARY__HarborSteel"
+          ],
+          "recordCategory": "resource",
+          "screens": [
+            {
+              "node": "SCREEN_CARD_SURFACE",
+              "anchor": "ANCHOR_CARD_SURFACE",
+              "sizeMeters": [
+                0.319,
+                0.231
+              ],
+              "localNormal": [
+                0,
+                0,
+                1
+              ],
+              "texture": "Replace only this material with a dynamic canvas. Do not bake record labels."
+            }
+          ]
+        },
+        {
+          "id": "atlas-card-cosmic",
+          "displayName": "Cosmic Encounters",
+          "description": "Portable interactive holo record panel. Clean untitled UV region accepts dynamic CanvasTexture or separately placed UI plane. Category icon geometry is the only baked content.",
+          "glb": "atlas/atlas-card-cosmic/atlas-card-cosmic.glb",
+          "blend": "../source/atlas/atlas-card-cosmic/atlas-card-cosmic.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "atlas +Z facing local panel; root pivot centered"
+          },
+          "animations": [
+            {
+              "name": "SelectFrame",
+              "durationSeconds": 0.8333333333333334,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_CARD_SURFACE": {
+              "glTFPositionMeters": [
+                0.06499999761581421,
+                -5.026809524188991e-10,
+                0.011499999091029167
+              ]
+            },
+            "ANCHOR_CARD_TAP": {
+              "glTFPositionMeters": [
+                0.0,
+                -0.03999999910593033,
+                0.01799999736249447
+              ]
+            }
+          },
+          "materialRegions": [
+            "SCREEN_SURFACE__DisplayGlass",
+            "EMISSIVE__CosmicLilac",
+            "EMISSIVE__DiscoveryLight",
+            "EMISSIVE__SelectedMint",
+            "STRUCTURE_NAVY__NightInk",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "STRUCTURE_TRIM__MarineAlloy",
+            "STRUCTURE_SECONDARY__HarborSteel"
+          ],
+          "recordCategory": "cosmic",
+          "screens": [
+            {
+              "node": "SCREEN_CARD_SURFACE",
+              "anchor": "ANCHOR_CARD_SURFACE",
+              "sizeMeters": [
+                0.319,
+                0.231
+              ],
+              "localNormal": [
+                0,
+                0,
+                1
+              ],
+              "texture": "Replace only this material with a dynamic canvas. Do not bake record labels."
+            }
+          ]
+        },
+        {
+          "id": "atlas-card-special",
+          "displayName": "Special Discoveries",
+          "description": "Portable interactive holo record panel. Clean untitled UV region accepts dynamic CanvasTexture or separately placed UI plane. Category icon geometry is the only baked content.",
+          "glb": "atlas/atlas-card-special/atlas-card-special.glb",
+          "blend": "../source/atlas/atlas-card-special/atlas-card-special.blend",
+          "colliders": [],
+          "environment": {
+            "placement": "atlas +Z facing local panel; root pivot centered"
+          },
+          "animations": [
+            {
+              "name": "SelectFrame",
+              "durationSeconds": 0.8333333333333334,
+              "loop": false,
+              "clampEnd": true
+            }
+          ],
+          "anchors": {
+            "ANCHOR_CARD_SURFACE": {
+              "glTFPositionMeters": [
+                0.06499999761581421,
+                -5.026809524188991e-10,
+                0.011499999091029167
+              ]
+            },
+            "ANCHOR_CARD_TAP": {
+              "glTFPositionMeters": [
+                0.0,
+                -0.03999999910593033,
+                0.01799999736249447
+              ]
+            }
+          },
+          "materialRegions": [
+            "SCREEN_SURFACE__DisplayGlass",
+            "ACCENT__AsterlineOrange",
+            "MONUMENT_ACCENT__HoneyAlloy",
+            "EMISSIVE__DiscoveryLight",
+            "EMISSIVE__SelectedMint",
+            "STRUCTURE_NAVY__NightInk",
+            "STRUCTURE_PRIMARY__AsterlineNavy",
+            "STRUCTURE_TRIM__MarineAlloy",
+            "STRUCTURE_SECONDARY__HarborSteel"
+          ],
+          "recordCategory": "special",
+          "screens": [
+            {
+              "node": "SCREEN_CARD_SURFACE",
+              "anchor": "ANCHOR_CARD_SURFACE",
+              "sizeMeters": [
+                0.319,
+                0.231
+              ],
+              "localNormal": [
+                0,
+                0,
+                1
+              ],
+              "texture": "Replace only this material with a dynamic canvas. Do not bake record labels."
+            }
+          ]
+        }
+      ],
+      "terminal": "atlas-asterline-discovery-desk",
+      "displayComponents": {
+        "projector": "atlas-star-map-projector",
+        "globeCage": "atlas-globe-cage",
+        "speciesCradle": "atlas-species-cradle",
+        "dynamicRecord": "atlas-card-neutral",
+        "confirmation": "atlas-selection-brackets"
+      },
+      "recordCategories": [
+        {
+          "id": "planet",
+          "displayNameHint": "Planet Records",
+          "iconAndRecordFrame": "atlas-card-planet",
+          "selectionAnchor": "ANCHOR_ATLAS_RECORD_01"
+        },
+        {
+          "id": "wildlife",
+          "displayNameHint": "Wildlife Records",
+          "iconAndRecordFrame": "atlas-card-wildlife",
+          "selectionAnchor": "ANCHOR_ATLAS_RECORD_02"
+        },
+        {
+          "id": "ancient",
+          "displayNameHint": "Ancient Discoveries",
+          "iconAndRecordFrame": "atlas-card-ancient",
+          "selectionAnchor": "ANCHOR_ATLAS_RECORD_03"
+        },
+        {
+          "id": "resource",
+          "displayNameHint": "Resource Findings",
+          "iconAndRecordFrame": "atlas-card-resource",
+          "selectionAnchor": "ANCHOR_ATLAS_RECORD_04"
+        },
+        {
+          "id": "cosmic",
+          "displayNameHint": "Cosmic Encounters",
+          "iconAndRecordFrame": "atlas-card-cosmic",
+          "selectionAnchor": "ANCHOR_ATLAS_RECORD_05"
+        },
+        {
+          "id": "special",
+          "displayNameHint": "Special Discoveries",
+          "iconAndRecordFrame": "atlas-card-special",
+          "selectionAnchor": "ANCHOR_ATLAS_RECORD_06"
+        }
+      ],
+      "dataIsDynamic": "Runtime owns UI canvas/texture, strings, values, save file, model insertion and input; no baked records."
+    }
+  },
+  "pathPolicy": "Asset paths and category manifest paths are relative to runtime/. Blender paths begin ../source/. Use the global asset catalog for exact measured bounds and full material definitions."
+}

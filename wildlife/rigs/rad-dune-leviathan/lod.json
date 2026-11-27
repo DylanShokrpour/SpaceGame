@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/rad-dune-leviathan/rad-dune-leviathan-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 8105,
+  "nearTriangles": 13508,
+  "reductionPercent": 40.0,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

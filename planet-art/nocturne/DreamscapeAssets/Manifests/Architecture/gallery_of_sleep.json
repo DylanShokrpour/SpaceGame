@@ -1,0 +1,136 @@
+{
+  "id": "gallery_of_sleep",
+  "name": "Gallery of Sleep",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/gallery_of_sleep.blend",
+    "glb": "GLB/Architecture/gallery_of_sleep.glb",
+    "preview": "Previews/Architecture/gallery_of_sleep.png"
+  },
+  "dimensions_m": {
+    "x": 4.0,
+    "y": 4.0,
+    "z": 4.07
+  },
+  "triangle_count": 5652,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "A pierced moon-gallery. Repeat on the 4 m grid to carry the floor constellation and colonnade through fog. Open clerestories are visual only; use solid side colliders.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [
+    {
+      "name": "south",
+      "position": [
+        0,
+        -2,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        2
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "north",
+      "position": [
+        0,
+        2,
+        0
+      ],
+      "outward": [
+        0,
+        1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        -2
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "walk slab",
+      "type": "box",
+      "center": [
+        0,
+        0,
+        -0.14
+      ],
+      "size": [
+        4,
+        4,
+        0.28
+      ]
+    },
+    {
+      "name": "west wall",
+      "type": "box",
+      "center": [
+        -1.845,
+        0,
+        1.88
+      ],
+      "size": [
+        0.31,
+        4,
+        3.76
+      ]
+    },
+    {
+      "name": "east wall",
+      "type": "box",
+      "center": [
+        1.845,
+        0,
+        1.88
+      ],
+      "size": [
+        0.31,
+        4,
+        3.76
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 5652,
+    "round_trip_bounds_m": [
+      4.0,
+      4.0,
+      4.07
+    ],
+    "meshes": 2,
+    "sampled_2x2_5m_aperture": "25/25 forward rays clear",
+    "sampled_walk_support": "15/15 downward rays hit level walking surface within 0.10 m"
+  }
+}

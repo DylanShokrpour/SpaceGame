@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "meaning": "Author-editable art curves, not a runtime atmosphere solver. Profile IDs refer to the atmosphereProfiles entries in planet-art-styles.json. No dome or cloud positions are baked.",
+  "units": {
+    "altitude01": "Dimensionless atmospheric height: 0 = local generated terrain/sea reference, 1 = top of the atmosphere selected by the game. The rim-width fraction in planet-art-styles.json describes apparent disc appearance; it is not this physical atmosphere height.",
+    "density": "Relative artistic density multiplier per altitude in [0,1], linearly interpolate in between; multiply by the atmosphere profile nearHazeStrength or the engine optical parameter, not by unnormalized distance. No absolute attenuation implied.",
+    "tint": "For a sample at current altitude, smoothly interpolate profile color roles in scene-linear RGB. Values are sRGB source swatches from planet-art-styles.json. Light/shadow remain independently controlled.",
+    "limb03": "Limb ramp input 0=center face-on, 0.96 near grazing, 1=tangent; optional multiplier only. Use a very soft, narrow final edge rather than applying a uniform glow to all visible surfaces."
+  },
+  "runtimeBoundary": "Codex owns fog, radial atmosphere and descent. These are targets for appearance, not prescriptions for shaders or a substitute for the generated globe.",
+  "softLayers": {
+    "maritimeInversion": "One radial height curve and a separately seeded lower humid patch mask are preferable to multiple transparent shells. Use the same geographic key in orbit and descent.",
+    "limbRampStartValue": [
+      [
+        0,
+        0
+      ],
+      [
+        0.65,
+        0.005
+      ],
+      [
+        0.84,
+        0.065
+      ],
+      [
+        0.93,
+        0.23
+      ],
+      [
+        0.977,
+        0.56
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "opticalPaletteStops": [
+      {
+        "at": 0,
+        "colorRole": "horizonHazeSRGB"
+      },
+      {
+        "at": 0.62,
+        "colorRole": "rimSRGB"
+      },
+      {
+        "at": 1,
+        "colorRole": "zenithSRGB"
+      }
+    ],
+    "sunsetTint": "Warm the near-horizon direction selectively on the sunward side; reduce saturation across terminator, keep a small value separation between cloud undersides and sky.",
+    "insideCloud": "Blend a local analytic fog toward the actual cloud body color as the viewer approaches the closed cloud surface, then suppress its interior mesh at sufficient density. Use one precomputed descriptor; do not render double-sided nested shells, raymarch, or restart weather on descent.",
+    "coverage": "Use actual wind geography, humidity, relief and weather seed. Scale/cloud count changes patch coverage; clouds do not become blended surfaces to fake density."
+  },
+  "profiles": {
+    "humid-cyan": {
+      "family": "maritime",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          1
+        ],
+        [
+          0.12,
+          0.91
+        ],
+        [
+          0.29,
+          0.54
+        ],
+        [
+          0.5,
+          0.17
+        ],
+        [
+          0.8,
+          0.028
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-cumulus-tuft",
+        "cloud-tradewind-cluster",
+        "cloud-fairweather-street"
+      ],
+      "artNote": "Keep warm tops off pure clipped white; put gaps directly over turbid reefs so shelf contours remain readable."
+    },
+    "verdant-valley": {
+      "family": "valley",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          0.96
+        ],
+        [
+          0.1,
+          1
+        ],
+        [
+          0.2,
+          0.58
+        ],
+        [
+          0.35,
+          0.2
+        ],
+        [
+          0.7,
+          0.033
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-mist-ribbon",
+        "cloud-cumulus-tuft",
+        "cloud-lenticular-stack"
+      ],
+      "artNote": "Follow river drainage with shallow haze; separate foreground canopy from successively cooler valley ridges."
+    },
+    "spore-twilight": {
+      "family": "humid twilight",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          1
+        ],
+        [
+          0.21,
+          0.9
+        ],
+        [
+          0.37,
+          0.55
+        ],
+        [
+          0.54,
+          0.16
+        ],
+        [
+          0.85,
+          0.018
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-mist-ribbon",
+        "cloud-prismatic-lenses",
+        "cloud-cirrus-feather"
+      ],
+      "artNote": "Concentrate colored mist near wet floors. Keep dark clear gaps around spore lamps instead of lifting the entire black point."
+    },
+    "rose-hour": {
+      "family": "dry evening",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          0.93
+        ],
+        [
+          0.11,
+          1
+        ],
+        [
+          0.26,
+          0.64
+        ],
+        [
+          0.5,
+          0.22
+        ],
+        [
+          0.78,
+          0.044
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-cirrus-feather",
+        "cloud-prismatic-lenses",
+        "cloud-cumulus-tuft"
+      ],
+      "artNote": "Let the middle atmosphere remain cooler; warm light belongs on a thin grazing band, not all over the disc."
+    },
+    "violet-vapor": {
+      "family": "mineral atmosphere",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          0.75
+        ],
+        [
+          0.16,
+          1
+        ],
+        [
+          0.31,
+          0.6
+        ],
+        [
+          0.47,
+          0.28
+        ],
+        [
+          0.77,
+          0.053
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-prismatic-lenses",
+        "cloud-lenticular-stack",
+        "cloud-cirrus-feather"
+      ],
+      "artNote": "Use violet haze behind cyan mineral edges. Preserve a value break between the cloud midtone and the bright horizon."
+    },
+    "confection-haze": {
+      "family": "pastel temperate",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          0.88
+        ],
+        [
+          0.18,
+          0.95
+        ],
+        [
+          0.31,
+          0.57
+        ],
+        [
+          0.56,
+          0.16
+        ],
+        [
+          0.83,
+          0.018
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-cumulus-tuft",
+        "cloud-tradewind-cluster",
+        "cloud-prismatic-lenses"
+      ],
+      "artNote": "Cream cloud crests should remain lighter than pastry ridges. Break pastel layers with a cooler river valley."
+    },
+    "storm-front": {
+      "family": "squall",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          0.69
+        ],
+        [
+          0.14,
+          0.85
+        ],
+        [
+          0.31,
+          1
+        ],
+        [
+          0.48,
+          0.64
+        ],
+        [
+          0.68,
+          0.23
+        ],
+        [
+          0.86,
+          0.047
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-supercell-anvil",
+        "cloud-mammatus-bank",
+        "cloud-cyclone-eye",
+        "cloud-stratus-shelf"
+      ],
+      "artNote": "Darken bases before widening bloom. Concentrate opacity in discrete fronts and leave a readable clear slot behind the leading bank."
+    },
+    "rain-clearing": {
+      "family": "lifting inversion",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          1
+        ],
+        [
+          0.09,
+          0.94
+        ],
+        [
+          0.21,
+          0.51
+        ],
+        [
+          0.34,
+          0.2
+        ],
+        [
+          0.62,
+          0.065
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-stratus-shelf",
+        "cloud-mist-ribbon",
+        "cloud-cumulus-tuft"
+      ],
+      "artNote": "Leave glimpses of bright ground in the cloud breaks; contrast near wet soil with soft, desaturated distant banks."
+    },
+    "volcanic-ash": {
+      "family": "localized ash",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          0.79
+        ],
+        [
+          0.16,
+          0.92
+        ],
+        [
+          0.27,
+          0.69
+        ],
+        [
+          0.48,
+          0.2
+        ],
+        [
+          0.74,
+          0.041
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-ash-column",
+        "cloud-lenticular-stack"
+      ],
+      "artNote": "Ash follows the wind at a vent; use broad taupe haze only inside the plume footprint. Preserve a clear fiery core against the plume."
+    },
+    "marine-haze": {
+      "family": "salt inversion",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          1
+        ],
+        [
+          0.11,
+          0.96
+        ],
+        [
+          0.25,
+          0.6
+        ],
+        [
+          0.38,
+          0.24
+        ],
+        [
+          0.62,
+          0.067
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-mist-ribbon",
+        "cloud-stratus-shelf",
+        "cloud-fairweather-street"
+      ],
+      "artNote": "Let spires break through an offshore bank. Keep near water clearer than the horizon, particularly over reef channels."
+    },
+    "thin-ice": {
+      "family": "thin and cold",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          0.76
+        ],
+        [
+          0.13,
+          0.53
+        ],
+        [
+          0.28,
+          0.2
+        ],
+        [
+          0.55,
+          0.044
+        ],
+        [
+          0.81,
+          0.005
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-cirrus-feather",
+        "cloud-mackerel-ripples"
+      ],
+      "artNote": "Use a narrow limb with crisp summits, bright upper ice wisps and long stretches of clear sightlines."
+    },
+    "gold-dust": {
+      "family": "dry boundary layer",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          0.9
+        ],
+        [
+          0.13,
+          1
+        ],
+        [
+          0.27,
+          0.64
+        ],
+        [
+          0.43,
+          0.24
+        ],
+        [
+          0.67,
+          0.044
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [
+        "cloud-lenticular-stack",
+        "cloud-cirrus-feather"
+      ],
+      "artNote": "Concentrate dust in hot basins, not on plateau tops. Keep dune crests readable against a quiet warm horizon."
+    },
+    "airless": {
+      "family": "none",
+      "relativeDensityByAltitude01": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "suggestedAssetIds": [],
+      "artNote": "No sky shell, clouds, scattering, or fog. Do not render an atmosphere pass."
+    }
+  },
+  "localizedRecipes": {
+    "vent-ash": {
+      "anchor": "Volcano smoke emitter -> cloud-ash-column EMITTER_BASE. Keep both anchors coincident after uniform scale.",
+      "intensityOverDistanceFromPlumeAxis": [
+        [
+          0,
+          1
+        ],
+        [
+          0.3,
+          0.98
+        ],
+        [
+          0.59,
+          0.68
+        ],
+        [
+          0.82,
+          0.24
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "edgeTintRole": "ASH",
+      "coreTintRole": "CLOUD_SHADOW",
+      "altitudeMotion": "Slowly drift/tilt into wind as vent intensity changes; do not fade the whole planet."
+    },
+    "mineral-vapor": {
+      "anchor": "Downwind of active crystal vents. Very sparse.",
+      "relativeDensityByHeight": [
+        [
+          0,
+          0.25
+        ],
+        [
+          0.15,
+          1
+        ],
+        [
+          0.39,
+          0.61
+        ],
+        [
+          0.69,
+          0.13
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lowTintRole": "VAPOR",
+      "upperTintRole": "CLOUD_LIGHT",
+      "opacityAtBroadestEdge": 0.12,
+      "fallback": "A single fog volume approximation or existing VAPOR emitter; avoid stacked glow billboards."
+    },
+    "storm-shelf": {
+      "anchor": "Front leading edge, wind aligned.",
+      "relativeDensityBehindLeadingEdge": [
+        [
+          0,
+          0
+        ],
+        [
+          0.16,
+          0.42
+        ],
+        [
+          0.34,
+          0.92
+        ],
+        [
+          0.62,
+          1
+        ],
+        [
+          0.85,
+          0.74
+        ],
+        [
+          1,
+          0.4
+        ]
+      ],
+      "undersideTintRole": "CLOUD_SHADOW",
+      "art": "Recolor the body separately from underside; retain a value separation even with the day-night term. The upper anvil is not a light source."
+    },
+    "local-mist": {
+      "anchor": "Drainage depression or cool coastal inversion.",
+      "relativeDensityByHeight": [
+        [
+          0,
+          0.64
+        ],
+        [
+          0.14,
+          1
+        ],
+        [
+          0.34,
+          0.71
+        ],
+        [
+          0.69,
+          0.16
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "maxTintStrength": 0.27,
+      "fallback": "One analytic exponential-height term disabled beyond projected significance; no four-layer transparent sheets."
+    }
+  }
+}

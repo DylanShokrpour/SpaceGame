@@ -1,0 +1,208 @@
+{
+  "id": "lm_parallax_reliquary",
+  "name": "The Parallax Reliquary",
+  "category": "Landmarks",
+  "worker": "dream_landmarks",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Landmarks/lm_parallax_reliquary.blend",
+    "glb": "GLB/Landmarks/lm_parallax_reliquary.glb",
+    "preview": "Previews/Landmarks/lm_parallax_reliquary.png",
+    "manifest": "Manifests/Landmarks/lm_parallax_reliquary.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      4.89239,
+      3.48,
+      6.11032
+    ],
+    "gltf_xyz": [
+      4.89239,
+      6.11032,
+      3.48
+    ]
+  },
+  "triangle_count": 8300,
+  "material_names": [
+    "Nocturne \u2022 aged brass",
+    "Nocturne \u2022 bone porcelain",
+    "Nocturne \u2022 lavender stone",
+    "Nocturne \u2022 moonline",
+    "Nocturne \u2022 plum basalt",
+    "Nocturne \u2022 slate ceramic"
+  ],
+  "procedural_use": "Place as the center of a plaza or a room. Counter-rotate the three nested edge frames as rigid bodies around their common optical center; rotate or pulse the smallest seed separately. Vary the phase when the player looks away.",
+  "colliders": {
+    "description": "Use a simple beveled plinth proxy or box collider; default is non-colliding airborne artwork.",
+    "blender_boxes_center_size_m": [
+      [
+        [
+          0,
+          0,
+          0.31
+        ],
+        [
+          4.27,
+          3.31,
+          0.62
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          0.8
+        ],
+        [
+          1.95,
+          1.84,
+          0.38
+        ]
+      ]
+    ]
+  },
+  "sockets": [
+    "SOCKET_optical_center"
+  ],
+  "pivot_names": [
+    "lm_parallax_reliquary",
+    "PIVOT_outer_rule",
+    "PIVOT_middle_rule",
+    "PIVOT_inner_rule",
+    "PIVOT_dream_seed"
+  ],
+  "qa": {
+    "actual_blender_glb_reimport": true,
+    "roundtrip_triangles": 8300,
+    "all_meshes_have_uvs": true,
+    "model_only": true,
+    "glb_bytes": 580124,
+    "no_external_textures": true,
+    "all_pivots_have_geometry": true,
+    "triangle_degeneracy_count": 0
+  },
+  "bounds_m": {
+    "blender_xyz": {
+      "min": [
+        -2.44619,
+        -1.74,
+        0.0
+      ],
+      "max": [
+        2.44619,
+        1.74,
+        6.11032
+      ]
+    },
+    "gltf_xyz": {
+      "min": [
+        -2.44619,
+        0.0,
+        -1.74
+      ],
+      "max": [
+        2.44619,
+        6.11032,
+        1.74
+      ]
+    }
+  },
+  "sockets_local_m": {
+    "SOCKET_optical_center": {
+      "parent": "lm_parallax_reliquary",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        3.63
+      ],
+      "gltf_xyz": [
+        0.0,
+        3.63,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        3.63,
+        -0.0
+      ]
+    }
+  },
+  "pivot_details": {
+    "PIVOT_outer_rule": {
+      "parent": "lm_parallax_reliquary",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        3.63
+      ],
+      "gltf_xyz": [
+        0.0,
+        3.63,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        3.63,
+        -0.0
+      ],
+      "motion": "orientation of the outer carved edges; animate on any axis"
+    },
+    "PIVOT_middle_rule": {
+      "parent": "lm_parallax_reliquary",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        3.63
+      ],
+      "gltf_xyz": [
+        0.0,
+        3.63,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        3.63,
+        -0.0
+      ],
+      "motion": "orientation of the middle carved edges; animate on any axis"
+    },
+    "PIVOT_inner_rule": {
+      "parent": "lm_parallax_reliquary",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        3.63
+      ],
+      "gltf_xyz": [
+        0.0,
+        3.63,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        3.63,
+        -0.0
+      ],
+      "motion": "orientation of the inner carved edges; animate on any axis"
+    },
+    "PIVOT_dream_seed": {
+      "parent": "lm_parallax_reliquary",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        3.63
+      ],
+      "gltf_xyz": [
+        0.0,
+        3.63,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        3.63,
+        -0.0
+      ],
+      "motion": "small glowing central artifact; rotate or pulse scale"
+    }
+  }
+}

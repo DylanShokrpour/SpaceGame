@@ -1,0 +1,236 @@
+{
+  "id": "lm_noctograph",
+  "name": "The Noctograph",
+  "category": "Landmarks",
+  "worker": "dream_landmarks",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Landmarks/lm_noctograph.blend",
+    "glb": "GLB/Landmarks/lm_noctograph.glb",
+    "preview": "Previews/Landmarks/lm_noctograph.png",
+    "manifest": "Manifests/Landmarks/lm_noctograph.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      4.72,
+      2.416,
+      5.91378
+    ],
+    "gltf_xyz": [
+      4.72,
+      5.91378,
+      2.416
+    ]
+  },
+  "triangle_count": 16196,
+  "material_names": [
+    "Nocturne \u2022 aged brass",
+    "Nocturne \u2022 bone porcelain",
+    "Nocturne \u2022 lavender stone",
+    "Nocturne \u2022 moonline",
+    "Nocturne \u2022 plum basalt",
+    "Nocturne \u2022 slate ceramic"
+  ],
+  "procedural_use": "Decorative tape loom that reads memories. Turn the crank shaft; its grip inherits orbital motion but should counter-rotate naturally. Turn the top reel slowly about the same direction. Slide the reader carriage along local X; trip its child latch separately. Spawn cue effects at the dream output socket.",
+  "colliders": {
+    "description": "Ground frame collider; use a broad static box or simplified rails where the player may not pass underneath. No moving-part collider by default.",
+    "blender_boxes_center_size_m": [
+      [
+        [
+          0,
+          0,
+          1.78
+        ],
+        [
+          4.31,
+          1.9,
+          3.56
+        ]
+      ]
+    ]
+  },
+  "sockets": [
+    "SOCKET_interact",
+    "SOCKET_dream_output"
+  ],
+  "pivot_names": [
+    "lm_noctograph",
+    "PIVOT_memory_reel",
+    "PIVOT_drive_shaft",
+    "PIVOT_winding_handle",
+    "PIVOT_reader_carriage",
+    "PIVOT_reader_latch"
+  ],
+  "qa": {
+    "actual_blender_glb_reimport": true,
+    "roundtrip_triangles": 16196,
+    "all_meshes_have_uvs": true,
+    "model_only": true,
+    "glb_bytes": 1092564,
+    "no_external_textures": true,
+    "all_pivots_have_geometry": true,
+    "nested_hierarchy_roundtrip": true,
+    "triangle_degeneracy_count": 0
+  },
+  "bounds_m": {
+    "blender_xyz": {
+      "min": [
+        -2.36,
+        -1.326,
+        0.0
+      ],
+      "max": [
+        2.36,
+        1.09,
+        5.91378
+      ]
+    },
+    "gltf_xyz": {
+      "min": [
+        -2.36,
+        0.0,
+        -1.09
+      ],
+      "max": [
+        2.36,
+        5.91378,
+        1.326
+      ]
+    }
+  },
+  "sockets_local_m": {
+    "SOCKET_interact": {
+      "parent": "lm_noctograph",
+      "blender_xyz": [
+        0.0,
+        -1.05,
+        1.57
+      ],
+      "gltf_xyz": [
+        0.0,
+        1.57,
+        1.05
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        1.57,
+        1.05
+      ]
+    },
+    "SOCKET_dream_output": {
+      "parent": "lm_noctograph",
+      "blender_xyz": [
+        0.0,
+        -0.59,
+        3.43
+      ],
+      "gltf_xyz": [
+        0.0,
+        3.43,
+        0.59
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        3.43,
+        0.59
+      ]
+    }
+  },
+  "pivot_details": {
+    "PIVOT_memory_reel": {
+      "parent": "lm_noctograph",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        4.46
+      ],
+      "gltf_xyz": [
+        0.0,
+        4.46,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        4.46,
+        -0.0
+      ],
+      "motion": "local axis along Blender Y / glTF -Z"
+    },
+    "PIVOT_drive_shaft": {
+      "parent": "lm_noctograph",
+      "blender_xyz": [
+        0.77,
+        -0.7,
+        2.16
+      ],
+      "gltf_xyz": [
+        0.77,
+        2.16,
+        0.7
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.77,
+        2.16,
+        0.7
+      ],
+      "motion": "local winding axis along Blender Y / glTF -Z"
+    },
+    "PIVOT_winding_handle": {
+      "parent": "PIVOT_drive_shaft",
+      "blender_xyz": [
+        -0.31,
+        -0.356,
+        0.29
+      ],
+      "gltf_xyz": [
+        -0.31,
+        0.29,
+        0.356
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.46,
+        2.45,
+        1.056
+      ],
+      "motion": "counter-rotate or roll around Blender Y / glTF -Z under drive shaft"
+    },
+    "PIVOT_reader_carriage": {
+      "parent": "lm_noctograph",
+      "blender_xyz": [
+        -0.29,
+        0.0,
+        3.24
+      ],
+      "gltf_xyz": [
+        -0.29,
+        3.24,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        -0.29,
+        3.24,
+        -0.0
+      ],
+      "motion": "slide from -0.8 to +0.8 m along its local X"
+    },
+    "PIVOT_reader_latch": {
+      "parent": "PIVOT_reader_carriage",
+      "blender_xyz": [
+        0.0,
+        -0.03,
+        0.14
+      ],
+      "gltf_xyz": [
+        0.0,
+        0.14,
+        0.03
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        -0.29,
+        3.38,
+        0.03
+      ],
+      "motion": "hinges about local X beneath sliding carriage, suggested -15\u00b0 to +15\u00b0"
+    }
+  }
+}

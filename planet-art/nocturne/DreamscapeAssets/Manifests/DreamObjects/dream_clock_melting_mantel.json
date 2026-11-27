@@ -1,0 +1,106 @@
+{
+  "id": "dream_clock_melting_mantel",
+  "name": "The Unwound Mantel",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_clock_melting_mantel.blend",
+    "glb": "GLB/DreamObjects/dream_clock_melting_mantel.glb",
+    "preview": "Previews/DreamObjects/dream_clock_melting_mantel.png",
+    "manifest": "Manifests/DreamObjects/dream_clock_melting_mantel.json"
+  },
+  "dimensions_m": {
+    "width_x": 1.27,
+    "depth_y": 0.509,
+    "height_z": 0.88
+  },
+  "triangles": 5548,
+  "materials": [
+    "Haze violet ceramic",
+    "Ivory porcelain",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "An antique mantel clock whose enamel dial runs down one shoulder; place on shelves, desks, or a ledge.",
+  "colliders": [
+    {
+      "shape": "box",
+      "size_xyz_blender_m": [
+        1.25,
+        0.42,
+        0.42
+      ],
+      "center_xyz_blender_m": [
+        0,
+        0,
+        0.21
+      ]
+    },
+    {
+      "shape": "box",
+      "size_xyz_blender_m": [
+        0.69,
+        0.37,
+        0.42
+      ],
+      "center_xyz_blender_m": [
+        0,
+        0,
+        0.63
+      ]
+    }
+  ],
+  "collider_note": "Suggested proxy bounds, not embedded. Omit for decorative tabletop instances.",
+  "pivots": [
+    {
+      "node": "Hour_Hand",
+      "position_blender_xyz_m": [
+        -0.022,
+        -0.241,
+        0.58
+      ],
+      "axis_blender_local": [
+        0,
+        1,
+        0
+      ],
+      "axis_gltf_local": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "node": "Minute_Hand",
+      "position_blender_xyz_m": [
+        -0.022,
+        -0.259,
+        0.58
+      ],
+      "axis_blender_local": [
+        0,
+        1,
+        0
+      ],
+      "axis_gltf_local": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "origin": "Floor-center; Blender +Z up, face -Y; glTF +Y up, face +Z.",
+  "validation": {
+    "method": "Actual fresh-scene Blender glTF reimport; mesh count, triangle count, UV0, hand node names and bounds checked.",
+    "mesh_nodes": 3,
+    "triangles": 5548
+  },
+  "variant": "Canonical form",
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas.",
+  "runtime_note": "Rotate Hour_Hand and Minute_Hand locally around the face normal. They ship at authored initial angles; add deltas instead of applying rotations as if both hands pointed to twelve."
+}

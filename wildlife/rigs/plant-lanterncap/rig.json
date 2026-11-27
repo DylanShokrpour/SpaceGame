@@ -1,0 +1,479 @@
+{
+  "id": "plant-lanterncap",
+  "displayName": "Lanterncap",
+  "family": "plants",
+  "archetype": "four-footed mycelial lantern grazer",
+  "glb": "rigs/plant-lanterncap/plant-lanterncap.glb",
+  "blend": "../source/rigs/plant-lanterncap/plant-lanterncap.blend",
+  "skeletonId": "plant-lanterncap-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.18000000715255737
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.9100000262260437
+      ]
+    },
+    {
+      "name": "crown",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.0,
+        -0.014999999664723873,
+        0.9100000262260437
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        1.309999942779541
+      ]
+    },
+    {
+      "name": "leg0_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.2199999988079071,
+        0.2150000035762787,
+        0.4099999964237213
+      ],
+      "tailBlenderMeters": [
+        0.5,
+        0.2750000059604645,
+        0.3199999928474426
+      ]
+    },
+    {
+      "name": "leg0_lower",
+      "parent": "leg0_upper",
+      "headBlenderMeters": [
+        0.5,
+        0.2750000059604645,
+        0.3199999928474426
+      ],
+      "tailBlenderMeters": [
+        0.44999998807907104,
+        0.4000000059604645,
+        0.05999999865889549
+      ]
+    },
+    {
+      "name": "leg0_foot",
+      "parent": "leg0_lower",
+      "headBlenderMeters": [
+        0.44999998807907104,
+        0.4000000059604645,
+        0.05999999865889549
+      ],
+      "tailBlenderMeters": [
+        0.44999998807907104,
+        0.5799999833106995,
+        0.05999999865889549
+      ]
+    },
+    {
+      "name": "leg1_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.2199999988079071,
+        0.2150000035762787,
+        0.4099999964237213
+      ],
+      "tailBlenderMeters": [
+        -0.5,
+        0.2750000059604645,
+        0.3199999928474426
+      ]
+    },
+    {
+      "name": "leg1_lower",
+      "parent": "leg1_upper",
+      "headBlenderMeters": [
+        -0.5,
+        0.2750000059604645,
+        0.3199999928474426
+      ],
+      "tailBlenderMeters": [
+        -0.44999998807907104,
+        0.4000000059604645,
+        0.05999999865889549
+      ]
+    },
+    {
+      "name": "leg1_foot",
+      "parent": "leg1_lower",
+      "headBlenderMeters": [
+        -0.44999998807907104,
+        0.4000000059604645,
+        0.05999999865889549
+      ],
+      "tailBlenderMeters": [
+        -0.44999998807907104,
+        0.5799999833106995,
+        0.05999999865889549
+      ]
+    },
+    {
+      "name": "leg2_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.2199999988079071,
+        -0.2150000035762787,
+        0.4099999964237213
+      ],
+      "tailBlenderMeters": [
+        0.5,
+        -0.4050000011920929,
+        0.3199999928474426
+      ]
+    },
+    {
+      "name": "leg2_lower",
+      "parent": "leg2_upper",
+      "headBlenderMeters": [
+        0.5,
+        -0.4050000011920929,
+        0.3199999928474426
+      ],
+      "tailBlenderMeters": [
+        0.44999998807907104,
+        -0.4000000059604645,
+        0.05999999865889549
+      ]
+    },
+    {
+      "name": "leg2_foot",
+      "parent": "leg2_lower",
+      "headBlenderMeters": [
+        0.44999998807907104,
+        -0.4000000059604645,
+        0.05999999865889549
+      ],
+      "tailBlenderMeters": [
+        0.44999998807907104,
+        -0.2199999988079071,
+        0.05999999865889549
+      ]
+    },
+    {
+      "name": "leg3_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.2199999988079071,
+        -0.2150000035762787,
+        0.4099999964237213
+      ],
+      "tailBlenderMeters": [
+        -0.5,
+        -0.4050000011920929,
+        0.3199999928474426
+      ]
+    },
+    {
+      "name": "leg3_lower",
+      "parent": "leg3_upper",
+      "headBlenderMeters": [
+        -0.5,
+        -0.4050000011920929,
+        0.3199999928474426
+      ],
+      "tailBlenderMeters": [
+        -0.44999998807907104,
+        -0.4000000059604645,
+        0.05999999865889549
+      ]
+    },
+    {
+      "name": "leg3_foot",
+      "parent": "leg3_lower",
+      "headBlenderMeters": [
+        -0.44999998807907104,
+        -0.4000000059604645,
+        0.05999999865889549
+      ],
+      "tailBlenderMeters": [
+        -0.44999998807907104,
+        -0.2199999988079071,
+        0.05999999865889549
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_head",
+    "SOCKET_mod_crown",
+    "SOCKET_foot0",
+    "SOCKET_foot1",
+    "SOCKET_foot2",
+    "SOCKET_foot3",
+    "SOCKET_body",
+    "SOCKET_mod_mycelium",
+    "SOCKET_mod_root_tips",
+    "SOCKET_mouth"
+  ],
+  "slots": {
+    "crown": {
+      "bell": {
+        "nodes": [
+          "PART__crown__bell__bell"
+        ],
+        "default": false
+      },
+      "parasol": {
+        "nodes": [
+          "PART__crown__parasol__parasol"
+        ],
+        "default": true
+      }
+    },
+    "mycelium": {
+      "fans": {
+        "nodes": [
+          "PART__mycelium__fans__fans"
+        ],
+        "default": false
+      },
+      "tassels": {
+        "nodes": [
+          "PART__mycelium__tassels__tassels"
+        ],
+        "default": true
+      }
+    },
+    "root_tips": {
+      "forked": {
+        "nodes": [
+          "PART__root_tips__forked__forked"
+        ],
+        "default": true
+      },
+      "paddle": {
+        "nodes": [
+          "PART__root_tips__paddle__paddle"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "root_tips": {
+      "attachmentSocket": "SOCKET_mod_root_tips",
+      "socket": "SOCKET_mod_root_tips",
+      "bone": "body",
+      "choose": 1,
+      "allowedVariants": [
+        "forked",
+        "paddle"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "crown": {
+      "attachmentSocket": "SOCKET_mod_crown",
+      "socket": "SOCKET_mod_crown",
+      "bone": "crown",
+      "choose": 1,
+      "allowedVariants": [
+        "parasol",
+        "bell"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "mycelium": {
+      "attachmentSocket": "SOCKET_mod_mycelium",
+      "socket": "SOCKET_mod_mycelium",
+      "bone": "body",
+      "choose": 1,
+      "allowedVariants": [
+        "tassels",
+        "fans"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    }
+  },
+  "habitats": [
+    "underground caves",
+    "forest floor",
+    "dense vegetation"
+  ],
+  "ecologicalRole": "peaceful spore grazer",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Graze",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.1766,
+    "Run": 0.3675,
+    "Flee": 0.3675
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.12
+    ],
+    "jointLengthScale": [
+      1,
+      1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "attachment": "SOCKET_body",
+      "centerGLTFLocal": [
+        0,
+        0.02,
+        0
+      ],
+      "radiiGLTF": [
+        0.39,
+        0.48,
+        0.4
+      ],
+      "rule": "Multiply radii and animated anchor location by uniform instance scale."
+    }
+  ],
+  "materials": [
+    "MEMBRANE",
+    "MOUTH",
+    "BIOLUMINESCENT",
+    "SCALE",
+    "HORN",
+    "SKIN_SECONDARY",
+    "SKIN_PRIMARY",
+    "PUPIL"
+  ],
+  "description": "An asymmetric four-beat grazer with glowing gills, clubbed mycelia and a softly counter-tilting canopy.",
+  "clipMetadata": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 3.0,
+      "nominalSpeedMps": 0
+    },
+    "Walk": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.2083333333333335,
+      "nominalSpeedMps": 0.1766,
+      "strideMeters": 0.39,
+      "stanceDuty": 0.65,
+      "footPhases": {
+        "leg0_foot": 0,
+        "leg1_foot": 0.53,
+        "leg2_foot": 0.72,
+        "leg3_foot": 0.25
+      }
+    },
+    "Run": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0.3675,
+      "strideMeters": 0.49,
+      "stanceDuty": 0.65,
+      "footPhases": {
+        "leg0_foot": 0,
+        "leg1_foot": 0.53,
+        "leg2_foot": 0.72,
+        "leg3_foot": 0.25
+      }
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.2083333333333335,
+      "nominalSpeedMps": 0
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.2083333333333335,
+      "nominalSpeedMps": 0
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Graze": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 3.0,
+      "nominalSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0.3675,
+      "strideMeters": 0.49,
+      "stanceDuty": 0.65,
+      "footPhases": {
+        "leg0_foot": 0,
+        "leg1_foot": 0.53,
+        "leg2_foot": 0.72,
+        "leg3_foot": 0.25
+      }
+    },
+    "Defeat": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.6666666666666667,
+      "nominalSpeedMps": 0
+    }
+  },
+  "locomotionStyle": "asymmetric four-beat creep",
+  "supportedLimbCount": 4,
+  "groundContactSockets": [
+    "SOCKET_foot0",
+    "SOCKET_foot1",
+    "SOCKET_foot2",
+    "SOCKET_foot3"
+  ],
+  "groundClearanceMeters": 0,
+  "attachmentConvention": "GLB variant meshes share full bind space. Socket is a reference only, not a reparent target. Distal foot kits are skinned to their individual foot bones.",
+  "articulation": "weighted mycelial transitions and independent crown"
+}

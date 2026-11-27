@@ -1,0 +1,139 @@
+{
+  "id": "lm_prismatic_vigil",
+  "name": "The Prismatic Vigil",
+  "category": "Landmarks",
+  "worker": "dream_landmarks",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Landmarks/lm_prismatic_vigil.blend",
+    "glb": "GLB/Landmarks/lm_prismatic_vigil.glb",
+    "preview": "Previews/Landmarks/lm_prismatic_vigil.png",
+    "manifest": "Manifests/Landmarks/lm_prismatic_vigil.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      3.7,
+      2.96,
+      6.305
+    ],
+    "gltf_xyz": [
+      3.7,
+      6.305,
+      2.96
+    ]
+  },
+  "triangle_count": 2940,
+  "material_names": [
+    "Nocturne \u2022 aged brass",
+    "Nocturne \u2022 bone porcelain",
+    "Nocturne \u2022 lavender stone",
+    "Nocturne \u2022 moonline",
+    "Nocturne \u2022 plum basalt",
+    "Nocturne \u2022 slate ceramic",
+    "Vigil \u2022 afterimage",
+    "Vigil \u2022 pale cyan quartz",
+    "Vigil \u2022 prismatic umbra"
+  ],
+  "procedural_use": "Ceremonial plaza monument. Place with clear skyline above it. Keep the base static; optionally rotate the contained prism and animate emissive intensity for dream transitions.",
+  "colliders": {
+    "description": "Only the grounded stone podium is collidable by default. Optionally use a capsule radius 0.85 m centered on the crystal body.",
+    "blender_boxes_center_size_m": [
+      [
+        [
+          0,
+          0,
+          0.46
+        ],
+        [
+          3.61,
+          2.85,
+          0.92
+        ]
+      ]
+    ]
+  },
+  "sockets": [
+    "SOCKET_prism_crown"
+  ],
+  "pivot_names": [
+    "lm_prismatic_vigil",
+    "PIVOT_contained_prism"
+  ],
+  "qa": {
+    "actual_blender_glb_reimport": true,
+    "roundtrip_triangles": 2940,
+    "all_meshes_have_uvs": true,
+    "model_only": true,
+    "glb_bytes": 205544,
+    "no_external_textures": true,
+    "all_pivots_have_geometry": true,
+    "triangle_degeneracy_count": 0
+  },
+  "bounds_m": {
+    "blender_xyz": {
+      "min": [
+        -1.85,
+        -1.48,
+        0.0
+      ],
+      "max": [
+        1.85,
+        1.48,
+        6.305
+      ]
+    },
+    "gltf_xyz": {
+      "min": [
+        -1.85,
+        0.0,
+        -1.48
+      ],
+      "max": [
+        1.85,
+        6.305,
+        1.48
+      ]
+    }
+  },
+  "sockets_local_m": {
+    "SOCKET_prism_crown": {
+      "parent": "lm_prismatic_vigil",
+      "blender_xyz": [
+        0.36,
+        0.0,
+        6.29
+      ],
+      "gltf_xyz": [
+        0.36,
+        6.29,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.36,
+        6.29,
+        -0.0
+      ]
+    }
+  },
+  "pivot_details": {
+    "PIVOT_contained_prism": {
+      "parent": "lm_prismatic_vigil",
+      "blender_xyz": [
+        0.0,
+        0.0,
+        3.05
+      ],
+      "gltf_xyz": [
+        0.0,
+        3.05,
+        -0.0
+      ],
+      "world_gltf_xyz_in_rest_pose": [
+        0.0,
+        3.05,
+        -0.0
+      ],
+      "motion": "slow rotation about vertical Blender Z / glTF Y axis or tiny hover motions"
+    }
+  }
+}

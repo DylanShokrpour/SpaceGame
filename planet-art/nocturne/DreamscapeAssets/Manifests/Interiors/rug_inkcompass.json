@@ -1,0 +1,45 @@
+{
+  "id": "rug_inkcompass",
+  "name": "Ink-Compass Woven Rug",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/rug_inkcompass.blend",
+    "glb": "GLB/Interiors/rug_inkcompass.glb",
+    "preview": "Previews/Interiors/rug_inkcompass.png",
+    "manifest": "Manifests/Interiors/rug_inkcompass.json"
+  },
+  "dimensions_m": {
+    "x_width": 1.78,
+    "y_depth": 2.7016,
+    "z_height": 0.0385
+  },
+  "triangles": 2544,
+  "materials": [
+    "Antique brass",
+    "Faded aubergine",
+    "Midnight lacquer",
+    "Plumwood",
+    "Twilight quilt",
+    "Verdigris silk",
+    "Waxed ivory",
+    "Wisteria silk"
+  ],
+  "procedural_use": "A flat removable rug for the reading chair, bedside or hallway landing. Center origin and rotate in quarter turns.",
+  "collider_notes": "Decorative only; do not build a new walking surface over the existing floor.",
+  "sockets": {},
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 2544,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

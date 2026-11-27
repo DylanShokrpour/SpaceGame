@@ -1,0 +1,66 @@
+{
+  "id": "dream_impossible_picture_frame",
+  "name": "The Returning Frame",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_impossible_picture_frame.blend",
+    "glb": "GLB/DreamObjects/dream_impossible_picture_frame.glb",
+    "preview": "Previews/DreamObjects/dream_impossible_picture_frame.png",
+    "manifest": "Manifests/DreamObjects/dream_impossible_picture_frame.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.687,
+    "depth_y": 0.33,
+    "height_z": 0.677
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.359,
+      -0.129,
+      0.0
+    ],
+    [
+      0.328,
+      0.201,
+      0.677
+    ]
+  ],
+  "triangles": 1908,
+  "materials": [
+    "Haze violet ceramic",
+    "Ivory porcelain",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "An impossible desk frame: a mountain print folds away in depth, but the right-hand rail curls through its own window instead of completing the rectangle. Rotate instances to reveal the fold.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        -0.01,
+        0.037,
+        0.323
+      ],
+      "size_xyz_blender_m": [
+        0.67,
+        0.32,
+        0.65
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 1,
+    "triangles": 1908
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas."
+}

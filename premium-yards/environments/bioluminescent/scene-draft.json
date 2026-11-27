@@ -1,0 +1,1877 @@
+{
+  "id": "bioluminescent",
+  "name": "The Luminous Grotto",
+  "unlock": {
+    "resourceName": "Lumen Spores",
+    "resourceId": null,
+    "quantity": 50,
+    "coins": 0
+  },
+  "architecture": "environments/bioluminescent/architecture.glb",
+  "blender": "../source/environments/bioluminescent.blend",
+  "metersPerUnit": 1,
+  "anchors": {
+    "player_spawn": {
+      "node": "player_spawn",
+      "position": [
+        -3.0,
+        0.83,
+        14.19
+      ],
+      "yawDegrees": -10.31324
+    },
+    "ship_spawn": {
+      "node": "ship_spawn",
+      "position": [
+        0.0,
+        0.45,
+        -1.14
+      ],
+      "yawDegrees": 0.0
+    },
+    "display_camera": {
+      "node": "display_camera",
+      "position": [
+        -3.88,
+        2.51,
+        13.51
+      ],
+      "yawDegrees": -12.60507,
+      "purpose": "preview only; no XR camera"
+    },
+    "ship_inspection_area": {
+      "node": "ship_inspection_area",
+      "position": [
+        0.0,
+        0.45,
+        6.78
+      ],
+      "yawDegrees": 0.0
+    },
+    "launch_portal": {
+      "node": "launch_portal",
+      "position": [
+        0.0,
+        0.435,
+        -18.0
+      ],
+      "yawDegrees": 0.0,
+      "purpose": "opening to fixed position launch scene, no auto-flight/camera motion"
+    },
+    "ENV_GROTTO_BASIN": {
+      "node": "ENV_GROTTO_BASIN",
+      "position": [
+        0.0,
+        -1.94,
+        0.0
+      ],
+      "yawDegrees": 0.0
+    },
+    "ship_terminal": {
+      "node": "ship_terminal",
+      "position": [
+        -6.71,
+        0.83,
+        13.96
+      ],
+      "yawDegrees": 29.22085,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "upgrade_terminal": {
+      "node": "upgrade_terminal",
+      "position": [
+        5.12,
+        0.83,
+        13.77
+      ],
+      "yawDegrees": 16.04282,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "crafting_terminal": {
+      "node": "crafting_terminal",
+      "position": [
+        -12.9,
+        0.82,
+        0.8
+      ],
+      "yawDegrees": 64.17127,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "atlas_terminal": {
+      "node": "atlas_terminal",
+      "position": [
+        13.82,
+        1.04,
+        -1.72
+      ],
+      "yawDegrees": -76.20339,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "launch_terminal": {
+      "node": "launch_terminal",
+      "position": [
+        14.2,
+        1.04,
+        -7.15
+      ],
+      "yawDegrees": -59.58761,
+      "interaction": "origin at terminal pedestal insertion, not a camera height"
+    },
+    "ship_terminal_stand": {
+      "node": "ship_terminal_stand",
+      "position": [
+        -6.304813,
+        0.83,
+        14.684378
+      ],
+      "yawDegrees": 29.22085,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    },
+    "upgrade_terminal_stand": {
+      "node": "upgrade_terminal_stand",
+      "position": [
+        5.349375,
+        0.83,
+        14.567677
+      ],
+      "yawDegrees": 16.04282,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    },
+    "crafting_terminal_stand": {
+      "node": "crafting_terminal_stand",
+      "position": [
+        -12.152916,
+        0.82,
+        1.161616
+      ],
+      "yawDegrees": 64.17127,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    },
+    "atlas_terminal_stand": {
+      "node": "atlas_terminal_stand",
+      "position": [
+        13.013947,
+        1.04,
+        -1.522065
+      ],
+      "yawDegrees": -76.20339,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    },
+    "launch_terminal_stand": {
+      "node": "launch_terminal_stand",
+      "position": [
+        13.484204,
+        1.04,
+        -6.729837
+      ],
+      "yawDegrees": -59.58761,
+      "role": "recommended standing receiver approach; actual screen interaction remains dynamic"
+    }
+  },
+  "shipFit": {
+    "deckYMeters": 0.45,
+    "clearWidthMeters": 15.0,
+    "clearLengthMeters": 17.0,
+    "clearHeightMeters": 7.0,
+    "departureClearWidthMeters": 12.1,
+    "departureClearHeadroomMeters": 6.4
+  },
+  "sharedPlacements": [
+    {
+      "id": "ds3_bio_cyan_pin_colony-0",
+      "assetId": "ds3_bio_cyan_pin_colony",
+      "position": [
+        -13.15,
+        0.83,
+        -6.48
+      ],
+      "yawDegrees": 0.0,
+      "scale": [
+        0.93,
+        0.93,
+        0.93
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_cyan_pin_colony-1",
+      "assetId": "ds3_bio_cyan_pin_colony",
+      "position": [
+        11.9,
+        1.05,
+        -9.41
+      ],
+      "yawDegrees": 53.28507,
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_cyan_pin_colony-2",
+      "assetId": "ds3_bio_cyan_pin_colony",
+      "position": [
+        11.73,
+        1.05,
+        2.71
+      ],
+      "yawDegrees": 106.57015,
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_cyan_pin_colony-3",
+      "assetId": "ds3_bio_cyan_pin_colony",
+      "position": [
+        -12.72,
+        0.83,
+        3.78
+      ],
+      "yawDegrees": 159.85522,
+      "scale": [
+        0.9,
+        0.9,
+        0.9
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_floating_spore_drape-0",
+      "assetId": "ds3_bio_floating_spore_drape",
+      "position": [
+        -13.58,
+        7.75,
+        -6.56
+      ],
+      "yawDegrees": 0.0,
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_floating_spore_drape-1",
+      "assetId": "ds3_bio_floating_spore_drape",
+      "position": [
+        12.48,
+        6.11,
+        -8.88
+      ],
+      "yawDegrees": 53.28507,
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_floating_spore_drape-2",
+      "assetId": "ds3_bio_floating_spore_drape",
+      "position": [
+        13.17,
+        9.05,
+        1.45
+      ],
+      "yawDegrees": 106.57015,
+      "scale": [
+        0.59,
+        0.59,
+        0.59
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_tablecap_sporewood-0",
+      "assetId": "ds3_bio_tablecap_sporewood",
+      "position": [
+        -16.27,
+        -1.79,
+        6.85
+      ],
+      "yawDegrees": 0.0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_tablecap_sporewood-1",
+      "assetId": "ds3_bio_tablecap_sporewood",
+      "position": [
+        16.77,
+        -1.88,
+        9.12
+      ],
+      "yawDegrees": 53.28507,
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_tablecap_sporewood-2",
+      "assetId": "ds3_bio_tablecap_sporewood",
+      "position": [
+        14.8,
+        -1.79,
+        -12.99
+      ],
+      "yawDegrees": 106.57015,
+      "scale": [
+        1.18,
+        1.18,
+        1.18
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ds3_bio_tablecap_sporewood-3",
+      "assetId": "ds3_bio_tablecap_sporewood",
+      "position": [
+        -16.5,
+        -1.95,
+        -7.88
+      ],
+      "yawDegrees": 159.85522,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "optional": true,
+      "role": "external biolum flora; not a collider"
+    },
+    {
+      "id": "ship_terminal-shared",
+      "assetId": "terminal-core",
+      "position": [
+        -6.71,
+        0.83,
+        13.96
+      ],
+      "yawDegrees": 29.22085,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "ship_terminal"
+    },
+    {
+      "id": "upgrade_terminal-shared",
+      "assetId": "terminal-core",
+      "position": [
+        5.12,
+        0.83,
+        13.77
+      ],
+      "yawDegrees": 16.04282,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "upgrade_terminal"
+    },
+    {
+      "id": "crafting_terminal-shared",
+      "assetId": "terminal-aux",
+      "position": [
+        -12.9,
+        0.82,
+        0.8
+      ],
+      "yawDegrees": 64.17127,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "crafting_terminal"
+    },
+    {
+      "id": "atlas_terminal-shared",
+      "assetId": "terminal-aux",
+      "position": [
+        13.82,
+        1.04,
+        -1.72
+      ],
+      "yawDegrees": -76.20339,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "atlas_terminal"
+    },
+    {
+      "id": "launch_terminal-shared",
+      "assetId": "terminal-core",
+      "position": [
+        14.2,
+        1.04,
+        -7.15
+      ],
+      "yawDegrees": -59.58761,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "optional": false,
+      "role": "launch_terminal"
+    }
+  ],
+  "uniqueAssets": [],
+  "optionalAssets": [
+    "ds3_bio_cyan_pin_colony",
+    "ds3_bio_floating_spore_drape",
+    "ds3_bio_tablecap_sporewood"
+  ],
+  "collision": {
+    "walkable": [
+      {
+        "id": "Oblong raised cavern berth",
+        "type": "polygon",
+        "boundary": [
+          [
+            -7.6,
+            8.9
+          ],
+          [
+            -2.5,
+            9.4
+          ],
+          [
+            3.0,
+            9.29
+          ],
+          [
+            7.88,
+            7.5
+          ],
+          [
+            9.33,
+            5.16
+          ],
+          [
+            9.72,
+            -1.83
+          ],
+          [
+            9.35,
+            -7.85
+          ],
+          [
+            5.82,
+            -10.44
+          ],
+          [
+            2.91,
+            -11.19
+          ],
+          [
+            -4.12,
+            -10.52
+          ],
+          [
+            -8.69,
+            -7.79
+          ],
+          [
+            -9.9,
+            -3.35
+          ],
+          [
+            -9.32,
+            3.38
+          ]
+        ],
+        "surfaceY": 0.45
+      },
+      {
+        "id": "Sheltered arrival ridge",
+        "type": "polygon",
+        "boundary": [
+          [
+            -9.55,
+            16.82
+          ],
+          [
+            -11.82,
+            14.3
+          ],
+          [
+            -9.88,
+            11.6
+          ],
+          [
+            -4.12,
+            11.64
+          ],
+          [
+            1.98,
+            11.58
+          ],
+          [
+            6.55,
+            11.76
+          ],
+          [
+            10.41,
+            12.97
+          ],
+          [
+            9.33,
+            16.95
+          ],
+          [
+            2.82,
+            18.12
+          ],
+          [
+            -3.95,
+            18.05
+          ]
+        ],
+        "surfaceY": 0.83
+      },
+      {
+        "id": "Western observation ridge",
+        "type": "polygon",
+        "boundary": [
+          [
+            -15.4,
+            5.05
+          ],
+          [
+            -12.3,
+            5.22
+          ],
+          [
+            -10.9,
+            3.74
+          ],
+          [
+            -11.05,
+            -1.73
+          ],
+          [
+            -10.47,
+            -4.49
+          ],
+          [
+            -11.25,
+            -7.55
+          ],
+          [
+            -14.12,
+            -7.26
+          ],
+          [
+            -15.18,
+            -3.9
+          ],
+          [
+            -15.84,
+            1.2
+          ]
+        ],
+        "surfaceY": 0.82
+      },
+      {
+        "id": "Eastern terminal ridge",
+        "type": "polygon",
+        "boundary": [
+          [
+            10.72,
+            5.25
+          ],
+          [
+            13.52,
+            5.59
+          ],
+          [
+            16.03,
+            3.93
+          ],
+          [
+            15.67,
+            -0.81
+          ],
+          [
+            16.18,
+            -4.84
+          ],
+          [
+            15.28,
+            -9.45
+          ],
+          [
+            13.62,
+            -11.79
+          ],
+          [
+            11.13,
+            -11.15
+          ],
+          [
+            10.63,
+            -6.64
+          ],
+          [
+            11.16,
+            -0.89
+          ]
+        ],
+        "surfaceY": 1.04
+      },
+      {
+        "id": "Wide dark launch causeway",
+        "type": "polygon",
+        "boundary": [
+          [
+            -6.85,
+            -9.11
+          ],
+          [
+            -4.15,
+            -10.26
+          ],
+          [
+            1.6,
+            -10.51
+          ],
+          [
+            6.52,
+            -9.52
+          ],
+          [
+            7.26,
+            -12.96
+          ],
+          [
+            7.15,
+            -17.74
+          ],
+          [
+            7.72,
+            -19.5
+          ],
+          [
+            -7.18,
+            -19.43
+          ],
+          [
+            -7.36,
+            -14.48
+          ]
+        ],
+        "surfaceY": 0.435
+      }
+    ],
+    "blockers": [
+      {
+        "id": "Curved front living bridge_rail_0_0",
+        "type": "box",
+        "center": [
+          -5.004692,
+          1.2526,
+          10.621161
+        ],
+        "size": [
+          1.266792,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 74.0353,
+        "role": "rail"
+      },
+      {
+        "id": "Curved front living bridge_rail_0_1",
+        "type": "box",
+        "center": [
+          -4.521194,
+          1.1426,
+          9.485117
+        ],
+        "size": [
+          1.23201,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 59.6736,
+        "role": "rail"
+      },
+      {
+        "id": "Curved front living bridge_rail_0_2",
+        "type": "box",
+        "center": [
+          -3.919091,
+          1.0176,
+          8.504004
+        ],
+        "size": [
+          1.08599,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 57.0777,
+        "role": "rail"
+      },
+      {
+        "id": "Curved front living bridge_rail_1_0",
+        "type": "box",
+        "center": [
+          -1.685308,
+          1.2526,
+          11.768839
+        ],
+        "size": [
+          0.803053,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 75.8732,
+        "role": "rail"
+      },
+      {
+        "id": "Curved front living bridge_rail_1_1",
+        "type": "box",
+        "center": [
+          -1.408806,
+          1.1426,
+          11.104883
+        ],
+        "size": [
+          0.671081,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 57.2673,
+        "role": "rail"
+      },
+      {
+        "id": "Curved front living bridge_rail_1_2",
+        "type": "box",
+        "center": [
+          -0.95091,
+          1.0176,
+          10.395997
+        ],
+        "size": [
+          1.03525,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 57.0573,
+        "role": "rail"
+      },
+      {
+        "id": "West calcite gallery crossing_rail_0_0",
+        "type": "box",
+        "center": [
+          -8.524682,
+          0.9526,
+          -0.509281
+        ],
+        "size": [
+          1.400208,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -163.2633,
+        "role": "rail"
+      },
+      {
+        "id": "West calcite gallery crossing_rail_0_1",
+        "type": "box",
+        "center": [
+          -9.726324,
+          1.0526,
+          -0.163325
+        ],
+        "size": [
+          1.114282,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -164.7973,
+        "role": "rail"
+      },
+      {
+        "id": "West calcite gallery crossing_rail_0_2",
+        "type": "box",
+        "center": [
+          -10.741089,
+          1.2226,
+          0.019008
+        ],
+        "size": [
+          0.98459,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -175.5122,
+        "role": "rail"
+      },
+      {
+        "id": "West calcite gallery crossing_rail_1_0",
+        "type": "box",
+        "center": [
+          -9.205317,
+          0.9526,
+          -2.810719
+        ],
+        "size": [
+          1.378137,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -163.2591,
+        "role": "rail"
+      },
+      {
+        "id": "West calcite gallery crossing_rail_1_1",
+        "type": "box",
+        "center": [
+          -10.273676,
+          1.0526,
+          -2.496675
+        ],
+        "size": [
+          0.866224,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -164.2036,
+        "role": "rail"
+      },
+      {
+        "id": "West calcite gallery crossing_rail_1_2",
+        "type": "box",
+        "center": [
+          -11.038912,
+          1.2226,
+          -2.359008
+        ],
+        "size": [
+          0.734479,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -176.4603,
+        "role": "rail"
+      },
+      {
+        "id": "East sporelit crest bridge_rail_0_0",
+        "type": "box",
+        "center": [
+          8.547996,
+          1.0426,
+          -5.739878
+        ],
+        "size": [
+          1.075994,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 11.8243,
+        "role": "rail"
+      },
+      {
+        "id": "East sporelit crest bridge_rail_0_1",
+        "type": "box",
+        "center": [
+          9.573483,
+          1.2526,
+          -5.878727
+        ],
+        "size": [
+          1.041314,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 3.4545,
+        "role": "rail"
+      },
+      {
+        "id": "East sporelit crest bridge_rail_0_2",
+        "type": "box",
+        "center": [
+          10.521257,
+          1.4426,
+          -5.909728
+        ],
+        "size": [
+          0.8938,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 0.0356,
+        "role": "rail"
+      },
+      {
+        "id": "East sporelit crest bridge_rail_1_0",
+        "type": "box",
+        "center": [
+          8.992004,
+          1.0426,
+          -3.200122
+        ],
+        "size": [
+          0.891868,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 12.2394,
+        "role": "rail"
+      },
+      {
+        "id": "East sporelit crest bridge_rail_1_1",
+        "type": "box",
+        "center": [
+          9.786516,
+          1.2526,
+          -3.311273
+        ],
+        "size": [
+          0.772045,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 2.9739,
+        "role": "rail"
+      },
+      {
+        "id": "East sporelit crest bridge_rail_1_2",
+        "type": "box",
+        "center": [
+          10.558743,
+          1.4426,
+          -3.330272
+        ],
+        "size": [
+          0.820324,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -0.0389,
+        "role": "rail"
+      },
+      {
+        "id": "rear_guard_0",
+        "type": "box",
+        "center": [
+          9.87,
+          1.3176,
+          14.960001
+        ],
+        "size": [
+          4.123931,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -105.182,
+        "role": "rail"
+      },
+      {
+        "id": "rear_guard_1",
+        "type": "box",
+        "center": [
+          6.075,
+          1.3176,
+          17.535
+        ],
+        "size": [
+          6.614303,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -169.8114,
+        "role": "rail"
+      },
+      {
+        "id": "rear_guard_2",
+        "type": "box",
+        "center": [
+          -0.565,
+          1.3176,
+          18.084999
+        ],
+        "size": [
+          6.770362,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 179.4076,
+        "role": "rail"
+      },
+      {
+        "id": "rear_guard_3",
+        "type": "box",
+        "center": [
+          -6.75,
+          1.3176,
+          17.434999
+        ],
+        "size": [
+          5.73349,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 167.6121,
+        "role": "rail"
+      },
+      {
+        "id": "rear_guard_4",
+        "type": "box",
+        "center": [
+          -10.684999,
+          1.3176,
+          15.559999
+        ],
+        "size": [
+          3.391651,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 132.0123,
+        "role": "rail"
+      },
+      {
+        "id": "western_cliff_guard_0",
+        "type": "box",
+        "center": [
+          -12.684999,
+          1.3076,
+          -7.405
+        ],
+        "size": [
+          2.884614,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -174.2301,
+        "role": "rail"
+      },
+      {
+        "id": "western_cliff_guard_1",
+        "type": "box",
+        "center": [
+          -14.65,
+          1.3076,
+          -5.58
+        ],
+        "size": [
+          3.523237,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -107.5093,
+        "role": "rail"
+      },
+      {
+        "id": "western_cliff_guard_2",
+        "type": "box",
+        "center": [
+          -15.51,
+          1.3076,
+          -1.35
+        ],
+        "size": [
+          5.142529,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -97.3738,
+        "role": "rail"
+      },
+      {
+        "id": "western_cliff_guard_3",
+        "type": "box",
+        "center": [
+          -15.62,
+          1.3076,
+          3.125
+        ],
+        "size": [
+          3.875062,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -83.4802,
+        "role": "rail"
+      },
+      {
+        "id": "western_cliff_guard_4",
+        "type": "box",
+        "center": [
+          -13.85,
+          1.3076,
+          5.135
+        ],
+        "size": [
+          3.104657,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -3.1389,
+        "role": "rail"
+      },
+      {
+        "id": "eastern_high_guard_0",
+        "type": "box",
+        "center": [
+          14.775001,
+          1.5276,
+          4.76
+        ],
+        "size": [
+          3.009269,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 33.4788,
+        "role": "rail"
+      },
+      {
+        "id": "eastern_high_guard_1",
+        "type": "box",
+        "center": [
+          15.85,
+          1.5276,
+          1.56
+        ],
+        "size": [
+          4.753651,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 94.3432,
+        "role": "rail"
+      },
+      {
+        "id": "eastern_high_guard_2",
+        "type": "box",
+        "center": [
+          15.925,
+          1.5276,
+          -2.825
+        ],
+        "size": [
+          4.062143,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 82.7875,
+        "role": "rail"
+      },
+      {
+        "id": "eastern_high_guard_3",
+        "type": "box",
+        "center": [
+          15.73,
+          1.5276,
+          -7.145
+        ],
+        "size": [
+          4.697031,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 101.0468,
+        "role": "rail"
+      },
+      {
+        "id": "eastern_high_guard_4",
+        "type": "box",
+        "center": [
+          14.45,
+          1.5276,
+          -10.62
+        ],
+        "size": [
+          2.869007,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 125.3519,
+        "role": "rail"
+      },
+      {
+        "id": "eastern_high_guard_5",
+        "type": "box",
+        "center": [
+          12.375,
+          1.5276,
+          -11.469999
+        ],
+        "size": [
+          2.570934,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": -165.5854,
+        "role": "rail"
+      },
+      {
+        "id": "ridge_guard_-7.6_0",
+        "type": "box",
+        "center": [
+          -8.30772,
+          0.9376,
+          6.04176
+        ],
+        "size": [
+          5.688234,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 107.2736,
+        "role": "rail"
+      },
+      {
+        "id": "ridge_guard_-7.6_1",
+        "type": "box",
+        "center": [
+          -9.29954,
+          0.9376,
+          2.00736
+        ],
+        "size": [
+          2.653525,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 96.3743,
+        "role": "rail"
+      },
+      {
+        "id": "ridge_guard_7.88_0",
+        "type": "box",
+        "center": [
+          8.450109,
+          0.9376,
+          6.22872
+        ],
+        "size": [
+          2.707263,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 58.2674,
+        "role": "rail"
+      },
+      {
+        "id": "ridge_guard_7.88_1",
+        "type": "box",
+        "center": [
+          9.35355,
+          0.9376,
+          1.63836
+        ],
+        "size": [
+          6.888814,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 86.813,
+        "role": "rail"
+      },
+      {
+        "id": "ridge_guard_-8.69_0",
+        "type": "box",
+        "center": [
+          -7.56631,
+          0.9376,
+          -8.27052
+        ],
+        "size": [
+          2.281955,
+          1.06,
+          0.13
+        ],
+        "yawDegrees": 32.0316,
+        "role": "rail"
+      },
+      {
+        "id": "ship_terminal_pedestal",
+        "type": "box",
+        "center": [
+          -6.71,
+          1.26,
+          13.96
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": 29.2208,
+        "role": "shared-device-base"
+      },
+      {
+        "id": "upgrade_terminal_pedestal",
+        "type": "box",
+        "center": [
+          5.12,
+          1.26,
+          13.77
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": 16.0428,
+        "role": "shared-device-base"
+      },
+      {
+        "id": "crafting_terminal_pedestal",
+        "type": "box",
+        "center": [
+          -12.9,
+          1.25,
+          0.8
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": 64.1713,
+        "role": "shared-device-base"
+      },
+      {
+        "id": "atlas_terminal_pedestal",
+        "type": "box",
+        "center": [
+          13.82,
+          1.47,
+          -1.72
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": -76.2034,
+        "role": "shared-device-base"
+      },
+      {
+        "id": "launch_terminal_pedestal",
+        "type": "box",
+        "center": [
+          14.2,
+          1.47,
+          -7.15
+        ],
+        "size": [
+          0.79,
+          0.86,
+          0.69
+        ],
+        "yawDegrees": -59.5876,
+        "role": "shared-device-base"
+      }
+    ],
+    "ramps": [
+      {
+        "id": "Curved front living bridge_0",
+        "type": "ramp",
+        "from": [
+          -3.48,
+          0.83,
+          11.69
+        ],
+        "to": [
+          -3.21,
+          0.7,
+          10.7
+        ],
+        "widthMeters": 3.52,
+        "riseMeters": -0.12999999523162842
+      },
+      {
+        "id": "Curved front living bridge_1",
+        "type": "ramp",
+        "from": [
+          -3.21,
+          0.7,
+          10.7
+        ],
+        "to": [
+          -2.72,
+          0.61,
+          9.89
+        ],
+        "widthMeters": 3.52,
+        "riseMeters": -0.0899999737739563
+      },
+      {
+        "id": "Curved front living bridge_2",
+        "type": "ramp",
+        "from": [
+          -2.72,
+          0.61,
+          9.89
+        ],
+        "to": [
+          -2.15,
+          0.45,
+          9.01
+        ],
+        "widthMeters": 3.52,
+        "riseMeters": -0.1600000262260437
+      },
+      {
+        "id": "West calcite gallery crossing_0",
+        "type": "ramp",
+        "from": [
+          -8.2,
+          0.45,
+          -1.86
+        ],
+        "to": [
+          -9.53,
+          0.48,
+          -1.46
+        ],
+        "widthMeters": 2.4,
+        "riseMeters": 0.030000001192092896
+      },
+      {
+        "id": "West calcite gallery crossing_1",
+        "type": "ramp",
+        "from": [
+          -9.53,
+          0.48,
+          -1.46
+        ],
+        "to": [
+          -10.47,
+          0.65,
+          -1.2
+        ],
+        "widthMeters": 2.4,
+        "riseMeters": 0.16999998688697815
+      },
+      {
+        "id": "West calcite gallery crossing_2",
+        "type": "ramp",
+        "from": [
+          -10.47,
+          0.65,
+          -1.2
+        ],
+        "to": [
+          -11.31,
+          0.82,
+          -1.14
+        ],
+        "widthMeters": 2.4,
+        "riseMeters": 0.17000001668930054
+      },
+      {
+        "id": "East sporelit crest bridge_0",
+        "type": "ramp",
+        "from": [
+          8.3,
+          0.45,
+          -4.37
+        ],
+        "to": [
+          9.24,
+          0.66,
+          -4.57
+        ],
+        "widthMeters": 2.58,
+        "riseMeters": 0.21000003814697266
+      },
+      {
+        "id": "East sporelit crest bridge_1",
+        "type": "ramp",
+        "from": [
+          9.24,
+          0.66,
+          -4.57
+        ],
+        "to": [
+          10.12,
+          0.87,
+          -4.62
+        ],
+        "widthMeters": 2.58,
+        "riseMeters": 0.20999997854232788
+      },
+      {
+        "id": "East sporelit crest bridge_2",
+        "type": "ramp",
+        "from": [
+          10.12,
+          0.87,
+          -4.62
+        ],
+        "to": [
+          10.96,
+          1.04,
+          -4.62
+        ],
+        "widthMeters": 2.58,
+        "riseMeters": 0.16999995708465576
+      }
+    ],
+    "capsuleRadiusMeters": 0.27,
+    "standingHeightMeters": 1.8,
+    "optionalDonorPolicy": "decorative non-walkable only"
+  },
+  "routes": [
+    {
+      "id": "arrival-to-primary",
+      "points": [
+        [
+          -3.0,
+          0.83,
+          14.19
+        ],
+        [
+          -5.31,
+          0.83,
+          14.32
+        ],
+        [
+          -6.3,
+          0.83,
+          14.68
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "arrival-to-upgrades",
+      "points": [
+        [
+          3.58,
+          0.83,
+          15.81
+        ],
+        [
+          5.35,
+          0.83,
+          14.57
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "center-bridge-and-ship-loop",
+      "points": [
+        [
+          -3.86,
+          0.83,
+          14.2
+        ],
+        [
+          -3.48,
+          0.83,
+          11.69
+        ],
+        [
+          -3.21,
+          0.7,
+          10.7
+        ],
+        [
+          -2.72,
+          0.61,
+          9.89
+        ],
+        [
+          -2.15,
+          0.45,
+          9.01
+        ],
+        [
+          0.0,
+          0.45,
+          7.9
+        ],
+        [
+          -6.42,
+          0.45,
+          6.01
+        ],
+        [
+          -7.18,
+          0.45,
+          -1.92
+        ],
+        [
+          -6.54,
+          0.45,
+          -5.91
+        ],
+        [
+          0.0,
+          0.45,
+          -9.57
+        ],
+        [
+          6.58,
+          0.45,
+          -6.68
+        ],
+        [
+          7.24,
+          0.45,
+          -4.15
+        ],
+        [
+          7.32,
+          0.45,
+          3.45
+        ],
+        [
+          4.92,
+          0.45,
+          6.38
+        ],
+        [
+          0.0,
+          0.45,
+          7.9
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "port-crafting-walk",
+      "points": [
+        [
+          -8.2,
+          0.45,
+          -1.86
+        ],
+        [
+          -9.53,
+          0.48,
+          -1.46
+        ],
+        [
+          -10.47,
+          0.65,
+          -1.2
+        ],
+        [
+          -11.31,
+          0.82,
+          -1.14
+        ],
+        [
+          -11.85,
+          0.82,
+          -1.1
+        ],
+        [
+          -12.0,
+          0.82,
+          -0.14
+        ],
+        [
+          -12.15,
+          0.82,
+          1.16
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "starboard-atlas-walk",
+      "points": [
+        [
+          8.3,
+          0.45,
+          -4.37
+        ],
+        [
+          9.24,
+          0.66,
+          -4.57
+        ],
+        [
+          10.12,
+          0.87,
+          -4.62
+        ],
+        [
+          10.96,
+          1.04,
+          -4.62
+        ],
+        [
+          12.56,
+          1.04,
+          -4.6
+        ],
+        [
+          12.97,
+          1.04,
+          -2.64
+        ],
+        [
+          13.013,
+          1.04,
+          -1.522
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "starboard-launch-walk",
+      "points": [
+        [
+          8.3,
+          0.45,
+          -4.37
+        ],
+        [
+          9.24,
+          0.66,
+          -4.57
+        ],
+        [
+          10.12,
+          0.87,
+          -4.62
+        ],
+        [
+          10.96,
+          1.04,
+          -4.62
+        ],
+        [
+          12.49,
+          1.04,
+          -4.65
+        ],
+        [
+          13.23,
+          1.04,
+          -5.95
+        ],
+        [
+          13.484,
+          1.04,
+          -6.73
+        ]
+      ],
+      "policy": "main player route"
+    },
+    {
+      "id": "open-ship-throat",
+      "points": [
+        [
+          0.0,
+          0.45,
+          -8.88
+        ],
+        [
+          0.0,
+          0.45,
+          -10.52
+        ],
+        [
+          0.0,
+          0.435,
+          -11.27
+        ],
+        [
+          0.0,
+          0.435,
+          -18.7
+        ]
+      ],
+      "policy": "main player route"
+    }
+  ],
+  "animations": [
+    {
+      "clip": "FungalBreath",
+      "loop": true,
+      "asset": "environments/bioluminescent/architecture.glb",
+      "purpose": "restrained local ambience; not a player/camera or collision animation",
+      "durationSeconds": 8
+    },
+    {
+      "clip": "SporeWeave",
+      "loop": true,
+      "asset": "environments/bioluminescent/architecture.glb",
+      "purpose": "restrained local ambience; not a player/camera or collision animation",
+      "durationSeconds": 8.25
+    }
+  ],
+  "lighting": {
+    "ambientColor": "#9894cc",
+    "ambientIntensity": 0.62,
+    "skyColor": "#202859",
+    "key": {
+      "color": "#8eabf5",
+      "direction": [
+        0.2,
+        -0.67,
+        0.57
+      ],
+      "recommendedMaxLights": 2
+    }
+  },
+  "effects": [
+    {
+      "id": "grotto-basin",
+      "anchor": "ENV_GROTTO_BASIN",
+      "type": "opaque geometric caustic contour; no shader requirement",
+      "motion": "optional slow ripple phase; default baked ambient geometry",
+      "safe": "exclude basin from collision and movement; bridge walks remain dry"
+    }
+  ],
+  "architectureType": "Sinkhole cavern: raised irregular island dock, 3 curvilinear root bridges, asymmetrical high ridges and branching overhead geology under giant luminous fungal overhangs",
+  "runtimeNotes": "Ship and decks clear out to broad departure aperture. Optional colored volume and reflected water should use restrained intensity; no XR eye posture / move authored.",
+  "stats": {
+    "architectureGLBBytes": 1965896,
+    "triangles": 36784,
+    "textures": 0,
+    "actual3DBlendCollections": [
+      "AUTHORED_ARCHITECTURE",
+      "SHARED ASSET PLACEMENTS",
+      "PREVIEW_SHIP (optional, not shipped in runtime)"
+    ]
+  }
+}

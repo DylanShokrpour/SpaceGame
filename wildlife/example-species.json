@@ -1,0 +1,1579 @@
+{
+  "schemaVersion": 1,
+  "species": [
+    {
+      "id": "aqua-lanternbell-sample-a",
+      "profileId": "aqua-lanternbell",
+      "speciesSeed": 13223,
+      "parts": {
+        "bell": "crown-dome",
+        "oral": "frill",
+        "tentacles": "ribbon"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 0.89,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "aqua-lanternbell-sample-b",
+      "profileId": "aqua-lanternbell",
+      "speciesSeed": 64088,
+      "parts": {
+        "bell": "turban",
+        "oral": "corolla",
+        "tentacles": "thread"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "aqua-reefscythe-sample-a",
+      "profileId": "aqua-reefscythe",
+      "speciesSeed": 13224,
+      "parts": {
+        "flank": "tidal-stripe",
+        "head": "needle",
+        "sail": "sundial",
+        "tail": "lunate"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 0.89,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "aqua-reefscythe-sample-b",
+      "profileId": "aqua-reefscythe",
+      "speciesSeed": 64089,
+      "parts": {
+        "flank": "saddle",
+        "head": "cleaver",
+        "sail": "pennate",
+        "tail": "lyretail"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-bird-sample-a",
+      "profileId": "biped-bird",
+      "speciesSeed": 13225,
+      "parts": {
+        "head": "lowcasque",
+        "legs": "slim_shank",
+        "tail": "covert",
+        "torso": "keel"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 0.9,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-bird-sample-b",
+      "profileId": "biped-bird",
+      "speciesSeed": 64090,
+      "parts": {
+        "head": "highcasque",
+        "legs": "mantle_shank",
+        "tail": "pennant",
+        "torso": "pied"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-heavy-sample-a",
+      "profileId": "biped-heavy",
+      "speciesSeed": 13226,
+      "parts": {
+        "head": "downhook",
+        "legs": "pillar",
+        "tail": "rudder",
+        "torso": "shieldback"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 0.9,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-heavy-sample-b",
+      "profileId": "biped-heavy",
+      "speciesSeed": 64091,
+      "parts": {
+        "head": "upswept",
+        "legs": "plated",
+        "tail": "flanged",
+        "torso": "bellback"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-hopper-sample-a",
+      "profileId": "biped-hopper",
+      "speciesSeed": 13227,
+      "parts": {
+        "head": "reedear",
+        "legs": "spring",
+        "tail": "brush",
+        "torso": "compact"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 0.9,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-hopper-sample-b",
+      "profileId": "biped-hopper",
+      "speciesSeed": 64092,
+      "parts": {
+        "head": "fanear",
+        "legs": "mantled_spring",
+        "tail": "broad_brush",
+        "torso": "berried"
+      },
+      "paletteId": "indigo-mint",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-raptor-sample-a",
+      "profileId": "biped-raptor",
+      "speciesSeed": 13228,
+      "parts": {
+        "head": "razor",
+        "legs": "runner",
+        "tail": "foil",
+        "torso": "streamlined"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 0.9,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-raptor-sample-b",
+      "profileId": "biped-raptor",
+      "speciesSeed": 64093,
+      "parts": {
+        "head": "fanblade",
+        "legs": "scuted",
+        "tail": "splitfoil",
+        "torso": "scaled"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-upright-sample-a",
+      "profileId": "biped-upright",
+      "speciesSeed": 13229,
+      "parts": {
+        "head": "tall_pinna",
+        "legs": "slender",
+        "tail": "taper",
+        "torso": "reed"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 0.9,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-upright-sample-b",
+      "profileId": "biped-upright",
+      "speciesSeed": 64094,
+      "parts": {
+        "head": "sweep_pinna",
+        "legs": "banded",
+        "tail": "ribbon",
+        "torso": "mantled"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-wader-sample-a",
+      "profileId": "biped-wader",
+      "speciesSeed": 13230,
+      "parts": {
+        "head": "needle",
+        "legs": "reed_stilt",
+        "tail": "quill",
+        "torso": "silk"
+      },
+      "paletteId": "indigo-mint",
+      "uniformScale": 0.9,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "biped-wader-sample-b",
+      "profileId": "biped-wader",
+      "speciesSeed": 64095,
+      "parts": {
+        "head": "spoon",
+        "legs": "banded_stilt",
+        "tail": "fanquill",
+        "torso": "rippletide"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "crawl-lacelight-weaver-sample-a",
+      "profileId": "crawl-lacelight-weaver",
+      "speciesSeed": 13231,
+      "parts": {
+        "mantle": "heart-loom",
+        "mask": "moon-visor",
+        "walking-limbs": "needle-hooks"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "crawl-lacelight-weaver-sample-b",
+      "profileId": "crawl-lacelight-weaver",
+      "speciesSeed": 64096,
+      "parts": {
+        "mantle": "sail-loom",
+        "mask": "forked-visor",
+        "walking-limbs": "fan-hooks"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 1.14,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "crawl-prism-scarab-sample-a",
+      "profileId": "crawl-prism-scarab",
+      "speciesSeed": 13232,
+      "parts": {
+        "mantle": "filigree-cases",
+        "mask": "forked-rostrum",
+        "walking-limbs": "antler-tarsi"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "crawl-prism-scarab-sample-b",
+      "profileId": "crawl-prism-scarab",
+      "speciesSeed": 64097,
+      "parts": {
+        "mantle": "cathedral-cases",
+        "mask": "shovel-rostrum",
+        "walking-limbs": "leaf-tarsi"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 1.14,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "crawl-tessera-ribbon-sample-a",
+      "profileId": "crawl-tessera-ribbon",
+      "speciesSeed": 13233,
+      "parts": {
+        "mantle": "tessellated-keels",
+        "mask": "reed-feelers",
+        "walking-limbs": "reed-tarsi"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "crawl-tessera-ribbon-sample-b",
+      "profileId": "crawl-tessera-ribbon",
+      "speciesSeed": 64098,
+      "parts": {
+        "mantle": "lappet-keels",
+        "mask": "antler-feelers",
+        "walking-limbs": "flange-tarsi"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 1.14,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "crawl-tidal-fiddler-sample-a",
+      "profileId": "crawl-tidal-fiddler",
+      "speciesSeed": 13234,
+      "parts": {
+        "mantle": "ray-shield",
+        "mask": "reef-crown",
+        "walking-limbs": "paddle-spurs"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "crawl-tidal-fiddler-sample-b",
+      "profileId": "crawl-tidal-fiddler",
+      "speciesSeed": 64099,
+      "parts": {
+        "mantle": "flute-shield",
+        "mask": "hammer-brow",
+        "walking-limbs": "split-grippers"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 1.14,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "fly-auroray-sample-a",
+      "profileId": "fly-auroray",
+      "speciesSeed": 13235,
+      "parts": {
+        "face": "reef-scoop",
+        "sails": "crescent",
+        "tail": "pennant"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 0.89,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "fly-auroray-sample-b",
+      "profileId": "fly-auroray",
+      "speciesSeed": 64100,
+      "parts": {
+        "face": "double-lobe",
+        "sails": "scalloped-delta",
+        "tail": "lash"
+      },
+      "paletteId": "indigo-mint",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "fly-ribbonkite-sample-a",
+      "profileId": "fly-ribbonkite",
+      "speciesSeed": 13236,
+      "parts": {
+        "head": "sunlance",
+        "tail": "fork",
+        "wings": "split-primaries"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 0.89,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "fly-ribbonkite-sample-b",
+      "profileId": "fly-ribbonkite",
+      "speciesSeed": 64101,
+      "parts": {
+        "head": "shearbill",
+        "tail": "spatula",
+        "wings": "broad-sickle"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "fly-veilglass-sample-a",
+      "profileId": "fly-veilglass",
+      "speciesSeed": 13237,
+      "parts": {
+        "abdomen": "snub",
+        "crown": "plume",
+        "wings": "ocellus"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 0.89,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "fly-veilglass-sample-b",
+      "profileId": "fly-veilglass",
+      "speciesSeed": 64102,
+      "parts": {
+        "abdomen": "taper",
+        "crown": "wire",
+        "wings": "swallow"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "mech-oculus-sample-a",
+      "profileId": "mech-oculus",
+      "speciesSeed": 13238,
+      "parts": {
+        "mantle": "triskelion",
+        "optics": "aperture"
+      },
+      "paletteId": "indigo-mint",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "mech-oculus-sample-b",
+      "profileId": "mech-oculus",
+      "speciesSeed": 64103,
+      "parts": {
+        "mantle": "bastion",
+        "optics": "twin"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "mech-switchback-sample-a",
+      "profileId": "mech-switchback",
+      "speciesSeed": 13239,
+      "parts": {
+        "foot": "talons",
+        "muzzle": "lantern",
+        "tailhead": "fork"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "mech-switchback-sample-b",
+      "profileId": "mech-switchback",
+      "speciesSeed": 64104,
+      "parts": {
+        "foot": "treads",
+        "muzzle": "manta",
+        "tailhead": "counterweight"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "mech-tollkeeper-sample-a",
+      "profileId": "mech-tollkeeper",
+      "speciesSeed": 13240,
+      "parts": {
+        "chassis": "radiator",
+        "foot": "talons",
+        "sensor": "visor"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "mech-tollkeeper-sample-b",
+      "profileId": "mech-tollkeeper",
+      "speciesSeed": 64105,
+      "parts": {
+        "chassis": "flywheel",
+        "foot": "treads",
+        "sensor": "scope"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "plant-frondribbon-sample-a",
+      "profileId": "plant-frondribbon",
+      "speciesSeed": 13241,
+      "parts": {
+        "crown": "fanface",
+        "frond": "sails"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "plant-frondribbon-sample-b",
+      "profileId": "plant-frondribbon",
+      "speciesSeed": 64106,
+      "parts": {
+        "crown": "trumpet",
+        "frond": "tendrils"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "plant-iris-maw-sample-a",
+      "profileId": "plant-iris-maw",
+      "speciesSeed": 13242,
+      "parts": {
+        "corolla": "orchid",
+        "foliage": "ruff",
+        "root_tips": "forked"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "plant-iris-maw-sample-b",
+      "profileId": "plant-iris-maw",
+      "speciesSeed": 64107,
+      "parts": {
+        "corolla": "torch",
+        "foliage": "spear",
+        "root_tips": "paddle"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "plant-lanterncap-sample-a",
+      "profileId": "plant-lanterncap",
+      "speciesSeed": 13243,
+      "parts": {
+        "crown": "parasol",
+        "mycelium": "tassels",
+        "root_tips": "forked"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 0.88,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "plant-lanterncap-sample-b",
+      "profileId": "plant-lanterncap",
+      "speciesSeed": 64108,
+      "parts": {
+        "crown": "bell",
+        "mycelium": "fans",
+        "root_tips": "paddle"
+      },
+      "paletteId": "indigo-mint",
+      "uniformScale": 1.12,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "quad-cairnback-sample-a",
+      "profileId": "quad-cairnback",
+      "speciesSeed": 13244,
+      "parts": {
+        "head": "Lyre",
+        "limbs": "SplitHoof",
+        "tail": "Brush",
+        "trunk": "Ridgeback"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 0.91,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "quad-cairnback-sample-b",
+      "profileId": "quad-cairnback",
+      "speciesSeed": 64109,
+      "parts": {
+        "head": "Shovel",
+        "limbs": "PillarPad",
+        "tail": "TwinPennant",
+        "trunk": "Saddleback"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 1.1,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "quad-foldshell-sample-a",
+      "profileId": "quad-foldshell",
+      "speciesSeed": 13245,
+      "parts": {
+        "head": "Wedge",
+        "limbs": "Shovel",
+        "tail": "Scute",
+        "trunk": "Shingled"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 0.91,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "quad-foldshell-sample-b",
+      "profileId": "quad-foldshell",
+      "speciesSeed": 64110,
+      "parts": {
+        "head": "Disc",
+        "limbs": "Rake",
+        "tail": "Fan",
+        "trunk": "BoxPleated"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 1.1,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "quad-glassrunner-sample-a",
+      "profileId": "quad-glassrunner",
+      "speciesSeed": 13246,
+      "parts": {
+        "head": "Scissor",
+        "limbs": "Sickle",
+        "tail": "Ribbon",
+        "trunk": "KnifeShoulder"
+      },
+      "paletteId": "indigo-mint",
+      "uniformScale": 0.91,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "quad-glassrunner-sample-b",
+      "profileId": "quad-glassrunner",
+      "speciesSeed": 64111,
+      "parts": {
+        "head": "Spoonbill",
+        "limbs": "Webfoot",
+        "tail": "Rudder",
+        "trunk": "RibbedKeel"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 1.1,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "quad-lanternneck-sample-a",
+      "profileId": "quad-lanternneck",
+      "speciesSeed": 13247,
+      "parts": {
+        "head": "Bell",
+        "limbs": "ReedHoof",
+        "tail": "Tassel",
+        "trunk": "Mantled"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 0.91,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "quad-lanternneck-sample-b",
+      "profileId": "quad-lanternneck",
+      "speciesSeed": 64112,
+      "parts": {
+        "head": "Candelabra",
+        "limbs": "MarshFan",
+        "tail": "SeedPod",
+        "trunk": "FinCollared"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 1.1,
+      "individualVariation": {
+        "uniformScaleMultiplier": [
+          0.965,
+          1.035
+        ],
+        "accentVariationLinear": [
+          0.92,
+          1.08
+        ],
+        "shapePolicy": "inherit species module IDs; proportions and gait remain compatible"
+      }
+    },
+    {
+      "id": "rad-anvilwake-sample-a",
+      "profileId": "rad-anvilwake",
+      "speciesSeed": 2872654444,
+      "parts": {
+        "ballast": "maul",
+        "body": "keel-chest",
+        "head": "boresnout"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 1.0,
+      "sizeCategory": "large",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-anvilwake-sample-b",
+      "profileId": "rad-anvilwake",
+      "speciesSeed": 2922987301,
+      "parts": {
+        "ballast": "moon-crescent",
+        "body": "rib-cask",
+        "head": "spoon-ram"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 1.0,
+      "sizeCategory": "large",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-cathedralback-sample-a",
+      "profileId": "rad-cathedralback",
+      "speciesSeed": 3107245281,
+      "parts": {
+        "feet": "splitPillars",
+        "head": "shovelFace",
+        "trunk": "slopeChest"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 1.0,
+      "sizeCategory": "huge",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-cathedralback-sample-b",
+      "profileId": "rad-cathedralback",
+      "speciesSeed": 3056912424,
+      "parts": {
+        "feet": "threeHooves",
+        "head": "wedgeBrow",
+        "trunk": "highFrontTower"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 1.0,
+      "sizeCategory": "huge",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-dune-leviathan-sample-a",
+      "profileId": "rad-dune-leviathan",
+      "speciesSeed": 1032079881,
+      "parts": {
+        "bodyArmor": "truss-backed",
+        "burrowingHead": "split-auger",
+        "caudalAnchor": "anchor-fluke"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 1.0,
+      "sizeCategory": "colossal",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-dune-leviathan-sample-b",
+      "profileId": "rad-dune-leviathan",
+      "speciesSeed": 981747024,
+      "parts": {
+        "bodyArmor": "annular",
+        "burrowingHead": "shovel-mouth",
+        "caudalAnchor": "trailing-spine"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 1.0,
+      "sizeCategory": "colossal",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-hushbud-sample-a",
+      "profileId": "rad-hushbud",
+      "speciesSeed": 3056071089,
+      "parts": {
+        "mantle": "vault",
+        "traction": "split-roots"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 1.0,
+      "sizeCategory": "small",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-hushbud-sample-b",
+      "profileId": "rad-hushbud",
+      "speciesSeed": 3005738232,
+      "parts": {
+        "mantle": "mantis-fin",
+        "traction": "spade-pad"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 1.0,
+      "sizeCategory": "small",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-lichen-drifter-sample-a",
+      "profileId": "rad-lichen-drifter",
+      "speciesSeed": 944354954,
+      "parts": {
+        "colony": "corrugated-reef",
+        "creep_runner": "finger-roots"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 1.0,
+      "sizeCategory": "large",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-lichen-drifter-sample-b",
+      "profileId": "rad-lichen-drifter",
+      "speciesSeed": 927577335,
+      "parts": {
+        "colony": "horseshoe-bladders",
+        "creep_runner": "mantle-pads"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 1.0,
+      "sizeCategory": "large",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-needleford-sample-a",
+      "profileId": "rad-needleford",
+      "speciesSeed": 2871918154,
+      "parts": {
+        "feet": "narrowFork",
+        "head": "fanFilter",
+        "trunk": "flutedCup"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 1.0,
+      "sizeCategory": "large",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-needleford-sample-b",
+      "profileId": "rad-needleford",
+      "speciesSeed": 2855140535,
+      "parts": {
+        "feet": "threeSplay",
+        "head": "longSiphon",
+        "trunk": "highWaist"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 1.0,
+      "sizeCategory": "large",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-prism-skipper-sample-a",
+      "profileId": "rad-prism-skipper",
+      "speciesSeed": 1630376612,
+      "parts": {
+        "cephalon": "hammer",
+        "counterbalance": "ribbon",
+        "tandemWings": "spear"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 1.0,
+      "sizeCategory": "medium",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-prism-skipper-sample-b",
+      "profileId": "rad-prism-skipper",
+      "speciesSeed": 1680709469,
+      "parts": {
+        "cephalon": "needle",
+        "counterbalance": "rudder",
+        "tandemWings": "gossamer"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 1.0,
+      "sizeCategory": "medium",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-riftroot-atlas-sample-a",
+      "profileId": "rad-riftroot-atlas",
+      "speciesSeed": 2458546629,
+      "parts": {
+        "buttress_roots": "talus-fork",
+        "canopy_ecosystem": "vaulted-bridge"
+      },
+      "paletteId": "indigo-mint",
+      "uniformScale": 1.0,
+      "sizeCategory": "colossal",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-riftroot-atlas-sample-b",
+      "profileId": "rad-riftroot-atlas",
+      "speciesSeed": 2408213772,
+      "parts": {
+        "buttress_roots": "rafted-root",
+        "canopy_ecosystem": "basalt-massif"
+      },
+      "paletteId": "indigo-mint",
+      "uniformScale": 1.0,
+      "sizeCategory": "colossal",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-splitlever-borer-sample-a",
+      "profileId": "rad-splitlever-borer",
+      "speciesSeed": 358975125,
+      "parts": {
+        "basalt-shell": "raised-corbel",
+        "foretools": "broad-dredge"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 1.0,
+      "sizeCategory": "medium",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-splitlever-borer-sample-b",
+      "profileId": "rad-splitlever-borer",
+      "speciesSeed": 308642268,
+      "parts": {
+        "basalt-shell": "flat-gulper",
+        "foretools": "split-picks"
+      },
+      "paletteId": "tidal-jade",
+      "uniformScale": 1.0,
+      "sizeCategory": "medium",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-spring-kernel-sample-a",
+      "profileId": "rad-spring-kernel",
+      "speciesSeed": 4112332203,
+      "parts": {
+        "core-shell": "hightop",
+        "spring-limbs": "fan-jump"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 1.0,
+      "sizeCategory": "tiny",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-spring-kernel-sample-b",
+      "profileId": "rad-spring-kernel",
+      "speciesSeed": 4129109822,
+      "parts": {
+        "core-shell": "kayak",
+        "spring-limbs": "needle-jump"
+      },
+      "paletteId": "embershell",
+      "uniformScale": 1.0,
+      "sizeCategory": "tiny",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-threadweaver-sample-a",
+      "profileId": "rad-threadweaver",
+      "speciesSeed": 2515564860,
+      "parts": {
+        "chassis": "wasp-waist",
+        "graspers": "needle-hands",
+        "mask": "sickle-mask"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 1.0,
+      "sizeCategory": "medium",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-threadweaver-sample-b",
+      "profileId": "rad-threadweaver",
+      "speciesSeed": 2565897717,
+      "parts": {
+        "chassis": "shutter-bell",
+        "graspers": "scoop-palms",
+        "mask": "saucer-jaw"
+      },
+      "paletteId": "iris-frost",
+      "uniformScale": 1.0,
+      "sizeCategory": "medium",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-tideglass-limpet-sample-a",
+      "profileId": "rad-tideglass-limpet",
+      "speciesSeed": 2006801024,
+      "parts": {
+        "dorsal-shell": "kite-laminate",
+        "tread-paddles": "long-hydrofoil"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 1.0,
+      "sizeCategory": "small",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-tideglass-limpet-sample-b",
+      "profileId": "rad-tideglass-limpet",
+      "speciesSeed": 2057133881,
+      "parts": {
+        "dorsal-shell": "seal-shell",
+        "tread-paddles": "notched-fan"
+      },
+      "paletteId": "pistachio-orchid",
+      "uniformScale": 1.0,
+      "sizeCategory": "small",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-tidelid-sample-a",
+      "profileId": "rad-tidelid",
+      "speciesSeed": 2591926839,
+      "parts": {
+        "feet": "fourWeb",
+        "head": "wideScoop",
+        "trunk": "mudplow"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 1.0,
+      "sizeCategory": "medium",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-tidelid-sample-b",
+      "profileId": "rad-tidelid",
+      "speciesSeed": 2608704458,
+      "parts": {
+        "feet": "splitPaddles",
+        "head": "needleSled",
+        "trunk": "ridgetank"
+      },
+      "paletteId": "lunar-coral",
+      "uniformScale": 1.0,
+      "sizeCategory": "medium",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-trench-bulwark-sample-a",
+      "profileId": "rad-trench-bulwark",
+      "speciesSeed": 1135762383,
+      "parts": {
+        "discProfile": "armored-disc",
+        "headJaw": "ram-skull",
+        "multiFins": "shield-fins"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 1.0,
+      "sizeCategory": "huge",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-trench-bulwark-sample-b",
+      "profileId": "rad-trench-bulwark",
+      "speciesSeed": 1152540002,
+      "parts": {
+        "discProfile": "diamond-carapace",
+        "headJaw": "scoop-skull",
+        "multiFins": "trident-fins"
+      },
+      "paletteId": "plum-origami",
+      "uniformScale": 1.0,
+      "sizeCategory": "huge",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-tumblecus-sample-a",
+      "profileId": "rad-tumblecus",
+      "speciesSeed": 3027979398,
+      "parts": {
+        "cotyledon": "samarafold",
+        "root_pack": "forklets"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 1.0,
+      "sizeCategory": "tiny",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    },
+    {
+      "id": "rad-tumblecus-sample-b",
+      "profileId": "rad-tumblecus",
+      "speciesSeed": 3011201779,
+      "parts": {
+        "cotyledon": "plumshield",
+        "root_pack": "paddles"
+      },
+      "paletteId": "sunlit-flint",
+      "uniformScale": 1.0,
+      "sizeCategory": "tiny",
+      "purpose": "inspect physical morphology; both variants use identical palette and scale for fair comparison"
+    }
+  ]
+}

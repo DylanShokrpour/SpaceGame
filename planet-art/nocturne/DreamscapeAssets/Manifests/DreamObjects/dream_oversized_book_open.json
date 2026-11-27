@@ -1,0 +1,68 @@
+{
+  "id": "dream_oversized_book_open",
+  "name": "Atlas of the Missing Stair \u2022 Open",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_oversized_book_open.blend",
+    "glb": "GLB/DreamObjects/dream_oversized_book_open.glb",
+    "preview": "Previews/DreamObjects/dream_oversized_book_open.png",
+    "manifest": "Manifests/DreamObjects/dream_oversized_book_open.json"
+  },
+  "dimensions_m": {
+    "width_x": 2.715,
+    "depth_y": 1.802,
+    "height_z": 0.29853
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -1.3575,
+      -0.941,
+      0.0
+    ],
+    [
+      1.3575,
+      0.861,
+      0.29853
+    ]
+  ],
+  "triangles": 1865,
+  "materials": [
+    "Haze violet ceramic",
+    "Ivory porcelain",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "Open, floor-laid companion to the oversized atlas. Two curved spreads show a constellation and mapped mountains; display as a navigational clue or giant reading surface.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        0,
+        0,
+        0.15
+      ],
+      "size_xyz_blender_m": [
+        2.71,
+        1.72,
+        0.3
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 1,
+    "triangles": 1865
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas.",
+  "variant_group": "atlas_of_the_missing_stair",
+  "variant_state": "open_map",
+  "runtime_note": "These are two different meshes, not stored as an animated clip. Replace the loaded asset to change state."
+}

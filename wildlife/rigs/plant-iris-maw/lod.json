@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/plant-iris-maw/plant-iris-maw-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 3504,
+  "nearTriangles": 5432,
+  "reductionPercent": 35.5,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

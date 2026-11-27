@@ -1,0 +1,499 @@
+{
+  "id": "crawl-tidal-fiddler",
+  "displayName": "Tideglass Fiddler",
+  "family": "crawlers",
+  "archetype": "Tidal four-step broadshield with paired articulated chelipeds",
+  "glb": "rigs/crawl-tidal-fiddler/crawl-tidal-fiddler.glb",
+  "blend": "../source/rigs/crawl-tidal-fiddler/crawl-tidal-fiddler.blend",
+  "skeletonId": "crawl-tidal-fiddler-bind-v1",
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.20999999344348907,
+        0.0
+      ]
+    },
+    {
+      "name": "Thorax",
+      "parent": "Root",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.550000011920929
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.3400000035762787,
+        0.550000011920929
+      ]
+    },
+    {
+      "name": "Mask",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        0.0,
+        0.550000011920929,
+        0.550000011920929
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.75,
+        0.550000011920929
+      ]
+    },
+    {
+      "name": "Coxa_01_L",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        -0.5809999704360962,
+        0.15000000596046448,
+        0.550000011920929
+      ],
+      "tailBlenderMeters": [
+        -1.090000033378601,
+        0.23999999463558197,
+        0.7799999713897705
+      ]
+    },
+    {
+      "name": "Tibia_01_L",
+      "parent": "Coxa_01_L",
+      "headBlenderMeters": [
+        -1.090000033378601,
+        0.23999999463558197,
+        0.7799999713897705
+      ],
+      "tailBlenderMeters": [
+        -1.201200008392334,
+        0.41999998688697815,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_01_L",
+      "parent": "Tibia_01_L",
+      "headBlenderMeters": [
+        -1.201200008392334,
+        0.41999998688697815,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -1.301200032234192,
+        0.5249999761581421,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_01_R",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        0.5809999704360962,
+        0.15000000596046448,
+        0.550000011920929
+      ],
+      "tailBlenderMeters": [
+        1.090000033378601,
+        0.23999999463558197,
+        0.7799999713897705
+      ]
+    },
+    {
+      "name": "Tibia_01_R",
+      "parent": "Coxa_01_R",
+      "headBlenderMeters": [
+        1.090000033378601,
+        0.23999999463558197,
+        0.7799999713897705
+      ],
+      "tailBlenderMeters": [
+        1.201200008392334,
+        0.41999998688697815,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_01_R",
+      "parent": "Tibia_01_R",
+      "headBlenderMeters": [
+        1.201200008392334,
+        0.41999998688697815,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        1.301200032234192,
+        0.5249999761581421,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_02_L",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        -0.5809999704360962,
+        -0.23000000417232513,
+        0.550000011920929
+      ],
+      "tailBlenderMeters": [
+        -1.090000033378601,
+        -0.3199999928474426,
+        0.7799999713897705
+      ]
+    },
+    {
+      "name": "Tibia_02_L",
+      "parent": "Coxa_02_L",
+      "headBlenderMeters": [
+        -1.090000033378601,
+        -0.3199999928474426,
+        0.7799999713897705
+      ],
+      "tailBlenderMeters": [
+        -1.201200008392334,
+        -0.5,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_02_L",
+      "parent": "Tibia_02_L",
+      "headBlenderMeters": [
+        -1.201200008392334,
+        -0.5,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -1.301200032234192,
+        -0.39500001072883606,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_02_R",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        0.5809999704360962,
+        -0.23000000417232513,
+        0.550000011920929
+      ],
+      "tailBlenderMeters": [
+        1.090000033378601,
+        -0.3199999928474426,
+        0.7799999713897705
+      ]
+    },
+    {
+      "name": "Tibia_02_R",
+      "parent": "Coxa_02_R",
+      "headBlenderMeters": [
+        1.090000033378601,
+        -0.3199999928474426,
+        0.7799999713897705
+      ],
+      "tailBlenderMeters": [
+        1.201200008392334,
+        -0.5,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_02_R",
+      "parent": "Tibia_02_R",
+      "headBlenderMeters": [
+        1.201200008392334,
+        -0.5,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        1.301200032234192,
+        -0.39500001072883606,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "ChelaArm_L",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        -0.49000000953674316,
+        0.28999999165534973,
+        0.5199999809265137
+      ],
+      "tailBlenderMeters": [
+        -0.8600000143051147,
+        0.5099999904632568,
+        0.6100000143051147
+      ]
+    },
+    {
+      "name": "Chela_L",
+      "parent": "ChelaArm_L",
+      "headBlenderMeters": [
+        -0.8600000143051147,
+        0.5099999904632568,
+        0.6100000143051147
+      ],
+      "tailBlenderMeters": [
+        -0.8500000238418579,
+        0.8100000023841858,
+        0.6200000047683716
+      ]
+    },
+    {
+      "name": "Dactyl_L",
+      "parent": "Chela_L",
+      "headBlenderMeters": [
+        -0.8500000238418579,
+        0.8100000023841858,
+        0.6200000047683716
+      ],
+      "tailBlenderMeters": [
+        -0.8500000238418579,
+        1.1299999952316284,
+        0.6200000047683716
+      ]
+    },
+    {
+      "name": "ChelaArm_R",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        0.49000000953674316,
+        0.28999999165534973,
+        0.5199999809265137
+      ],
+      "tailBlenderMeters": [
+        0.9200000166893005,
+        0.5099999904632568,
+        0.6100000143051147
+      ]
+    },
+    {
+      "name": "Chela_R",
+      "parent": "ChelaArm_R",
+      "headBlenderMeters": [
+        0.9200000166893005,
+        0.5099999904632568,
+        0.6100000143051147
+      ],
+      "tailBlenderMeters": [
+        0.8500000238418579,
+        0.8100000023841858,
+        0.6200000047683716
+      ]
+    },
+    {
+      "name": "Dactyl_R",
+      "parent": "Chela_R",
+      "headBlenderMeters": [
+        0.8500000238418579,
+        0.8100000023841858,
+        0.6200000047683716
+      ],
+      "tailBlenderMeters": [
+        0.8500000238418579,
+        1.1299999952316284,
+        0.6200000047683716
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_MASK",
+    "SOCKET_MOUTH",
+    "SOCKET_SOLE_01_L",
+    "SOCKET_SOLE_01_R",
+    "SOCKET_SOLE_02_L",
+    "SOCKET_SOLE_02_R",
+    "SOCKET_ATTACK",
+    "SOCKET_LIMB_ROOTS",
+    "SOCKET_MANTLE",
+    "SOCKET_TORSO"
+  ],
+  "slots": {
+    "mantle": {
+      "flute-shield": {
+        "nodes": [
+          "PART__mantle__flute-shield__Fitted dorsal cuticle"
+        ],
+        "default": false
+      },
+      "ray-shield": {
+        "nodes": [
+          "PART__mantle__ray-shield__Fitted dorsal cuticle"
+        ],
+        "default": true
+      }
+    },
+    "mask": {
+      "hammer-brow": {
+        "nodes": [
+          "PART__mask__hammer-brow__Prosome mask + facial armature"
+        ],
+        "default": false
+      },
+      "reef-crown": {
+        "nodes": [
+          "PART__mask__reef-crown__Prosome mask + facial armature"
+        ],
+        "default": true
+      }
+    },
+    "walking-limbs": {
+      "paddle-spurs": {
+        "nodes": [
+          "PART__walking-limbs__paddle-spurs__Ambulatory assembly"
+        ],
+        "default": true
+      },
+      "split-grippers": {
+        "nodes": [
+          "PART__walking-limbs__split-grippers__Ambulatory assembly"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "mask": {
+      "socket": "SOCKET_MASK"
+    },
+    "mantle": {
+      "socket": "SOCKET_MANTLE"
+    },
+    "walking-limbs": {
+      "socket": "SOCKET_LIMB_ROOTS"
+    }
+  },
+  "habitats": [
+    "coastline",
+    "shallow water",
+    "tidal pools"
+  ],
+  "ecologicalRole": "territorial shellfish scavenger",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit",
+    "Flee",
+    "Attack",
+    "Defeat"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.68,
+    "Run": 1.088,
+    "Flee": 1.1628,
+    "TurnLeft": 0,
+    "TurnRight": 0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.14
+    ]
+  },
+  "collision": [
+    {
+      "name": "Thorax",
+      "type": "box",
+      "bone": "Thorax",
+      "dimensionsGltfMeters": [
+        1.62,
+        0.62,
+        1.42
+      ],
+      "centerInRigGltfMeters": [
+        0,
+        0.55,
+        0
+      ],
+      "scale": "multiply dimensions, center and travel speed by uniformScale"
+    }
+  ],
+  "materials": [
+    "SHELL",
+    "BELLY",
+    "SCALE",
+    "HORN",
+    "BIOLUMINESCENT",
+    "SKIN_SECONDARY",
+    "PUPIL",
+    "CLAW"
+  ],
+  "description": "Ivory lip, scalloped ray-shaped mantle and one oversized, separately articulated crushing claw.",
+  "locomotionStyle": "Offset diagonal four-step; large right chela counterweights near-side shoulder.",
+  "limbCount": 4,
+  "footContacts": {
+    "Walk": {
+      "cycleSeconds": 1.3333333333333333,
+      "stanceFraction": 0.59,
+      "strideM": 0.9067,
+      "yawRadiansPerSecond": 0.0,
+      "footPhase": {
+        "01_L": 0.04,
+        "01_R": 0.49,
+        "02_L": 0.55,
+        "02_R": 0.0
+      }
+    },
+    "Run": {
+      "cycleSeconds": 0.9166666666666666,
+      "stanceFraction": 0.5,
+      "strideM": 0.9973,
+      "yawRadiansPerSecond": 0.0,
+      "footPhase": {
+        "01_L": 0.04,
+        "01_R": 0.49,
+        "02_L": 0.55,
+        "02_R": 0.0
+      }
+    },
+    "TurnLeft": {
+      "cycleSeconds": 1.3333333333333333,
+      "stanceFraction": 0.59,
+      "strideM": 0.0,
+      "yawRadiansPerSecond": 0.7,
+      "footPhase": {
+        "01_L": 0.04,
+        "01_R": 0.49,
+        "02_L": 0.55,
+        "02_R": 0.0
+      }
+    },
+    "TurnRight": {
+      "cycleSeconds": 1.3333333333333333,
+      "stanceFraction": 0.59,
+      "strideM": 0.0,
+      "yawRadiansPerSecond": -0.7,
+      "footPhase": {
+        "01_L": 0.04,
+        "01_R": 0.49,
+        "02_L": 0.55,
+        "02_R": 0.0
+      }
+    },
+    "Flee": {
+      "cycleSeconds": 0.8333333333333334,
+      "stanceFraction": 0.5,
+      "strideM": 0.969,
+      "yawRadiansPerSecond": 0.0,
+      "footPhase": {
+        "01_L": 0.04,
+        "01_R": 0.49,
+        "02_L": 0.55,
+        "02_R": 0.0
+      }
+    }
+  },
+  "gaitDescription": "Foot targets: smooth Hermite swing with squared-sine lift. Stationary locomotion root; translate forward or rotate agent at listed rate. Sole datum: approximately 0.007 m before uniform scale.",
+  "moduleCompatibility": "All 2\u00d72\u00d72 choices are independently fitted to this one bind pose. Never select another profile\u2019s module; do not scale bones nonuniformly.",
+  "defaultHabitat": "coastline"
+}

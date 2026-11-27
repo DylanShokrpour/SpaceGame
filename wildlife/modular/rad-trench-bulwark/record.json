@@ -1,0 +1,260 @@
+{
+  "profileId": "rad-trench-bulwark",
+  "legacyProfileId": "rad-trench-bulwark",
+  "family": "aquatic",
+  "skeletonId": "rad-trench-bulwark-bind-v1",
+  "near": "modular/rad-trench-bulwark/near.glb",
+  "far": "modular/rad-trench-bulwark/far.glb",
+  "source": "../source/modular/rad-trench-bulwark/rig.blend",
+  "slots": {
+    "discProfile": {
+      "default": "armored-disc",
+      "options": [
+        {
+          "id": "armored-disc",
+          "nodes": [
+            "PART__discProfile__armored-disc__retained"
+          ],
+          "socket": "SOCKET_body",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "diamond-carapace",
+          "nodes": [
+            "PART__discProfile__diamond-carapace__retained"
+          ],
+          "socket": "SOCKET_body",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "lofted-barrel-ray",
+          "nodes": [
+            "PART__discProfile__lofted-barrel-ray__current"
+          ],
+          "socket": "SOCKET_body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "wide-shell-skate",
+          "nodes": [
+            "PART__discProfile__wide-shell-skate__current"
+          ],
+          "socket": "SOCKET_body",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "headJaw": {
+      "default": "ram-skull",
+      "options": [
+        {
+          "id": "ram-skull",
+          "nodes": [
+            "PART__headJaw__ram-skull__retained"
+          ],
+          "socket": "SOCKET_face",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "razor-vault-cranium",
+          "nodes": [
+            "PART__headJaw__razor-vault-cranium__current"
+          ],
+          "socket": "SOCKET_face",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "scoop-skull",
+          "nodes": [
+            "PART__headJaw__scoop-skull__retained"
+          ],
+          "socket": "SOCKET_face",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "sixth-feeder-shovel",
+          "nodes": [
+            "PART__headJaw__sixth-feeder-shovel__current"
+          ],
+          "socket": "SOCKET_face",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "multiFins": {
+      "default": "shield-fins",
+      "options": [
+        {
+          "id": "shield-fins",
+          "nodes": [
+            "PART__multiFins__shield-fins__retained"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "slim-sickle-sculling-set",
+          "nodes": [
+            "PART__multiFins__slim-sickle-sculling-set__current"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "trident-fins",
+          "nodes": [
+            "PART__multiFins__trident-fins__retained"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "wide-cascade-sculling-set",
+          "nodes": [
+            "PART__multiFins__wide-cascade-sculling-set__current"
+          ],
+          "socket": "SOCKET_MODULAR_FIN_GIRDLE",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    },
+    "scullTail": {
+      "default": "legacy-scull-fork",
+      "options": [
+        {
+          "id": "legacy-scull-fork",
+          "nodes": [
+            "PART__scullTail__legacy-scull-fork__retained"
+          ],
+          "socket": "SOCKET_MODULAR_TAIL_GRAFT",
+          "provenance": "V2 exact anatomy in upgraded overlay",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "paddle-ramp-tail",
+          "nodes": [
+            "PART__scullTail__paddle-ramp-tail__current"
+          ],
+          "socket": "SOCKET_MODULAR_TAIL_GRAFT",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        },
+        {
+          "id": "twin-chevrons",
+          "nodes": [
+            "PART__scullTail__twin-chevrons__current"
+          ],
+          "socket": "SOCKET_MODULAR_TAIL_GRAFT",
+          "provenance": "new fixed-graft procedural structural sweep",
+          "canCrossRigAsSkin": false
+        }
+      ]
+    }
+  },
+  "animations": [
+    "Idle",
+    "Swim",
+    "FastSwim",
+    "Glide",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Attack",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotion": {
+    "Idle": 0,
+    "Swim": 3.4,
+    "FastSwim": 6.25,
+    "Glide": 2.8,
+    "Flee": 7.7
+  },
+  "clipPolicy": {},
+  "nativeMotionProfile": null,
+  "sockets": [
+    "SOCKET_MODULAR_FIN_GIRDLE",
+    "SOCKET_MODULAR_TAIL_GRAFT",
+    "SOCKET_attack",
+    "SOCKET_body",
+    "SOCKET_face",
+    "SOCKET_tail"
+  ],
+  "materialRegions": {
+    "SKIN_SECONDARY": [
+      "SKIN_SECONDARY__delta",
+      "SKIN_SECONDARY__MODULAR_CURRENT"
+    ],
+    "BELLY": [
+      "BELLY__ivory",
+      "BELLY__MODULAR_CURRENT"
+    ],
+    "SHELL": [
+      "SHELL__oxidized"
+    ],
+    "ARMOR": [
+      "ARMOR__azurite",
+      "ARMOR__MODULAR_CURRENT"
+    ],
+    "MOUTH": [
+      "MOUTH__gills"
+    ],
+    "SKIN_PRIMARY": [
+      "SKIN_PRIMARY__MODULAR_CURRENT",
+      "SKIN_PRIMARY__ink"
+    ],
+    "BIOLUMINESCENT": [
+      "BIOLUMINESCENT__MODULAR_CURRENT",
+      "BIOLUMINESCENT__glow"
+    ],
+    "EYE": [
+      "EYE__coral",
+      "EYE__MODULAR_CURRENT"
+    ],
+    "PUPIL": [
+      "PUPIL__umbra",
+      "PUPIL__MODULAR_CURRENT"
+    ],
+    "MEMBRANE": [
+      "MEMBRANE__gilt",
+      "MEMBRANE__MODULAR_CURRENT"
+    ]
+  },
+  "testedConfigurations": [
+    {
+      "discProfile": "armored-disc",
+      "headJaw": "ram-skull",
+      "multiFins": "shield-fins",
+      "scullTail": "legacy-scull-fork"
+    }
+  ],
+  "compatibility": {
+    "requires": [],
+    "excludes": [],
+    "mode": "tested-only"
+  },
+  "description": "Complete anatomy overlays with exact legacy bind and timing; older geometry retained as selectable variants. All part IDs refer to complete validated assemblies on this rig; individual wings/fins are not standalone swappable bones.",
+  "notes": {
+    "lodTrianglesNearAllChoices": 18108,
+    "lodTrianglesFarAllChoices": 10490,
+    "regionalUV": "All new material slots have model-local UV0. Old materials and vertex indices retained in default LOD0; semantic eye and pupil colors remain protected."
+  },
+  "authoredHabitat": [
+    "deep ocean",
+    "reef drop off",
+    "volcanic trench"
+  ]
+}

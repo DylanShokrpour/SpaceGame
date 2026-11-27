@@ -1,0 +1,807 @@
+{
+  "id": "rad-tideglass-limpet",
+  "displayName": "Tideglass Limpet",
+  "family": "crawlers",
+  "archetype": "Counter-waving flat ten-paddle limpet",
+  "glb": "rigs/rad-tideglass-limpet/rad-tideglass-limpet.glb",
+  "blend": "../source/rigs/rad-tideglass-limpet/rad-tideglass-limpet.blend",
+  "skeletonId": "rad-tideglass-limpet-bind-v1",
+  "bones": [
+    {
+      "name": "ROOT",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.13120000064373016,
+        0.0
+      ]
+    },
+    {
+      "name": "trunk",
+      "parent": "ROOT",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.28700000047683716,
+        0.0
+      ]
+    },
+    {
+      "name": "L0_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.21319998800754547,
+        0.3075000047683716,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        -0.23820999264717102,
+        0.35464999079704285,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "L0_lower",
+      "parent": "L0_upper",
+      "headBlenderMeters": [
+        -0.23820999264717102,
+        0.35464999079704285,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        -0.3177499771118164,
+        0.29478999972343445,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "L0_sole",
+      "parent": "L0_lower",
+      "headBlenderMeters": [
+        -0.3177499771118164,
+        0.29478999972343445,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        -0.3177499771118164,
+        0.36449000239372253,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "L1_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.2624000012874603,
+        0.164000004529953,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        -0.3222599923610687,
+        0.11562000215053558,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "L1_lower",
+      "parent": "L1_upper",
+      "headBlenderMeters": [
+        -0.3222599923610687,
+        0.11562000215053558,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        -0.4018000066280365,
+        0.15128999948501587,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "L1_sole",
+      "parent": "L1_lower",
+      "headBlenderMeters": [
+        -0.4018000066280365,
+        0.15128999948501587,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        -0.4018000066280365,
+        0.22098998725414276,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "L2_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.27880001068115234,
+        0.008200000040233135,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        -0.35095998644828796,
+        0.05535000190138817,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "L2_lower",
+      "parent": "L2_upper",
+      "headBlenderMeters": [
+        -0.35095998644828796,
+        0.05535000190138817,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        -0.43049997091293335,
+        -0.004509999882429838,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "L2_sole",
+      "parent": "L2_lower",
+      "headBlenderMeters": [
+        -0.43049997091293335,
+        -0.004509999882429838,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        -0.43049997091293335,
+        0.06519000232219696,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "L3_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.2583000063896179,
+        -0.14760001003742218,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        -0.32635998725891113,
+        -0.1959799975156784,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "L3_lower",
+      "parent": "L3_upper",
+      "headBlenderMeters": [
+        -0.32635998725891113,
+        -0.1959799975156784,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        -0.4059000015258789,
+        -0.16031000018119812,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "L3_sole",
+      "parent": "L3_lower",
+      "headBlenderMeters": [
+        -0.4059000015258789,
+        -0.16031000018119812,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        -0.4059000015258789,
+        -0.09060999751091003,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "L4_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.22140000760555267,
+        -0.29520002007484436,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        -0.25665998458862305,
+        -0.2480500042438507,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "L4_lower",
+      "parent": "L4_upper",
+      "headBlenderMeters": [
+        -0.25665998458862305,
+        -0.2480500042438507,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        -0.3361999988555908,
+        -0.3079099953174591,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "L4_sole",
+      "parent": "L4_lower",
+      "headBlenderMeters": [
+        -0.3361999988555908,
+        -0.3079099953174591,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        -0.3361999988555908,
+        -0.23820999264717102,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R0_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.21319998800754547,
+        0.3075000047683716,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        0.23820999264717102,
+        0.35464999079704285,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "R0_lower",
+      "parent": "R0_upper",
+      "headBlenderMeters": [
+        0.23820999264717102,
+        0.35464999079704285,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        0.3177499771118164,
+        0.29478999972343445,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R0_sole",
+      "parent": "R0_lower",
+      "headBlenderMeters": [
+        0.3177499771118164,
+        0.29478999972343445,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        0.3177499771118164,
+        0.36449000239372253,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R1_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.2624000012874603,
+        0.164000004529953,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        0.3222599923610687,
+        0.11562000215053558,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "R1_lower",
+      "parent": "R1_upper",
+      "headBlenderMeters": [
+        0.3222599923610687,
+        0.11562000215053558,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        0.4018000066280365,
+        0.15128999948501587,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R1_sole",
+      "parent": "R1_lower",
+      "headBlenderMeters": [
+        0.4018000066280365,
+        0.15128999948501587,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        0.4018000066280365,
+        0.22098998725414276,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R2_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.27880001068115234,
+        0.008200000040233135,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        0.35095998644828796,
+        0.05535000190138817,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "R2_lower",
+      "parent": "R2_upper",
+      "headBlenderMeters": [
+        0.35095998644828796,
+        0.05535000190138817,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        0.43049997091293335,
+        -0.004509999882429838,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R2_sole",
+      "parent": "R2_lower",
+      "headBlenderMeters": [
+        0.43049997091293335,
+        -0.004509999882429838,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        0.43049997091293335,
+        0.06519000232219696,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R3_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.2583000063896179,
+        -0.14760001003742218,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        0.32635998725891113,
+        -0.1959799975156784,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "R3_lower",
+      "parent": "R3_upper",
+      "headBlenderMeters": [
+        0.32635998725891113,
+        -0.1959799975156784,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        0.4059000015258789,
+        -0.16031000018119812,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R3_sole",
+      "parent": "R3_lower",
+      "headBlenderMeters": [
+        0.4059000015258789,
+        -0.16031000018119812,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        0.4059000015258789,
+        -0.09060999751091003,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R4_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.22140000760555267,
+        -0.29520002007484436,
+        0.10167999565601349
+      ],
+      "tailBlenderMeters": [
+        0.25665998458862305,
+        -0.2480500042438507,
+        0.07380000501871109
+      ]
+    },
+    {
+      "name": "R4_lower",
+      "parent": "R4_upper",
+      "headBlenderMeters": [
+        0.25665998458862305,
+        -0.2480500042438507,
+        0.07380000501871109
+      ],
+      "tailBlenderMeters": [
+        0.3361999988555908,
+        -0.3079099953174591,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "R4_sole",
+      "parent": "R4_lower",
+      "headBlenderMeters": [
+        0.3361999988555908,
+        -0.3079099953174591,
+        0.014349999837577343
+      ],
+      "tailBlenderMeters": [
+        0.3361999988555908,
+        -0.23820999264717102,
+        0.014349999837577343
+      ]
+    },
+    {
+      "name": "antenna_hub",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.0,
+        0.2624000012874603,
+        0.09634999930858612
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.4755999743938446,
+        0.09019999951124191
+      ]
+    },
+    {
+      "name": "mantle_lip",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.0,
+        -0.27470001578330994,
+        0.08937999606132507
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.4673999845981598,
+        0.0778999999165535
+      ]
+    },
+    {
+      "name": "mantle_scute",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.0,
+        0.04100000113248825,
+        0.12710000574588776
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.2624000012874603,
+        0.12300000339746475
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_SOLE_L0",
+    "SOCKET_SOLE_L1",
+    "SOCKET_SOLE_L2",
+    "SOCKET_SOLE_L3",
+    "SOCKET_SOLE_L4",
+    "SOCKET_SOLE_R0",
+    "SOCKET_SOLE_R1",
+    "SOCKET_SOLE_R2",
+    "SOCKET_SOLE_R3",
+    "SOCKET_SOLE_R4",
+    "SOCKET_SENSOR_FORWARD",
+    "SOCKET_SPAWN_GROUND"
+  ],
+  "slots": {
+    "dorsal-shell": {
+      "kite-laminate": {
+        "nodes": [
+          "PART__dorsal-shell__kite-laminate"
+        ],
+        "default": true
+      },
+      "seal-shell": {
+        "nodes": [
+          "PART__dorsal-shell__seal-shell"
+        ],
+        "default": false
+      }
+    },
+    "tread-paddles": {
+      "long-hydrofoil": {
+        "nodes": [
+          "PART__tread-paddles__long-hydrofoil"
+        ],
+        "default": true
+      },
+      "notched-fan": {
+        "nodes": [
+          "PART__tread-paddles__notched-fan"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "dorsal-shell": "Same bind joints and anatomy markers across all combinations",
+    "tread-paddles": "Same bind joints and anatomy markers across all combinations"
+  },
+  "habitats": [
+    "coastline",
+    "shallow-water",
+    "underground-caves"
+  ],
+  "ecologicalRole": "peaceful",
+  "animations": [
+    "Idle",
+    "Alert",
+    "Hit",
+    "Defeat",
+    "Crawl",
+    "Walk",
+    "Run",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Clamp",
+    "Unclamp"
+  ],
+  "locomotionSpeedsMps": {
+    "Crawl": 0.05535,
+    "Walk": 0.05535,
+    "Run": 0.113775,
+    "Flee": 0.144086,
+    "TurnLeft": 0.0,
+    "TurnRight": 0.0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.12
+    ],
+    "speciesUniformScale": [
+      0.93,
+      1.07
+    ],
+    "individualScaleRelativeToSpecies": [
+      0.95,
+      1.045
+    ]
+  },
+  "collision": [
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.15,
+        0
+      ],
+      "halfExtents": [
+        0.43,
+        0.147,
+        0.51
+      ]
+    },
+    {
+      "type": "box",
+      "center": [
+        0,
+        0.1,
+        -0.454
+      ],
+      "halfExtents": [
+        0.19,
+        0.066,
+        0.098
+      ]
+    }
+  ],
+  "materials": [
+    "ARMOR__TideglassLimpet",
+    "BELLY__TideglassLimpet",
+    "SKIN_SECONDARY__TideglassLimpet",
+    "EYE__TideglassLimpet",
+    "PUPIL__TideglassLimpet",
+    "BIOLUMINESCENT__TideglassLimpet",
+    "CLAW__TideglassLimpet",
+    "SHELL__TideglassLimpet",
+    "SKIN_PRIMARY__TideglassLimpet"
+  ],
+  "description": "A wafer-thin shore shell on ten nearly hidden benthic paddles. The shallow and domed dorsal structures and two entirely different tread profiles are geometric alternatives, with no new bone-length requirements.",
+  "sizeCategory": "small",
+  "bodyPlanGroup": "arthropod",
+  "morphology": "A ventral horizontal disc carries two rows of five planing paddles. Ranks propagate low sinusoidal steps while the shell stays low. Short horizontal sensory mouth under the leading flange, no stalking legs or lobster chelae.",
+  "geometryRules": {
+    "dorsal-shell": {
+      "method": "7 material layers wrapped around an actual 20-sector outline, separate hinge overlaps and fixed paddle shoulder ports",
+      "controls": {
+        "kite-laminate": {
+          "dorsalPeakM": 0.219,
+          "approxLengthM": 1.13
+        },
+        "seal-shell": {
+          "dorsalPeakM": 0.29,
+          "approxLengthM": 0.97
+        }
+      },
+      "structuralDifference": "Low elongated wedge vs high transverse scalloped seal dome; joint ports never move."
+    },
+    "tread-paddles": {
+      "method": "Articulated hip and calf forms with custom matched sole-plane polygons",
+      "controls": {
+        "long-hydrofoil": {
+          "tipReachM": 0.07,
+          "halfWidthM": 0.084
+        },
+        "notched-fan": {
+          "tipReachM": 0.039,
+          "halfWidthM": 0.122
+        }
+      },
+      "structuralDifference": "Wide blunt radial fan or tapering long paddles, contact and limb count constant."
+    }
+  },
+  "spawnConstraints": {
+    "maxRecommendedSlopeDegrees": 7,
+    "role": "passive grazer",
+    "groundLayer": "damp level shore shelves and shallow benthic floor; crawler does not swim",
+    "clearanceM": 1.2,
+    "groupSize": [
+      1,
+      6
+    ]
+  },
+  "footContacts": {
+    "Crawl": {
+      "stanceFraction": 0.77,
+      "footPhase": {
+        "L0": 0.0,
+        "L1": 0.195,
+        "L2": 0.39,
+        "L3": 0.585,
+        "L4": 0.78,
+        "R0": 0.47,
+        "R1": 0.665,
+        "R2": 0.86,
+        "R3": 0.05499999999999994,
+        "R4": 0.25
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.1107,
+      "seconds": 2.0
+    },
+    "Walk": {
+      "stanceFraction": 0.77,
+      "footPhase": {
+        "L0": 0.0,
+        "L1": 0.195,
+        "L2": 0.39,
+        "L3": 0.585,
+        "L4": 0.78,
+        "R0": 0.47,
+        "R1": 0.665,
+        "R2": 0.86,
+        "R3": 0.05499999999999994,
+        "R4": 0.25
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.1107,
+      "seconds": 2.0
+    },
+    "Run": {
+      "stanceFraction": 0.72,
+      "footPhase": {
+        "L0": 0.0,
+        "L1": 0.195,
+        "L2": 0.39,
+        "L3": 0.585,
+        "L4": 0.78,
+        "R0": 0.47,
+        "R1": 0.665,
+        "R2": 0.86,
+        "R3": 0.05499999999999994,
+        "R4": 0.25
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.1517,
+      "seconds": 1.333333
+    },
+    "Flee": {
+      "stanceFraction": 0.68,
+      "footPhase": {
+        "L0": 0.0,
+        "L1": 0.195,
+        "L2": 0.39,
+        "L3": 0.585,
+        "L4": 0.78,
+        "R0": 0.47,
+        "R1": 0.665,
+        "R2": 0.86,
+        "R3": 0.05499999999999994,
+        "R4": 0.25
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.1681,
+      "seconds": 1.166667
+    },
+    "TurnLeft": {
+      "stanceFraction": 0.74,
+      "footPhase": {
+        "L0": 0.0,
+        "L1": 0.195,
+        "L2": 0.39,
+        "L3": 0.585,
+        "L4": 0.78,
+        "R0": 0.47,
+        "R1": 0.665,
+        "R2": 0.86,
+        "R3": 0.05499999999999994,
+        "R4": 0.25
+      },
+      "yawRadiansPerSecond": 0.11454545454545455,
+      "strideMeters": 0.0,
+      "seconds": 1.833333
+    },
+    "TurnRight": {
+      "stanceFraction": 0.74,
+      "footPhase": {
+        "L0": 0.0,
+        "L1": 0.195,
+        "L2": 0.39,
+        "L3": 0.585,
+        "L4": 0.78,
+        "R0": 0.47,
+        "R1": 0.665,
+        "R2": 0.86,
+        "R3": 0.05499999999999994,
+        "R4": 0.25
+      },
+      "yawRadiansPerSecond": -0.11454545454545455,
+      "strideMeters": 0.0,
+      "seconds": 1.833333
+    }
+  },
+  "clipPlayback": {
+    "loop": [
+      "Idle",
+      "Crawl",
+      "Walk",
+      "Run",
+      "Flee",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "oneShot": [
+      "Alert",
+      "Hit",
+      "Defeat",
+      "Clamp",
+      "Unclamp"
+    ]
+  },
+  "motionProfile": {
+    "controller": "Translate and yaw game root separately. Use clip speed \u00d7 uniformScale \u00d7 playback rate; snap/hold one-shot positions as documented.",
+    "gait": "Five-rank metachronal wave; opposing wave phase offset .47. Walk and Crawl identical runtime aliases; movement along local -Z; shielded Clamp and Unclamp are stationary and need no attack implementation.",
+    "depth": "Use an actual seabed; this asset cannot hover or swim."
+  }
+}

@@ -1,0 +1,3687 @@
+{
+  "schemaVersion": 1,
+  "description": "Companion designs and support objects",
+  "coordinateSystem": {
+    "units": "meters",
+    "gltf": "+X right, +Y up, -Z forward",
+    "blender": "+X right, +Y forward, +Z up"
+  },
+  "assetIds": [
+    "companion-bond-bloom",
+    "companion-glimbell",
+    "companion-kitefin",
+    "companion-nectar-prism",
+    "companion-nest-perch",
+    "companion-nib",
+    "companion-pebblepup",
+    "companion-pipfern",
+    "companion-sprig-skipper"
+  ],
+  "assets": [
+    {
+      "id": "companion-bond-bloom",
+      "displayName": "Bond Bloom",
+      "glb": "companions/companion-bond-bloom/companion-bond-bloom.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_EFFECT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "BondBloom",
+          "seconds": 3,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "companion-glimbell",
+      "displayName": "Glimbell",
+      "glb": "companions/companion-glimbell/companion-glimbell.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "root": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_LOOK": {
+          "translation": [
+            0,
+            0.421,
+            -0.185
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_OFFERING": {
+          "translation": [
+            0,
+            0.488,
+            -0.2534976
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_BOND": {
+          "translation": [
+            0,
+            0.688,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "CONTACT_DECK": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 3.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Hover",
+          "seconds": 2.2916667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "FollowFast",
+          "seconds": 1.625,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Stop",
+          "seconds": 0.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "LookAt",
+          "seconds": 1.9583334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Obstacle",
+          "seconds": 1.5416666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Happy",
+          "seconds": 2.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Curious",
+          "seconds": 2.4583333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Scared",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Sleepy",
+          "seconds": 2.7916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Playful",
+          "seconds": 2.6666667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Trusting",
+          "seconds": 2.375,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Board",
+          "seconds": 2.125,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "PerchRest",
+          "seconds": 3.625,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "ellipsoid",
+          "center": [
+            0,
+            0.414,
+            0
+          ],
+          "radii": [
+            0.145,
+            0.171,
+            0.136
+          ],
+          "purpose": "Selection/habitat approximation only, not active hit collider."
+        }
+      ]
+    },
+    {
+      "id": "companion-kitefin",
+      "displayName": "Kitefin",
+      "glb": "companions/companion-kitefin/companion-kitefin.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "root": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_LOOK": {
+          "translation": [
+            0,
+            0.292,
+            -0.158
+          ],
+          "rotation": [
+            -1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_OFFERING": {
+          "translation": [
+            0,
+            0.311,
+            -0.2345033
+          ],
+          "rotation": [
+            -1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_BOND": {
+          "translation": [
+            0,
+            0.4578084,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "CONTACT_DECK": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 3.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Fly",
+          "seconds": 1.625,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "FollowFast",
+          "seconds": 1.1666666,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Stop",
+          "seconds": 0.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "LookAt",
+          "seconds": 1.9583334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Obstacle",
+          "seconds": 1.5416666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Happy",
+          "seconds": 2.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Curious",
+          "seconds": 2.4583333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Scared",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Sleepy",
+          "seconds": 2.7916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Playful",
+          "seconds": 2.6666667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Trusting",
+          "seconds": 2.375,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Board",
+          "seconds": 2.125,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "PerchRest",
+          "seconds": 3.625,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "ellipsoid",
+          "center": [
+            0,
+            0.237,
+            0
+          ],
+          "radii": [
+            0.282,
+            0.095,
+            0.205
+          ],
+          "purpose": "Selection/habitat approximation only, not active hit collider."
+        }
+      ]
+    },
+    {
+      "id": "companion-nectar-prism",
+      "displayName": "Nectar Prism",
+      "glb": "companions/companion-nectar-prism/companion-nectar-prism.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_OFFERING": {
+          "translation": [
+            0,
+            0.22,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Present",
+          "seconds": 1.8333334,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": []
+    },
+    {
+      "id": "companion-nest-perch",
+      "displayName": "Nest Perch",
+      "glb": "companions/companion-nest-perch/companion-nest-perch.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_COMPANION_REST": {
+          "translation": [
+            0,
+            0.085,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_MOUNT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [],
+      "localColliders": [
+        {
+          "shape": "box",
+          "center": [
+            0,
+            0.033,
+            0
+          ],
+          "halfExtents": [
+            0.46,
+            0.033,
+            0.48
+          ]
+        }
+      ]
+    },
+    {
+      "id": "companion-nib",
+      "displayName": "Nib",
+      "glb": "companions/companion-nib/companion-nib.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "screen_eye_-1": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "screen_eye_-1_1": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "screen_eye_-1_2": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "screen_eye_1": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "screen_eye_1_1": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "screen_eye_1_2": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "root": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_LOOK": {
+          "translation": [
+            0,
+            0.324,
+            -0.153
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_OFFERING": {
+          "translation": [
+            0,
+            0.28,
+            -0.1770001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_BOND": {
+          "translation": [
+            0,
+            0.578,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "CONTACT_DECK": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 3.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Roll",
+          "seconds": 2.4166667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "FollowFast",
+          "seconds": 1.4166666,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Stop",
+          "seconds": 0.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "LookAt",
+          "seconds": 1.9583334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Obstacle",
+          "seconds": 1.5416666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Happy",
+          "seconds": 2.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Curious",
+          "seconds": 2.4583333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Scared",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Sleepy",
+          "seconds": 2.7916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Playful",
+          "seconds": 2.6666667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Trusting",
+          "seconds": 2.375,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Board",
+          "seconds": 2.125,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "PerchRest",
+          "seconds": 3.625,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "ellipsoid",
+          "center": [
+            0,
+            0.206,
+            0
+          ],
+          "radii": [
+            0.12,
+            0.174,
+            0.09
+          ],
+          "purpose": "Selection/habitat approximation only, not active hit collider."
+        }
+      ]
+    },
+    {
+      "id": "companion-pebblepup",
+      "displayName": "Pebblepup",
+      "glb": "companions/companion-pebblepup/companion-pebblepup.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "root": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_LOOK": {
+          "translation": [
+            0,
+            0.362,
+            -0.3510001
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "ANCHOR_OFFERING": {
+          "translation": [
+            0,
+            0.274,
+            -0.4489232
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "CONTACT_FOOT_1": {
+          "translation": [
+            -0.112,
+            0,
+            0.215
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            0.9999999
+          ]
+        },
+        "CONTACT_FOOT_2": {
+          "translation": [
+            -0.112,
+            0,
+            -0.148
+          ],
+          "rotation": [
+            1e-07,
+            -1e-07,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "CONTACT_FOOT_3": {
+          "translation": [
+            0.112,
+            0,
+            0.215
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            0.9999999
+          ]
+        },
+        "CONTACT_FOOT_4": {
+          "translation": [
+            0.112,
+            0,
+            -0.148
+          ],
+          "rotation": [
+            1e-07,
+            1e-07,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "ANCHOR_BOND": {
+          "translation": [
+            0,
+            0.5632417,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "CONTACT_DECK": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 3.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.2083334,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "FollowFast",
+          "seconds": 0.875,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Stop",
+          "seconds": 0.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "LookAt",
+          "seconds": 1.9583334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Obstacle",
+          "seconds": 1.5416666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Happy",
+          "seconds": 2.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Curious",
+          "seconds": 2.4583333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Scared",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Sleepy",
+          "seconds": 2.7916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Playful",
+          "seconds": 2.6666667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Trusting",
+          "seconds": 2.375,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Board",
+          "seconds": 2.125,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "PerchRest",
+          "seconds": 3.625,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "ellipsoid",
+          "center": [
+            0,
+            0.2,
+            0
+          ],
+          "radii": [
+            0.172,
+            0.169,
+            0.269
+          ],
+          "purpose": "Selection/habitat approximation only, not active hit collider."
+        }
+      ]
+    },
+    {
+      "id": "companion-pipfern",
+      "displayName": "Pipfern",
+      "glb": "companions/companion-pipfern/companion-pipfern.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "root": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_LOOK": {
+          "translation": [
+            0,
+            0.366,
+            -0.175
+          ],
+          "rotation": [
+            -1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "ANCHOR_OFFERING": {
+          "translation": [
+            0,
+            0.26,
+            -0.2398639
+          ],
+          "rotation": [
+            -1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            0.9999998
+          ]
+        },
+        "CONTACT_FOOT_1": {
+          "translation": [
+            -0.11938,
+            1e-07,
+            -0.07252
+          ],
+          "rotation": [
+            -1e-07,
+            -2e-07,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999995,
+            0.9999998
+          ]
+        },
+        "CONTACT_FOOT_2": {
+          "translation": [
+            0.13516,
+            0,
+            -0.10388
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1
+          ]
+        },
+        "CONTACT_FOOT_3": {
+          "translation": [
+            0.02302,
+            -1e-07,
+            0.11564
+          ],
+          "rotation": [
+            -1e-07,
+            0,
+            1e-07,
+            1
+          ],
+          "scale": [
+            1.0000003,
+            1.0000004,
+            1.0000007
+          ]
+        },
+        "ANCHOR_BOND": {
+          "translation": [
+            0,
+            0.5874283,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "CONTACT_DECK": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 3.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Walk",
+          "seconds": 1.4166666,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "FollowFast",
+          "seconds": 0.9583333,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Stop",
+          "seconds": 0.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "LookAt",
+          "seconds": 1.9583334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Obstacle",
+          "seconds": 1.5416666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Happy",
+          "seconds": 2.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Curious",
+          "seconds": 2.4583333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Scared",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Sleepy",
+          "seconds": 2.7916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Playful",
+          "seconds": 2.6666667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Trusting",
+          "seconds": 2.375,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Board",
+          "seconds": 2.125,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "PerchRest",
+          "seconds": 3.625,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "ellipsoid",
+          "center": [
+            0,
+            0.186,
+            0
+          ],
+          "radii": [
+            0.203,
+            0.178,
+            0.131
+          ],
+          "purpose": "Selection/habitat approximation only, not active hit collider."
+        }
+      ]
+    },
+    {
+      "id": "companion-sprig-skipper",
+      "displayName": "Sprig Skipper",
+      "glb": "companions/companion-sprig-skipper/companion-sprig-skipper.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "root": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "ANCHOR_LOOK": {
+          "translation": [
+            0,
+            0.42,
+            -0.158
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000004,
+            1.0000001
+          ]
+        },
+        "ANCHOR_OFFERING": {
+          "translation": [
+            0,
+            0.316,
+            -0.2587002
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000004,
+            1.0000001
+          ]
+        },
+        "CONTACT_FOOT_1": {
+          "translation": [
+            -0.118,
+            0,
+            -0.035
+          ],
+          "rotation": [
+            0,
+            0,
+            1e-07,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1
+          ]
+        },
+        "CONTACT_FOOT_2": {
+          "translation": [
+            0.118,
+            0,
+            -0.035
+          ],
+          "rotation": [
+            0,
+            0,
+            -1e-07,
+            1
+          ],
+          "scale": [
+            1,
+            1.0000001,
+            1
+          ]
+        },
+        "ANCHOR_BOND": {
+          "translation": [
+            0,
+            0.7381898,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "CONTACT_DECK": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 3.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Hop",
+          "seconds": 1.2083334,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "FollowFast",
+          "seconds": 0.9166667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 1.4166666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Stop",
+          "seconds": 0.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "LookAt",
+          "seconds": 1.9583334,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Obstacle",
+          "seconds": 1.5416666,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Happy",
+          "seconds": 2.25,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Curious",
+          "seconds": 2.4583333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Scared",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Sleepy",
+          "seconds": 2.7916667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Playful",
+          "seconds": 2.6666667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Trusting",
+          "seconds": 2.375,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Alert",
+          "seconds": 1.875,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Board",
+          "seconds": 2.125,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "PerchRest",
+          "seconds": 3.625,
+          "mode": "repeat",
+          "holdLastPose": false
+        }
+      ],
+      "localColliders": [
+        {
+          "shape": "ellipsoid",
+          "center": [
+            0,
+            0.242,
+            0
+          ],
+          "radii": [
+            0.122,
+            0.23,
+            0.136
+          ],
+          "purpose": "Selection/habitat approximation only, not active hit collider."
+        }
+      ]
+    }
+  ],
+  "authoredGroups": {
+    "companions": {
+      "category": "companions",
+      "assets": [
+        {
+          "id": "companion-bond-bloom",
+          "displayName": "Bond Bloom",
+          "description": "A reusable slow color-locked positive interaction cue; no UI, camera or gameplay logic.",
+          "category": "companion-prop",
+          "source": "../source/companions/companion-bond-bloom/companion-bond-bloom.blend",
+          "blend": "../source/companions/companion-bond-bloom/companion-bond-bloom.blend",
+          "glb": "companions/companion-bond-bloom/companion-bond-bloom.glb",
+          "anchors": {
+            "ANCHOR_EFFECT": {
+              "translationGLTF": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "animations": {
+            "BondBloom": {
+              "loop": true,
+              "seconds": 3,
+              "comfort": "Five softly drifting geometry motes and one slow scale cycle. No flicker, camera or large bright bloom."
+            }
+          },
+          "colliders": [],
+          "environment": {
+            "visualOnly": true
+          }
+        },
+        {
+          "id": "companion-glimbell",
+          "displayName": "Glimbell",
+          "category": "companion",
+          "description": "A tiny fluted lamp-jelly that hovers by a soft elastic bell, five rhythmically folding tentacles and a tucked oral curtain.",
+          "gameplay": "Peaceful optional follower model; no skills, taming values, navigation, camera control or runtime behavior are implied.",
+          "authoredSizeMeters": [
+            0.439656,
+            0.488,
+            0.424106
+          ],
+          "source": "../source/companions/companion-glimbell/companion-glimbell.blend",
+          "blend": "../source/companions/companion-glimbell/companion-glimbell.blend",
+          "glb": "companions/companion-glimbell/companion-glimbell.glb",
+          "anchors": {
+            "CONTACT_DECK": {
+              "translationGLTF": [
+                0.0,
+                0.0,
+                -0.0
+              ],
+              "parentBone": "root"
+            },
+            "ANCHOR_LOOK": {
+              "translationGLTF": [
+                0.0,
+                0.421,
+                -0.185
+              ],
+              "parentBone": "look"
+            },
+            "ANCHOR_OFFERING": {
+              "translationGLTF": [
+                0.0,
+                0.488,
+                -0.2534976
+              ],
+              "parentBone": "look"
+            },
+            "ANCHOR_BOND": {
+              "translationGLTF": [
+                0.0,
+                0.688,
+                -0.0
+              ],
+              "parentBone": "root"
+            }
+          },
+          "colliders": [
+            {
+              "shape": "ellipsoid",
+              "center": [
+                0,
+                0.414,
+                0
+              ],
+              "radii": [
+                0.145,
+                0.171,
+                0.136
+              ],
+              "purpose": "Selection/habitat approximation only, not active hit collider."
+            }
+          ],
+          "animations": {
+            "Idle": {
+              "seconds": 3.5,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Hover": {
+              "seconds": 2.291667,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.31,
+              "rootMotion": false
+            },
+            "FollowFast": {
+              "seconds": 1.625,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.48,
+              "rootMotion": false
+            },
+            "TurnLeft": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": 0.45
+            },
+            "TurnRight": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": -0.45
+            },
+            "Stop": {
+              "seconds": 0.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "LookAt": {
+              "seconds": 1.958333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Obstacle": {
+              "seconds": 1.541667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Happy": {
+              "seconds": 2.25,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Curious": {
+              "seconds": 2.458333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Scared": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Sleepy": {
+              "seconds": 2.791667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Playful": {
+              "seconds": 2.666667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Trusting": {
+              "seconds": 2.375,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Alert": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Board": {
+              "seconds": 2.125,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding."
+            },
+            "PerchRest": {
+              "seconds": 3.625,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding."
+            }
+          },
+          "locomotion": {
+            "defaultClip": "Hover",
+            "fasterClip": "FollowFast",
+            "profile": "five consecutively folding organs with squash across active bell but steady eye mark",
+            "requiresRuntimeSteering": true
+          },
+          "faceAndPersonality": "Bell opens with confidence and crinkles around sub-bell tentacle curl when nervous.",
+          "palette": {
+            "base": "4DCAC6",
+            "secondary": "2385B5",
+            "accent": "A07BEF"
+          },
+          "environment": {
+            "habitats": [
+              "shallow water",
+              "wetland",
+              "coastline",
+              "underground caves"
+            ],
+            "avoid": [
+              "spawning inside occupied cockpit",
+              "placing directly in walkways"
+            ],
+            "smallFollower": true
+          },
+          "trustedOffering": "companion-nectar-prism",
+          "restDevice": "companion-nest-perch",
+          "perchClip": "PerchRest",
+          "groundDatum": "A flying or hovering species has positive native belly clearance; logical deck origin stays fixed.",
+          "boundsGLTF": [
+            [
+              -0.215996,
+              0.22366
+            ],
+            [
+              0.12,
+              0.608
+            ],
+            [
+              -0.205608,
+              0.218498
+            ]
+          ],
+          "testedHoverCabins": {
+            "mode": "No platform. Add a ship-local logical marker honoring actual file root. Mount unscaled on marker, play PerchRest; glide in via Codex. No movement/camera or auto-install logic included. Closed canopy and exact authored reference configs only.",
+            "placements": [
+              {
+                "ship": "aegis-bastion",
+                "scale": 1.0,
+                "placementBlenderXYZ": [
+                  -0.54,
+                  -0.14,
+                  2.05
+                ],
+                "placementGLTFXYZ": [
+                  -0.54,
+                  2.05,
+                  0.14
+                ],
+                "rays": 2916,
+                "poses": 12,
+                "clip": "PerchRest",
+                "fullSolidTriangleOverlap": 0,
+                "closedCanopy": true
+              },
+              {
+                "ship": "nebula-manta",
+                "scale": 1.0,
+                "placementBlenderXYZ": [
+                  -0.74,
+                  -0.12,
+                  0.99
+                ],
+                "placementGLTFXYZ": [
+                  -0.74,
+                  0.99,
+                  0.12
+                ],
+                "rays": 2916,
+                "poses": 12,
+                "clip": "PerchRest",
+                "fullSolidTriangleOverlap": 0,
+                "closedCanopy": true
+              },
+              {
+                "ship": "verdant-warden",
+                "scale": 1.0,
+                "placementBlenderXYZ": [
+                  -0.64,
+                  0.37,
+                  0.95
+                ],
+                "placementGLTFXYZ": [
+                  -0.64,
+                  0.95,
+                  -0.37
+                ],
+                "rays": 2916,
+                "poses": 12,
+                "clip": "PerchRest",
+                "fullSolidTriangleOverlap": 0,
+                "closedCanopy": true
+              },
+              {
+                "ship": "atlas-courier",
+                "scale": 1.0,
+                "placementBlenderXYZ": [
+                  -0.74,
+                  0.12,
+                  1.07
+                ],
+                "placementGLTFXYZ": [
+                  -0.74,
+                  1.07,
+                  -0.12
+                ],
+                "rays": 2916,
+                "poses": 12,
+                "clip": "PerchRest",
+                "fullSolidTriangleOverlap": 0,
+                "closedCanopy": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "companion-kitefin",
+          "displayName": "Kitefin",
+          "category": "companion",
+          "description": "Four-winged dusk pollinator, shaped like a tiny floating papercraft ray with a fluked abdomen and folded landing spars.",
+          "gameplay": "Peaceful optional follower model; no skills, taming values, navigation, camera control or runtime behavior are implied.",
+          "authoredSizeMeters": [
+            0.855118,
+            0.272618,
+            0.639712
+          ],
+          "source": "../source/companions/companion-kitefin/companion-kitefin.blend",
+          "blend": "../source/companions/companion-kitefin/companion-kitefin.blend",
+          "glb": "companions/companion-kitefin/companion-kitefin.glb",
+          "anchors": {
+            "CONTACT_DECK": {
+              "translationGLTF": [
+                0.0,
+                0.0,
+                -0.0
+              ],
+              "parentBone": "root"
+            },
+            "ANCHOR_LOOK": {
+              "translationGLTF": [
+                0.0,
+                0.292,
+                -0.158
+              ],
+              "parentBone": "look"
+            },
+            "ANCHOR_OFFERING": {
+              "translationGLTF": [
+                0.0,
+                0.311,
+                -0.2345033
+              ],
+              "parentBone": "look"
+            },
+            "ANCHOR_BOND": {
+              "translationGLTF": [
+                0.0,
+                0.4578084,
+                -0.0
+              ],
+              "parentBone": "root"
+            }
+          },
+          "colliders": [
+            {
+              "shape": "ellipsoid",
+              "center": [
+                0,
+                0.237,
+                0
+              ],
+              "radii": [
+                0.282,
+                0.095,
+                0.205
+              ],
+              "purpose": "Selection/habitat approximation only, not active hit collider."
+            }
+          ],
+          "animations": {
+            "Idle": {
+              "seconds": 3.5,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Fly": {
+              "seconds": 1.625,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.5,
+              "rootMotion": false
+            },
+            "FollowFast": {
+              "seconds": 1.166667,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.75,
+              "rootMotion": false
+            },
+            "TurnLeft": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": 0.45
+            },
+            "TurnRight": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": -0.45
+            },
+            "Stop": {
+              "seconds": 0.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "LookAt": {
+              "seconds": 1.958333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Obstacle": {
+              "seconds": 1.541667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Happy": {
+              "seconds": 2.25,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Curious": {
+              "seconds": 2.458333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Scared": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Sleepy": {
+              "seconds": 2.791667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Playful": {
+              "seconds": 2.666667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Trusting": {
+              "seconds": 2.375,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Alert": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Board": {
+              "seconds": 2.125,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding."
+            },
+            "PerchRest": {
+              "seconds": 3.625,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding."
+            }
+          },
+          "locomotion": {
+            "defaultClip": "Fly",
+            "fasterClip": "FollowFast",
+            "profile": "independent tandem pairs; lands by folding upward and trailing the abdomen gently",
+            "requiresRuntimeSteering": true
+          },
+          "faceAndPersonality": "Four wings flutter in offset pulses and fold into a conspicuous fan when at rest.",
+          "palette": {
+            "base": "F08A55",
+            "secondary": "AE4E76",
+            "accent": "F0B76C",
+            "wing": "C46BC0"
+          },
+          "environment": {
+            "habitats": [
+              "open sky",
+              "dense vegetation",
+              "coastline",
+              "forest floor"
+            ],
+            "avoid": [
+              "spawning inside occupied cockpit",
+              "placing directly in walkways"
+            ],
+            "smallFollower": true
+          },
+          "trustedOffering": "companion-nectar-prism",
+          "restDevice": "companion-nest-perch",
+          "perchClip": "PerchRest",
+          "groundDatum": "A flying or hovering species has positive native belly clearance; logical deck origin stays fixed.",
+          "boundsGLTF": [
+            [
+              -0.428793,
+              0.426325
+            ],
+            [
+              0.10519,
+              0.377808
+            ],
+            [
+              -0.440209,
+              0.199503
+            ]
+          ]
+        },
+        {
+          "id": "companion-nectar-prism",
+          "displayName": "Nectar Prism",
+          "description": "Offerable geometric cell fruit in a tiny seed pod dish. Animation is a visual invitation only.",
+          "category": "companion-prop",
+          "source": "../source/companions/companion-nectar-prism/companion-nectar-prism.blend",
+          "blend": "../source/companions/companion-nectar-prism/companion-nectar-prism.blend",
+          "glb": "companions/companion-nectar-prism/companion-nectar-prism.glb",
+          "anchors": {
+            "ANCHOR_OFFERING": {
+              "translationGLTF": [
+                0,
+                0.22,
+                0
+              ]
+            }
+          },
+          "animations": {
+            "Present": {
+              "loop": false,
+              "seconds": 1.8333333333333333
+            }
+          },
+          "colliders": [],
+          "environment": {
+            "handheld": true
+          }
+        },
+        {
+          "id": "companion-nest-perch",
+          "displayName": "Nest Perch",
+          "description": "Low-profile compact textured-by-geometry rest platform with a named companion deck registration point.",
+          "category": "companion-prop",
+          "source": "../source/companions/companion-nest-perch/companion-nest-perch.blend",
+          "blend": "../source/companions/companion-nest-perch/companion-nest-perch.blend",
+          "glb": "companions/companion-nest-perch/companion-nest-perch.glb",
+          "anchors": {
+            "ANCHOR_COMPANION_REST": {
+              "translationGLTF": [
+                0,
+                0.085,
+                0
+              ]
+            },
+            "ANCHOR_MOUNT": {
+              "translationGLTF": [
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "animations": {},
+          "walkableTopY": 0.085,
+          "restSurfaceInnerRadiiMeters": [
+            0.372,
+            0.403
+          ],
+          "colliders": [
+            {
+              "shape": "box",
+              "center": [
+                0,
+                0.033,
+                0
+              ],
+              "halfExtents": [
+                0.46,
+                0.033,
+                0.48
+              ]
+            }
+          ],
+          "environment": {
+            "surface": "level clear perch shelf, bay or suitably spacious cockpit; not a pp-standard-v1 attachment. Fit each seat and raycast its clearance first. One companion only.",
+            "mountCompatibility": "floor registration through ANCHOR_MOUNT; no claimed authored ship socket compatibility"
+          }
+        },
+        {
+          "id": "companion-nib",
+          "displayName": "Nib",
+          "category": "companion",
+          "description": "One-wheel survey robot. Small chamfered case floats on articulation arms, glows with two physical display pupils and expressive independently pivoting metal ears.",
+          "gameplay": "Peaceful optional follower model; no skills, taming values, navigation, camera control or runtime behavior are implied.",
+          "authoredSizeMeters": [
+            0.363172,
+            0.498,
+            0.282
+          ],
+          "source": "../source/companions/companion-nib/companion-nib.blend",
+          "blend": "../source/companions/companion-nib/companion-nib.blend",
+          "glb": "companions/companion-nib/companion-nib.glb",
+          "anchors": {
+            "CONTACT_DECK": {
+              "translationGLTF": [
+                0.0,
+                0.0,
+                -0.0
+              ],
+              "parentBone": "root"
+            },
+            "ANCHOR_LOOK": {
+              "translationGLTF": [
+                0.0,
+                0.324,
+                -0.153
+              ],
+              "parentBone": "look"
+            },
+            "ANCHOR_OFFERING": {
+              "translationGLTF": [
+                0.0,
+                0.28,
+                -0.177
+              ],
+              "parentBone": "look"
+            },
+            "ANCHOR_BOND": {
+              "translationGLTF": [
+                0.0,
+                0.578,
+                -0.0
+              ],
+              "parentBone": "root"
+            }
+          },
+          "colliders": [
+            {
+              "shape": "ellipsoid",
+              "center": [
+                0,
+                0.206,
+                0
+              ],
+              "radii": [
+                0.12,
+                0.174,
+                0.09
+              ],
+              "purpose": "Selection/habitat approximation only, not active hit collider."
+            }
+          ],
+          "animations": {
+            "Idle": {
+              "seconds": 3.5,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Roll": {
+              "seconds": 2.416667,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.3,
+              "rootMotion": false
+            },
+            "FollowFast": {
+              "seconds": 1.416667,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.51,
+              "rootMotion": false
+            },
+            "TurnLeft": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": 0.43
+            },
+            "TurnRight": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": -0.43
+            },
+            "Stop": {
+              "seconds": 0.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "LookAt": {
+              "seconds": 1.958333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Obstacle": {
+              "seconds": 1.541667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Happy": {
+              "seconds": 2.25,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Curious": {
+              "seconds": 2.458333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Scared": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Sleepy": {
+              "seconds": 2.791667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Playful": {
+              "seconds": 2.666667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Trusting": {
+              "seconds": 2.375,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Alert": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false
+            },
+            "Board": {
+              "seconds": 2.125,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding."
+            },
+            "PerchRest": {
+              "seconds": 3.625,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding."
+            }
+          },
+          "locomotion": {
+            "defaultClip": "Roll",
+            "fasterClip": "FollowFast",
+            "profile": "rolling rim with physical hub, chassis sprung over axle and independently dipping sensor mast",
+            "requiresRuntimeSteering": true
+          },
+          "faceAndPersonality": "Two eye display shutters plus independent receiver pitch.",
+          "palette": {
+            "base": "E4BC5D",
+            "secondary": "42B0A7",
+            "accent": "E07660"
+          },
+          "environment": {
+            "habitats": [
+              "ancient ruins",
+              "open grassland",
+              "mountain foothills",
+              "underground caves"
+            ],
+            "avoid": [
+              "spawning inside occupied cockpit",
+              "placing directly in walkways"
+            ],
+            "smallFollower": true
+          },
+          "trustedOffering": "companion-nectar-prism",
+          "restDevice": "companion-nest-perch",
+          "perchClip": "PerchRest",
+          "groundDatum": "A flying or hovering species has positive native belly clearance; logical deck origin stays fixed.",
+          "boundsGLTF": [
+            [
+              -0.181586,
+              0.181586
+            ],
+            [
+              0.0,
+              0.498
+            ],
+            [
+              -0.115,
+              0.167
+            ]
+          ]
+        },
+        {
+          "id": "companion-pebblepup",
+          "displayName": "Pebblepup",
+          "category": "companion",
+          "description": "Tiny four-legged velvet grazer: blunt mask, big hinged fan ears, arched back and a soft three-joint shepherd tail.",
+          "gameplay": "Peaceful optional follower model; no skills, taming values, navigation, camera control or runtime behavior are implied.",
+          "authoredSizeMeters": [
+            0.520451,
+            0.483242,
+            0.841226
+          ],
+          "source": "../source/companions/companion-pebblepup/companion-pebblepup.blend",
+          "blend": "../source/companions/companion-pebblepup/companion-pebblepup.blend",
+          "glb": "companions/companion-pebblepup/companion-pebblepup.glb",
+          "anchors": {
+            "CONTACT_DECK": {
+              "translationGLTF": [
+                0.0,
+                0.0,
+                -0.0
+              ],
+              "parentBone": "root"
+            },
+            "ANCHOR_LOOK": {
+              "translationGLTF": [
+                0.0,
+                0.362,
+                -0.351
+              ],
+              "parentBone": "look"
+            },
+            "CONTACT_FOOT_1": {
+              "translationGLTF": [
+                -0.112,
+                0.0,
+                0.215
+              ],
+              "parentBone": "leg00_sole"
+            },
+            "CONTACT_FOOT_2": {
+              "translationGLTF": [
+                -0.112,
+                0.0,
+                -0.148
+              ],
+              "parentBone": "leg01_sole"
+            },
+            "CONTACT_FOOT_3": {
+              "translationGLTF": [
+                0.112,
+                0.0,
+                0.215
+              ],
+              "parentBone": "leg02_sole"
+            },
+            "CONTACT_FOOT_4": {
+              "translationGLTF": [
+                0.112,
+                0.0,
+                -0.148
+              ],
+              "parentBone": "leg03_sole"
+            },
+            "ANCHOR_OFFERING": {
+              "translationGLTF": [
+                0.0,
+                0.274,
+                -0.4489233
+              ],
+              "parentBone": "look"
+            },
+            "ANCHOR_BOND": {
+              "translationGLTF": [
+                0.0,
+                0.5632417,
+                -0.0
+              ],
+              "parentBone": "root"
+            }
+          },
+          "colliders": [
+            {
+              "shape": "ellipsoid",
+              "center": [
+                0,
+                0.2,
+                0
+              ],
+              "radii": [
+                0.172,
+                0.169,
+                0.269
+              ],
+              "purpose": "Selection/habitat approximation only, not active hit collider."
+            }
+          ],
+          "animations": {
+            "Idle": {
+              "seconds": 3.5,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Walk": {
+              "seconds": 1.208333,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.245,
+              "rootMotion": false,
+              "stanceDuty": 0.69,
+              "cycleTravelM": 0.29604166666666665,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0,
+                "CONTACT_FOOT_2": 0.5,
+                "CONTACT_FOOT_3": 0.5,
+                "CONTACT_FOOT_4": 0
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "FollowFast": {
+              "seconds": 0.875,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.383,
+              "rootMotion": false,
+              "stanceDuty": 0.69,
+              "cycleTravelM": 0.33512499999999995,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0,
+                "CONTACT_FOOT_2": 0.5,
+                "CONTACT_FOOT_3": 0.5,
+                "CONTACT_FOOT_4": 0
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "TurnLeft": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": 0.39,
+              "stanceDuty": 0.69,
+              "cycleTravelM": 0,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0,
+                "CONTACT_FOOT_2": 0.5,
+                "CONTACT_FOOT_3": 0.5,
+                "CONTACT_FOOT_4": 0
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "TurnRight": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": -0.39,
+              "stanceDuty": 0.69,
+              "cycleTravelM": 0,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0,
+                "CONTACT_FOOT_2": 0.5,
+                "CONTACT_FOOT_3": 0.5,
+                "CONTACT_FOOT_4": 0
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Stop": {
+              "seconds": 0.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "LookAt": {
+              "seconds": 1.958333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Obstacle": {
+              "seconds": 1.541667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Happy": {
+              "seconds": 2.25,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Curious": {
+              "seconds": 2.458333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Scared": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Sleepy": {
+              "seconds": 2.791667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Playful": {
+              "seconds": 2.666667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Trusting": {
+              "seconds": 2.375,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Alert": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Board": {
+              "seconds": 2.125,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding.",
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "PerchRest": {
+              "seconds": 3.625,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding.",
+              "maxAnalyticTargetClampM": 0.0
+            }
+          },
+          "locomotion": {
+            "defaultClip": "Walk",
+            "fasterClip": "FollowFast",
+            "profile": "diagonal four-foot pace; tail follows anticipation and recovery",
+            "requiresRuntimeSteering": true
+          },
+          "faceAndPersonality": "Forward sniff, fan ears, and expressive tail arc.",
+          "palette": {
+            "base": "967ACF",
+            "secondary": "6B548D",
+            "accent": "E88D7B"
+          },
+          "environment": {
+            "habitats": [
+              "forest floor",
+              "mountain foothills",
+              "underground caves",
+              "open grassland"
+            ],
+            "avoid": [
+              "spawning inside occupied cockpit",
+              "placing directly in walkways"
+            ],
+            "smallFollower": true
+          },
+          "trustedOffering": "companion-nectar-prism",
+          "restDevice": "companion-nest-perch",
+          "perchClip": "PerchRest",
+          "groundDatum": "A flying or hovering species has positive native belly clearance; logical deck origin stays fixed.",
+          "boundsGLTF": [
+            [
+              -0.257918,
+              0.262533
+            ],
+            [
+              0.0,
+              0.483242
+            ],
+            [
+              -0.427303,
+              0.413923
+            ]
+          ]
+        },
+        {
+          "id": "companion-pipfern",
+          "displayName": "Pipfern",
+          "category": "companion",
+          "description": "Walking fruit pod with three visible root legs, two expressive spreading cotyledons and a long soft head stem that folds for sleep.",
+          "gameplay": "Peaceful optional follower model; no skills, taming values, navigation, camera control or runtime behavior are implied.",
+          "authoredSizeMeters": [
+            0.616494,
+            0.507428,
+            0.409886
+          ],
+          "source": "../source/companions/companion-pipfern/companion-pipfern.blend",
+          "blend": "../source/companions/companion-pipfern/companion-pipfern.blend",
+          "glb": "companions/companion-pipfern/companion-pipfern.glb",
+          "anchors": {
+            "CONTACT_DECK": {
+              "translationGLTF": [
+                0.0,
+                0.0,
+                -0.0
+              ],
+              "parentBone": "root"
+            },
+            "ANCHOR_LOOK": {
+              "translationGLTF": [
+                0.0,
+                0.366,
+                -0.175
+              ],
+              "parentBone": "look"
+            },
+            "CONTACT_FOOT_1": {
+              "translationGLTF": [
+                -0.11938,
+                0.0,
+                -0.07252
+              ],
+              "parentBone": "leg00_sole"
+            },
+            "CONTACT_FOOT_2": {
+              "translationGLTF": [
+                0.13516,
+                0.0,
+                -0.10388
+              ],
+              "parentBone": "leg01_sole"
+            },
+            "CONTACT_FOOT_3": {
+              "translationGLTF": [
+                0.02302,
+                0.0,
+                0.11564
+              ],
+              "parentBone": "leg02_sole"
+            },
+            "ANCHOR_OFFERING": {
+              "translationGLTF": [
+                0.0,
+                0.26,
+                -0.239864
+              ],
+              "parentBone": "look"
+            },
+            "ANCHOR_BOND": {
+              "translationGLTF": [
+                0.0,
+                0.5874283,
+                -0.0
+              ],
+              "parentBone": "root"
+            }
+          },
+          "colliders": [
+            {
+              "shape": "ellipsoid",
+              "center": [
+                0,
+                0.186,
+                0
+              ],
+              "radii": [
+                0.203,
+                0.178,
+                0.131
+              ],
+              "purpose": "Selection/habitat approximation only, not active hit collider."
+            }
+          ],
+          "animations": {
+            "Idle": {
+              "seconds": 3.5,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Walk": {
+              "seconds": 1.416667,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.132,
+              "rootMotion": false,
+              "stanceDuty": 0.69,
+              "cycleTravelM": 0.18700000000000003,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0.0,
+                "CONTACT_FOOT_2": 0.3333333333333333,
+                "CONTACT_FOOT_3": 0.6666666666666666
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "FollowFast": {
+              "seconds": 0.958333,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.218,
+              "rootMotion": false,
+              "stanceDuty": 0.69,
+              "cycleTravelM": 0.20891666666666667,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0.0,
+                "CONTACT_FOOT_2": 0.3333333333333333,
+                "CONTACT_FOOT_3": 0.6666666666666666
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "TurnLeft": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": 0.3,
+              "stanceDuty": 0.69,
+              "cycleTravelM": 0,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0.0,
+                "CONTACT_FOOT_2": 0.3333333333333333,
+                "CONTACT_FOOT_3": 0.6666666666666666
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "TurnRight": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": -0.3,
+              "stanceDuty": 0.69,
+              "cycleTravelM": 0,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0.0,
+                "CONTACT_FOOT_2": 0.3333333333333333,
+                "CONTACT_FOOT_3": 0.6666666666666666
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Stop": {
+              "seconds": 0.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "LookAt": {
+              "seconds": 1.958333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Obstacle": {
+              "seconds": 1.541667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Happy": {
+              "seconds": 2.25,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Curious": {
+              "seconds": 2.458333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Scared": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Sleepy": {
+              "seconds": 2.791667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Playful": {
+              "seconds": 2.666667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Trusting": {
+              "seconds": 2.375,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Alert": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Board": {
+              "seconds": 2.125,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding.",
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "PerchRest": {
+              "seconds": 3.625,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding.",
+              "maxAnalyticTargetClampM": 0.0
+            }
+          },
+          "locomotion": {
+            "defaultClip": "Walk",
+            "fasterClip": "FollowFast",
+            "profile": "three independently supported roots with leaf scalloping",
+            "requiresRuntimeSteering": true
+          },
+          "faceAndPersonality": "Leaf spread indicates interest; droops during yawning and soft breathing.",
+          "palette": {
+            "base": "85C63E",
+            "secondary": "32885A",
+            "accent": "F08935"
+          },
+          "environment": {
+            "habitats": [
+              "forest floor",
+              "dense vegetation",
+              "wetland",
+              "tropical coast"
+            ],
+            "avoid": [
+              "spawning inside occupied cockpit",
+              "placing directly in walkways"
+            ],
+            "smallFollower": true
+          },
+          "trustedOffering": "companion-nectar-prism",
+          "restDevice": "companion-nest-perch",
+          "perchClip": "PerchRest",
+          "groundDatum": "A flying or hovering species has positive native belly clearance; logical deck origin stays fixed.",
+          "boundsGLTF": [
+            [
+              -0.308247,
+              0.308247
+            ],
+            [
+              0.0,
+              0.507428
+            ],
+            [
+              -0.200494,
+              0.209392
+            ]
+          ]
+        },
+        {
+          "id": "companion-sprig-skipper",
+          "displayName": "Sprig Skipper",
+          "category": "companion",
+          "description": "Pocket bipedal spring-propeller with an overhung pear-shaped head, tall back ears and spring-set two-foot landing.",
+          "gameplay": "Peaceful optional follower model; no skills, taming values, navigation, camera control or runtime behavior are implied.",
+          "authoredSizeMeters": [
+            0.369922,
+            0.65819,
+            0.425714
+          ],
+          "source": "../source/companions/companion-sprig-skipper/companion-sprig-skipper.blend",
+          "blend": "../source/companions/companion-sprig-skipper/companion-sprig-skipper.blend",
+          "glb": "companions/companion-sprig-skipper/companion-sprig-skipper.glb",
+          "anchors": {
+            "CONTACT_DECK": {
+              "translationGLTF": [
+                0.0,
+                0.0,
+                -0.0
+              ],
+              "parentBone": "root"
+            },
+            "ANCHOR_LOOK": {
+              "translationGLTF": [
+                0.0,
+                0.42,
+                -0.158
+              ],
+              "parentBone": "look"
+            },
+            "CONTACT_FOOT_1": {
+              "translationGLTF": [
+                -0.118,
+                0.0,
+                -0.035
+              ],
+              "parentBone": "leg00_sole"
+            },
+            "CONTACT_FOOT_2": {
+              "translationGLTF": [
+                0.118,
+                0.0,
+                -0.035
+              ],
+              "parentBone": "leg01_sole"
+            },
+            "ANCHOR_OFFERING": {
+              "translationGLTF": [
+                0.0,
+                0.316,
+                -0.2587002
+              ],
+              "parentBone": "look"
+            },
+            "ANCHOR_BOND": {
+              "translationGLTF": [
+                0.0,
+                0.7381898,
+                -0.0
+              ],
+              "parentBone": "root"
+            }
+          },
+          "colliders": [
+            {
+              "shape": "ellipsoid",
+              "center": [
+                0,
+                0.242,
+                0
+              ],
+              "radii": [
+                0.122,
+                0.23,
+                0.136
+              ],
+              "purpose": "Selection/habitat approximation only, not active hit collider."
+            }
+          ],
+          "animations": {
+            "Idle": {
+              "seconds": 3.5,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Hop": {
+              "seconds": 1.208333,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.31,
+              "rootMotion": false,
+              "stanceDuty": 0.52,
+              "cycleTravelM": 0.3745833333333333,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0.0,
+                "CONTACT_FOOT_2": 0.03
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "FollowFast": {
+              "seconds": 0.916667,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0.46,
+              "rootMotion": false,
+              "stanceDuty": 0.52,
+              "cycleTravelM": 0.4216666666666667,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0.0,
+                "CONTACT_FOOT_2": 0.03
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "TurnLeft": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": 0.4,
+              "stanceDuty": 0.52,
+              "cycleTravelM": 0,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0.0,
+                "CONTACT_FOOT_2": 0.03
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "TurnRight": {
+              "seconds": 1.416667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "gameplayYawRadians": -0.4,
+              "stanceDuty": 0.52,
+              "cycleTravelM": 0,
+              "contactPhases": {
+                "CONTACT_FOOT_1": 0.0,
+                "CONTACT_FOOT_2": 0.03
+              },
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Stop": {
+              "seconds": 0.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "LookAt": {
+              "seconds": 1.958333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Obstacle": {
+              "seconds": 1.541667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Happy": {
+              "seconds": 2.25,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Curious": {
+              "seconds": 2.458333,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Scared": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Sleepy": {
+              "seconds": 2.791667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Playful": {
+              "seconds": 2.666667,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Trusting": {
+              "seconds": 2.375,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Alert": {
+              "seconds": 1.875,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "Board": {
+              "seconds": 2.125,
+              "loop": false,
+              "terminalPose": "release after crossfade",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding.",
+              "maxAnalyticTargetClampM": 0.0
+            },
+            "PerchRest": {
+              "seconds": 3.625,
+              "loop": true,
+              "terminalPose": "wrap",
+              "nominalSpeedMps": 0,
+              "rootMotion": false,
+              "note": "Blend in at the seat anchor, never translate a cockpit camera. Ship or game moves the parent; turn the model before boarding.",
+              "maxAnalyticTargetClampM": 0.0
+            }
+          },
+          "locomotion": {
+            "defaultClip": "Hop",
+            "fasterClip": "FollowFast",
+            "profile": "low paired landing; tuck and squash with a synchronized rebound",
+            "requiresRuntimeSteering": true
+          },
+          "faceAndPersonality": "Wide grin and unequal long-ear fold.",
+          "palette": {
+            "base": "70CCA1",
+            "secondary": "238E8C",
+            "accent": "EC926A"
+          },
+          "environment": {
+            "habitats": [
+              "forest floor",
+              "wetland",
+              "dense vegetation",
+              "grassland"
+            ],
+            "avoid": [
+              "spawning inside occupied cockpit",
+              "placing directly in walkways"
+            ],
+            "smallFollower": true
+          },
+          "trustedOffering": "companion-nectar-prism",
+          "restDevice": "companion-nest-perch",
+          "perchClip": "PerchRest",
+          "groundDatum": "A flying or hovering species has positive native belly clearance; logical deck origin stays fixed.",
+          "boundsGLTF": [
+            [
+              -0.184961,
+              0.184961
+            ],
+            [
+              0.0,
+              0.65819
+            ],
+            [
+              -0.202014,
+              0.2237
+            ]
+          ]
+        }
+      ],
+      "artOnly": true,
+      "runtime": "Use a single independently controlled scene group for each pet and a separate AnimationMixer. Move its wrapper with game-provided path and respect the local rest anchor. No changes to existing Wildlife V2."
+    }
+  },
+  "pathPolicy": "Asset paths and category manifest paths are relative to runtime/. Blender paths begin ../source/. Use the global asset catalog for exact measured bounds and full material definitions."
+}

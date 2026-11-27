@@ -1,0 +1,172 @@
+{
+  "id": "env_vesper_salt_dunes_01",
+  "name": "Vesper Dunes / Buried Sundial",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_vesper_salt_dunes_01.blend",
+    "glb": "GLB/Environments/env_vesper_salt_dunes_01.glb",
+    "preview": "Previews/Environments/env_vesper_salt_dunes_01.png",
+    "manifest": "Manifests/Environments/env_vesper_salt_dunes_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      2.26
+    ],
+    "gltf_xyz": [
+      8.0,
+      2.26,
+      8.0
+    ]
+  },
+  "triangle_count": 2280,
+  "materials": [
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Low desert crossing with diagonal crescent dunes; keep a 1.8m-wide clear cardinal route at z=0. Quarter-turn or concatenate with other 8m plots. Raised at diagonal corners only.",
+  "collision": {
+    "type": "compound",
+    "support_box_size_blender_xyz": [
+      8,
+      8,
+      0.44
+    ],
+    "support_top_z": 0,
+    "obstacles_blender_x_y_radius_height": [
+      [
+        -2.66,
+        2.7,
+        1.18,
+        1.82
+      ],
+      [
+        3.12,
+        -2.57,
+        0.38,
+        1.15
+      ]
+    ],
+    "notes": "Use a box support and simple collision proxies for the listed obstacles, without collider geometry in the visual GLB. Dunes are decorative and the cardinal crossing stays level; use mesh collision on the low dunes if players may traverse the corners."
+  },
+  "sockets": {
+    "socket_east": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ]
+    },
+    "socket_north": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "socket_west": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "socket_south": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root at (0,0,0) on center walk surface. 1m units.",
+  "components": [
+    "01 \u2022 Drifting salt floor",
+    "02 \u2022 Curved salt ridges",
+    "03 \u2022 The buried sundial",
+    "04 \u2022 Salt-worn gnomons",
+    "05 \u2022 Salt roses"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export, clean GLB reimport; triangle/extents match, all meshes have UVs and vertex colors; sockets present.",
+    "reimport_triangles": 2280,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      2.26
+    ],
+    "preview": "Rendered from reimported GLB",
+    "glb_bytes": 220800
+  }
+}

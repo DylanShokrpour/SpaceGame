@@ -1,0 +1,881 @@
+{
+  "id": "crawl-tessera-ribbon",
+  "displayName": "Tessera Ribbon",
+  "family": "crawlers",
+  "archetype": "Twelve-legged metachronal scale-train",
+  "glb": "rigs/crawl-tessera-ribbon/crawl-tessera-ribbon.glb",
+  "blend": "../source/rigs/crawl-tessera-ribbon/crawl-tessera-ribbon.blend",
+  "skeletonId": "crawl-tessera-ribbon-bind-v1",
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.20999999344348907,
+        0.0
+      ]
+    },
+    {
+      "name": "Thorax",
+      "parent": "Root",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.3400000035762787,
+        0.3400000035762787
+      ]
+    },
+    {
+      "name": "Tergite_01",
+      "parent": "Thorax",
+      "headBlenderMeters": [
+        0.0,
+        0.8899999856948853,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.6700000166893005,
+        0.3400000035762787
+      ]
+    },
+    {
+      "name": "Tergite_02",
+      "parent": "Tergite_01",
+      "headBlenderMeters": [
+        0.0,
+        0.5199999809265137,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.30000001192092896,
+        0.3400000035762787
+      ]
+    },
+    {
+      "name": "Tergite_03",
+      "parent": "Tergite_02",
+      "headBlenderMeters": [
+        0.0,
+        0.15000000596046448,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.07000000029802322,
+        0.3400000035762787
+      ]
+    },
+    {
+      "name": "Tergite_04",
+      "parent": "Tergite_03",
+      "headBlenderMeters": [
+        0.0,
+        -0.2199999988079071,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.4399999976158142,
+        0.3400000035762787
+      ]
+    },
+    {
+      "name": "Tergite_05",
+      "parent": "Tergite_04",
+      "headBlenderMeters": [
+        0.0,
+        -0.5899999737739563,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.8100000023841858,
+        0.3400000035762787
+      ]
+    },
+    {
+      "name": "Tergite_06",
+      "parent": "Tergite_05",
+      "headBlenderMeters": [
+        0.0,
+        -0.9599999785423279,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.1799999475479126,
+        0.3400000035762787
+      ]
+    },
+    {
+      "name": "Coxa_06_L",
+      "parent": "Tergite_06",
+      "headBlenderMeters": [
+        -0.16599999368190765,
+        -0.9599999785423279,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        -0.5034999847412109,
+        -0.8799999952316284,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "Tibia_06_L",
+      "parent": "Coxa_06_L",
+      "headBlenderMeters": [
+        -0.5034999847412109,
+        -0.8799999952316284,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        -0.5440000295639038,
+        -1.0700000524520874,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_06_L",
+      "parent": "Tibia_06_L",
+      "headBlenderMeters": [
+        -0.5440000295639038,
+        -1.0700000524520874,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -0.6060000061988831,
+        -1.0,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_06_R",
+      "parent": "Tergite_06",
+      "headBlenderMeters": [
+        0.16599999368190765,
+        -0.9599999785423279,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.5034999847412109,
+        -0.8799999952316284,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "Tibia_06_R",
+      "parent": "Coxa_06_R",
+      "headBlenderMeters": [
+        0.5034999847412109,
+        -0.8799999952316284,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        0.5440000295639038,
+        -1.0700000524520874,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_06_R",
+      "parent": "Tibia_06_R",
+      "headBlenderMeters": [
+        0.5440000295639038,
+        -1.0700000524520874,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        0.6060000061988831,
+        -1.0,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_05_L",
+      "parent": "Tergite_05",
+      "headBlenderMeters": [
+        -0.17430000007152557,
+        -0.5899999737739563,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        -0.5034999847412109,
+        -0.5099999904632568,
+        0.4320000112056732
+      ]
+    },
+    {
+      "name": "Tibia_05_L",
+      "parent": "Coxa_05_L",
+      "headBlenderMeters": [
+        -0.5034999847412109,
+        -0.5099999904632568,
+        0.4320000112056732
+      ],
+      "tailBlenderMeters": [
+        -0.5712000131607056,
+        -0.699999988079071,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_05_L",
+      "parent": "Tibia_05_L",
+      "headBlenderMeters": [
+        -0.5712000131607056,
+        -0.699999988079071,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -0.6331999897956848,
+        -0.6299999952316284,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_05_R",
+      "parent": "Tergite_05",
+      "headBlenderMeters": [
+        0.17430000007152557,
+        -0.5899999737739563,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.5034999847412109,
+        -0.5099999904632568,
+        0.4320000112056732
+      ]
+    },
+    {
+      "name": "Tibia_05_R",
+      "parent": "Coxa_05_R",
+      "headBlenderMeters": [
+        0.5034999847412109,
+        -0.5099999904632568,
+        0.4320000112056732
+      ],
+      "tailBlenderMeters": [
+        0.5712000131607056,
+        -0.699999988079071,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_05_R",
+      "parent": "Tibia_05_R",
+      "headBlenderMeters": [
+        0.5712000131607056,
+        -0.699999988079071,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        0.6331999897956848,
+        -0.6299999952316284,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_04_L",
+      "parent": "Tergite_04",
+      "headBlenderMeters": [
+        -0.1826000064611435,
+        -0.2199999988079071,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        -0.5034999847412109,
+        -0.14000000059604645,
+        0.40400001406669617
+      ]
+    },
+    {
+      "name": "Tibia_04_L",
+      "parent": "Coxa_04_L",
+      "headBlenderMeters": [
+        -0.5034999847412109,
+        -0.14000000059604645,
+        0.40400001406669617
+      ],
+      "tailBlenderMeters": [
+        -0.5983999967575073,
+        -0.33000001311302185,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_04_L",
+      "parent": "Tibia_04_L",
+      "headBlenderMeters": [
+        -0.5983999967575073,
+        -0.33000001311302185,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -0.6603999733924866,
+        -0.2600000202655792,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_04_R",
+      "parent": "Tergite_04",
+      "headBlenderMeters": [
+        0.1826000064611435,
+        -0.2199999988079071,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.5034999847412109,
+        -0.14000000059604645,
+        0.40400001406669617
+      ]
+    },
+    {
+      "name": "Tibia_04_R",
+      "parent": "Coxa_04_R",
+      "headBlenderMeters": [
+        0.5034999847412109,
+        -0.14000000059604645,
+        0.40400001406669617
+      ],
+      "tailBlenderMeters": [
+        0.5983999967575073,
+        -0.33000001311302185,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_04_R",
+      "parent": "Tibia_04_R",
+      "headBlenderMeters": [
+        0.5983999967575073,
+        -0.33000001311302185,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        0.6603999733924866,
+        -0.2600000202655792,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_03_L",
+      "parent": "Tergite_03",
+      "headBlenderMeters": [
+        -0.19089999794960022,
+        0.15000000596046448,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        -0.5034999847412109,
+        0.23000000417232513,
+        0.40400001406669617
+      ]
+    },
+    {
+      "name": "Tibia_03_L",
+      "parent": "Coxa_03_L",
+      "headBlenderMeters": [
+        -0.5034999847412109,
+        0.23000000417232513,
+        0.40400001406669617
+      ],
+      "tailBlenderMeters": [
+        -0.6255999803543091,
+        0.03999999910593033,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_03_L",
+      "parent": "Tibia_03_L",
+      "headBlenderMeters": [
+        -0.6255999803543091,
+        0.03999999910593033,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -0.6875999569892883,
+        0.10999999940395355,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_03_R",
+      "parent": "Tergite_03",
+      "headBlenderMeters": [
+        0.19089999794960022,
+        0.15000000596046448,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.5034999847412109,
+        0.23000000417232513,
+        0.40400001406669617
+      ]
+    },
+    {
+      "name": "Tibia_03_R",
+      "parent": "Coxa_03_R",
+      "headBlenderMeters": [
+        0.5034999847412109,
+        0.23000000417232513,
+        0.40400001406669617
+      ],
+      "tailBlenderMeters": [
+        0.6255999803543091,
+        0.03999999910593033,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_03_R",
+      "parent": "Tibia_03_R",
+      "headBlenderMeters": [
+        0.6255999803543091,
+        0.03999999910593033,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        0.6875999569892883,
+        0.10999999940395355,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_02_L",
+      "parent": "Tergite_02",
+      "headBlenderMeters": [
+        -0.19920000433921814,
+        0.5199999809265137,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        -0.5034999847412109,
+        0.6000000238418579,
+        0.4320000112056732
+      ]
+    },
+    {
+      "name": "Tibia_02_L",
+      "parent": "Coxa_02_L",
+      "headBlenderMeters": [
+        -0.5034999847412109,
+        0.6000000238418579,
+        0.4320000112056732
+      ],
+      "tailBlenderMeters": [
+        -0.6528000235557556,
+        0.4099999964237213,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_02_L",
+      "parent": "Tibia_02_L",
+      "headBlenderMeters": [
+        -0.6528000235557556,
+        0.4099999964237213,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -0.7148000001907349,
+        0.47999998927116394,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_02_R",
+      "parent": "Tergite_02",
+      "headBlenderMeters": [
+        0.19920000433921814,
+        0.5199999809265137,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.5034999847412109,
+        0.6000000238418579,
+        0.4320000112056732
+      ]
+    },
+    {
+      "name": "Tibia_02_R",
+      "parent": "Coxa_02_R",
+      "headBlenderMeters": [
+        0.5034999847412109,
+        0.6000000238418579,
+        0.4320000112056732
+      ],
+      "tailBlenderMeters": [
+        0.6528000235557556,
+        0.4099999964237213,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_02_R",
+      "parent": "Tibia_02_R",
+      "headBlenderMeters": [
+        0.6528000235557556,
+        0.4099999964237213,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        0.7148000001907349,
+        0.47999998927116394,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Mask",
+      "parent": "Tergite_01",
+      "headBlenderMeters": [
+        0.0,
+        1.2300000190734863,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.4299999475479126,
+        0.3400000035762787
+      ]
+    },
+    {
+      "name": "Coxa_01_L",
+      "parent": "Tergite_01",
+      "headBlenderMeters": [
+        -0.20749999582767487,
+        0.8899999856948853,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        -0.5034999847412109,
+        0.9700000286102295,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "Tibia_01_L",
+      "parent": "Coxa_01_L",
+      "headBlenderMeters": [
+        -0.5034999847412109,
+        0.9700000286102295,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        -0.6800000071525574,
+        0.7799999713897705,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_01_L",
+      "parent": "Tibia_01_L",
+      "headBlenderMeters": [
+        -0.6800000071525574,
+        0.7799999713897705,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        -0.7419999837875366,
+        0.8499999642372131,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Coxa_01_R",
+      "parent": "Tergite_01",
+      "headBlenderMeters": [
+        0.20749999582767487,
+        0.8899999856948853,
+        0.3400000035762787
+      ],
+      "tailBlenderMeters": [
+        0.5034999847412109,
+        0.9700000286102295,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "Tibia_01_R",
+      "parent": "Coxa_01_R",
+      "headBlenderMeters": [
+        0.5034999847412109,
+        0.9700000286102295,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        0.6800000071525574,
+        0.7799999713897705,
+        0.04600000008940697
+      ]
+    },
+    {
+      "name": "Tarsus_01_R",
+      "parent": "Tibia_01_R",
+      "headBlenderMeters": [
+        0.6800000071525574,
+        0.7799999713897705,
+        0.04600000008940697
+      ],
+      "tailBlenderMeters": [
+        0.7419999837875366,
+        0.8499999642372131,
+        0.04600000008940697
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_SOLE_06_L",
+    "SOCKET_SOLE_06_R",
+    "SOCKET_SOLE_05_L",
+    "SOCKET_SOLE_05_R",
+    "SOCKET_SOLE_04_L",
+    "SOCKET_SOLE_04_R",
+    "SOCKET_MANTLE",
+    "SOCKET_SOLE_03_L",
+    "SOCKET_SOLE_03_R",
+    "SOCKET_SOLE_02_L",
+    "SOCKET_SOLE_02_R",
+    "SOCKET_MASK",
+    "SOCKET_MOUTH",
+    "SOCKET_SOLE_01_L",
+    "SOCKET_SOLE_01_R",
+    "SOCKET_LIMB_ROOTS",
+    "SOCKET_TORSO"
+  ],
+  "slots": {
+    "mantle": {
+      "lappet-keels": {
+        "nodes": [
+          "PART__mantle__lappet-keels__Fitted dorsal cuticle"
+        ],
+        "default": false
+      },
+      "tessellated-keels": {
+        "nodes": [
+          "PART__mantle__tessellated-keels__Fitted dorsal cuticle"
+        ],
+        "default": true
+      }
+    },
+    "mask": {
+      "antler-feelers": {
+        "nodes": [
+          "PART__mask__antler-feelers__Prosome mask + facial armature"
+        ],
+        "default": false
+      },
+      "reed-feelers": {
+        "nodes": [
+          "PART__mask__reed-feelers__Prosome mask + facial armature"
+        ],
+        "default": true
+      }
+    },
+    "walking-limbs": {
+      "flange-tarsi": {
+        "nodes": [
+          "PART__walking-limbs__flange-tarsi__Ambulatory assembly"
+        ],
+        "default": false
+      },
+      "reed-tarsi": {
+        "nodes": [
+          "PART__walking-limbs__reed-tarsi__Ambulatory assembly"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {
+    "mask": {
+      "socket": "SOCKET_MASK"
+    },
+    "mantle": {
+      "socket": "SOCKET_MANTLE"
+    },
+    "walking-limbs": {
+      "socket": "SOCKET_LIMB_ROOTS"
+    }
+  },
+  "habitats": [
+    "forest floor",
+    "dense vegetation",
+    "underground caves"
+  ],
+  "ecologicalRole": "peaceful colonial grazer",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Hit",
+    "Flee",
+    "Forage"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.48,
+    "Run": 0.768,
+    "Flee": 0.8208,
+    "TurnLeft": 0,
+    "TurnRight": 0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.14
+    ]
+  },
+  "collision": [
+    {
+      "name": "Thorax",
+      "type": "box",
+      "bone": "Thorax",
+      "dimensionsGltfMeters": [
+        0.7,
+        0.44,
+        2.65
+      ],
+      "centerInRigGltfMeters": [
+        0,
+        0.34,
+        0
+      ],
+      "scale": "multiply dimensions, center and travel speed by uniformScale"
+    }
+  ],
+  "materials": [
+    "SHELL",
+    "BELLY",
+    "SKIN_SECONDARY",
+    "SCALE",
+    "HORN",
+    "BIOLUMINESCENT",
+    "PUPIL",
+    "CLAW"
+  ],
+  "description": "A flexible train of overlapping dorsal chaplets with branched sensilla and twelve walking tarsi.",
+  "locomotionStyle": "Twelve walking limbs move in traveling posterior wave with contralateral half-phase; six flexible tergites.",
+  "limbCount": 12,
+  "footContacts": {
+    "Walk": {
+      "cycleSeconds": 1.3333333333333333,
+      "stanceFraction": 0.64,
+      "strideM": 0.64,
+      "yawRadiansPerSecond": 0.0,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.16,
+        "02_R": 0.66,
+        "03_L": 0.32,
+        "03_R": 0.82,
+        "04_L": 0.48,
+        "04_R": 0.98,
+        "05_L": 0.64,
+        "05_R": 0.14,
+        "06_L": 0.8,
+        "06_R": 0.3
+      }
+    },
+    "Run": {
+      "cycleSeconds": 0.9166666666666666,
+      "stanceFraction": 0.58,
+      "strideM": 0.704,
+      "yawRadiansPerSecond": 0.0,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.16,
+        "02_R": 0.66,
+        "03_L": 0.32,
+        "03_R": 0.82,
+        "04_L": 0.48,
+        "04_R": 0.98,
+        "05_L": 0.64,
+        "05_R": 0.14,
+        "06_L": 0.8,
+        "06_R": 0.3
+      }
+    },
+    "TurnLeft": {
+      "cycleSeconds": 1.3333333333333333,
+      "stanceFraction": 0.64,
+      "strideM": 0.0,
+      "yawRadiansPerSecond": 0.34,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.16,
+        "02_R": 0.66,
+        "03_L": 0.32,
+        "03_R": 0.82,
+        "04_L": 0.48,
+        "04_R": 0.98,
+        "05_L": 0.64,
+        "05_R": 0.14,
+        "06_L": 0.8,
+        "06_R": 0.3
+      }
+    },
+    "TurnRight": {
+      "cycleSeconds": 1.3333333333333333,
+      "stanceFraction": 0.64,
+      "strideM": 0.0,
+      "yawRadiansPerSecond": -0.34,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.16,
+        "02_R": 0.66,
+        "03_L": 0.32,
+        "03_R": 0.82,
+        "04_L": 0.48,
+        "04_R": 0.98,
+        "05_L": 0.64,
+        "05_R": 0.14,
+        "06_L": 0.8,
+        "06_R": 0.3
+      }
+    },
+    "Flee": {
+      "cycleSeconds": 0.8333333333333334,
+      "stanceFraction": 0.58,
+      "strideM": 0.684,
+      "yawRadiansPerSecond": 0.0,
+      "footPhase": {
+        "01_L": 0.0,
+        "01_R": 0.5,
+        "02_L": 0.16,
+        "02_R": 0.66,
+        "03_L": 0.32,
+        "03_R": 0.82,
+        "04_L": 0.48,
+        "04_R": 0.98,
+        "05_L": 0.64,
+        "05_R": 0.14,
+        "06_L": 0.8,
+        "06_R": 0.3
+      }
+    }
+  },
+  "gaitDescription": "Foot targets: smooth Hermite swing with squared-sine lift. Stationary locomotion root; translate forward or rotate agent at listed rate. Sole datum: approximately 0.007 m before uniform scale.",
+  "moduleCompatibility": "All 2\u00d72\u00d72 choices are independently fitted to this one bind pose. Never select another profile\u2019s module; do not scale bones nonuniformly.",
+  "defaultHabitat": "forest floor"
+}

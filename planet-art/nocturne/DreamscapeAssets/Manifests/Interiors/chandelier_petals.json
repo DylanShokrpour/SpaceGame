@@ -1,0 +1,137 @@
+{
+  "id": "chandelier_petals",
+  "name": "Six-Petal Reading Chandelier",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/chandelier_petals.blend",
+    "glb": "GLB/Interiors/chandelier_petals.glb",
+    "preview": "Previews/Interiors/chandelier_petals.png",
+    "manifest": "Manifests/Interiors/chandelier_petals.json"
+  },
+  "dimensions_m": {
+    "x_width": 0.9297,
+    "y_depth": 1.05,
+    "z_height": 1.24
+  },
+  "triangles": 3488,
+  "materials": [
+    "Antique brass",
+    "Lucent sea glass",
+    "Midnight lacquer",
+    "Organza pleat",
+    "Pale gilt",
+    "Plumwood",
+    "Verdigris silk",
+    "Warm organza"
+  ],
+  "procedural_use": "Align CEILING_MOUNT to a ceiling socket, or suspend the chandelier above a reading platform. Six glow markers allow sparse runtime light placement.",
+  "collider_notes": "Decorative fixture; no collider unless used as an intentionally low obstruction.",
+  "sockets": {
+    "GLOW_1": {
+      "position_m": [
+        0.37498899983866196,
+        0.21649999999999997,
+        0.659
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+    },
+    "GLOW_2": {
+      "position_m": [
+        2.6513603201540197e-17,
+        0.433,
+        0.659
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+    },
+    "GLOW_3": {
+      "position_m": [
+        -0.37498899983866185,
+        0.21650000000000014,
+        0.659
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+    },
+    "GLOW_4": {
+      "position_m": [
+        -0.374988999838662,
+        -0.2164999999999999,
+        0.659
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+    },
+    "GLOW_5": {
+      "position_m": [
+        -7.954080960462058e-17,
+        -0.433,
+        0.659
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+    },
+    "GLOW_6": {
+      "position_m": [
+        0.374988999838662,
+        -0.21649999999999986,
+        0.659
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+    },
+    "CEILING_MOUNT": {
+      "position_m": [
+        0,
+        0,
+        1.24
+      ],
+      "forward": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "Place this cap at ceiling height; root is below hanging fixture"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 3488,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

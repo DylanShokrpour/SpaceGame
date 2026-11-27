@@ -1,0 +1,61 @@
+{
+  "id": "bed_fancrest",
+  "name": "The Fancrest Bed",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/bed_fancrest.blend",
+    "glb": "GLB/Interiors/bed_fancrest.glb",
+    "preview": "Previews/Interiors/bed_fancrest.png",
+    "manifest": "Manifests/Interiors/bed_fancrest.json"
+  },
+  "dimensions_m": {
+    "x_width": 1.886,
+    "y_depth": 2.28,
+    "z_height": 1.54
+  },
+  "triangles": 5252,
+  "materials": [
+    "Antique brass",
+    "Faded aubergine",
+    "Lucent sea glass",
+    "Midnight lacquer",
+    "Pale gilt",
+    "Plumwood",
+    "Twilight quilt",
+    "Verdigris silk",
+    "Waxed ivory",
+    "Wisteria silk"
+  ],
+  "procedural_use": "Place in a bedroom or on a small dream island. Foot points toward local -Y in Blender.",
+  "collider_notes": "Use one box for the bed including the frame; optional box along +Y for headboard.",
+  "sockets": {
+    "MATTRESS_CENTER": {
+      "position_m": [
+        0,
+        0,
+        0.65
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Optional seated or waking player marker"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 5252,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

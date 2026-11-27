@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/fly-veilglass/fly-veilglass-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 4836,
+  "nearTriangles": 7880,
+  "reductionPercent": 38.6,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

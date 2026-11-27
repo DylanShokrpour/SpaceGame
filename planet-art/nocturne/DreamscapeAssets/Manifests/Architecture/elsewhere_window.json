@@ -1,0 +1,45 @@
+{
+  "id": "elsewhere_window",
+  "name": "Elsewhere Window",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/elsewhere_window.blend",
+    "glb": "GLB/Architecture/elsewhere_window.glb",
+    "preview": "Previews/Architecture/elsewhere_window.png"
+  },
+  "dimensions_m": {
+    "x": 2.13,
+    "y": 0.533,
+    "z": 2.18
+  },
+  "triangle_count": 1016,
+  "materials": [
+    "Bone porcelain",
+    "Champagne brass",
+    "Deep plum velvet",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Shell pink",
+    "Verdigris"
+  ],
+  "procedural_use": "An opaque stained-glass landscape showing a different horizon. Mount the rear casement (Y=0) on an existing interior wall; the finished face projects toward -Y. The sill can embed 0.155 m into the host wall. Decorative only, never a traversable opening.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered under the sill; rear casement at Y=0. The sill overlaps a mounting wall by 0.155 m.",
+  "sockets": [],
+  "colliders": [],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 1016,
+    "round_trip_bounds_m": [
+      2.13,
+      0.533,
+      2.18
+    ],
+    "meshes": 2
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "id": "env_saltglass_skyline_01",
+  "name": "Saltglass Skyline / Treeless Desert Vista",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_saltglass_skyline_01.blend",
+    "glb": "GLB/Environments/env_saltglass_skyline_01.glb",
+    "preview": "Previews/Environments/env_saltglass_skyline_01.png",
+    "manifest": "Manifests/Environments/env_saltglass_skyline_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      4.84
+    ],
+    "gltf_xyz": [
+      8.0,
+      4.84,
+      8.0
+    ]
+  },
+  "triangle_count": 1966,
+  "materials": [
+    "LN_ENV_Stone"
+  ],
+  "procedural_use": "Treeless modular desert landmark. A 7.4m-wide fractured salt arch frames the north route, staged for fog and horizon silhouettes. The opening provides at least 2.55m headroom across the 2.1m north corridor; place alongside the Vesper Dunes module or use as a scenic boundary.",
+  "collision": {
+    "type": "compound",
+    "support_box_size_blender_xyz": [
+      8,
+      8,
+      0.5
+    ],
+    "support_top_z": 0,
+    "obstacles_blender_x_y_radius_height": [
+      [
+        -3.04,
+        2.65,
+        0.94,
+        2.95
+      ],
+      [
+        3.04,
+        2.55,
+        0.94,
+        2.68
+      ]
+    ],
+    "notes": "Use a box support and simple collision proxies for the listed obstacles, without collider geometry in the visual GLB. Do not place an indiscriminate collider across the arch plane. Main north route must remain traversable.",
+    "overhead_arch_collider": {
+      "method": "optional static mesh or separate visual layer proxy; best left noncolliding if used as scenery. The abutments already have radial proxies.",
+      "required_north_route_headroom_m": 2.55,
+      "opening_direction": "Blender +Y / glTF -Z."
+    }
+  },
+  "sockets": {
+    "socket_east": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ]
+    },
+    "socket_north": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "socket_west": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "socket_south": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root at (0,0,0) on center walk surface. 1m units.",
+  "components": [
+    "01 \u2022 Salt pan bed",
+    "02 \u2022 Upper salt span",
+    "03 \u2022 Salt span abutments",
+    "04 \u2022 Saltscale remnants",
+    "05 \u2022 Wind serif traces"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export, clean GLB reimport; triangle/extents match, all meshes have UVs and vertex colors; sockets present.",
+    "reimport_triangles": 1966,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      4.84
+    ],
+    "preview": "Rendered from reimported GLB",
+    "glb_bytes": 203420
+  }
+}

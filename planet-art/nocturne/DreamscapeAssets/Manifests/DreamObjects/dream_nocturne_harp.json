@@ -1,0 +1,65 @@
+{
+  "id": "dream_nocturne_harp",
+  "name": "The Nocturne Harp",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_nocturne_harp.blend",
+    "glb": "GLB/DreamObjects/dream_nocturne_harp.glb",
+    "preview": "Previews/DreamObjects/dream_nocturne_harp.png",
+    "manifest": "Manifests/DreamObjects/dream_nocturne_harp.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.66253,
+    "depth_y": 0.265,
+    "height_z": 0.89077
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.39,
+      -0.13,
+      0.0
+    ],
+    [
+      0.27253,
+      0.135,
+      0.89077
+    ]
+  ],
+  "triangles": 1984,
+  "materials": [
+    "Ivory porcelain",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A tabletop twelve-string harp with a curved night-sky neck, pierced-looking soundboard inlays and luminous guide strings. Use as a musical clue; no audio or runtime behavior is embedded.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        -0.052,
+        0,
+        0.435
+      ],
+      "size_xyz_blender_m": [
+        0.66,
+        0.23,
+        0.87
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 1,
+    "triangles": 1984
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas."
+}

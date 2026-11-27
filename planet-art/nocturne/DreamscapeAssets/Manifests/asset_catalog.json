@@ -1,0 +1,4853 @@
+{
+  "schema_version": 1,
+  "project": "Dreamscape",
+  "category_counts": {
+    "Environments": 12,
+    "Architecture": 14,
+    "DreamObjects": 16,
+    "Nature": 16,
+    "Interiors": 15,
+    "Landmarks": 10
+  },
+  "asset_count": 83,
+  "issues": [],
+  "assets": [
+    {
+      "id": "env_asleep_avenue_01",
+      "name": "Asleep Avenue / Dead Letter Crossing",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_asleep_avenue_01.blend",
+      "glb": "GLB/Environments/env_asleep_avenue_01.glb",
+      "preview": "Previews/Environments/env_asleep_avenue_01.png",
+      "manifest": "Manifests/Environments/env_asleep_avenue_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 2038,
+        "exported_vertex_elements": 3706,
+        "primitives": 5,
+        "uv_primitives": 5,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Tarnished_Brass",
+          "LN_ENV_Foliage"
+        ],
+        "animations": 0,
+        "bytes": 181108,
+        "sha256": "94efff4e9aaf59c5454972611fe4d395909ab5991ba35937e09bd41095a15cba"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          3.9339
+        ],
+        "gltf_xyz": [
+          8.0,
+          3.9339,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0.14,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 4.43
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0.14,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 4.43
+        }
+      ],
+      "intended_use": "North\u2013south residential street. Snap two centers 8m apart to extend the asphalt lanes and curbs. Rotate by quarter turns on the world grid; east/west neighbors continue sidewalk edges, not road lanes."
+    },
+    {
+      "id": "env_eclipse_chart_01",
+      "name": "Eclipsearium / Walking Star Chart",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_eclipse_chart_01.blend",
+      "glb": "GLB/Environments/env_eclipse_chart_01.glb",
+      "preview": "Previews/Environments/env_eclipse_chart_01.png",
+      "manifest": "Manifests/Environments/env_eclipse_chart_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 3600,
+        "exported_vertex_elements": 6912,
+        "primitives": 8,
+        "uv_primitives": 8,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Ghostlight",
+          "LN_ENV_Tarnished_Brass"
+        ],
+        "animations": 0,
+        "bytes": 334312,
+        "sha256": "7eb7bb262d807acebadc6a34d1bc4a8b884f0e16d48f7e99b1bdef7e41edd4b8"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          3.174
+        ],
+        "gltf_xyz": [
+          8.0,
+          3.174,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 2.1
+        }
+      ],
+      "intended_use": "Opaque dark-stone starfield with grounded orrery. Center and cardinal exits remain open at z=0 for garden, road or island paths. Punctuate a void region or atrium; quarter-turn the dominant orrery between modules."
+    },
+    {
+      "id": "env_flooded_vestibule_01",
+      "name": "Flooded Vestibule / Gate of the Former Tide",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_flooded_vestibule_01.blend",
+      "glb": "GLB/Environments/env_flooded_vestibule_01.glb",
+      "preview": "Previews/Environments/env_flooded_vestibule_01.png",
+      "manifest": "Manifests/Environments/env_flooded_vestibule_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 2061,
+        "exported_vertex_elements": 3891,
+        "primitives": 6,
+        "uv_primitives": 6,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Tarnished_Brass",
+          "LN_ENV_Foliage"
+        ],
+        "animations": 0,
+        "bytes": 190412,
+        "sha256": "fe21d0c3d220dc74e2cf04529ae4ffff0fa71a3512fa3a76bf3aff9d8564f467"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          3.3699
+        ],
+        "gltf_xyz": [
+          8.0,
+          3.3699,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 2.1
+        }
+      ],
+      "intended_use": "Underwater ruins tile with a silted floor, intact corner arch, broken reliquary and kelp. Four 2.1m open mid-edge walk sockets at z=0. Place in water or fog supplied by the game. No water, fog or baked caustics in the GLB."
+    },
+    {
+      "id": "env_hollow_exchange_01",
+      "name": "Hollow Exchange / Last Tram Plaza",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_hollow_exchange_01.blend",
+      "glb": "GLB/Environments/env_hollow_exchange_01.glb",
+      "preview": "Previews/Environments/env_hollow_exchange_01.png",
+      "manifest": "Manifests/Environments/env_hollow_exchange_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 2954,
+        "exported_vertex_elements": 6082,
+        "primitives": 8,
+        "uv_primitives": 8,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Tarnished_Brass",
+          "LN_ENV_Foliage"
+        ],
+        "animations": 0,
+        "bytes": 293972,
+        "sha256": "2c8ba5a75ebaabd89b7a889f68f8d7e1463a143dc07ccf94071d8abe151137f4"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          4.4
+        ],
+        "gltf_xyz": [
+          8.0,
+          4.4,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 2.1
+        }
+      ],
+      "intended_use": "Abandoned city plaza tile with ruined three-story exchange, open window frames and disused tram stop. Keep four cardinal routes open. Quarter-turn tiles; place in clusters for a street canyon."
+    },
+    {
+      "id": "env_listening_glade_01",
+      "name": "Listening Glade / Forest Floor Kit",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_listening_glade_01.blend",
+      "glb": "GLB/Environments/env_listening_glade_01.glb",
+      "preview": "Previews/Environments/env_listening_glade_01.png",
+      "manifest": "Manifests/Environments/env_listening_glade_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 3130,
+        "exported_vertex_elements": 7134,
+        "primitives": 8,
+        "uv_primitives": 8,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Foliage",
+          "LN_ENV_Tarnished_Brass"
+        ],
+        "animations": 0,
+        "bytes": 342204,
+        "sha256": "68a9dd14429a9f5a7d98e2704526f15c82ad6972a5d67216c8f76215153edc7a"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          1.137
+        ],
+        "gltf_xyz": [
+          8.0,
+          1.137,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 2.1
+        }
+      ],
+      "intended_use": "Connect the 8m forest floor between biomes or use as a tree chamber. Four cardinal walks, four optional tree-anchor ports in corner soil, and a small stone listening ring. Place tree meshes from the separate Nature kit in the sockets; this tile intentionally has no trunks or canopy."
+    },
+    {
+      "id": "env_lodestar_island_01",
+      "name": "Lodestar / Upturned Archipelago",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_lodestar_island_01.blend",
+      "glb": "GLB/Environments/env_lodestar_island_01.glb",
+      "preview": "Previews/Environments/env_lodestar_island_01.png",
+      "manifest": "Manifests/Environments/env_lodestar_island_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 2552,
+        "exported_vertex_elements": 6317,
+        "primitives": 7,
+        "uv_primitives": 7,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Ghostlight",
+          "LN_ENV_Foliage",
+          "LN_ENV_Tarnished_Brass"
+        ],
+        "animations": 0,
+        "bytes": 301308,
+        "sha256": "867810bdcd7d9639663e4db3ef9636f9668e579ccbeb5500322ac711e2f98c11"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.4018,
+          8.5734,
+          6.0996
+        ],
+        "gltf_xyz": [
+          8.4018,
+          6.0996,
+          8.5734
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 1.8
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 1.8
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 1.8
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 1.8
+        }
+      ],
+      "intended_use": "Floating path intersection, vista or destination. Four 1.8m-wide cardinal landings centered at \u00b14m; center disk diameter 4.4m is free of blocking geometry. Rotate by quarter turns and align a landing to a 4m grid entrance. Keep void around diagonal bluffs."
+    },
+    {
+      "id": "env_longwind_field_01",
+      "name": "Longwind Field / Silver Windrows",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_longwind_field_01.blend",
+      "glb": "GLB/Environments/env_longwind_field_01.glb",
+      "preview": "Previews/Environments/env_longwind_field_01.png",
+      "manifest": "Manifests/Environments/env_longwind_field_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 6512,
+        "exported_vertex_elements": 15336,
+        "primitives": 5,
+        "uv_primitives": 5,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Foliage",
+          "LN_ENV_Tarnished_Brass"
+        ],
+        "animations": 0,
+        "bytes": 719768,
+        "sha256": "782b8b885958f6f7883906e298b9e3ab02540d7b9c84c99bb3625218c0fb78db"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          1.6234
+        ],
+        "gltf_xyz": [
+          8.0,
+          1.6234,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 2.1
+        }
+      ],
+      "intended_use": "Endless grassland tile with wind-swept blade cards and an old drift fence tucked in one quadrant. For fields, instance repeatedly at 8m and rotate some copies by 90\u00b0. All cardinal paths and grass are traversable; optionally include the short corner fence collider."
+    },
+    {
+      "id": "env_moons_shoulder_01",
+      "name": "Moon\u2019s Shoulder / Glacial Outcrop",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_moons_shoulder_01.blend",
+      "glb": "GLB/Environments/env_moons_shoulder_01.glb",
+      "preview": "Previews/Environments/env_moons_shoulder_01.png",
+      "manifest": "Manifests/Environments/env_moons_shoulder_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 1874,
+        "exported_vertex_elements": 4254,
+        "primitives": 6,
+        "uv_primitives": 6,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Tarnished_Brass"
+        ],
+        "animations": 0,
+        "bytes": 205164,
+        "sha256": "b96a39951f0f34e965718191aee078c995472d801de560f024c7fca887fda376"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          3.9174
+        ],
+        "gltf_xyz": [
+          8.0,
+          3.9174,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 2.1
+        }
+      ],
+      "intended_use": "Snow-covered basalt outcrop with layered rocks and clear level walks to all cardinal edges. Scatter along cliff or summit routes. Obstacle proxies block the ridge; players remain on the flat path."
+    },
+    {
+      "id": "env_saltglass_skyline_01",
+      "name": "Saltglass Skyline / Treeless Desert Vista",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_saltglass_skyline_01.blend",
+      "glb": "GLB/Environments/env_saltglass_skyline_01.glb",
+      "preview": "Previews/Environments/env_saltglass_skyline_01.png",
+      "manifest": "Manifests/Environments/env_saltglass_skyline_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 1966,
+        "exported_vertex_elements": 4226,
+        "primitives": 5,
+        "uv_primitives": 5,
+        "materials": [
+          "LN_ENV_Stone"
+        ],
+        "animations": 0,
+        "bytes": 203420,
+        "sha256": "5684fbde32bbe7a219b89fa1a47189dd3b31ea6fb6a2c49355d7b42f943c49b3"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          4.84
+        ],
+        "gltf_xyz": [
+          8.0,
+          4.84,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 2.1
+        }
+      ],
+      "intended_use": "Treeless modular desert landmark. A 7.4m-wide fractured salt arch frames the north route, staged for fog and horizon silhouettes. The opening provides at least 2.55m headroom across the 2.1m north corridor; place alongside the Vesper Dunes module or use as a scenic boundary."
+    },
+    {
+      "id": "env_somnolent_garden_01",
+      "name": "Somnolent Garden / Iris Court",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_somnolent_garden_01.blend",
+      "glb": "GLB/Environments/env_somnolent_garden_01.glb",
+      "preview": "Previews/Environments/env_somnolent_garden_01.png",
+      "manifest": "Manifests/Environments/env_somnolent_garden_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 5264,
+        "exported_vertex_elements": 10976,
+        "primitives": 8,
+        "uv_primitives": 8,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Foliage",
+          "LN_ENV_Tarnished_Brass",
+          "LN_ENV_Ghostlight"
+        ],
+        "animations": 0,
+        "bytes": 523456,
+        "sha256": "6fc8d82d3a0dc1017cfd468083ba5d318a53ee0a21de49dbc46a8aece2a5b967"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          2.7572
+        ],
+        "gltf_xyz": [
+          8.0,
+          2.7572,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 2.1
+        }
+      ],
+      "intended_use": "Quarter-turn garden courtyard with clear cardinal walkways and raised iris beds at diagonal corners. Offset successive instances by 8m and rotate to change sight-lines."
+    },
+    {
+      "id": "env_tideplain_tile_01",
+      "name": "Tideplain / Ammonite Survey Tile",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_tideplain_tile_01.blend",
+      "glb": "GLB/Environments/env_tideplain_tile_01.glb",
+      "preview": "Previews/Environments/env_tideplain_tile_01.png",
+      "manifest": "Manifests/Environments/env_tideplain_tile_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 2802,
+        "exported_vertex_elements": 5018,
+        "primitives": 5,
+        "uv_primitives": 5,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Tarnished_Brass",
+          "LN_ENV_Foliage"
+        ],
+        "animations": 0,
+        "bytes": 243468,
+        "sha256": "27ec166d4e6d7f7a38a81271dfa3afbdca6e670acf3da482d1dd2d7908195cef"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          1.3648
+        ],
+        "gltf_xyz": [
+          8.0,
+          1.3648,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 8.0
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 8.0
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 8.0
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 8.0
+        }
+      ],
+      "intended_use": "Eight-meter walkable unit. Place centers 8m apart for seamless side joins, or align to four-meter modules. Quarter-turn variations change fossil and grass orientation. Flush flat edges, low details restricted to corners."
+    },
+    {
+      "id": "env_vesper_salt_dunes_01",
+      "name": "Vesper Dunes / Buried Sundial",
+      "category": "Environments",
+      "blend": "Blender/Environments/env_vesper_salt_dunes_01.blend",
+      "glb": "GLB/Environments/env_vesper_salt_dunes_01.glb",
+      "preview": "Previews/Environments/env_vesper_salt_dunes_01.png",
+      "manifest": "Manifests/Environments/env_vesper_salt_dunes_01.json",
+      "preview_pixels": [
+        720,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 2280,
+        "exported_vertex_elements": 4574,
+        "primitives": 5,
+        "uv_primitives": 5,
+        "materials": [
+          "LN_ENV_Stone",
+          "LN_ENV_Tarnished_Brass"
+        ],
+        "animations": 0,
+        "bytes": 220800,
+        "sha256": "0e7ee1304e4789cc4e0dc2d7d10c23ad93d07c249707310c830365b9483fdf58"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.0,
+          8.0,
+          2.26
+        ],
+        "gltf_xyz": [
+          8.0,
+          2.26,
+          8.0
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "socket_east",
+          "position_gltf_m": [
+            4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_west",
+          "position_gltf_m": [
+            -4,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 2.1
+        },
+        {
+          "name": "socket_south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "width_m": 2.1
+        }
+      ],
+      "intended_use": "Low desert crossing with diagonal crescent dunes; keep a 1.8m-wide clear cardinal route at z=0. Quarter-turn or concatenate with other 8m plots. Raised at diagonal corners only."
+    },
+    {
+      "id": "elsewhere_window",
+      "name": "Elsewhere Window",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/elsewhere_window.blend",
+      "glb": "GLB/Architecture/elsewhere_window.glb",
+      "preview": "Previews/Architecture/elsewhere_window.png",
+      "manifest": "Manifests/Architecture/elsewhere_window.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 1016,
+        "exported_vertex_elements": 1806,
+        "primitives": 12,
+        "uv_primitives": 12,
+        "materials": [
+          "Deep plum velvet",
+          "Shell pink",
+          "Champagne brass",
+          "Bone porcelain",
+          "Dusty iris plaster",
+          "Verdigris",
+          "Glazed indigo",
+          "Phosphor \u2022 sea glass"
+        ],
+        "animations": 0,
+        "bytes": 75008,
+        "sha256": "0fab6c20e7edcd0b8ea22ef82dc5e0b3bc2a9952f5222550e5c013e870bf4bb7"
+      },
+      "dimensions_as_authored": {
+        "x": 2.13,
+        "y": 0.533,
+        "z": 2.18
+      },
+      "sockets_gltf": [],
+      "intended_use": "An opaque stained-glass landscape showing a different horizon. Mount the rear casement (Y=0) on an existing interior wall; the finished face projects toward -Y. The sill can embed 0.155 m into the host wall. Decorative only, never a traversable opening."
+    },
+    {
+      "id": "gallery_of_sleep",
+      "name": "Gallery of Sleep",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/gallery_of_sleep.blend",
+      "glb": "GLB/Architecture/gallery_of_sleep.glb",
+      "preview": "Previews/Architecture/gallery_of_sleep.png",
+      "manifest": "Manifests/Architecture/gallery_of_sleep.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 5652,
+        "exported_vertex_elements": 10272,
+        "primitives": 12,
+        "uv_primitives": 12,
+        "materials": [
+          "Glazed indigo",
+          "Champagne brass",
+          "Bone porcelain",
+          "Verdigris",
+          "Phosphor \u2022 sea glass",
+          "Basalt \u2022 night slate",
+          "Dusty iris plaster"
+        ],
+        "animations": 0,
+        "bytes": 373364,
+        "sha256": "ce4eb79611d932094c731e26be9a1cc34f8b66dccd2093b75fa1636db4b63f47"
+      },
+      "dimensions_as_authored": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 4.07
+      },
+      "sockets_gltf": [
+        {
+          "name": "south",
+          "position_gltf_m": [
+            0,
+            0,
+            2
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "north",
+          "position_gltf_m": [
+            0,
+            0,
+            -2
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "intended_use": "A pierced moon-gallery. Repeat on the 4 m grid to carry the floor constellation and colonnade through fog. Open clerestories are visual only; use solid side colliders."
+    },
+    {
+      "id": "inverted_matinee",
+      "name": "Inverted Matin\u00e9e",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/inverted_matinee.blend",
+      "glb": "GLB/Architecture/inverted_matinee.glb",
+      "preview": "Previews/Architecture/inverted_matinee.png",
+      "manifest": "Manifests/Architecture/inverted_matinee.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 1232,
+        "exported_vertex_elements": 2208,
+        "primitives": 10,
+        "uv_primitives": 10,
+        "materials": [
+          "Basalt \u2022 night slate",
+          "Verdigris",
+          "Glazed indigo",
+          "Champagne brass",
+          "Dusty iris plaster",
+          "Phosphor \u2022 sea glass",
+          "Bone porcelain",
+          "Deep plum velvet"
+        ],
+        "animations": 0,
+        "bytes": 87180,
+        "sha256": "b0a8cc681dc4643206da49459a4d56f2d99cc664ab26102a1d722fa44bc3c4d5"
+      },
+      "dimensions_as_authored": {
+        "x": 3.74,
+        "y": 1.509,
+        "z": 5.21
+      },
+      "sockets_gltf": [],
+      "intended_use": "A suspended, upside-down Art Deco cinema elevation. A marquee, ticket booths, fins and tether fragments make its inversion legible. Scenic object only: never register this asset with the walking collider or socket graph."
+    },
+    {
+      "id": "lunar_latch",
+      "name": "The Lunar Latch",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/lunar_latch.blend",
+      "glb": "GLB/Architecture/lunar_latch.glb",
+      "preview": "Previews/Architecture/lunar_latch.png",
+      "manifest": "Manifests/Architecture/lunar_latch.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 4724,
+        "exported_vertex_elements": 8982,
+        "primitives": 13,
+        "uv_primitives": 13,
+        "materials": [
+          "Glazed indigo",
+          "Champagne brass",
+          "Deep plum velvet",
+          "Basalt \u2022 night slate",
+          "Verdigris",
+          "Bone porcelain",
+          "Phosphor \u2022 sea glass",
+          "Dusty iris plaster"
+        ],
+        "animations": 0,
+        "bytes": 327388,
+        "sha256": "5c8d06f203eb668e46666cd34241e177bdb944def2669efc8f56cac3e73d63e4"
+      },
+      "dimensions_as_authored": {
+        "x": 3.34,
+        "y": 0.432,
+        "z": 3.57
+      },
+      "sockets_gltf": [
+        {
+          "name": "threshold_south",
+          "position_gltf_m": [
+            0,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "threshold_north",
+          "position_gltf_m": [
+            0,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "intended_use": "Place at the common socket of two galleries. Turn DoorLeaf \u2022 HINGE about its local vertical axis to +95 degrees. Keep 2.2 m clear on the receiving (+Y Blender / -Z glTF) side. The leaf collider follows the hinge, not the frame. Open passage is 2.13 m wide and 2.74 m high."
+    },
+    {
+      "id": "mansard_house",
+      "name": "Mansard House at Low Tide",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/mansard_house.blend",
+      "glb": "GLB/Architecture/mansard_house.glb",
+      "preview": "Previews/Architecture/mansard_house.png",
+      "manifest": "Manifests/Architecture/mansard_house.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 5000,
+        "exported_vertex_elements": 9600,
+        "primitives": 18,
+        "uv_primitives": 18,
+        "materials": [
+          "Dusty iris plaster",
+          "Glazed indigo",
+          "Champagne brass",
+          "Bone porcelain",
+          "Verdigris",
+          "Basalt \u2022 night slate",
+          "Deep plum velvet",
+          "Phosphor \u2022 sea glass"
+        ],
+        "animations": 0,
+        "bytes": 351664,
+        "sha256": "92ab257811099a601a50d98c88f785fb75c37e59822f98e6f7593483a2827989"
+      },
+      "dimensions_as_authored": {
+        "x": 8.0,
+        "y": 8.0,
+        "z": 6.223
+      },
+      "sockets_gltf": [
+        {
+          "name": "front",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "garden",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "intended_use": "Complete freestanding 8 m shell with floor, four walls, accessible central room and enclosed mansard roof. Procedural route crosses the house between two carriage-width doors. Side window bays admit daylight but should not be used as doorways. The dormers and roof are not navigable."
+    },
+    {
+      "id": "meridian_turn",
+      "name": "Meridian Turn",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/meridian_turn.blend",
+      "glb": "GLB/Architecture/meridian_turn.glb",
+      "preview": "Previews/Architecture/meridian_turn.png",
+      "manifest": "Manifests/Architecture/meridian_turn.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 5008,
+        "exported_vertex_elements": 9672,
+        "primitives": 12,
+        "uv_primitives": 12,
+        "materials": [
+          "Basalt \u2022 night slate",
+          "Dusty iris plaster",
+          "Champagne brass",
+          "Glazed indigo",
+          "Bone porcelain",
+          "Phosphor \u2022 sea glass",
+          "Verdigris"
+        ],
+        "animations": 0,
+        "bytes": 345280,
+        "sha256": "a9e00a9d6c72e492d49e710cf188ab5c2fb923069e8ffbe8a26e8fe0faede92d"
+      },
+      "dimensions_as_authored": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 4.09
+      },
+      "sockets_gltf": [
+        {
+          "name": "south",
+          "position_gltf_m": [
+            0,
+            0,
+            2
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "east",
+          "position_gltf_m": [
+            2,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "intended_use": "A 4 m elbow matching Gallery of Sleep. The brass arc guides players from the south opening to the east opening; rotate in quarter turns for other orientations. Use logical side colliders even where a clerestory looks open."
+    },
+    {
+      "id": "moth_house",
+      "name": "No. 0 Moth House",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/moth_house.blend",
+      "glb": "GLB/Architecture/moth_house.glb",
+      "preview": "Previews/Architecture/moth_house.png",
+      "manifest": "Manifests/Architecture/moth_house.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 2012,
+        "exported_vertex_elements": 3510,
+        "primitives": 9,
+        "uv_primitives": 9,
+        "materials": [
+          "Basalt \u2022 night slate",
+          "Dusty iris plaster",
+          "Champagne brass",
+          "Bone porcelain",
+          "Glazed indigo",
+          "Deep plum velvet",
+          "Shell pink",
+          "Phosphor \u2022 sea glass",
+          "Verdigris"
+        ],
+        "animations": 0,
+        "bytes": 133380,
+        "sha256": "04958d6d74120e51a81daface36901c08b88be156586a2b117e9630029bec37e"
+      },
+      "dimensions_as_authored": {
+        "x": 4.0,
+        "y": 1.116,
+        "z": 5.102
+      },
+      "sockets_gltf": [
+        {
+          "name": "street",
+          "position_gltf_m": [
+            0,
+            0,
+            0.51
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "rear",
+          "position_gltf_m": [
+            0,
+            0,
+            -0.51
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "intended_use": "Shallow, street-facing abandoned dwelling facade; the shuttered side faces -Y. Use in a row at 4 m spacing. A player can walk through the 2.08 m wide carriage passage; add a separate floor or sidewalk behind it. Not a full house interior."
+    },
+    {
+      "id": "observatory_court",
+      "name": "Observatory Court",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/observatory_court.blend",
+      "glb": "GLB/Architecture/observatory_court.glb",
+      "preview": "Previews/Architecture/observatory_court.png",
+      "manifest": "Manifests/Architecture/observatory_court.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 4472,
+        "exported_vertex_elements": 8544,
+        "primitives": 17,
+        "uv_primitives": 17,
+        "materials": [
+          "Glazed indigo",
+          "Champagne brass",
+          "Deep plum velvet",
+          "Dusty iris plaster",
+          "Bone porcelain",
+          "Phosphor \u2022 sea glass",
+          "Basalt \u2022 night slate",
+          "Verdigris"
+        ],
+        "animations": 0,
+        "bytes": 314012,
+        "sha256": "953ec6d1e9dd6ccebca169f4f339685ad2ea959e651ff7c415c5dd1e85567f89"
+      },
+      "dimensions_as_authored": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 3.53
+      },
+      "sockets_gltf": [
+        {
+          "name": "south",
+          "position_gltf_m": [
+            0,
+            0,
+            2
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "east",
+          "position_gltf_m": [
+            2,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "north",
+          "position_gltf_m": [
+            0,
+            0,
+            -2
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "intended_use": "Three-way roofless chart room. The painted star atlas is on the west wall, leaving south, east and north mouths open. Choose a different branch on repeated visits, or rotate in 90-degree increments."
+    },
+    {
+      "id": "orphaned_flight",
+      "name": "Orphaned Flight",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/orphaned_flight.blend",
+      "glb": "GLB/Architecture/orphaned_flight.glb",
+      "preview": "Previews/Architecture/orphaned_flight.png",
+      "manifest": "Manifests/Architecture/orphaned_flight.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 2296,
+        "exported_vertex_elements": 4536,
+        "primitives": 10,
+        "uv_primitives": 10,
+        "materials": [
+          "Bone porcelain",
+          "Glazed indigo",
+          "Champagne brass",
+          "Dusty iris plaster",
+          "Verdigris",
+          "Phosphor \u2022 sea glass"
+        ],
+        "animations": 0,
+        "bytes": 167992,
+        "sha256": "7fa49db78c5132a2f544b9c352a0ae98c3198c29bfefc07497b165cf59c697b1"
+      },
+      "dimensions_as_authored": {
+        "x": 3.421,
+        "y": 3.399,
+        "z": 3.532
+      },
+      "sockets_gltf": [],
+      "intended_use": "A broken helical staircase scaffolded by nothing. Place in voids or beside a real route as a visual echo; the suspended treads do not form a guaranteed traversable path. Do not count as a navigation link."
+    },
+    {
+      "id": "parallax_arch",
+      "name": "Parallax Arch",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/parallax_arch.blend",
+      "glb": "GLB/Architecture/parallax_arch.glb",
+      "preview": "Previews/Architecture/parallax_arch.png",
+      "manifest": "Manifests/Architecture/parallax_arch.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 3200,
+        "exported_vertex_elements": 6240,
+        "primitives": 12,
+        "uv_primitives": 12,
+        "materials": [
+          "Dusty iris plaster",
+          "Champagne brass",
+          "Glazed indigo",
+          "Bone porcelain",
+          "Verdigris",
+          "Phosphor \u2022 sea glass",
+          "Basalt \u2022 night slate"
+        ],
+        "animations": 0,
+        "bytes": 229456,
+        "sha256": "a28f2929035885b757643b417fb1e6573b81c3a694ce42f31ac431a53eca6e70"
+      },
+      "dimensions_as_authored": {
+        "x": 3.766,
+        "y": 1.821,
+        "z": 4.61
+      },
+      "sockets_gltf": [
+        {
+          "name": "south",
+          "position_gltf_m": [
+            0,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "north",
+          "position_gltf_m": [
+            0,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "intended_use": "A freestanding threshold with a depth-warped archivolt and suspended key. Place over a gallery or between disconnected pieces of scenery. Both sides share the central aperture; this is a visual gate, not an automatic teleport."
+    },
+    {
+      "id": "selenic_bridge",
+      "name": "Selenic Bridge",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/selenic_bridge.blend",
+      "glb": "GLB/Architecture/selenic_bridge.glb",
+      "preview": "Previews/Architecture/selenic_bridge.png",
+      "manifest": "Manifests/Architecture/selenic_bridge.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 6424,
+        "exported_vertex_elements": 12120,
+        "primitives": 12,
+        "uv_primitives": 12,
+        "materials": [
+          "Champagne brass",
+          "Glazed indigo",
+          "Dusty iris plaster",
+          "Basalt \u2022 night slate",
+          "Phosphor \u2022 sea glass",
+          "Verdigris",
+          "Bone porcelain"
+        ],
+        "animations": 0,
+        "bytes": 437316,
+        "sha256": "ea4b742601131b1f72f838550a2de9880b388b3ac7a172f19acca22467765b7c"
+      },
+      "dimensions_as_authored": {
+        "x": 3.072,
+        "y": 8.0,
+        "z": 2.61
+      },
+      "sockets_gltf": [
+        {
+          "name": "south",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "north",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "intended_use": "Traversable 8 m bridge. Join two level islands or galleries along the local Y axis; the ends may rest on a platform or project into fog. Keep the underside free for the sculptural truss."
+    },
+    {
+      "id": "tidal_stair",
+      "name": "Tidal Stair",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/tidal_stair.blend",
+      "glb": "GLB/Architecture/tidal_stair.glb",
+      "preview": "Previews/Architecture/tidal_stair.png",
+      "manifest": "Manifests/Architecture/tidal_stair.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 6032,
+        "exported_vertex_elements": 11464,
+        "primitives": 10,
+        "uv_primitives": 10,
+        "materials": [
+          "Champagne brass",
+          "Verdigris",
+          "Glazed indigo",
+          "Phosphor \u2022 sea glass",
+          "Bone porcelain",
+          "Dusty iris plaster"
+        ],
+        "animations": 0,
+        "bytes": 412256,
+        "sha256": "a51d5b497352a821f3cdf807b8e4498082b92f700e64757f967a99e50304c339"
+      },
+      "dimensions_as_authored": {
+        "x": 3.2,
+        "y": 8.0,
+        "z": 5.659
+      },
+      "sockets_gltf": [
+        {
+          "name": "foot",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "landing",
+          "position_gltf_m": [
+            0,
+            4,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ]
+        }
+      ],
+      "intended_use": "Two-cell staircase ascends 4 m across 8 m of run toward +Y Blender. 24 treads, each 0.167 m rise and 0.333 m going. Use the continuous ramp for smooth first-person movement instead of colliding individual steps."
+    },
+    {
+      "id": "tide_oratory",
+      "name": "Oratory of the Held Breath",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/tide_oratory.blend",
+      "glb": "GLB/Architecture/tide_oratory.glb",
+      "preview": "Previews/Architecture/tide_oratory.png",
+      "manifest": "Manifests/Architecture/tide_oratory.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 2464,
+        "exported_vertex_elements": 4464,
+        "primitives": 17,
+        "uv_primitives": 17,
+        "materials": [
+          "Basalt \u2022 night slate",
+          "Champagne brass",
+          "Bone porcelain",
+          "Dusty iris plaster",
+          "Glazed indigo",
+          "Verdigris",
+          "Phosphor \u2022 sea glass"
+        ],
+        "animations": 0,
+        "bytes": 171300,
+        "sha256": "18505428c26871bd76ab91f941ce6c5e91059f7c11c352a53e79051ab829041b"
+      },
+      "dimensions_as_authored": {
+        "x": 4.0,
+        "y": 4.0,
+        "z": 5.11
+      },
+      "sockets_gltf": [
+        {
+          "name": "approach",
+          "position_gltf_m": [
+            0,
+            0,
+            2
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "intended_use": "A small domed temple with a floating focusing seed on an altar. Approach the altar from the south; tag as a pause/destination rather than a through-route. The solid central altar is intentional."
+    },
+    {
+      "id": "waking_spindle",
+      "name": "Waking Spindle",
+      "category": "Architecture",
+      "blend": "Blender/Architecture/waking_spindle.blend",
+      "glb": "GLB/Architecture/waking_spindle.glb",
+      "preview": "Previews/Architecture/waking_spindle.png",
+      "manifest": "Manifests/Architecture/waking_spindle.json",
+      "preview_pixels": [
+        600,
+        600
+      ],
+      "glb_stats": {
+        "triangles": 3456,
+        "exported_vertex_elements": 6288,
+        "primitives": 7,
+        "uv_primitives": 7,
+        "materials": [
+          "Basalt \u2022 night slate",
+          "Champagne brass",
+          "Dusty iris plaster",
+          "Glazed indigo",
+          "Deep plum velvet",
+          "Bone porcelain",
+          "Phosphor \u2022 sea glass"
+        ],
+        "animations": 0,
+        "bytes": 228024,
+        "sha256": "941cf94cb973248caee9dde065f8263f0d3ddba905979757e2aba687804187ac"
+      },
+      "dimensions_as_authored": {
+        "x": 3.28,
+        "y": 3.28,
+        "z": 7.87
+      },
+      "sockets_gltf": [],
+      "intended_use": "A non-walkable six-storey observation tower. The open balconies rotate around a continuous spine; use as a medium-distance beacon, set dressing, or skyline marker. Leave space around the base."
+    },
+    {
+      "id": "dream_clock_melting_mantel",
+      "name": "The Unwound Mantel",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_clock_melting_mantel.blend",
+      "glb": "GLB/DreamObjects/dream_clock_melting_mantel.glb",
+      "preview": "Previews/DreamObjects/dream_clock_melting_mantel.png",
+      "manifest": "Manifests/DreamObjects/dream_clock_melting_mantel.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 5548,
+        "exported_vertex_elements": 9610,
+        "primitives": 11,
+        "uv_primitives": 11,
+        "materials": [
+          "Midnight enamel",
+          "Sand-gold bevel",
+          "Mulberry lacquer",
+          "Worn orrery brass",
+          "Haze violet ceramic",
+          "Ivory porcelain",
+          "Sleeping phosphor"
+        ],
+        "animations": 0,
+        "bytes": 351344,
+        "sha256": "89a6f3efe9108dc8c853ed3c61a2f1be755bc2178727e659fc2d3d48504401ed"
+      },
+      "dimensions_as_authored": {
+        "width_x": 1.27,
+        "depth_y": 0.509,
+        "height_z": 0.88
+      },
+      "sockets_gltf": [],
+      "intended_use": "An antique mantel clock whose enamel dial runs down one shoulder; place on shelves, desks, or a ledge."
+    },
+    {
+      "id": "dream_clock_split_ring",
+      "name": "The Divided Minute",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_clock_split_ring.blend",
+      "glb": "GLB/DreamObjects/dream_clock_split_ring.glb",
+      "preview": "Previews/DreamObjects/dream_clock_split_ring.png",
+      "manifest": "Manifests/DreamObjects/dream_clock_split_ring.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 4744,
+        "exported_vertex_elements": 8240,
+        "primitives": 11,
+        "uv_primitives": 11,
+        "materials": [
+          "Midnight enamel",
+          "Sand-gold bevel",
+          "Worn orrery brass",
+          "Mulberry lacquer",
+          "Sleeping phosphor",
+          "Haze violet ceramic",
+          "Ivory porcelain"
+        ],
+        "animations": 0,
+        "bytes": 302632,
+        "sha256": "54a66437ba1c245529bfafb2bdebed62c5cf1c10577839d8b6851a3a74171034"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.81728,
+        "depth_y": 0.346,
+        "height_z": 1.24942
+      },
+      "sockets_gltf": [],
+      "intended_use": "A desktop orrery: two dislocated clock sectors float above a forked plinth. Use as an inspectable puzzle prop, not a level landmark."
+    },
+    {
+      "id": "dream_floating_candle",
+      "name": "The Wandering Taper",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_floating_candle.blend",
+      "glb": "GLB/DreamObjects/dream_floating_candle.glb",
+      "preview": "Previews/DreamObjects/dream_floating_candle.png",
+      "manifest": "Manifests/DreamObjects/dream_floating_candle.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 1694,
+        "exported_vertex_elements": 3154,
+        "primitives": 8,
+        "uv_primitives": 8,
+        "materials": [
+          "Orchid tallow",
+          "Opal wax",
+          "Midnight enamel",
+          "Worn orrery brass",
+          "Sleeping phosphor",
+          "Sand-gold bevel",
+          "Seafoam flame",
+          "Golden flame heart"
+        ],
+        "animations": 0,
+        "bytes": 119688,
+        "sha256": "be91f5caba674783fe6c217996f5a7568851e131e5c454addc9ebe281017a400"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.224,
+        "depth_y": 0.224,
+        "height_z": 0.738
+      },
+      "sockets_gltf": [],
+      "intended_use": "A hovering ceremonial candle with detached wax pearls, an opal overpour, and an emissive seafoam flame. Place root at desired surface; wax base floats 0.175m above it. Animate flame scale for flicker; add runtime light selectively."
+    },
+    {
+      "id": "dream_floating_candle_inverted",
+      "name": "The Wandering Taper \u2022 Inverted",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_floating_candle_inverted.blend",
+      "glb": "GLB/DreamObjects/dream_floating_candle_inverted.glb",
+      "preview": "Previews/DreamObjects/dream_floating_candle_inverted.png",
+      "manifest": "Manifests/DreamObjects/dream_floating_candle_inverted.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 1694,
+        "exported_vertex_elements": 3154,
+        "primitives": 8,
+        "uv_primitives": 8,
+        "materials": [
+          "Orchid tallow",
+          "Opal wax",
+          "Midnight enamel",
+          "Worn orrery brass",
+          "Sleeping phosphor",
+          "Sand-gold bevel",
+          "Seafoam flame",
+          "Golden flame heart"
+        ],
+        "animations": 0,
+        "bytes": 119756,
+        "sha256": "c0eb101263c5e71af2ce0cb97a3ca66a77e9ae1515f7667b57df01127109a6af"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.224,
+        "depth_y": 0.224,
+        "height_z": 0.738
+      },
+      "sockets_gltf": [],
+      "intended_use": "Inverted puzzle-state variant. Flame burns down; droplets rise. Use alone or pair with the pale upright candle as a nonverbal puzzle clue. Flame still has a separate pivot."
+    },
+    {
+      "id": "dream_fractured_mirror",
+      "name": "The Split Reflection",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_fractured_mirror.blend",
+      "glb": "GLB/DreamObjects/dream_fractured_mirror.glb",
+      "preview": "Previews/DreamObjects/dream_fractured_mirror.png",
+      "manifest": "Manifests/DreamObjects/dream_fractured_mirror.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 1472,
+        "exported_vertex_elements": 2822,
+        "primitives": 8,
+        "uv_primitives": 8,
+        "materials": [
+          "Mulberry lacquer",
+          "Worn orrery brass",
+          "Midnight enamel",
+          "Sand-gold bevel",
+          "Mercury silver",
+          "Violet-silver fracture",
+          "Storm-silver fracture",
+          "Sleeping phosphor"
+        ],
+        "animations": 0,
+        "bytes": 107364,
+        "sha256": "55040c6590b566a7236872672ee48cbb86417c9ecedbe9ad3f45ffd512742f4d"
+      },
+      "dimensions_as_authored": {
+        "width_x": 1.224,
+        "depth_y": 0.55,
+        "height_z": 2.271
+      },
+      "sockets_gltf": [],
+      "intended_use": "A floor-standing, fractured cheval mirror. Silver facets use portable metallic/roughness PBR; enable a scene environment map for reflections. It does not render a live camera reflection."
+    },
+    {
+      "id": "dream_giant_eye_sculpture",
+      "name": "Witness of the Tides",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_giant_eye_sculpture.blend",
+      "glb": "GLB/DreamObjects/dream_giant_eye_sculpture.glb",
+      "preview": "Previews/DreamObjects/dream_giant_eye_sculpture.png",
+      "manifest": "Manifests/DreamObjects/dream_giant_eye_sculpture.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 3944,
+        "exported_vertex_elements": 7004,
+        "primitives": 8,
+        "uv_primitives": 8,
+        "materials": [
+          "Lunar sclera",
+          "Worn orrery brass",
+          "Mulberry lacquer",
+          "Sand-gold bevel",
+          "Midnight enamel",
+          "Deep iris enamel",
+          "Sleeping phosphor",
+          "Ivory porcelain"
+        ],
+        "animations": 0,
+        "bytes": 256040,
+        "sha256": "fdc00a009075650329916441a96edf6c5fc89333e48a5b78a732452b7b6b8009"
+      },
+      "dimensions_as_authored": {
+        "width_x": 2.65132,
+        "depth_y": 0.593,
+        "height_z": 2.09804
+      },
+      "sockets_gltf": [],
+      "intended_use": "A freestanding giant eye sculpture on a stepped plinth. Use as a watching symbol or false waypoint. The almond lens, iris and cast catchlight read even under low illumination."
+    },
+    {
+      "id": "dream_giant_key",
+      "name": "The Unfitted Key",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_giant_key.blend",
+      "glb": "GLB/DreamObjects/dream_giant_key.glb",
+      "preview": "Previews/DreamObjects/dream_giant_key.png",
+      "manifest": "Manifests/DreamObjects/dream_giant_key.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 3384,
+        "exported_vertex_elements": 5606,
+        "primitives": 4,
+        "uv_primitives": 4,
+        "materials": [
+          "Worn orrery brass",
+          "Midnight enamel",
+          "Sand-gold bevel",
+          "Sleeping phosphor"
+        ],
+        "animations": 0,
+        "bytes": 204068,
+        "sha256": "b2753a15b8798c8b023132182319b6b98515dbb503518b472b55585b42a92110"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.87736,
+        "depth_y": 0.196,
+        "height_z": 2.41072
+      },
+      "sockets_gltf": [],
+      "intended_use": "An oversized, upright-leaning key with cut wards and a pierced four-lobed bow. Good as a reveal, quest marker, or oversized inventory prop."
+    },
+    {
+      "id": "dream_gravity_sculpture",
+      "name": "The Bowl that Empties Up",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_gravity_sculpture.blend",
+      "glb": "GLB/DreamObjects/dream_gravity_sculpture.glb",
+      "preview": "Previews/DreamObjects/dream_gravity_sculpture.png",
+      "manifest": "Manifests/DreamObjects/dream_gravity_sculpture.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 3564,
+        "exported_vertex_elements": 7008,
+        "primitives": 8,
+        "uv_primitives": 8,
+        "materials": [
+          "Haze violet ceramic",
+          "Ivory porcelain",
+          "Midnight enamel",
+          "Worn orrery brass",
+          "Mulberry lacquer",
+          "Sleeping phosphor"
+        ],
+        "animations": 0,
+        "bytes": 253584,
+        "sha256": "abc6a6fcac28f8a9e4e0ae684d04a4e13ea9d9b0a2bc353a09d6adc98d5b8759"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.5893,
+        "depth_y": 0.58,
+        "height_z": 0.8466
+      },
+      "sockets_gltf": [],
+      "intended_use": "A museum desktop abstract: a porcelain bowl spills upward through a fractured helicoid as a stair hangs in defiance of it. Animate Ascending_Stair separately for gravity reversals."
+    },
+    {
+      "id": "dream_impossible_picture_frame",
+      "name": "The Returning Frame",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_impossible_picture_frame.blend",
+      "glb": "GLB/DreamObjects/dream_impossible_picture_frame.glb",
+      "preview": "Previews/DreamObjects/dream_impossible_picture_frame.png",
+      "manifest": "Manifests/DreamObjects/dream_impossible_picture_frame.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 1908,
+        "exported_vertex_elements": 3882,
+        "primitives": 7,
+        "uv_primitives": 7,
+        "materials": [
+          "Haze violet ceramic",
+          "Mulberry lacquer",
+          "Midnight enamel",
+          "Ivory porcelain",
+          "Worn orrery brass",
+          "Sand-gold bevel",
+          "Sleeping phosphor"
+        ],
+        "animations": 0,
+        "bytes": 142948,
+        "sha256": "e99025d5fd6b14b014011a29ba5ef97648e0737a3b954c19b48de26ac8927cc8"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.687,
+        "depth_y": 0.33,
+        "height_z": 0.677
+      },
+      "sockets_gltf": [],
+      "intended_use": "An impossible desk frame: a mountain print folds away in depth, but the right-hand rail curls through its own window instead of completing the rectangle. Rotate instances to reveal the fold."
+    },
+    {
+      "id": "dream_levitating_mirror",
+      "name": "The Wandering Glass",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_levitating_mirror.blend",
+      "glb": "GLB/DreamObjects/dream_levitating_mirror.glb",
+      "preview": "Previews/DreamObjects/dream_levitating_mirror.png",
+      "manifest": "Manifests/DreamObjects/dream_levitating_mirror.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 4524,
+        "exported_vertex_elements": 7048,
+        "primitives": 10,
+        "uv_primitives": 10,
+        "materials": [
+          "Worn orrery brass",
+          "Haze violet ceramic",
+          "Sleeping phosphor",
+          "Mulberry lacquer",
+          "Moonlit mirror alloy",
+          "Blue silver at grazing angles",
+          "Sand-gold bevel",
+          "Midnight enamel"
+        ],
+        "animations": 0,
+        "bytes": 262608,
+        "sha256": "ba2e4a14b3d9e3e5d3f424dcef643570f141cd36d4c6bc3dc8a0101059c185ff"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.89006,
+        "depth_y": 0.45033,
+        "height_z": 1.0574
+      },
+      "sockets_gltf": [],
+      "intended_use": "A convex levitating hand mirror ringed by misaligned solid orbital fragments; rotate the Reflector node to face an observer. Mirrors portable environment lighting, not a live view."
+    },
+    {
+      "id": "dream_nocturne_harp",
+      "name": "The Nocturne Harp",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_nocturne_harp.blend",
+      "glb": "GLB/DreamObjects/dream_nocturne_harp.glb",
+      "preview": "Previews/DreamObjects/dream_nocturne_harp.png",
+      "manifest": "Manifests/DreamObjects/dream_nocturne_harp.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 1984,
+        "exported_vertex_elements": 3660,
+        "primitives": 6,
+        "uv_primitives": 6,
+        "materials": [
+          "Mulberry lacquer",
+          "Ivory porcelain",
+          "Worn orrery brass",
+          "Midnight enamel",
+          "Sleeping phosphor",
+          "Sand-gold bevel"
+        ],
+        "animations": 0,
+        "bytes": 135332,
+        "sha256": "bba8caa9600d96f1776c62a510cb49a7cb14a5159a02f4237798a36dc879d52e"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.66253,
+        "depth_y": 0.265,
+        "height_z": 0.89077
+      },
+      "sockets_gltf": [],
+      "intended_use": "A tabletop twelve-string harp with a curved night-sky neck, pierced-looking soundboard inlays and luminous guide strings. Use as a musical clue; no audio or runtime behavior is embedded."
+    },
+    {
+      "id": "dream_original_painting",
+      "name": "River to the Moon",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_original_painting.blend",
+      "glb": "GLB/DreamObjects/dream_original_painting.glb",
+      "preview": "Previews/DreamObjects/dream_original_painting.png",
+      "manifest": "Manifests/DreamObjects/dream_original_painting.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 1776,
+        "exported_vertex_elements": 3324,
+        "primitives": 13,
+        "uv_primitives": 13,
+        "materials": [
+          "Midnight enamel",
+          "Indigo-ground linen",
+          "Twilight violet pigment",
+          "Umber mauve pigment",
+          "Old pale moon pigment",
+          "Ivory porcelain",
+          "River haze pigment",
+          "Blue charcoal pigment",
+          "Malachite river pigment",
+          "Sand-gold bevel",
+          "Sleeping phosphor",
+          "Mulberry lacquer",
+          "Worn orrery brass"
+        ],
+        "animations": 0,
+        "bytes": 129792,
+        "sha256": "cfb5ee7766ef32e6997fa0cbe68d95cc8f16978d5efa82da977bf0ad7ed5a171"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.91,
+        "depth_y": 0.124,
+        "height_z": 0.7
+      },
+      "sockets_gltf": [
+        {
+          "name": "wall_hanger",
+          "position_gltf_m": null,
+          "outward_gltf": null
+        }
+      ],
+      "intended_use": "A framed, original geometric painting of an uphill, moonlit river and an upside-down tower. Art is embedded as small colored mesh layers, with no texture dependencies or external reference art."
+    },
+    {
+      "id": "dream_oversized_book",
+      "name": "Atlas of the Missing Stair",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_oversized_book.blend",
+      "glb": "GLB/DreamObjects/dream_oversized_book.glb",
+      "preview": "Previews/DreamObjects/dream_oversized_book.png",
+      "manifest": "Manifests/DreamObjects/dream_oversized_book.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 2952,
+        "exported_vertex_elements": 5586,
+        "primitives": 7,
+        "uv_primitives": 7,
+        "materials": [
+          "Mulberry lacquer",
+          "Ivory porcelain",
+          "Haze violet ceramic",
+          "Midnight enamel",
+          "Worn orrery brass",
+          "Sand-gold bevel",
+          "Sleeping phosphor"
+        ],
+        "animations": 0,
+        "bytes": 203712,
+        "sha256": "e049d7945eebd21992a4754b9b0cfc7e4711c74bbbc1ef6e31abd716adbe24af"
+      },
+      "dimensions_as_authored": {
+        "width_x": 1.67556,
+        "depth_y": 0.54515,
+        "height_z": 2.102
+      },
+      "sockets_gltf": [],
+      "intended_use": "A freestanding, door-sized atlas whose stamped cover shows a tiny staircase ascending into a crescent. Place as a library threshold, vertical divider, or eye-level clue."
+    },
+    {
+      "id": "dream_oversized_book_open",
+      "name": "Atlas of the Missing Stair \u2022 Open",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_oversized_book_open.blend",
+      "glb": "GLB/DreamObjects/dream_oversized_book_open.glb",
+      "preview": "Previews/DreamObjects/dream_oversized_book_open.png",
+      "manifest": "Manifests/DreamObjects/dream_oversized_book_open.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 1865,
+        "exported_vertex_elements": 3225,
+        "primitives": 6,
+        "uv_primitives": 6,
+        "materials": [
+          "Mulberry lacquer",
+          "Worn orrery brass",
+          "Ivory porcelain",
+          "Haze violet ceramic",
+          "Midnight enamel",
+          "Sleeping phosphor"
+        ],
+        "animations": 0,
+        "bytes": 120672,
+        "sha256": "fd9e2253cfbd10cf5679e60e78b50b51a0d229181425c4b76aa3b435132de55a"
+      },
+      "dimensions_as_authored": {
+        "width_x": 2.715,
+        "depth_y": 1.802,
+        "height_z": 0.29853
+      },
+      "sockets_gltf": [],
+      "intended_use": "Open, floor-laid companion to the oversized atlas. Two curved spreads show a constellation and mapped mountains; display as a navigational clue or giant reading surface."
+    },
+    {
+      "id": "dream_suspended_chair",
+      "name": "The Unmoored Seat",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_suspended_chair.blend",
+      "glb": "GLB/DreamObjects/dream_suspended_chair.glb",
+      "preview": "Previews/DreamObjects/dream_suspended_chair.png",
+      "manifest": "Manifests/DreamObjects/dream_suspended_chair.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 2044,
+        "exported_vertex_elements": 3760,
+        "primitives": 4,
+        "uv_primitives": 4,
+        "materials": [
+          "Mulberry lacquer",
+          "Worn orrery brass",
+          "Haze violet ceramic",
+          "Sleeping phosphor"
+        ],
+        "animations": 0,
+        "bytes": 136988,
+        "sha256": "1c75cfaeb66f6263191e7fd6228a3e87e62f6068f05e9626f74e19e8f587446b"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.69642,
+        "depth_y": 0.6112,
+        "height_z": 1.75961
+      },
+      "sockets_gltf": [
+        {
+          "name": "crown_hanging_eye",
+          "position_gltf_m": null,
+          "outward_gltf": null
+        }
+      ],
+      "intended_use": "A human-scale upholstered chair suspended by four kinked, broken threads. Hang from the crown eye (Blender 0,0,2.075) or place root on the floor for a 0.32m float."
+    },
+    {
+      "id": "dream_unusual_handle",
+      "name": "The Crooked Catch",
+      "category": "DreamObjects",
+      "blend": "Blender/DreamObjects/dream_unusual_handle.blend",
+      "glb": "GLB/DreamObjects/dream_unusual_handle.glb",
+      "preview": "Previews/DreamObjects/dream_unusual_handle.png",
+      "manifest": "Manifests/DreamObjects/dream_unusual_handle.json",
+      "preview_pixels": [
+        576,
+        576
+      ],
+      "glb_stats": {
+        "triangles": 1476,
+        "exported_vertex_elements": 2794,
+        "primitives": 10,
+        "uv_primitives": 10,
+        "materials": [
+          "Worn orrery brass",
+          "Midnight enamel",
+          "Mulberry lacquer",
+          "Sand-gold bevel",
+          "Sleeping phosphor"
+        ],
+        "animations": 0,
+        "bytes": 107436,
+        "sha256": "939681c4b1930694eae1d68dc242d6635b8a9321e71b9793d5cf54cd1610e8f6"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.38382,
+        "depth_y": 0.134,
+        "height_z": 0.305
+      },
+      "sockets_gltf": [
+        {
+          "name": "mounting_plane_bottom_center",
+          "position_gltf_m": null,
+          "outward_gltf": null
+        },
+        {
+          "name": "spindle_mount",
+          "position_gltf_m": null,
+          "outward_gltf": null
+        }
+      ],
+      "intended_use": "A gold crescent lever on an enamel index plate. Mount the root at the bottom-center on a vertical attachment plane; parent it under the moving door when using it as a latch."
+    },
+    {
+      "id": "glass_scribe_fern",
+      "name": "Glass Scribe Fern",
+      "category": "Nature",
+      "blend": "Blender/Nature/glass_scribe_fern.blend",
+      "glb": "GLB/Nature/glass_scribe_fern.glb",
+      "preview": "Previews/Nature/glass_scribe_fern.png",
+      "manifest": "Manifests/Nature/glass_scribe_fern.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 1328,
+        "exported_vertex_elements": 3360,
+        "primitives": 2,
+        "uv_primitives": 2,
+        "materials": [
+          "Pigment | hand-painted satin",
+          "Phosphor | sea-glass"
+        ],
+        "animations": 0,
+        "bytes": 158236,
+        "sha256": "cea5158dd507e02c6f2d909cf1f645c2993ada9d24983ac7d21ce116d482f857"
+      },
+      "dimensions_as_authored": {
+        "width_x": 1.2477,
+        "depth_y_blender": 1.2386,
+        "height_z_blender": 1.402
+      },
+      "sockets_gltf": [],
+      "intended_use": "Pinned, folded mineral leaflets form eight graded fronds. Rotated instances break up grassland and crystal forest edges."
+    },
+    {
+      "id": "hanging_veil_vines",
+      "name": "Hanging Veil Vines",
+      "category": "Nature",
+      "blend": "Blender/Nature/hanging_veil_vines.blend",
+      "glb": "GLB/Nature/hanging_veil_vines.glb",
+      "preview": "Previews/Nature/hanging_veil_vines.png",
+      "manifest": "Manifests/Nature/hanging_veil_vines.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 1884,
+        "exported_vertex_elements": 4392,
+        "primitives": 2,
+        "uv_primitives": 2,
+        "materials": [
+          "Pigment | hand-painted satin",
+          "Phosphor | sea-glass"
+        ],
+        "animations": 0,
+        "bytes": 207084,
+        "sha256": "2c00dfeb9f33d9b60d45d45d1b84233fccd684679ae6d491a70905f7486c4059"
+      },
+      "dimensions_as_authored": {
+        "width_x": 3.2291,
+        "depth_y_blender": 0.5114,
+        "height_z_blender": 3.2683
+      },
+      "sockets_gltf": [
+        {
+          "name": "TOP_DRAPE",
+          "position_gltf_m": [
+            0,
+            3.23228,
+            -0.1
+          ],
+          "outward_gltf": [
+            0,
+            1,
+            0
+          ],
+          "purpose": "Aligned with overhang anchor; exact matching named Empty exported."
+        }
+      ],
+      "intended_use": "A loose, asymmetrical curtain of suspension vines. Use the top attachment on cave lips, rafters or trees. Long center strands hang almost to the local ground plane."
+    },
+    {
+      "id": "hollow_ring_trunk",
+      "name": "Hollow Ring Trunk",
+      "category": "Nature",
+      "blend": "Blender/Nature/hollow_ring_trunk.blend",
+      "glb": "GLB/Nature/hollow_ring_trunk.glb",
+      "preview": "Previews/Nature/hollow_ring_trunk.png",
+      "manifest": "Manifests/Nature/hollow_ring_trunk.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 2008,
+        "exported_vertex_elements": 4008,
+        "primitives": 1,
+        "uv_primitives": 1,
+        "materials": [
+          "Pigment | hand-painted satin"
+        ],
+        "animations": 0,
+        "bytes": 189768,
+        "sha256": "6a49ee9bbe824a43d1f223d66a785dd351e89ba15b2b152333f8d37628724872"
+      },
+      "dimensions_as_authored": {
+        "width_x": 2.5664,
+        "depth_y_blender": 4.049,
+        "height_z_blender": 2.4121
+      },
+      "sockets_gltf": [],
+      "intended_use": "A fallen, two-ended hollow tree of carved ringwood. Framed negative space, bracket fungi and exposed end grain replace a solid log."
+    },
+    {
+      "id": "hushbell_flora",
+      "name": "Hushbell Flora",
+      "category": "Nature",
+      "blend": "Blender/Nature/hushbell_flora.blend",
+      "glb": "GLB/Nature/hushbell_flora.glb",
+      "preview": "Previews/Nature/hushbell_flora.png",
+      "manifest": "Manifests/Nature/hushbell_flora.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 1232,
+        "exported_vertex_elements": 2592,
+        "primitives": 2,
+        "uv_primitives": 2,
+        "materials": [
+          "Pigment | hand-painted satin",
+          "Phosphor | sea-glass"
+        ],
+        "animations": 0,
+        "bytes": 123880,
+        "sha256": "3d4c6795c16af34e20f9bffea26664f9e86af891d998d689f424e8292a6df582"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.8177,
+        "depth_y_blender": 0.8283,
+        "height_z_blender": 1.3487
+      },
+      "sockets_gltf": [],
+      "intended_use": "Four nodding seed lanterns opening about pale turquoise cores. Place beside traversal prompts without obscuring them."
+    },
+    {
+      "id": "inward_prism_cluster",
+      "name": "Inward Prism Cluster",
+      "category": "Nature",
+      "blend": "Blender/Nature/inward_prism_cluster.blend",
+      "glb": "GLB/Nature/inward_prism_cluster.glb",
+      "preview": "Previews/Nature/inward_prism_cluster.png",
+      "manifest": "Manifests/Nature/inward_prism_cluster.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 976,
+        "exported_vertex_elements": 1882,
+        "primitives": 2,
+        "uv_primitives": 2,
+        "materials": [
+          "Pigment | hand-painted satin",
+          "Phosphor | sea-glass"
+        ],
+        "animations": 0,
+        "bytes": 91092,
+        "sha256": "72af6e10fd22b18434dbc601bd9204b08f2a12e2d21b3fd21a110c6b08b24fae"
+      },
+      "dimensions_as_authored": {
+        "width_x": 1.6783,
+        "depth_y_blender": 1.4536,
+        "height_z_blender": 1.9076
+      },
+      "sockets_gltf": [],
+      "intended_use": "Tall mint-gray and wild amethyst crystals split from low slate bedrock; a concentrated visual reward without uniform emissive edge outlines."
+    },
+    {
+      "id": "levitating_kite_stones",
+      "name": "Levitating Kite Stones",
+      "category": "Nature",
+      "blend": "Blender/Nature/levitating_kite_stones.blend",
+      "glb": "GLB/Nature/levitating_kite_stones.glb",
+      "preview": "Previews/Nature/levitating_kite_stones.png",
+      "manifest": "Manifests/Nature/levitating_kite_stones.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 496,
+        "exported_vertex_elements": 1050,
+        "primitives": 2,
+        "uv_primitives": 2,
+        "materials": [
+          "Pigment | hand-painted satin",
+          "Phosphor | sea-glass"
+        ],
+        "animations": 0,
+        "bytes": 51604,
+        "sha256": "9a7ffae4e8dbede8abcbcea3d476b089ea740c595b11f294108af910527878f5"
+      },
+      "dimensions_as_authored": {
+        "width_x": 1.9489,
+        "depth_y_blender": 0.9952,
+        "height_z_blender": 2.1058
+      },
+      "sockets_gltf": [],
+      "intended_use": "Five tipped mineral blades lift from a heptagon of ground markers. A vertical beacon, not a traversable platform."
+    },
+    {
+      "id": "plaited_root_arch",
+      "name": "Plaited Root Arch",
+      "category": "Nature",
+      "blend": "Blender/Nature/plaited_root_arch.blend",
+      "glb": "GLB/Nature/plaited_root_arch.glb",
+      "preview": "Previews/Nature/plaited_root_arch.png",
+      "manifest": "Manifests/Nature/plaited_root_arch.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 2038,
+        "exported_vertex_elements": 4342,
+        "primitives": 2,
+        "uv_primitives": 2,
+        "materials": [
+          "Pigment | hand-painted satin",
+          "Phosphor | sea-glass"
+        ],
+        "animations": 0,
+        "bytes": 205712,
+        "sha256": "542e77836ad2018550fe65e377bdf7c5ba8d008200e13488b365b699a4313546"
+      },
+      "dimensions_as_authored": {
+        "width_x": 5.8792,
+        "depth_y_blender": 1.3611,
+        "height_z_blender": 4.018
+      },
+      "sockets_gltf": [],
+      "intended_use": "Organic forest gateway. A freestanding braided arch frames a walk-through air gap and sparse hanging leaves."
+    },
+    {
+      "id": "ribboncap_elder",
+      "name": "Ribboncap Elder",
+      "category": "Nature",
+      "blend": "Blender/Nature/ribboncap_elder.blend",
+      "glb": "GLB/Nature/ribboncap_elder.glb",
+      "preview": "Previews/Nature/ribboncap_elder.png",
+      "manifest": "Manifests/Nature/ribboncap_elder.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 3684,
+        "exported_vertex_elements": 7352,
+        "primitives": 1,
+        "uv_primitives": 1,
+        "materials": [
+          "Pigment | hand-painted satin"
+        ],
+        "animations": 0,
+        "bytes": 346928,
+        "sha256": "cb6e2f5f2af0d54e553e72658eb2b063ca634154df163cfacfea145636aef8d9"
+      },
+      "dimensions_as_authored": {
+        "width_x": 3.3894,
+        "depth_y_blender": 2.4964,
+        "height_z_blender": 3.6172
+      },
+      "sockets_gltf": [],
+      "intended_use": "Towering rosewood mushrooms with ivory cap flecks and sculpted gills for elevated eye-level detail."
+    },
+    {
+      "id": "silver_tongue_groundcover",
+      "name": "Silver Tongue Groundcover",
+      "category": "Nature",
+      "blend": "Blender/Nature/silver_tongue_groundcover.blend",
+      "glb": "GLB/Nature/silver_tongue_groundcover.glb",
+      "preview": "Previews/Nature/silver_tongue_groundcover.png",
+      "manifest": "Manifests/Nature/silver_tongue_groundcover.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 3870,
+        "exported_vertex_elements": 7794,
+        "primitives": 1,
+        "uv_primitives": 1,
+        "materials": [
+          "Pigment | hand-painted satin"
+        ],
+        "animations": 0,
+        "bytes": 367504,
+        "sha256": "57714f9fdf34bd0532b47cd0fba86d0dd109c8d9a4586d9348e0b86b8d37bea7"
+      },
+      "dimensions_as_authored": {
+        "width_x": 1.7967,
+        "depth_y_blender": 1.614,
+        "height_z_blender": 0.6311
+      },
+      "sockets_gltf": [],
+      "intended_use": "Fifteen scalloped, ribbed carpet leaves spread flat beneath a canopy; visually distinct from vertical fern and lantern plants."
+    },
+    {
+      "id": "spiral_shelf_cypress",
+      "name": "Spiral Shelf Cypress",
+      "category": "Nature",
+      "blend": "Blender/Nature/spiral_shelf_cypress.blend",
+      "glb": "GLB/Nature/spiral_shelf_cypress.glb",
+      "preview": "Previews/Nature/spiral_shelf_cypress.png",
+      "manifest": "Manifests/Nature/spiral_shelf_cypress.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 2970,
+        "exported_vertex_elements": 5656,
+        "primitives": 2,
+        "uv_primitives": 2,
+        "materials": [
+          "Pigment | hand-painted satin",
+          "Phosphor | sea-glass"
+        ],
+        "animations": 0,
+        "bytes": 269128,
+        "sha256": "1a5b9beb4d3e71ce0943bbca6fae0def742793ec926ebe241f00c8763f3b9758"
+      },
+      "dimensions_as_authored": {
+        "width_x": 4.2539,
+        "depth_y_blender": 4.0701,
+        "height_z_blender": 5.5364
+      },
+      "sockets_gltf": [],
+      "intended_use": "Darker vertical counterpoint; the needle shelves trace a continuous helix around a sinuous trunk."
+    },
+    {
+      "id": "tidewritten_stones",
+      "name": "Tidewritten Stones",
+      "category": "Nature",
+      "blend": "Blender/Nature/tidewritten_stones.blend",
+      "glb": "GLB/Nature/tidewritten_stones.glb",
+      "preview": "Previews/Nature/tidewritten_stones.png",
+      "manifest": "Manifests/Nature/tidewritten_stones.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 636,
+        "exported_vertex_elements": 1308,
+        "primitives": 1,
+        "uv_primitives": 1,
+        "materials": [
+          "Pigment | hand-painted satin"
+        ],
+        "animations": 0,
+        "bytes": 62716,
+        "sha256": "cfa2dc8df587f33f508ddfaaa407be9fcc90d90b004cbd5c67285364325d19c6"
+      },
+      "dimensions_as_authored": {
+        "width_x": 2.2504,
+        "depth_y_blender": 1.392,
+        "height_z_blender": 1.3086
+      },
+      "sockets_gltf": [],
+      "intended_use": "A ground cluster for stream margins, meadow thresholds and trail silhouettes; a turquoise mineral band wraps each boulder."
+    },
+    {
+      "id": "vesper_fan_tree",
+      "name": "Vesper Fan Tree",
+      "category": "Nature",
+      "blend": "Blender/Nature/vesper_fan_tree.blend",
+      "glb": "GLB/Nature/vesper_fan_tree.glb",
+      "preview": "Previews/Nature/vesper_fan_tree.png",
+      "manifest": "Manifests/Nature/vesper_fan_tree.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 2952,
+        "exported_vertex_elements": 5922,
+        "primitives": 2,
+        "uv_primitives": 2,
+        "materials": [
+          "Pigment | hand-painted satin",
+          "Phosphor | sea-glass"
+        ],
+        "animations": 0,
+        "bytes": 280716,
+        "sha256": "e0162ee8fb0d94dbac4d62f697d2ca1dfa8c92cc9e4592d77f5163e242903c00"
+      },
+      "dimensions_as_authored": {
+        "width_x": 5.0509,
+        "depth_y_blender": 3.303,
+        "height_z_blender": 5.7072
+      },
+      "sockets_gltf": [],
+      "intended_use": "Midground canopy and forest threshold. Purple ginkgo fans split into stepped scallops; suspended sap beads point downward."
+    },
+    {
+      "id": "vesper_fan_tree_lod1",
+      "name": "Vesper Fan Tree LOD 1",
+      "category": "Nature",
+      "blend": "Blender/Nature/vesper_fan_tree_lod1.blend",
+      "glb": "GLB/Nature/vesper_fan_tree_lod1.glb",
+      "preview": "Previews/Nature/vesper_fan_tree_lod1.png",
+      "manifest": "Manifests/Nature/vesper_fan_tree_lod1.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 776,
+        "exported_vertex_elements": 1722,
+        "primitives": 1,
+        "uv_primitives": 1,
+        "materials": [
+          "Pigment | hand-painted satin"
+        ],
+        "animations": 0,
+        "bytes": 81784,
+        "sha256": "680d36d05dff6466f26a701e1f026d0519fddb9a7abe340a502288374ae612be"
+      },
+      "dimensions_as_authored": {
+        "width_x": 4.9931,
+        "depth_y_blender": 3.2967,
+        "height_z_blender": 5.6984
+      },
+      "sockets_gltf": [],
+      "intended_use": "Far-distance replacement for Vesper Fan Tree. Preserves the seven-lobed silhouette and removes suspended seed beads."
+    },
+    {
+      "id": "wanderbough_tree",
+      "name": "Wanderbough Tree",
+      "category": "Nature",
+      "blend": "Blender/Nature/wanderbough_tree.blend",
+      "glb": "GLB/Nature/wanderbough_tree.glb",
+      "preview": "Previews/Nature/wanderbough_tree.png",
+      "manifest": "Manifests/Nature/wanderbough_tree.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 3212,
+        "exported_vertex_elements": 6324,
+        "primitives": 1,
+        "uv_primitives": 1,
+        "materials": [
+          "Pigment | hand-painted satin"
+        ],
+        "animations": 0,
+        "bytes": 298884,
+        "sha256": "8ee8fcde1c6639d889c2ae9b952c6ec29098716f75fd367448469c032fbcf1ff"
+      },
+      "dimensions_as_authored": {
+        "width_x": 7.1472,
+        "depth_y_blender": 3.884,
+        "height_z_blender": 4.1472
+      },
+      "sockets_gltf": [],
+      "intended_use": "A dramatically wider forest canopy hangs over a trail, with two ground anchors and sparse tassels. Select for lone silhouettes and readable long sightlines."
+    },
+    {
+      "id": "whisper_sedge_patch",
+      "name": "Whisper Sedge Patch",
+      "category": "Nature",
+      "blend": "Blender/Nature/whisper_sedge_patch.blend",
+      "glb": "GLB/Nature/whisper_sedge_patch.glb",
+      "preview": "Previews/Nature/whisper_sedge_patch.png",
+      "manifest": "Manifests/Nature/whisper_sedge_patch.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 1972,
+        "exported_vertex_elements": 4072,
+        "primitives": 1,
+        "uv_primitives": 1,
+        "materials": [
+          "Pigment | hand-painted satin"
+        ],
+        "animations": 0,
+        "bytes": 192368,
+        "sha256": "fd1405c0b27b879cb2462f807f2c305f06b964fbc7de23a03450db74ae70efcd"
+      },
+      "dimensions_as_authored": {
+        "width_x": 1.4094,
+        "depth_y_blender": 1.267,
+        "height_z_blender": 1.0168
+      },
+      "sockets_gltf": [],
+      "intended_use": "Seven low sedge tussocks with 63 folded, opaque blades and four bare seed wisps. Scatter several on open grassland at mixed rotations."
+    },
+    {
+      "id": "wickcup_clump",
+      "name": "Wickcup Clump",
+      "category": "Nature",
+      "blend": "Blender/Nature/wickcup_clump.blend",
+      "glb": "GLB/Nature/wickcup_clump.glb",
+      "preview": "Previews/Nature/wickcup_clump.png",
+      "manifest": "Manifests/Nature/wickcup_clump.json",
+      "preview_pixels": [
+        480,
+        480
+      ],
+      "glb_stats": {
+        "triangles": 426,
+        "exported_vertex_elements": 894,
+        "primitives": 2,
+        "uv_primitives": 2,
+        "materials": [
+          "Pigment | hand-painted satin",
+          "Phosphor | sea-glass"
+        ],
+        "animations": 0,
+        "bytes": 44312,
+        "sha256": "e424afabc416e7bc98d9bb66e812da5f6b0b58ec55122c122b5797c8d70199f3"
+      },
+      "dimensions_as_authored": {
+        "width_x": 0.5148,
+        "depth_y_blender": 0.451,
+        "height_z_blender": 0.4413
+      },
+      "sockets_gltf": [],
+      "intended_use": "Small, sparse, upright flowers with three pearls of light. Scatter as a ground signal between taller Hushbell clumps."
+    },
+    {
+      "id": "bed_fancrest",
+      "name": "The Fancrest Bed",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/bed_fancrest.blend",
+      "glb": "GLB/Interiors/bed_fancrest.glb",
+      "preview": "Previews/Interiors/bed_fancrest.png",
+      "manifest": "Manifests/Interiors/bed_fancrest.json",
+      "preview_pixels": [
+        800,
+        650
+      ],
+      "glb_stats": {
+        "triangles": 5252,
+        "exported_vertex_elements": 6250,
+        "primitives": 14,
+        "uv_primitives": 14,
+        "materials": [
+          "Midnight lacquer",
+          "Antique brass",
+          "Faded aubergine",
+          "Pale gilt",
+          "Lucent sea glass",
+          "Waxed ivory",
+          "Plumwood",
+          "Twilight quilt",
+          "Verdigris silk",
+          "Wisteria silk"
+        ],
+        "animations": 0,
+        "bytes": 243568,
+        "sha256": "56bbc97229b5120ae8de334dae0d7514d609a706c783b0f37353782fe3713511"
+      },
+      "dimensions_as_authored": {
+        "x_width": 1.886,
+        "y_depth": 2.28,
+        "z_height": 1.54
+      },
+      "sockets_gltf": [
+        {
+          "name": "MATTRESS_CENTER",
+          "position_gltf_m": [
+            0,
+            0.65,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Optional seated or waking player marker"
+        }
+      ],
+      "intended_use": "Place in a bedroom or on a small dream island. Foot points toward local -Y in Blender."
+    },
+    {
+      "id": "bedroom_tidechamber",
+      "name": "Tidechamber Bedroom",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/bedroom_tidechamber.blend",
+      "glb": "GLB/Interiors/bedroom_tidechamber.glb",
+      "preview": "Previews/Interiors/bedroom_tidechamber.png",
+      "manifest": "Manifests/Interiors/bedroom_tidechamber.json",
+      "preview_pixels": [
+        800,
+        650
+      ],
+      "glb_stats": {
+        "triangles": 7184,
+        "exported_vertex_elements": 13884,
+        "primitives": 38,
+        "uv_primitives": 38,
+        "materials": [
+          "Lilac distemper",
+          "Plumwood",
+          "Midnight lacquer",
+          "Antique brass",
+          "Moon-washed plaster",
+          "Faded aubergine",
+          "Indigo glazing",
+          "Distant island",
+          "Dusty periwinkle",
+          "Waxed ivory",
+          "Warm organza"
+        ],
+        "animations": 0,
+        "bytes": 513608,
+        "sha256": "d1e5a67bad2b9353bac199d9b3bf42c47c9a66d5ae9a8b5a14e32fe018a00d71"
+      },
+      "dimensions_as_authored": {
+        "x_width": 8.0,
+        "y_depth": 8.0,
+        "z_height": 3.68
+      },
+      "sockets_gltf": [
+        {
+          "name": "PORT_N",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "2.08 m x 2.58 m passage",
+          "width_m": 2.08,
+          "height_m": 2.58
+        },
+        {
+          "name": "PORT_S",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "purpose": "2.08 m x 2.58 m passage",
+          "width_m": 2.08,
+          "height_m": 2.58
+        },
+        {
+          "name": "BED_ANCHOR",
+          "position_gltf_m": [
+            -2.56,
+            0,
+            -0.5
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "purpose": "Place the bed centered here, pointing toward -Y"
+        },
+        {
+          "name": "NIGHTSTAND_ANCHOR",
+          "position_gltf_m": [
+            -1.18,
+            0,
+            -1.28
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Companion table"
+        }
+      ],
+      "intended_use": "Empty two-exit bedroom. Align portals to corridors; place the bed and table on named anchors or rotate the set by quarter turns."
+    },
+    {
+      "id": "bookshelf_folio",
+      "name": "Folio-Crest Bookshelf",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/bookshelf_folio.blend",
+      "glb": "GLB/Interiors/bookshelf_folio.glb",
+      "preview": "Previews/Interiors/bookshelf_folio.png",
+      "manifest": "Manifests/Interiors/bookshelf_folio.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 5996,
+        "exported_vertex_elements": 11916,
+        "primitives": 19,
+        "uv_primitives": 19,
+        "materials": [
+          "Waxed ivory",
+          "Plumwood",
+          "Faded aubergine",
+          "Dusty periwinkle",
+          "Pale gilt",
+          "Midnight lacquer",
+          "Antique brass",
+          "Verdigris silk",
+          "Indigo glazing",
+          "Twilight quilt"
+        ],
+        "animations": 0,
+        "bytes": 433520,
+        "sha256": "50d94adb1eb078650bb541e9529586ac0d20863ac31d7461a60cb8c2d11efdad"
+      },
+      "dimensions_as_authored": {
+        "x_width": 1.83,
+        "y_depth": 0.5055,
+        "z_height": 2.41
+      },
+      "sockets_gltf": [
+        {
+          "name": "SHELF_TOP",
+          "position_gltf_m": [
+            0,
+            2.19,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Approximate cap height; avoid raised center ornament"
+        }
+      ],
+      "intended_use": "Reusable freestanding stack or wall bay. Book spines face Blender -Y. Rotate to align with the inward-facing library shelf markers."
+    },
+    {
+      "id": "cabinet_specimen",
+      "name": "The Specimen Card Cabinet",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/cabinet_specimen.blend",
+      "glb": "GLB/Interiors/cabinet_specimen.glb",
+      "preview": "Previews/Interiors/cabinet_specimen.png",
+      "manifest": "Manifests/Interiors/cabinet_specimen.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 2600,
+        "exported_vertex_elements": 5088,
+        "primitives": 10,
+        "uv_primitives": 10,
+        "materials": [
+          "Midnight lacquer",
+          "Antique brass",
+          "Plumwood",
+          "Faded aubergine",
+          "Waxed ivory",
+          "Pale gilt"
+        ],
+        "animations": 0,
+        "bytes": 184584,
+        "sha256": "fe8dc5240dc5a929953ac5d7f56dd639087f21f50ee9e72ea82d78d0c9bc4844"
+      },
+      "dimensions_as_authored": {
+        "x_width": 1.62,
+        "y_depth": 0.6968,
+        "z_height": 0.8575
+      },
+      "sockets_gltf": [
+        {
+          "name": "CABINET_TOP",
+          "position_gltf_m": [
+            0,
+            0.858,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Flat surface for a lamp or stack of papers"
+        }
+      ],
+      "intended_use": "A low archive cabinet with twelve card-label drawers. Stage in a library, school or salvaged domestic room. Front is Blender -Y."
+    },
+    {
+      "id": "chair_tidefan",
+      "name": "Tidefan Reading Chair",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/chair_tidefan.blend",
+      "glb": "GLB/Interiors/chair_tidefan.glb",
+      "preview": "Previews/Interiors/chair_tidefan.png",
+      "manifest": "Manifests/Interiors/chair_tidefan.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 3784,
+        "exported_vertex_elements": 3546,
+        "primitives": 12,
+        "uv_primitives": 12,
+        "materials": [
+          "Antique brass",
+          "Plumwood",
+          "Verdigris silk",
+          "Pale gilt",
+          "Midnight lacquer",
+          "Wisteria silk"
+        ],
+        "animations": 0,
+        "bytes": 146196,
+        "sha256": "b9ea47f93d4b99996ae3e01e435567bbbd7c2bd3e90407c993c464c2c35ca56f"
+      },
+      "dimensions_as_authored": {
+        "x_width": 0.896,
+        "y_depth": 0.7395,
+        "z_height": 1.134
+      },
+      "sockets_gltf": [
+        {
+          "name": "SEAT",
+          "position_gltf_m": [
+            0,
+            0.48,
+            0.04
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "purpose": "Seated player footprint; facing -Y"
+        }
+      ],
+      "intended_use": "Place by the library windows or writing desk. Fan back faces Blender +Y and sitting player faces -Y."
+    },
+    {
+      "id": "chandelier_petals",
+      "name": "Six-Petal Reading Chandelier",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/chandelier_petals.blend",
+      "glb": "GLB/Interiors/chandelier_petals.glb",
+      "preview": "Previews/Interiors/chandelier_petals.png",
+      "manifest": "Manifests/Interiors/chandelier_petals.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 3488,
+        "exported_vertex_elements": 6628,
+        "primitives": 14,
+        "uv_primitives": 14,
+        "materials": [
+          "Antique brass",
+          "Pale gilt",
+          "Plumwood",
+          "Midnight lacquer",
+          "Verdigris silk",
+          "Lucent sea glass",
+          "Warm organza",
+          "Organza pleat"
+        ],
+        "animations": 0,
+        "bytes": 246396,
+        "sha256": "d0343707e36608124c6e5e7948f7fbacd30bd5cc44013822a3e20b395a9d7c23"
+      },
+      "dimensions_as_authored": {
+        "x_width": 0.9297,
+        "y_depth": 1.05,
+        "z_height": 1.24
+      },
+      "sockets_gltf": [
+        {
+          "name": "GLOW_1",
+          "position_gltf_m": [
+            0.37498899983866196,
+            0.659,
+            -0.21649999999999997
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+        },
+        {
+          "name": "GLOW_2",
+          "position_gltf_m": [
+            2.6513603201540197e-17,
+            0.659,
+            -0.433
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+        },
+        {
+          "name": "GLOW_3",
+          "position_gltf_m": [
+            -0.37498899983866185,
+            0.659,
+            -0.21650000000000014
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+        },
+        {
+          "name": "GLOW_4",
+          "position_gltf_m": [
+            -0.374988999838662,
+            0.659,
+            0.2164999999999999
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+        },
+        {
+          "name": "GLOW_5",
+          "position_gltf_m": [
+            -7.954080960462058e-17,
+            0.659,
+            0.433
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+        },
+        {
+          "name": "GLOW_6",
+          "position_gltf_m": [
+            0.374988999838662,
+            0.659,
+            0.21649999999999986
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Optional warm emitter; prefer one shared point light for many instances"
+        },
+        {
+          "name": "CEILING_MOUNT",
+          "position_gltf_m": [
+            0,
+            1.24,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            1,
+            0
+          ],
+          "purpose": "Place this cap at ceiling height; root is below hanging fixture"
+        }
+      ],
+      "intended_use": "Align CEILING_MOUNT to a ceiling socket, or suspend the chandelier above a reading platform. Six glow markers allow sparse runtime light placement."
+    },
+    {
+      "id": "curtains_gathered_dusk",
+      "name": "Gathered Dusk Curtains",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/curtains_gathered_dusk.blend",
+      "glb": "GLB/Interiors/curtains_gathered_dusk.glb",
+      "preview": "Previews/Interiors/curtains_gathered_dusk.png",
+      "manifest": "Manifests/Interiors/curtains_gathered_dusk.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 5300,
+        "exported_vertex_elements": 5604,
+        "primitives": 13,
+        "uv_primitives": 13,
+        "materials": [
+          "Twilight quilt",
+          "Antique brass",
+          "Faded aubergine",
+          "Plumwood",
+          "Pale gilt",
+          "Midnight lacquer"
+        ],
+        "animations": 0,
+        "bytes": 222772,
+        "sha256": "69a8f404b5ff425897d6e7deea9db69f6fe4049e6e0ee54390e1c580824f48c9"
+      },
+      "dimensions_as_authored": {
+        "x_width": 2.15,
+        "y_depth": 0.2536,
+        "z_height": 2.5644
+      },
+      "sockets_gltf": [
+        {
+          "name": "DRAPE_CENTER",
+          "position_gltf_m": [
+            0,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Ground-projected center of curtain rail"
+        }
+      ],
+      "intended_use": "A pair of tied-back silk drapes on a static rail. Place against a window, recessed false portal, or staged library alcove. Local front is Blender -Y."
+    },
+    {
+      "id": "desk_cartographer",
+      "name": "The Cartographer\u2019s Writing Desk",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/desk_cartographer.blend",
+      "glb": "GLB/Interiors/desk_cartographer.glb",
+      "preview": "Previews/Interiors/desk_cartographer.png",
+      "manifest": "Manifests/Interiors/desk_cartographer.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 1108,
+        "exported_vertex_elements": 2100,
+        "primitives": 14,
+        "uv_primitives": 14,
+        "materials": [
+          "Antique brass",
+          "Midnight lacquer",
+          "Plumwood",
+          "Faded aubergine",
+          "Pale gilt",
+          "Verdigris silk"
+        ],
+        "animations": 0,
+        "bytes": 85256,
+        "sha256": "d50f2b68fb2e5fce10245f86b3ccbef936e7f948f241c603bca0899aa16ee032"
+      },
+      "dimensions_as_authored": {
+        "x_width": 1.967,
+        "y_depth": 0.929,
+        "z_height": 1.1
+      },
+      "sockets_gltf": [
+        {
+          "name": "DESK_WORKSURFACE",
+          "position_gltf_m": [
+            0.09,
+            0.774,
+            0.09
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Writing mat / small objects"
+        },
+        {
+          "name": "LAMP_ANCHOR",
+          "position_gltf_m": [
+            -0.682,
+            0.763,
+            0.03
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Desk lamp"
+        }
+      ],
+      "intended_use": "Place at a library anchor or along a bedroom wall. Front of kneehole faces Blender -Y. Tabletop and lamp anchors are included."
+    },
+    {
+      "id": "lamp_pleated_urn",
+      "name": "Pleated Urn Lamp",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/lamp_pleated_urn.blend",
+      "glb": "GLB/Interiors/lamp_pleated_urn.glb",
+      "preview": "Previews/Interiors/lamp_pleated_urn.png",
+      "manifest": "Manifests/Interiors/lamp_pleated_urn.json",
+      "preview_pixels": [
+        800,
+        650
+      ],
+      "glb_stats": {
+        "triangles": 1316,
+        "exported_vertex_elements": 2496,
+        "primitives": 15,
+        "uv_primitives": 15,
+        "materials": [
+          "Midnight lacquer",
+          "Antique brass",
+          "Pale gilt",
+          "Lucent sea glass",
+          "Warm organza",
+          "Organza pleat",
+          "Verdigris silk",
+          "Plumwood"
+        ],
+        "animations": 0,
+        "bytes": 100676,
+        "sha256": "d35bcb01f86ffd8a75473337aa5a488fc15073b14b8067751fae5f7bc976ad4e"
+      },
+      "dimensions_as_authored": {
+        "x_width": 0.356,
+        "y_depth": 0.356,
+        "z_height": 0.521
+      },
+      "sockets_gltf": [
+        {
+          "name": "GLOW",
+          "position_gltf_m": [
+            0,
+            0.378,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Runtime warm point-light anchor; no light exported"
+        }
+      ],
+      "intended_use": "Snap base to a desk or nightstand. Add a low-intensity warm light at GLOW when wanted."
+    },
+    {
+      "id": "library_foliovault",
+      "name": "The Folio Vault Library",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/library_foliovault.blend",
+      "glb": "GLB/Interiors/library_foliovault.glb",
+      "preview": "Previews/Interiors/library_foliovault.png",
+      "manifest": "Manifests/Interiors/library_foliovault.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 9940,
+        "exported_vertex_elements": 17184,
+        "primitives": 39,
+        "uv_primitives": 39,
+        "materials": [
+          "Dusty periwinkle",
+          "Plumwood",
+          "Antique brass",
+          "Faded aubergine",
+          "Lilac distemper",
+          "Midnight lacquer",
+          "Moon-washed plaster",
+          "Indigo glazing",
+          "Waxed ivory",
+          "Lucent sea glass"
+        ],
+        "animations": 0,
+        "bytes": 638972,
+        "sha256": "b92c0c155e543cb1eeb9389ba1cf72e6f420998b12cc1a95f38e7153973b48b7"
+      },
+      "dimensions_as_authored": {
+        "x_width": 8.0,
+        "y_depth": 8.0,
+        "z_height": 5.55
+      },
+      "sockets_gltf": [
+        {
+          "name": "PORT_N",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "2.10 \u00d7 2.58 m passage",
+          "width_m": 2.1,
+          "height_m": 2.58
+        },
+        {
+          "name": "PORT_S",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "purpose": "2.10 \u00d7 2.58 m passage",
+          "width_m": 2.1,
+          "height_m": 2.58
+        },
+        {
+          "name": "W_STACK_1",
+          "position_gltf_m": [
+            -3.49,
+            0,
+            2.5
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+        },
+        {
+          "name": "W_STACK_2",
+          "position_gltf_m": [
+            -3.49,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+        },
+        {
+          "name": "W_STACK_3",
+          "position_gltf_m": [
+            -3.49,
+            0,
+            -2.5
+          ],
+          "outward_gltf": [
+            1,
+            0,
+            0
+          ],
+          "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+        },
+        {
+          "name": "E_STACK_1",
+          "position_gltf_m": [
+            3.49,
+            0,
+            2.5
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+        },
+        {
+          "name": "E_STACK_2",
+          "position_gltf_m": [
+            3.49,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+        },
+        {
+          "name": "E_STACK_3",
+          "position_gltf_m": [
+            3.49,
+            0,
+            -2.5
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "purpose": "Front should face inward; rotate shelf so its local -Y matches this vector."
+        },
+        {
+          "name": "DESK_ANCHOR",
+          "position_gltf_m": [
+            2.48,
+            0,
+            -2.75
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "purpose": "Place a reading or writing desk facing aisle"
+        }
+      ],
+      "intended_use": "8 \u00d7 8 m axial library shell with a tall ribbed vault, double-sided folio seals, and six inward-facing shelf markers. Place bookshelf_folio on one to six shelf markers."
+    },
+    {
+      "id": "nightstand_brassline",
+      "name": "Brassline Nightstand",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/nightstand_brassline.blend",
+      "glb": "GLB/Interiors/nightstand_brassline.glb",
+      "preview": "Previews/Interiors/nightstand_brassline.png",
+      "manifest": "Manifests/Interiors/nightstand_brassline.json",
+      "preview_pixels": [
+        800,
+        650
+      ],
+      "glb_stats": {
+        "triangles": 716,
+        "exported_vertex_elements": 1360,
+        "primitives": 9,
+        "uv_primitives": 9,
+        "materials": [
+          "Antique brass",
+          "Midnight lacquer",
+          "Plumwood",
+          "Faded aubergine",
+          "Pale gilt"
+        ],
+        "animations": 0,
+        "bytes": 55552,
+        "sha256": "fbf64cc270476fa17ed8bdae22e662167997db06d2aa114c3e9b0a3490fe78b3"
+      },
+      "dimensions_as_authored": {
+        "x_width": 0.764,
+        "y_depth": 0.6675,
+        "z_height": 0.605
+      },
+      "sockets_gltf": [
+        {
+          "name": "TABLETOP",
+          "position_gltf_m": [
+            0,
+            0.605,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Lamp or small personal prop"
+        }
+      ],
+      "intended_use": "Standalone two-drawer side cabinet. Seat lamp origin on TABLETOP. Drawer handles face Blender -Y."
+    },
+    {
+      "id": "rug_inkcompass",
+      "name": "Ink-Compass Woven Rug",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/rug_inkcompass.blend",
+      "glb": "GLB/Interiors/rug_inkcompass.glb",
+      "preview": "Previews/Interiors/rug_inkcompass.png",
+      "manifest": "Manifests/Interiors/rug_inkcompass.json",
+      "preview_pixels": [
+        800,
+        650
+      ],
+      "glb_stats": {
+        "triangles": 2544,
+        "exported_vertex_elements": 5064,
+        "primitives": 11,
+        "uv_primitives": 11,
+        "materials": [
+          "Antique brass",
+          "Verdigris silk",
+          "Wisteria silk",
+          "Twilight quilt",
+          "Faded aubergine",
+          "Waxed ivory",
+          "Plumwood",
+          "Midnight lacquer"
+        ],
+        "animations": 0,
+        "bytes": 186868,
+        "sha256": "fdffa9d6f197a59b3178e1eb7f338d8af4f7abac8b58967a8d129238e7ef31f9"
+      },
+      "dimensions_as_authored": {
+        "x_width": 1.78,
+        "y_depth": 2.7016,
+        "z_height": 0.0385
+      },
+      "sockets_gltf": [],
+      "intended_use": "A flat removable rug for the reading chair, bedside or hallway landing. Center origin and rotate in quarter turns."
+    },
+    {
+      "id": "schoolroom_afterbell",
+      "name": "The Afterbell Schoolroom",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/schoolroom_afterbell.blend",
+      "glb": "GLB/Interiors/schoolroom_afterbell.glb",
+      "preview": "Previews/Interiors/schoolroom_afterbell.png",
+      "manifest": "Manifests/Interiors/schoolroom_afterbell.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 8044,
+        "exported_vertex_elements": 15568,
+        "primitives": 47,
+        "uv_primitives": 47,
+        "materials": [
+          "Lilac distemper",
+          "Dusty periwinkle",
+          "Plumwood",
+          "Warm organza",
+          "Moon-washed plaster",
+          "Verdigris silk",
+          "Midnight lacquer",
+          "Antique brass",
+          "Twilight quilt",
+          "Faded aubergine",
+          "Waxed ivory",
+          "Wisteria silk",
+          "Distant island"
+        ],
+        "animations": 0,
+        "bytes": 570940,
+        "sha256": "85212f960e2f8ad261d02984e14febc12dbdb51b6d01e27a266c8d94d4addca9"
+      },
+      "dimensions_as_authored": {
+        "x_width": 8.0,
+        "y_depth": 8.0,
+        "z_height": 3.639
+      },
+      "sockets_gltf": [
+        {
+          "name": "PORT_N",
+          "position_gltf_m": [
+            0,
+            0,
+            -4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "2.08 \u00d7 2.586 m classroom passage",
+          "width_m": 2.08,
+          "height_m": 2.586
+        },
+        {
+          "name": "PORT_S",
+          "position_gltf_m": [
+            0,
+            0,
+            4
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "purpose": "2.08 \u00d7 2.586 m classroom passage",
+          "width_m": 2.08,
+          "height_m": 2.586
+        },
+        {
+          "name": "TEACHER",
+          "position_gltf_m": [
+            2.95,
+            0,
+            0
+          ],
+          "outward_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "purpose": "Teacher / puzzle focal point facing class"
+        },
+        {
+          "name": "CEILING_GLOW_WS",
+          "position_gltf_m": [
+            -1.82,
+            3.11,
+            1.52
+          ],
+          "outward_gltf": [
+            0,
+            -1,
+            0
+          ],
+          "purpose": "Optional ceiling light"
+        },
+        {
+          "name": "CEILING_GLOW_WN",
+          "position_gltf_m": [
+            -1.82,
+            3.11,
+            -1.52
+          ],
+          "outward_gltf": [
+            0,
+            -1,
+            0
+          ],
+          "purpose": "Optional ceiling light"
+        },
+        {
+          "name": "CEILING_GLOW_ES",
+          "position_gltf_m": [
+            1.82,
+            3.11,
+            1.52
+          ],
+          "outward_gltf": [
+            0,
+            -1,
+            0
+          ],
+          "purpose": "Optional ceiling light"
+        },
+        {
+          "name": "CEILING_GLOW_EN",
+          "position_gltf_m": [
+            1.82,
+            3.11,
+            -1.52
+          ],
+          "outward_gltf": [
+            0,
+            -1,
+            0
+          ],
+          "purpose": "Optional ceiling light"
+        }
+      ],
+      "intended_use": "8 \u00d7 8 m modular classroom. The double chalkboard depicts an impossible staircase and lunar phases. Pupil desks are grouped in a single optional node; remove to reuse as an empty school shell."
+    },
+    {
+      "id": "table_meridian",
+      "name": "Meridian Pedestal Table",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/table_meridian.blend",
+      "glb": "GLB/Interiors/table_meridian.glb",
+      "preview": "Previews/Interiors/table_meridian.png",
+      "manifest": "Manifests/Interiors/table_meridian.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 2200,
+        "exported_vertex_elements": 3944,
+        "primitives": 12,
+        "uv_primitives": 12,
+        "materials": [
+          "Midnight lacquer",
+          "Plumwood",
+          "Antique brass",
+          "Faded aubergine",
+          "Wisteria silk"
+        ],
+        "animations": 0,
+        "bytes": 150140,
+        "sha256": "1b94bb4b9caf630c1fc2fc24842df231dded3366e5d7be75227b50743d25469c"
+      },
+      "dimensions_as_authored": {
+        "x_width": 1.3952,
+        "y_depth": 1.3952,
+        "z_height": 0.769
+      },
+      "sockets_gltf": [
+        {
+          "name": "TABLE_CENTER",
+          "position_gltf_m": [
+            0,
+            0.765,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Flat center for foreground props"
+        },
+        {
+          "name": "PLACE_A",
+          "position_gltf_m": [
+            0.33,
+            0.765,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Left or right place setting"
+        },
+        {
+          "name": "PLACE_B",
+          "position_gltf_m": [
+            -0.33,
+            0.765,
+            0
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            -1
+          ],
+          "purpose": "Opposite place setting"
+        }
+      ],
+      "intended_use": "A four-foot pedestal reading or dining table with a clear 1.35 m circular top; pair with Tidefan chairs or small props."
+    },
+    {
+      "id": "wardrobe_vesper",
+      "name": "Vesper Wardrobe",
+      "category": "Interiors",
+      "blend": "Blender/Interiors/wardrobe_vesper.blend",
+      "glb": "GLB/Interiors/wardrobe_vesper.glb",
+      "preview": "Previews/Interiors/wardrobe_vesper.png",
+      "manifest": "Manifests/Interiors/wardrobe_vesper.json",
+      "preview_pixels": [
+        720,
+        585
+      ],
+      "glb_stats": {
+        "triangles": 1400,
+        "exported_vertex_elements": 2590,
+        "primitives": 22,
+        "uv_primitives": 22,
+        "materials": [
+          "Antique brass",
+          "Midnight lacquer",
+          "Plumwood",
+          "Faded aubergine",
+          "Lucent sea glass",
+          "Pale gilt",
+          "Waxed ivory"
+        ],
+        "animations": 0,
+        "bytes": 107564,
+        "sha256": "db746eea8943ca712d3c6052fd6f803b048c1e4efeb2733bdd41a9377b3442a4"
+      },
+      "dimensions_as_authored": {
+        "x_width": 1.6,
+        "y_depth": 0.8015,
+        "z_height": 2.264
+      },
+      "sockets_gltf": [
+        {
+          "name": "FRONT",
+          "position_gltf_m": [
+            0,
+            0,
+            0.44
+          ],
+          "outward_gltf": [
+            0,
+            0,
+            1
+          ],
+          "purpose": "Front opening / interaction approach"
+        }
+      ],
+      "intended_use": "Closed cabinet with a usable interior: animate Left Door Hinge and Right Door Hinge around local Z in opposite directions."
+    },
+    {
+      "id": "lm_fractured_witness",
+      "name": "The Fractured Witness",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_fractured_witness.blend",
+      "glb": "GLB/Landmarks/lm_fractured_witness.glb",
+      "preview": "Previews/Landmarks/lm_fractured_witness.png",
+      "manifest": "Manifests/Landmarks/lm_fractured_witness.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 11788,
+        "exported_vertex_elements": 11183,
+        "primitives": 24,
+        "uv_primitives": 24,
+        "materials": [
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 bone porcelain",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 moonline",
+          "Nocturne \u2022 lavender stone",
+          "Nocturne \u2022 slate ceramic"
+        ],
+        "animations": 0,
+        "bytes": 449436,
+        "sha256": "ee82283cde98065c291eb49dc12bc987adc8ee0ba7d73aad189bfd93ab0a6083"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          3.68758,
+          2.44,
+          5.58525
+        ],
+        "gltf_xyz": [
+          3.68758,
+          5.58525,
+          2.44
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "SOCKET_gaze",
+          "resolve": "node_in_glb"
+        }
+      ],
+      "intended_use": "Use as a discovery, story trigger or outdoor memory marker. The head and crown, and two floating fallout pieces, have independent pivots for subtle delayed hovering. The gaze socket anchors a line-of-sight or story trigger."
+    },
+    {
+      "id": "lm_hour_of_suspension",
+      "name": "The Hour of Suspension",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_hour_of_suspension.blend",
+      "glb": "GLB/Landmarks/lm_hour_of_suspension.glb",
+      "preview": "Previews/Landmarks/lm_hour_of_suspension.png",
+      "manifest": "Manifests/Landmarks/lm_hour_of_suspension.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 24664,
+        "exported_vertex_elements": 43484,
+        "primitives": 17,
+        "uv_primitives": 17,
+        "materials": [
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 slate ceramic",
+          "Nocturne \u2022 lavender stone",
+          "Nocturne \u2022 bone porcelain",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 moonline"
+        ],
+        "animations": 0,
+        "bytes": 1554336,
+        "sha256": "c733d6c3c225d2049d710c3159cebe37da29d9dfa96cb89465d9999dea08a6f5"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          7.0,
+          1.24,
+          8.91078
+        ],
+        "gltf_xyz": [
+          7.0,
+          8.91078,
+          1.24
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "SOCKET_ceiling",
+          "resolve": "node_in_glb"
+        }
+      ],
+      "intended_use": "Hang the ceiling socket from a roof, cloud or isolated beam. Rotate hour and minute shafts on the dial normal (Blender Y / glTF Z); swing the caged pendulum on the same local axis. Faces are legible from either approach."
+    },
+    {
+      "id": "lm_key_of_oblivion",
+      "name": "The Key of Oblivion",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_key_of_oblivion.blend",
+      "glb": "GLB/Landmarks/lm_key_of_oblivion.glb",
+      "preview": "Previews/Landmarks/lm_key_of_oblivion.png",
+      "manifest": "Manifests/Landmarks/lm_key_of_oblivion.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 5816,
+        "exported_vertex_elements": 10476,
+        "primitives": 15,
+        "uv_primitives": 15,
+        "materials": [
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 lavender stone",
+          "Nocturne \u2022 bone porcelain",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 slate ceramic",
+          "Nocturne \u2022 moonline"
+        ],
+        "animations": 0,
+        "bytes": 384416,
+        "sha256": "b2248b932ca6d9e0533c4ab7c7f0fd2c2fb8935fbb00944bd0a5ada7b6ab1dc8"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          3.63885,
+          1.03354,
+          8.94191
+        ],
+        "gltf_xyz": [
+          3.63885,
+          8.94191,
+          1.03354
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "SOCKET_ceiling",
+          "resolve": "node_in_glb"
+        },
+        {
+          "name": "SOCKET_ward_tip",
+          "resolve": "node_in_glb"
+        }
+      ],
+      "intended_use": "Suspend the key at the ceiling socket or above an inaccessible ravine. Animate the swivel as one assembly, the ward shaft about its length, and the inner cipher charm about its own center. Use the ward-tip socket for a dream-lock cue."
+    },
+    {
+      "id": "lm_lunar_astrolabe",
+      "name": "Selene, the Broken Astrolabe",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_lunar_astrolabe.blend",
+      "glb": "GLB/Landmarks/lm_lunar_astrolabe.glb",
+      "preview": "Previews/Landmarks/lm_lunar_astrolabe.png",
+      "manifest": "Manifests/Landmarks/lm_lunar_astrolabe.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 27376,
+        "exported_vertex_elements": 22605,
+        "primitives": 11,
+        "uv_primitives": 11,
+        "materials": [
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 bone porcelain",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 moonline",
+          "Nocturne \u2022 lavender stone",
+          "Selene \u2022 mineral pigments"
+        ],
+        "animations": 0,
+        "bytes": 1025560,
+        "sha256": "a033f27dc695616296623796bc409e84f4b72bff90a297145664de9e6e6c5208"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.18223,
+          7.29556,
+          9.6524
+        ],
+        "gltf_xyz": [
+          8.18223,
+          9.6524,
+          7.29556
+        ]
+      },
+      "sockets_gltf": [],
+      "intended_use": "Distant hovering skyline landmark. Parent root to a sky anchor; spin the body slowly, counter-rotate the rings independently. Preserve original center when scaling."
+    },
+    {
+      "id": "lm_lunar_astrolabe_lod1",
+      "name": "Selene, the Broken Astrolabe (LOD 1)",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_lunar_astrolabe_lod1.blend",
+      "glb": "GLB/Landmarks/lm_lunar_astrolabe_lod1.glb",
+      "preview": "Previews/Landmarks/lm_lunar_astrolabe_lod1.png",
+      "manifest": "Manifests/Landmarks/lm_lunar_astrolabe_lod1.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 4832,
+        "exported_vertex_elements": 6993,
+        "primitives": 10,
+        "uv_primitives": 10,
+        "materials": [
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 moonline",
+          "Nocturne \u2022 lavender stone",
+          "Selene \u2022 mineral pigments",
+          "Nocturne \u2022 bone porcelain"
+        ],
+        "animations": 0,
+        "bytes": 271724,
+        "sha256": "6026753b66b1e4ecd35967650f32be4295190ca43322960e7019bdd097f37a3d"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          8.18356,
+          7.29539,
+          9.6524
+        ],
+        "gltf_xyz": [
+          8.18356,
+          9.6524,
+          7.29539
+        ]
+      },
+      "sockets_gltf": [],
+      "intended_use": "Distance LOD for lm_lunar_astrolabe. Same center and independent motion pivots; replace the high-detail GLB when the projected diameter is below about 190 px (suggested default, tune for your scene). Decorative only; retain collider from master if one is used."
+    },
+    {
+      "id": "lm_mnemonic_iris",
+      "name": "The Mnemonic Iris",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_mnemonic_iris.blend",
+      "glb": "GLB/Landmarks/lm_mnemonic_iris.glb",
+      "preview": "Previews/Landmarks/lm_mnemonic_iris.png",
+      "manifest": "Manifests/Landmarks/lm_mnemonic_iris.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 17180,
+        "exported_vertex_elements": 30888,
+        "primitives": 19,
+        "uv_primitives": 19,
+        "materials": [
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 lavender stone",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 moonline",
+          "Nocturne \u2022 slate ceramic",
+          "Nocturne \u2022 bone porcelain"
+        ],
+        "animations": 0,
+        "bytes": 1081212,
+        "sha256": "0235699ff21797d8e2a690ce75e66999bb2e6018bf4eb431045f9ded795977fc"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          3.42,
+          2.06,
+          3.63
+        ],
+        "gltf_xyz": [
+          3.42,
+          3.63,
+          2.06
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "SOCKET_A_near",
+          "resolve": "node_in_glb"
+        },
+        {
+          "name": "SOCKET_A_far",
+          "resolve": "node_in_glb"
+        },
+        {
+          "name": "SOCKET_B_near",
+          "resolve": "node_in_glb"
+        },
+        {
+          "name": "SOCKET_B_far",
+          "resolve": "node_in_glb"
+        },
+        {
+          "name": "SOCKET_aperture_front",
+          "resolve": "node_in_glb"
+        },
+        {
+          "name": "SOCKET_aperture_middle",
+          "resolve": "node_in_glb"
+        },
+        {
+          "name": "SOCKET_aperture_rear",
+          "resolve": "node_in_glb"
+        }
+      ],
+      "intended_use": "Optical puzzle: rotate the three true-axis plates until their offset apertures overlap along either long sightline. Use individual aperture sockets as moving targets; success unlocks a cue driven by the release tongue. The outer cage stays fixed."
+    },
+    {
+      "id": "lm_noctograph",
+      "name": "The Noctograph",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_noctograph.blend",
+      "glb": "GLB/Landmarks/lm_noctograph.glb",
+      "preview": "Previews/Landmarks/lm_noctograph.png",
+      "manifest": "Manifests/Landmarks/lm_noctograph.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 16196,
+        "exported_vertex_elements": 30414,
+        "primitives": 25,
+        "uv_primitives": 25,
+        "materials": [
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 slate ceramic",
+          "Nocturne \u2022 lavender stone",
+          "Nocturne \u2022 bone porcelain",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 moonline"
+        ],
+        "animations": 0,
+        "bytes": 1092564,
+        "sha256": "63a876ad58881239d44590097603d76ee226e42a5cccc173e9d68d2edaed15d1"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          4.72,
+          2.416,
+          5.91378
+        ],
+        "gltf_xyz": [
+          4.72,
+          5.91378,
+          2.416
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "SOCKET_interact",
+          "resolve": "node_in_glb"
+        },
+        {
+          "name": "SOCKET_dream_output",
+          "resolve": "node_in_glb"
+        }
+      ],
+      "intended_use": "Decorative tape loom that reads memories. Turn the crank shaft; its grip inherits orbital motion but should counter-rotate naturally. Turn the top reel slowly about the same direction. Slide the reader carriage along local X; trip its child latch separately. Spawn cue effects at the dream output socket."
+    },
+    {
+      "id": "lm_parallax_reliquary",
+      "name": "The Parallax Reliquary",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_parallax_reliquary.blend",
+      "glb": "GLB/Landmarks/lm_parallax_reliquary.glb",
+      "preview": "Previews/Landmarks/lm_parallax_reliquary.png",
+      "manifest": "Manifests/Landmarks/lm_parallax_reliquary.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 8300,
+        "exported_vertex_elements": 15888,
+        "primitives": 25,
+        "uv_primitives": 25,
+        "materials": [
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 bone porcelain",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 moonline",
+          "Nocturne \u2022 lavender stone",
+          "Nocturne \u2022 slate ceramic"
+        ],
+        "animations": 0,
+        "bytes": 580124,
+        "sha256": "b6d2653fb04230cd8be22ed0df2c777ff88a138a605841a8031ecc1d5616ead6"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          4.89239,
+          3.48,
+          6.11032
+        ],
+        "gltf_xyz": [
+          4.89239,
+          6.11032,
+          3.48
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "SOCKET_optical_center",
+          "resolve": "node_in_glb"
+        }
+      ],
+      "intended_use": "Place as the center of a plaza or a room. Counter-rotate the three nested edge frames as rigid bodies around their common optical center; rotate or pulse the smallest seed separately. Vary the phase when the player looks away."
+    },
+    {
+      "id": "lm_prismatic_vigil",
+      "name": "The Prismatic Vigil",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_prismatic_vigil.blend",
+      "glb": "GLB/Landmarks/lm_prismatic_vigil.glb",
+      "preview": "Previews/Landmarks/lm_prismatic_vigil.png",
+      "manifest": "Manifests/Landmarks/lm_prismatic_vigil.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 2940,
+        "exported_vertex_elements": 5438,
+        "primitives": 14,
+        "uv_primitives": 14,
+        "materials": [
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 moonline",
+          "Vigil \u2022 afterimage",
+          "Vigil \u2022 pale cyan quartz",
+          "Vigil \u2022 prismatic umbra",
+          "Nocturne \u2022 slate ceramic",
+          "Nocturne \u2022 lavender stone",
+          "Nocturne \u2022 bone porcelain"
+        ],
+        "animations": 0,
+        "bytes": 205544,
+        "sha256": "f86bcf72c73fccfd008959eefd590ab8fdef394a8c58959d06896a5f372cab9a"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          3.7,
+          2.96,
+          6.305
+        ],
+        "gltf_xyz": [
+          3.7,
+          6.305,
+          2.96
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "SOCKET_prism_crown",
+          "resolve": "node_in_glb"
+        }
+      ],
+      "intended_use": "Ceremonial plaza monument. Place with clear skyline above it. Keep the base static; optionally rotate the contained prism and animate emissive intensity for dream transitions."
+    },
+    {
+      "id": "lm_unwound_threshold",
+      "name": "The Unwound Threshold",
+      "category": "Landmarks",
+      "blend": "Blender/Landmarks/lm_unwound_threshold.blend",
+      "glb": "GLB/Landmarks/lm_unwound_threshold.glb",
+      "preview": "Previews/Landmarks/lm_unwound_threshold.png",
+      "manifest": "Manifests/Landmarks/lm_unwound_threshold.json",
+      "preview_pixels": [
+        640,
+        640
+      ],
+      "glb_stats": {
+        "triangles": 7404,
+        "exported_vertex_elements": 12840,
+        "primitives": 13,
+        "uv_primitives": 13,
+        "materials": [
+          "Nocturne \u2022 bone porcelain",
+          "Nocturne \u2022 aged brass",
+          "Nocturne \u2022 moonline",
+          "Nocturne \u2022 plum basalt",
+          "Nocturne \u2022 slate ceramic",
+          "Nocturne \u2022 lavender stone"
+        ],
+        "animations": 0,
+        "bytes": 467464,
+        "sha256": "2913023cb6570be621448b2ec2457af057685ee8a7639aa0b373b576ae2ada40"
+      },
+      "dimensions_as_authored": {
+        "blender_xyz": [
+          4.96,
+          1.32,
+          5.34
+        ],
+        "gltf_xyz": [
+          4.96,
+          5.34,
+          1.32
+        ]
+      },
+      "sockets_gltf": [
+        {
+          "name": "SOCKET_front",
+          "resolve": "node_in_glb"
+        },
+        {
+          "name": "SOCKET_back",
+          "resolve": "node_in_glb"
+        }
+      ],
+      "intended_use": "At path transitions. Align either path socket along the route. Leaves chime against their piers; spin the crown on local Y for a transition cue."
+    }
+  ]
+}

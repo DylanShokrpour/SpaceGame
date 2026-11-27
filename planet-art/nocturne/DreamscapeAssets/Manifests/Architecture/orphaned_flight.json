@@ -1,0 +1,55 @@
+{
+  "id": "orphaned_flight",
+  "name": "Orphaned Flight",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/orphaned_flight.blend",
+    "glb": "GLB/Architecture/orphaned_flight.glb",
+    "preview": "Previews/Architecture/orphaned_flight.png"
+  },
+  "dimensions_m": {
+    "x": 3.421,
+    "y": 3.399,
+    "z": 3.532
+  },
+  "triangle_count": 2296,
+  "materials": [
+    "Bone porcelain",
+    "Champagne brass",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "A broken helical staircase scaffolded by nothing. Place in voids or beside a real route as a visual echo; the suspended treads do not form a guaranteed traversable path. Do not count as a navigation link.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Center of the spiral axis projected to Z=0; the mesh remains suspended.",
+  "sockets": [],
+  "colliders": [
+    {
+      "name": "scenic exclusion zone",
+      "type": "cylinder",
+      "center": [
+        0,
+        0,
+        1.8
+      ],
+      "radius": 1.85,
+      "height": 3.6
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 2296,
+    "round_trip_bounds_m": [
+      3.421,
+      3.399,
+      3.532
+    ],
+    "meshes": 2
+  }
+}

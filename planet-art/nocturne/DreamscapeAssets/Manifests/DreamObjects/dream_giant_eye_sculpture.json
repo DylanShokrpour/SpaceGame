@@ -1,0 +1,80 @@
+{
+  "id": "dream_giant_eye_sculpture",
+  "name": "Witness of the Tides",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_giant_eye_sculpture.blend",
+    "glb": "GLB/DreamObjects/dream_giant_eye_sculpture.glb",
+    "preview": "Previews/DreamObjects/dream_giant_eye_sculpture.png",
+    "manifest": "Manifests/DreamObjects/dream_giant_eye_sculpture.json"
+  },
+  "dimensions_m": {
+    "width_x": 2.65132,
+    "depth_y": 0.593,
+    "height_z": 2.09804
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -1.32566,
+      -0.319,
+      0.0
+    ],
+    [
+      1.32566,
+      0.274,
+      2.09804
+    ]
+  ],
+  "triangles": 3944,
+  "materials": [
+    "Deep iris enamel",
+    "Ivory porcelain",
+    "Lunar sclera",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A freestanding giant eye sculpture on a stepped plinth. Use as a watching symbol or false waypoint. The almond lens, iris and cast catchlight read even under low illumination.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        0,
+        0,
+        1.41
+      ],
+      "size_xyz_blender_m": [
+        2.5,
+        0.4,
+        0.9
+      ]
+    },
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        0,
+        0,
+        0.23
+      ],
+      "size_xyz_blender_m": [
+        0.99,
+        0.52,
+        0.46
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 1,
+    "triangles": 3944
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas."
+}

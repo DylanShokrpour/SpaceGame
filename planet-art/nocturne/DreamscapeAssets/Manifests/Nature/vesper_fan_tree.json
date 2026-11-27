@@ -1,0 +1,35 @@
+{
+  "id": "vesper_fan_tree",
+  "name": "Vesper Fan Tree",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/vesper_fan_tree.blend",
+    "glb": "GLB/Nature/vesper_fan_tree.glb",
+    "preview": "Previews/Nature/vesper_fan_tree.png"
+  },
+  "dimensions_m": {
+    "width_x": 5.0509,
+    "depth_y_blender": 3.303,
+    "height_z_blender": 5.7072
+  },
+  "triangles": 2952,
+  "materials": [
+    "Phosphor | sea-glass",
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Midground canopy and forest threshold. Purple ginkgo fans split into stepped scallops; suspended sap beads point downward.",
+  "collision_notes": "Use a vertical 0.30 m radius capsule on the trunk. No collision on leaves/seed or nonwalkable thin roots.",
+  "placement_clearance": "Keep the trunk 1.15 m away from navigation edges, and at least 3.4 m between trunks.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source.",
+  "runtime_lods": [
+    {
+      "asset_id": "vesper_fan_tree_lod1",
+      "distance_m": 24,
+      "collision_source": "vesper_fan_tree"
+    }
+  ]
+}

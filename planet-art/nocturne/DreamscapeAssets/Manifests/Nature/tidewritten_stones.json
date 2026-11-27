@@ -1,0 +1,27 @@
+{
+  "id": "tidewritten_stones",
+  "name": "Tidewritten Stones",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/tidewritten_stones.blend",
+    "glb": "GLB/Nature/tidewritten_stones.glb",
+    "preview": "Previews/Nature/tidewritten_stones.png"
+  },
+  "dimensions_m": {
+    "width_x": 2.2504,
+    "depth_y_blender": 1.392,
+    "height_z_blender": 1.3086
+  },
+  "triangles": 636,
+  "materials": [
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "A ground cluster for stream margins, meadow thresholds and trail silhouettes; a turquoise mineral band wraps each boulder.",
+  "collision_notes": "Use 2\u20133 merged low-poly convex hulls on the largest stones, omit small ground accents.",
+  "placement_clearance": "Keep this nonwalkable rock cluster at least 1.25 m from path centers; terrain contact has a flat base.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source."
+}

@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/quad-foldshell/quad-foldshell-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 6496,
+  "nearTriangles": 10444,
+  "reductionPercent": 37.8,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

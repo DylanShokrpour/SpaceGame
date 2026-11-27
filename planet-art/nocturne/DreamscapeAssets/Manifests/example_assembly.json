@@ -1,0 +1,12 @@
+{
+  "id": "bedroom-to-lodestar",
+  "coordinate_system": "Three.js/glTF local XYZ, Y up, meters",
+  "instances": [
+    {"asset_id": "bedroom_tidechamber", "position": [0, 0, 0]},
+    {"asset_id": "lunar_latch", "position": [0, 0, -4], "interaction": {"node": "DoorLeaf • HINGE", "open_y_degrees": 95}},
+    {"asset_id": "gallery_of_sleep", "position": [0, 0, -6]},
+    {"asset_id": "env_lodestar_island_01", "position": [0, 0, -12]}
+  ],
+  "validation": "route_audit.json",
+  "note": "This is one recipe for compatibility testing, not a fixed story or a browser-level mechanic. Follow per-asset collider notes; the early playable path is only 1.4 m wide in the geometry test."
+}

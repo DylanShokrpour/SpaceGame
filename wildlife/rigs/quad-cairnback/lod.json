@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/quad-cairnback/quad-cairnback-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 6084,
+  "nearTriangles": 9796,
+  "reductionPercent": 37.9,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

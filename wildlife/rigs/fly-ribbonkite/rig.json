@@ -1,0 +1,455 @@
+{
+  "id": "fly-ribbonkite",
+  "displayName": "Ribbonkite",
+  "family": "flying",
+  "archetype": "Articulated feather-fan cliff bird",
+  "glb": "rigs/fly-ribbonkite/fly-ribbonkite.glb",
+  "blend": "../source/rigs/fly-ribbonkite/fly-ribbonkite.blend",
+  "skeletonId": "fly-ribbonkite-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.2800000011920929,
+        0.0
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        0.0,
+        -0.11999999731779099,
+        1.149999976158142
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.5199999809265137,
+        1.149999976158142
+      ]
+    },
+    {
+      "name": "neck",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        0.36000001430511475,
+        1.2200000286102295
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.6399999856948853,
+        1.409999966621399
+      ]
+    },
+    {
+      "name": "skull",
+      "parent": "neck",
+      "headBlenderMeters": [
+        0.0,
+        0.6100000143051147,
+        1.399999976158142
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        1.100000023841858,
+        1.3899999856948853
+      ]
+    },
+    {
+      "name": "rudder",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        -0.5799999833106995,
+        1.149999976158142
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.2599999904632568,
+        1.1699999570846558
+      ]
+    },
+    {
+      "name": "brachium.R",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.1899999976158142,
+        0.1599999964237213,
+        1.2599999904632568
+      ],
+      "tailBlenderMeters": [
+        -0.8299999833106995,
+        0.20000000298023224,
+        1.350000023841858
+      ]
+    },
+    {
+      "name": "fan.R",
+      "parent": "brachium.R",
+      "headBlenderMeters": [
+        -0.8299999833106995,
+        0.20000000298023224,
+        1.350000023841858
+      ],
+      "tailBlenderMeters": [
+        -1.7200000286102295,
+        -0.2199999988079071,
+        1.3600000143051147
+      ]
+    },
+    {
+      "name": "brachium.L",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.1899999976158142,
+        0.1599999964237213,
+        1.2599999904632568
+      ],
+      "tailBlenderMeters": [
+        0.8299999833106995,
+        0.20000000298023224,
+        1.350000023841858
+      ]
+    },
+    {
+      "name": "fan.L",
+      "parent": "brachium.L",
+      "headBlenderMeters": [
+        0.8299999833106995,
+        0.20000000298023224,
+        1.350000023841858
+      ],
+      "tailBlenderMeters": [
+        1.7200000286102295,
+        -0.2199999988079071,
+        1.3600000143051147
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_Mouth",
+    "SOCKET_Neck",
+    "SOCKET_Tail",
+    "SOCKET_Wingtip.R",
+    "SOCKET_Wingtip.L",
+    "SOCKET_Body",
+    "SOCKET_WingRoot"
+  ],
+  "slots": {
+    "head": {
+      "shearbill": {
+        "nodes": [
+          "PART__head__shearbill__Ribbonkite_shearbill"
+        ],
+        "default": false
+      },
+      "sunlance": {
+        "nodes": [
+          "PART__head__sunlance__Ribbonkite_sunlance"
+        ],
+        "default": true
+      }
+    },
+    "tail": {
+      "fork": {
+        "nodes": [
+          "PART__tail__fork__Ribbonkite_fork"
+        ],
+        "default": true
+      },
+      "spatula": {
+        "nodes": [
+          "PART__tail__spatula__Ribbonkite_spatula"
+        ],
+        "default": false
+      }
+    },
+    "wings": {
+      "broad-sickle": {
+        "nodes": [
+          "PART__wings__broad-sickle__Ribbonkite_broad-sickle"
+        ],
+        "default": false
+      },
+      "split-primaries": {
+        "nodes": [
+          "PART__wings__split-primaries__Ribbonkite_split-primaries"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {
+    "head": {
+      "socket": "SOCKET_Neck",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "wings": {
+      "socket": "SOCKET_WingRoot",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "tail": {
+      "socket": "SOCKET_Tail",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    }
+  },
+  "habitats": [
+    "mountain cliffs",
+    "open sky",
+    "coastline"
+  ],
+  "ecologicalRole": "neutral colonial fisher",
+  "animations": [
+    "Idle",
+    "Flap",
+    "Flee",
+    "Glide",
+    "TurnLeft",
+    "TurnRight",
+    "Dive",
+    "Alert",
+    "Hit"
+  ],
+  "locomotionSpeedsMps": {
+    "Idle": 0,
+    "Flap": 3.4,
+    "Flee": 6.3,
+    "Glide": 4.6,
+    "TurnLeft": 2.5,
+    "TurnRight": 2.5,
+    "Dive": 7.2,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.89,
+      1.12
+    ]
+  },
+  "collision": [
+    {
+      "type": "ellipsoid",
+      "node": "SOCKET_Body",
+      "radiiXYZMeters": [
+        0.34,
+        0.31,
+        1.14
+      ],
+      "space": "glTF axes local to profile (before any actor yaw); center follows socket, radii scale uniformly with actor"
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "BELLY",
+    "SKIN_SECONDARY",
+    "ARMOR",
+    "EYE",
+    "PUPIL",
+    "BIOLUMINESCENT",
+    "FEATHER",
+    "MARKING"
+  ],
+  "description": "A cliff fisher with a two-link folded fan, tucked talons and a bright quarry bill. The shoulder banks while the distal primaries lag the power stroke.",
+  "clipData": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.0,
+      "intendedSpeedMps": 0
+    },
+    "Flap": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.25,
+      "intendedSpeedMps": 3.4
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 0.8333333333333334,
+      "intendedSpeedMps": 6.3
+    },
+    "Glide": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.5,
+      "intendedSpeedMps": 4.6
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "intendedSpeedMps": 2.5
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "intendedSpeedMps": 2.5
+    },
+    "Dive": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "intendedSpeedMps": 7.2
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "intendedSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 0.75,
+      "intendedSpeedMps": 0
+    }
+  },
+  "restPose": "mid-stroke, hovering vertically at datum; not a planted terrestrial rig",
+  "locomotionStyle": "Articulated feather-fan cliff bird",
+  "movementSpace": "in-place; animation moves body bones only; set entity translation and yaw in game",
+  "groundContactReferences": [],
+  "hoverDatumBlenderZ": 1.15,
+  "moduleOrientation": "Shared bind space; do not reparent mesh or scale bones. The two side meshes in a paired option are joined into the same skin.",
+  "individualVariation": {
+    "uniformScale": [
+      0.96,
+      1.04
+    ],
+    "recommendedHueJitterDegrees": 4
+  },
+  "includesTrueTransparency": false,
+  "sampledMotionEnvelope": {
+    "coordinateSpace": "metres in exported glTF model axes before actor placement",
+    "method": "all supported optional meshes; 9 equispaced poses/clip including endpoints; not a continuous-motion guarantee; add gameplay margin; scale by actor scale",
+    "clips": {
+      "Idle": {
+        "min": [
+          -1.8563,
+          0.8399,
+          -1.3234
+        ],
+        "max": [
+          1.8568,
+          1.7575,
+          1.4465
+        ]
+      },
+      "Flap": {
+        "min": [
+          -1.8104,
+          0.2315,
+          -1.3302
+        ],
+        "max": [
+          1.809,
+          2.6616,
+          1.4532
+        ]
+      },
+      "Flee": {
+        "min": [
+          -1.7942,
+          0.1412,
+          -1.3311
+        ],
+        "max": [
+          1.7924,
+          2.7626,
+          1.4541
+        ]
+      },
+      "Glide": {
+        "min": [
+          -1.8565,
+          0.8438,
+          -1.3227
+        ],
+        "max": [
+          1.8562,
+          1.6758,
+          1.4459
+        ]
+      },
+      "TurnLeft": {
+        "min": [
+          -1.8372,
+          0.1112,
+          -1.3257
+        ],
+        "max": [
+          1.8518,
+          2.9414,
+          1.4529
+        ]
+      },
+      "TurnRight": {
+        "min": [
+          -1.8518,
+          0.1112,
+          -1.3252
+        ],
+        "max": [
+          1.8372,
+          2.9414,
+          1.4575
+        ]
+      },
+      "Dive": {
+        "min": [
+          -1.8104,
+          0.258,
+          -1.3321
+        ],
+        "max": [
+          1.809,
+          2.7208,
+          1.4473
+        ]
+      },
+      "Alert": {
+        "min": [
+          -1.8566,
+          0.8341,
+          -1.3213
+        ],
+        "max": [
+          1.8572,
+          1.8781,
+          1.4474
+        ]
+      },
+      "Hit": {
+        "min": [
+          -1.8566,
+          0.8341,
+          -1.3613
+        ],
+        "max": [
+          1.8657,
+          1.8538,
+          1.513
+        ]
+      }
+    }
+  }
+}

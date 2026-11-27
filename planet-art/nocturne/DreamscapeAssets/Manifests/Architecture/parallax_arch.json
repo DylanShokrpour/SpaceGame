@@ -1,0 +1,121 @@
+{
+  "id": "parallax_arch",
+  "name": "Parallax Arch",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/parallax_arch.blend",
+    "glb": "GLB/Architecture/parallax_arch.glb",
+    "preview": "Previews/Architecture/parallax_arch.png"
+  },
+  "dimensions_m": {
+    "x": 3.766,
+    "y": 1.821,
+    "z": 4.61
+  },
+  "triangle_count": 3200,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "A freestanding threshold with a depth-warped archivolt and suspended key. Place over a gallery or between disconnected pieces of scenery. Both sides share the central aperture; this is a visual gate, not an automatic teleport.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [
+    {
+      "name": "south",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        0
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "north",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "outward": [
+        0,
+        1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        0
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "west plinth",
+      "type": "box",
+      "center": [
+        -1.43,
+        -0.4,
+        1.27
+      ],
+      "size": [
+        0.85,
+        0.98,
+        2.54
+      ]
+    },
+    {
+      "name": "east plinth",
+      "type": "box",
+      "center": [
+        1.43,
+        0.4,
+        1.27
+      ],
+      "size": [
+        0.85,
+        0.98,
+        2.54
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 3200,
+    "round_trip_bounds_m": [
+      3.766,
+      1.821,
+      4.61
+    ],
+    "meshes": 2,
+    "sampled_2x2_5m_aperture": "25/25 forward rays clear"
+  }
+}

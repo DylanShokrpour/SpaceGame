@@ -1,0 +1,169 @@
+{
+  "id": "schoolroom_afterbell",
+  "name": "The Afterbell Schoolroom",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/schoolroom_afterbell.blend",
+    "glb": "GLB/Interiors/schoolroom_afterbell.glb",
+    "preview": "Previews/Interiors/schoolroom_afterbell.png",
+    "manifest": "Manifests/Interiors/schoolroom_afterbell.json"
+  },
+  "dimensions_m": {
+    "x_width": 8.0,
+    "y_depth": 8.0,
+    "z_height": 3.639
+  },
+  "triangles": 8044,
+  "materials": [
+    "Antique brass",
+    "Distant island",
+    "Dusty periwinkle",
+    "Faded aubergine",
+    "Lilac distemper",
+    "Midnight lacquer",
+    "Moon-washed plaster",
+    "Plumwood",
+    "Twilight quilt",
+    "Verdigris silk",
+    "Warm organza",
+    "Waxed ivory",
+    "Wisteria silk"
+  ],
+  "procedural_use": "8 \u00d7 8 m modular classroom. The double chalkboard depicts an impossible staircase and lunar phases. Pupil desks are grouped in a single optional node; remove to reuse as an empty school shell.",
+  "collider_notes": "Flat 8 \u00d7 8 m floor proxy, segmented walls and optional desk/stool boxes. Central 2 m aisle remains clear with desks present.",
+  "sockets": {
+    "PORT_N": {
+      "position_m": [
+        0,
+        4,
+        0
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "2.08 \u00d7 2.586 m classroom passage",
+      "width_m": 2.08,
+      "height_m": 2.586
+    },
+    "PORT_S": {
+      "position_m": [
+        0,
+        -4,
+        0
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ],
+      "purpose": "2.08 \u00d7 2.586 m classroom passage",
+      "width_m": 2.08,
+      "height_m": 2.586
+    },
+    "TEACHER": {
+      "position_m": [
+        2.95,
+        0,
+        0
+      ],
+      "forward": [
+        -1,
+        0,
+        0
+      ],
+      "purpose": "Teacher / puzzle focal point facing class"
+    },
+    "CEILING_GLOW_WS": {
+      "position_m": [
+        -1.82,
+        -1.52,
+        3.11
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "Optional ceiling light"
+    },
+    "CEILING_GLOW_WN": {
+      "position_m": [
+        -1.82,
+        1.52,
+        3.11
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "Optional ceiling light"
+    },
+    "CEILING_GLOW_ES": {
+      "position_m": [
+        1.82,
+        -1.52,
+        3.11
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "Optional ceiling light"
+    },
+    "CEILING_GLOW_EN": {
+      "position_m": [
+        1.82,
+        1.52,
+        3.11
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ],
+      "purpose": "Optional ceiling light"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Applied unit scales; centered ground pivot, floor surface at z=0. Shell underfloor extends below the pivot.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 8044,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "clearance_tests": {
+      "longitudinal_rays_passed": 25,
+      "sampled_x_m": [
+        -0.99,
+        -0.5,
+        0,
+        0.5,
+        0.99
+      ],
+      "sampled_z_m": [
+        0.06,
+        0.58,
+        1.18,
+        1.85,
+        2.48
+      ],
+      "floor_probe_hits": 35,
+      "sampled_visual_floor_height_range_m": [
+        -0.01,
+        0
+      ],
+      "recommended_collider_top_m": 0
+    },
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "id": "moth_house",
+  "name": "No. 0 Moth House",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/moth_house.blend",
+    "glb": "GLB/Architecture/moth_house.glb",
+    "preview": "Previews/Architecture/moth_house.png"
+  },
+  "dimensions_m": {
+    "x": 4.0,
+    "y": 1.116,
+    "z": 5.102
+  },
+  "triangle_count": 2012,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Deep plum velvet",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Shell pink",
+    "Verdigris"
+  ],
+  "procedural_use": "Shallow, street-facing abandoned dwelling facade; the shuttered side faces -Y. Use in a row at 4 m spacing. A player can walk through the 2.08 m wide carriage passage; add a separate floor or sidewalk behind it. Not a full house interior.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [
+    {
+      "name": "street",
+      "position": [
+        0,
+        -0.51,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        0.51
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "rear",
+      "position": [
+        0,
+        0.51,
+        0
+      ],
+      "outward": [
+        0,
+        1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        -0.51
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "west wing",
+      "type": "box",
+      "center": [
+        -1.52,
+        0,
+        1.29
+      ],
+      "size": [
+        0.96,
+        1.02,
+        2.58
+      ]
+    },
+    {
+      "name": "east wing",
+      "type": "box",
+      "center": [
+        1.52,
+        0,
+        1.29
+      ],
+      "size": [
+        0.96,
+        1.02,
+        2.58
+      ]
+    },
+    {
+      "name": "overpass",
+      "type": "box",
+      "center": [
+        0,
+        0,
+        3.3
+      ],
+      "size": [
+        3.92,
+        0.93,
+        1.47
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 2012,
+    "round_trip_bounds_m": [
+      4.0,
+      1.116,
+      5.102
+    ],
+    "meshes": 1,
+    "sampled_2x2_5m_aperture": "25/25 forward rays clear"
+  }
+}

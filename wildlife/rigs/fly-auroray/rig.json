@@ -1,0 +1,435 @@
+{
+  "id": "fly-auroray",
+  "displayName": "Auroray",
+  "family": "flying",
+  "archetype": "Schooling pelagic sky-ray with undulating lateral sails",
+  "glb": "rigs/fly-auroray/fly-auroray.glb",
+  "blend": "../source/rigs/fly-auroray/fly-auroray.blend",
+  "skeletonId": "fly-auroray-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.2800000011920929,
+        0.0
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        0.0,
+        -0.11999999731779099,
+        1.0199999809265137
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.4000000059604645,
+        1.0199999809265137
+      ]
+    },
+    {
+      "name": "tailbase",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        -0.4399999976158142,
+        1.0199999809265137
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.9800000190734863,
+        1.0299999713897705
+      ]
+    },
+    {
+      "name": "taillash",
+      "parent": "tailbase",
+      "headBlenderMeters": [
+        0.0,
+        -0.9800000190734863,
+        1.0299999713897705
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -1.5700000524520874,
+        1.0850000381469727
+      ]
+    },
+    {
+      "name": "mask",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.0,
+        0.23000000417232513,
+        1.0199999809265137
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.5400000214576721,
+        1.0499999523162842
+      ]
+    },
+    {
+      "name": "disc.R",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.12999999523162842,
+        0.12999999523162842,
+        1.0199999809265137
+      ],
+      "tailBlenderMeters": [
+        -0.6000000238418579,
+        0.04500000178813934,
+        1.0679999589920044
+      ]
+    },
+    {
+      "name": "lappet.R",
+      "parent": "disc.R",
+      "headBlenderMeters": [
+        -0.6000000238418579,
+        0.04500000178813934,
+        1.0679999589920044
+      ],
+      "tailBlenderMeters": [
+        -1.3600000143051147,
+        -0.3100000023841858,
+        1.1399999856948853
+      ]
+    },
+    {
+      "name": "disc.L",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.12999999523162842,
+        0.12999999523162842,
+        1.0199999809265137
+      ],
+      "tailBlenderMeters": [
+        0.6000000238418579,
+        0.04500000178813934,
+        1.0679999589920044
+      ]
+    },
+    {
+      "name": "lappet.L",
+      "parent": "disc.L",
+      "headBlenderMeters": [
+        0.6000000238418579,
+        0.04500000178813934,
+        1.0679999589920044
+      ],
+      "tailBlenderMeters": [
+        1.3600000143051147,
+        -0.3100000023841858,
+        1.1399999856948853
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_Tail",
+    "SOCKET_Face",
+    "SOCKET_Mouth",
+    "SOCKET_Wingtip.R",
+    "SOCKET_Wingtip.L",
+    "SOCKET_Body",
+    "SOCKET_Sail"
+  ],
+  "slots": {
+    "face": {
+      "double-lobe": {
+        "nodes": [
+          "PART__face__double-lobe__Auroray_double-lobe"
+        ],
+        "default": false
+      },
+      "reef-scoop": {
+        "nodes": [
+          "PART__face__reef-scoop__Auroray_reef-scoop"
+        ],
+        "default": true
+      }
+    },
+    "sails": {
+      "crescent": {
+        "nodes": [
+          "PART__sails__crescent__Auroray_crescent"
+        ],
+        "default": true
+      },
+      "scalloped-delta": {
+        "nodes": [
+          "PART__sails__scalloped-delta__Auroray_scalloped-delta"
+        ],
+        "default": false
+      }
+    },
+    "tail": {
+      "lash": {
+        "nodes": [
+          "PART__tail__lash__Auroray_lash"
+        ],
+        "default": false
+      },
+      "pennant": {
+        "nodes": [
+          "PART__tail__pennant__Auroray_pennant"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {
+    "face": {
+      "socket": "SOCKET_Face",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "sails": {
+      "socket": "SOCKET_Sail",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    },
+    "tail": {
+      "socket": "SOCKET_Tail",
+      "choose": 1,
+      "crossRig": false,
+      "requires": [],
+      "excludes": []
+    }
+  },
+  "habitats": [
+    "open sky",
+    "coastline",
+    "mountain cliffs"
+  ],
+  "ecologicalRole": "peaceful herd filter feeder",
+  "animations": [
+    "Idle",
+    "Soar",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "FilterFeed",
+    "Alert",
+    "Hit"
+  ],
+  "locomotionSpeedsMps": {
+    "Idle": 0,
+    "Soar": 2.4,
+    "Flee": 5.2,
+    "TurnLeft": 1.7,
+    "TurnRight": 1.7,
+    "FilterFeed": 0.45,
+    "Alert": 0,
+    "Hit": 0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.89,
+      1.12
+    ]
+  },
+  "collision": [
+    {
+      "type": "ellipsoid",
+      "node": "SOCKET_Body",
+      "radiiXYZMeters": [
+        0.31,
+        0.15,
+        0.61
+      ],
+      "space": "glTF axes local to profile (before any actor yaw); center follows socket, radii scale uniformly with actor"
+    }
+  ],
+  "materials": [
+    "SKIN_PRIMARY",
+    "BELLY",
+    "MEMBRANE",
+    "ARMOR",
+    "EYE",
+    "PUPIL",
+    "BIOLUMINESCENT",
+    "MARKING",
+    "SKIN_SECONDARY"
+  ],
+  "description": "A near-flat schooling flyer with a leading-edge lift followed by a delayed wing-tip wave. Separate rostral scoops and a whip or dihedral pennant control the silhouette.",
+  "clipData": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 3.3333333333333335,
+      "intendedSpeedMps": 0
+    },
+    "Soar": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.1666666666666665,
+      "intendedSpeedMps": 2.4
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.25,
+      "intendedSpeedMps": 5.2
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.0,
+      "intendedSpeedMps": 1.7
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.0,
+      "intendedSpeedMps": 1.7
+    },
+    "FilterFeed": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.5833333333333335,
+      "intendedSpeedMps": 0.45
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.5,
+      "intendedSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 0.8333333333333334,
+      "intendedSpeedMps": 0
+    }
+  },
+  "restPose": "mid-stroke, hovering vertically at datum; not a planted terrestrial rig",
+  "locomotionStyle": "Schooling pelagic sky-ray with undulating lateral sails",
+  "movementSpace": "in-place; animation moves body bones only; set entity translation and yaw in game",
+  "groundContactReferences": [],
+  "hoverDatumBlenderZ": 1.02,
+  "moduleOrientation": "Shared bind space; do not reparent mesh or scale bones. The two side meshes in a paired option are joined into the same skin.",
+  "individualVariation": {
+    "uniformScale": [
+      0.96,
+      1.04
+    ],
+    "recommendedHueJitterDegrees": 4
+  },
+  "includesTrueTransparency": false,
+  "sampledMotionEnvelope": {
+    "coordinateSpace": "metres in exported glTF model axes before actor placement",
+    "method": "all supported optional meshes; 9 equispaced poses/clip including endpoints; not a continuous-motion guarantee; add gameplay margin; scale by actor scale",
+    "clips": {
+      "Idle": {
+        "min": [
+          -1.4816,
+          0.8682,
+          -0.8276
+        ],
+        "max": [
+          1.4809,
+          1.5011,
+          1.6466
+        ]
+      },
+      "Soar": {
+        "min": [
+          -1.5243,
+          0.6567,
+          -0.8288
+        ],
+        "max": [
+          1.525,
+          1.9352,
+          1.6312
+        ]
+      },
+      "Flee": {
+        "min": [
+          -1.527,
+          0.5751,
+          -0.8287
+        ],
+        "max": [
+          1.5273,
+          1.9817,
+          1.6262
+        ]
+      },
+      "TurnLeft": {
+        "min": [
+          -1.5152,
+          0.4847,
+          -0.8419
+        ],
+        "max": [
+          1.514,
+          2.272,
+          1.643
+        ]
+      },
+      "TurnRight": {
+        "min": [
+          -1.514,
+          0.4847,
+          -0.8419
+        ],
+        "max": [
+          1.5152,
+          2.272,
+          1.6386
+        ]
+      },
+      "FilterFeed": {
+        "min": [
+          -1.5243,
+          0.6545,
+          -0.8296
+        ],
+        "max": [
+          1.525,
+          1.9349,
+          1.6312
+        ]
+      },
+      "Alert": {
+        "min": [
+          -1.4929,
+          0.8625,
+          -0.8258
+        ],
+        "max": [
+          1.4921,
+          1.5575,
+          1.6467
+        ]
+      },
+      "Hit": {
+        "min": [
+          -1.4876,
+          0.8611,
+          -0.8699
+        ],
+        "max": [
+          1.4973,
+          1.53,
+          1.6871
+        ]
+      }
+    }
+  }
+}

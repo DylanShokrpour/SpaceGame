@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/quad-glassrunner/quad-glassrunner-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 6282,
+  "nearTriangles": 10148,
+  "reductionPercent": 38.1,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

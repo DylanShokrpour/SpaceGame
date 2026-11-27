@@ -1,0 +1,136 @@
+{
+  "id": "selenic_bridge",
+  "name": "Selenic Bridge",
+  "category": "Architecture",
+  "worker": "Dream Architecture",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Architecture/selenic_bridge.blend",
+    "glb": "GLB/Architecture/selenic_bridge.glb",
+    "preview": "Previews/Architecture/selenic_bridge.png"
+  },
+  "dimensions_m": {
+    "x": 3.072,
+    "y": 8.0,
+    "z": 2.61
+  },
+  "triangle_count": 6424,
+  "materials": [
+    "Basalt • night slate",
+    "Bone porcelain",
+    "Champagne brass",
+    "Dusty iris plaster",
+    "Glazed indigo",
+    "Phosphor • sea glass",
+    "Verdigris"
+  ],
+  "procedural_use": "Traversable 8 m bridge. Join two level islands or galleries along the local Y axis; the ends may rest on a platform or project into fog. Keep the underside free for the sculptural truss.",
+  "coordinate_system": "Blender XYZ metres, Z up; glTF/Three [x,z,-y]",
+  "pivot": "Centered on the placement origin at base walk-plane elevation (0,0,0).",
+  "sockets": [
+    {
+      "name": "south",
+      "position": [
+        0,
+        -4,
+        0
+      ],
+      "outward": [
+        0,
+        -1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        4
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "north",
+      "position": [
+        0,
+        4,
+        0
+      ],
+      "outward": [
+        0,
+        1,
+        0
+      ],
+      "gltf_position": [
+        0,
+        0,
+        -4
+      ],
+      "gltf_outward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "name": "walk slab",
+      "type": "box",
+      "center": [
+        0,
+        0,
+        -0.12
+      ],
+      "size": [
+        2.9,
+        8,
+        0.24
+      ]
+    },
+    {
+      "name": "west rail",
+      "type": "box",
+      "center": [
+        -1.38,
+        0,
+        0.52
+      ],
+      "size": [
+        0.22,
+        8,
+        1.04
+      ]
+    },
+    {
+      "name": "east rail",
+      "type": "box",
+      "center": [
+        1.38,
+        0,
+        0.52
+      ],
+      "size": [
+        0.22,
+        8,
+        1.04
+      ]
+    }
+  ],
+  "validation": {
+    "blender_version": "4.3.2",
+    "glb_reimport": true,
+    "uv0_on_all_meshes": true,
+    "round_trip_triangles": 6424,
+    "round_trip_bounds_m": [
+      3.072,
+      8.0,
+      2.61
+    ],
+    "meshes": 2,
+    "sampled_2x2_5m_aperture": "25/25 forward rays clear",
+    "sampled_walk_support": "15/15 downward rays hit level walking surface within 0.10 m"
+  }
+}

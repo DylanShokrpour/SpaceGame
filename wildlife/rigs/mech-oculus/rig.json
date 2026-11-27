@@ -1,0 +1,262 @@
+{
+  "id": "mech-oculus",
+  "displayName": "Oculus Reliquary",
+  "family": "mechanical",
+  "archetype": "levitating articulated annular sentinel",
+  "glb": "rigs/mech-oculus/mech-oculus.glb",
+  "blend": "../source/rigs/mech-oculus/mech-oculus.blend",
+  "skeletonId": "mech-oculus-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.30000001192092896
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        1.100000023841858
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        1.3899999856948853
+      ]
+    },
+    {
+      "name": "lens",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.0,
+        0.029999999329447746,
+        1.149999976158142
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        0.23999999463558197,
+        1.149999976158142
+      ]
+    },
+    {
+      "name": "axle",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        1.159999966621399
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.20999999344348907,
+        1.159999966621399
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_head",
+    "SOCKET_mod_optics",
+    "SOCKET_projectile",
+    "SOCKET_mod_mantle",
+    "SOCKET_body",
+    "SOCKET_hover_datum"
+  ],
+  "slots": {
+    "mantle": {
+      "bastion": {
+        "nodes": [
+          "PART__mantle__bastion__bastion"
+        ],
+        "default": false
+      },
+      "triskelion": {
+        "nodes": [
+          "PART__mantle__triskelion__triskelion"
+        ],
+        "default": true
+      }
+    },
+    "optics": {
+      "aperture": {
+        "nodes": [
+          "PART__optics__aperture__aperture"
+        ],
+        "default": true
+      },
+      "twin": {
+        "nodes": [
+          "PART__optics__twin__twin"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "mantle": {
+      "attachmentSocket": "SOCKET_mod_mantle",
+      "socket": "SOCKET_mod_mantle",
+      "bone": "axle",
+      "choose": 1,
+      "allowedVariants": [
+        "triskelion",
+        "bastion"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "optics": {
+      "attachmentSocket": "SOCKET_mod_optics",
+      "socket": "SOCKET_mod_optics",
+      "bone": "lens",
+      "choose": 1,
+      "allowedVariants": [
+        "aperture",
+        "twin"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    }
+  },
+  "habitats": [
+    "open sky",
+    "underground caves",
+    "mountain cliffs"
+  ],
+  "ecologicalRole": "territorial relic guardian",
+  "animations": [
+    "Hover",
+    "Glide",
+    "Surge",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Attack",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotionSpeedsMps": {
+    "Glide": 0.5095,
+    "Surge": 1.0725,
+    "Flee": 1.0725
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.12
+    ],
+    "jointLengthScale": [
+      1,
+      1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "attachment": "SOCKET_body",
+      "centerGLTFLocal": [
+        0,
+        0.02,
+        0
+      ],
+      "radiiGLTF": [
+        0.56,
+        0.56,
+        0.29
+      ],
+      "rule": "Multiply radii and animated anchor location by uniform instance scale."
+    }
+  ],
+  "materials": [
+    "ARMOR",
+    "PUPIL",
+    "SHELL",
+    "MECHANICAL",
+    "EMISSIVE",
+    "EYE"
+  ],
+  "description": "A floating relic in an open annulus. Segmented ward plates orbit its luminous independent optical gimbal.",
+  "clipMetadata": {
+    "Hover": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 3.0,
+      "nominalSpeedMps": 0
+    },
+    "Glide": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 2.375,
+      "nominalSpeedMps": 0.5095
+    },
+    "Surge": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 1.0725
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.375,
+      "nominalSpeedMps": 0
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 2.375,
+      "nominalSpeedMps": 0
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Attack": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 1.0725
+    },
+    "Defeat": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.6666666666666667,
+      "nominalSpeedMps": 0
+    }
+  },
+  "locomotionStyle": "banked levitation with counter-rotating iris",
+  "supportedLimbCount": 0,
+  "groundContactSockets": [],
+  "groundClearanceMeters": 0.31,
+  "attachmentConvention": "GLB variant meshes share full bind space. Socket is a reference only, not a reparent target. Distal foot kits are skinned to their individual foot bones.",
+  "articulation": "rigid single influence per mechanical vertex"
+}

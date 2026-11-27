@@ -1,0 +1,1270 @@
+{
+  "version": 1,
+  "description": "Optional artist recipes. Each seed may choose or override colors independently; geography and runtime remain owned by the game.",
+  "colors": "Six-digit sRGB. Convert exactly once for linear material parameters. Values are not textures or additive bloom colors.",
+  "units": {
+    "swellHeightMeters": "Peak-to-trough, authored surface-game metres; near-surface detail only. Sample once per seed then modulate by exposure.",
+    "absorptionPerSurfaceMeter": "Starting coefficient at surface-game scale. 1-exp(-depthMeters*k) is the deep-water interpolation parameter; do not feed normalized globe radius.",
+    "activeFoamFraction": "Range of active length along genuinely breaking segments (0..1), not area of all ocean or every coastline.",
+    "rimWidthOverRadius": "Apparent bright limb width / projected disc radius; visual reference, not prescribed shell geometry or atmospheric scale height.",
+    "nearHazeStrength": "Art-directed normalized haze target, not an inverse-metre density.",
+    "projectedCloudCoverageFraction": "Starting visible cloud footprint fraction of readable disc, not a weather or performance requirement."
+  },
+  "waterProfiles": {
+    "tropical-cyan": {
+      "shallowSRGB": "#39EBCE",
+      "shelfSRGB": "#159EB9",
+      "deepSRGB": "#0865A2",
+      "foamSRGB": "#F0FFF8",
+      "absorptionPerSurfaceMeter": 0.34,
+      "windStrength": 1.12,
+      "swellHeightMeters": [
+        0.12,
+        0.66
+      ],
+      "activeFoamFraction": [
+        0.28,
+        0.53
+      ],
+      "roughness": 0.29,
+      "notes": "Bright enclosed lagoons; reveal deeper channels inside the shelf, not an even stripe following land."
+    },
+    "emerald-inlet": {
+      "shallowSRGB": "#41D8BF",
+      "shelfSRGB": "#178E88",
+      "deepSRGB": "#096686",
+      "foamSRGB": "#E2F7ED",
+      "absorptionPerSurfaceMeter": 0.46,
+      "windStrength": 0.7,
+      "swellHeightMeters": [
+        0.04,
+        0.24
+      ],
+      "activeFoamFraction": [
+        0.08,
+        0.23
+      ],
+      "roughness": 0.36,
+      "notes": "Green deltas on gently shelving terrain. Shade under tree canopies; no checkerboard highlights."
+    },
+    "midnight-fen": {
+      "shallowSRGB": "#3CBEAF",
+      "shelfSRGB": "#216C71",
+      "deepSRGB": "#153F54",
+      "foamSRGB": "#A4DFC8",
+      "absorptionPerSurfaceMeter": 0.52,
+      "windStrength": 0.46,
+      "swellHeightMeters": [
+        0.025,
+        0.16
+      ],
+      "activeFoamFraction": [
+        0.04,
+        0.13
+      ],
+      "roughness": 0.4,
+      "notes": "Narrow lit margins against dark shelves; water itself is not emissive."
+    },
+    "pearl-estuary": {
+      "shallowSRGB": "#8BC3BC",
+      "shelfSRGB": "#6B98AA",
+      "deepSRGB": "#344D77",
+      "foamSRGB": "#F6E4E0",
+      "absorptionPerSurfaceMeter": 0.36,
+      "windStrength": 0.53,
+      "swellHeightMeters": [
+        0.035,
+        0.22
+      ],
+      "activeFoamFraction": [
+        0.08,
+        0.24
+      ],
+      "roughness": 0.32,
+      "notes": "Muted blue-green water leaves pink foliage as the focal color."
+    },
+    "amethyst-sea": {
+      "shallowSRGB": "#C39CE4",
+      "shelfSRGB": "#8661B5",
+      "deepSRGB": "#3A366D",
+      "foamSRGB": "#F3E2F5",
+      "absorptionPerSurfaceMeter": 0.32,
+      "windStrength": 0.65,
+      "swellHeightMeters": [
+        0.13,
+        0.58
+      ],
+      "activeFoamFraction": [
+        0.17,
+        0.35
+      ],
+      "roughness": 0.36,
+      "notes": "Violet shelves with cool dark offshore value; keep the brightest pixels on narrow foam crests."
+    },
+    "sherbet-inlet": {
+      "shallowSRGB": "#96D9CC",
+      "shelfSRGB": "#559CA3",
+      "deepSRGB": "#426880",
+      "foamSRGB": "#FCF1CA",
+      "absorptionPerSurfaceMeter": 0.38,
+      "windStrength": 0.64,
+      "swellHeightMeters": [
+        0.04,
+        0.21
+      ],
+      "activeFoamFraction": [
+        0.1,
+        0.26
+      ],
+      "roughness": 0.34,
+      "notes": "Pistachio shallows; muted mids separate candy hills from their reflections."
+    },
+    "squall-water": {
+      "shallowSRGB": "#668F99",
+      "shelfSRGB": "#365C72",
+      "deepSRGB": "#152C49",
+      "foamSRGB": "#C6D7DC",
+      "absorptionPerSurfaceMeter": 0.59,
+      "windStrength": 1.25,
+      "swellHeightMeters": [
+        0.3,
+        1.25
+      ],
+      "activeFoamFraction": [
+        0.28,
+        0.65
+      ],
+      "roughness": 0.48,
+      "notes": "Streaks follow wind and shelf exposure. Sheltered coves stay comparatively dark and calm."
+    },
+    "rainwater": {
+      "shallowSRGB": "#8CBCA4",
+      "shelfSRGB": "#528E86",
+      "deepSRGB": "#355A65",
+      "foamSRGB": "#E0EBE0",
+      "absorptionPerSurfaceMeter": 0.44,
+      "windStrength": 0.44,
+      "swellHeightMeters": [
+        0.025,
+        0.13
+      ],
+      "activeFoamFraction": [
+        0.03,
+        0.14
+      ],
+      "roughness": 0.32,
+      "notes": "Occasional soft rings near the surface only; do not add orbital-scale white noise."
+    },
+    "ash-pool": {
+      "shallowSRGB": "#A78265",
+      "shelfSRGB": "#69565A",
+      "deepSRGB": "#423D49",
+      "foamSRGB": "#CFB6A0",
+      "absorptionPerSurfaceMeter": 0.66,
+      "windStrength": 0.87,
+      "swellHeightMeters": [
+        0.03,
+        0.19
+      ],
+      "activeFoamFraction": [
+        0.035,
+        0.16
+      ],
+      "roughness": 0.49,
+      "notes": "For sparse actual water, not lava. Use a separate lava mask; dry basins should remain dry."
+    },
+    "drowned-shelf": {
+      "shallowSRGB": "#56C9BC",
+      "shelfSRGB": "#267F91",
+      "deepSRGB": "#174667",
+      "foamSRGB": "#D2EEE3",
+      "absorptionPerSurfaceMeter": 0.37,
+      "windStrength": 0.88,
+      "swellHeightMeters": [
+        0.14,
+        0.72
+      ],
+      "activeFoamFraction": [
+        0.16,
+        0.39
+      ],
+      "roughness": 0.35,
+      "notes": "Make reef crests readable below shallow water; ruins must touch seafloor, not water surface."
+    },
+    "icewater": {
+      "shallowSRGB": "#8DE3EE",
+      "shelfSRGB": "#67AACA",
+      "deepSRGB": "#316895",
+      "foamSRGB": "#ECF4F6",
+      "absorptionPerSurfaceMeter": 0.3,
+      "windStrength": 0.52,
+      "swellHeightMeters": [
+        0.03,
+        0.28
+      ],
+      "activeFoamFraction": [
+        0.08,
+        0.23
+      ],
+      "roughness": 0.3,
+      "notes": "Ice shelves and glacier edges are not foam sources unless actually in contact with open water."
+    },
+    "oasis-water": {
+      "shallowSRGB": "#8DBFA6",
+      "shelfSRGB": "#5F8F84",
+      "deepSRGB": "#295C62",
+      "foamSRGB": "#ECE3C9",
+      "absorptionPerSurfaceMeter": 0.4,
+      "windStrength": 0.85,
+      "swellHeightMeters": [
+        0.015,
+        0.13
+      ],
+      "activeFoamFraction": [
+        0.02,
+        0.1
+      ],
+      "roughness": 0.35,
+      "notes": "Use only where drainage or an authored aquifer makes an oasis possible."
+    }
+  },
+  "atmosphereProfiles": {
+    "humid-cyan": {
+      "rimSRGB": "#75ECF7",
+      "horizonHazeSRGB": "#BADDE3",
+      "zenithSRGB": "#5894C5",
+      "lightSRGB": "#FFF4DB",
+      "bodySRGB": "#EDEFE9",
+      "shadowSRGB": "#9EAFC9",
+      "rimWidthOverRadius": [
+        0.01,
+        0.02
+      ],
+      "rimOpacity": [
+        0.24,
+        0.41
+      ],
+      "nearHazeStrength": 0.21,
+      "projectedCloudCoverageFraction": [
+        0.2,
+        0.38
+      ],
+      "notes": "Pearl-lit cotton clusters; ocean and mountain silhouettes must remain visible between banks."
+    },
+    "verdant-valley": {
+      "rimSRGB": "#8FD6C4",
+      "horizonHazeSRGB": "#CBD8BC",
+      "zenithSRGB": "#739BA9",
+      "lightSRGB": "#FBEED2",
+      "bodySRGB": "#D9E4D6",
+      "shadowSRGB": "#8FA8A6",
+      "rimWidthOverRadius": [
+        0.008,
+        0.018
+      ],
+      "rimOpacity": [
+        0.18,
+        0.32
+      ],
+      "nearHazeStrength": 0.25,
+      "projectedCloudCoverageFraction": [
+        0.18,
+        0.35
+      ],
+      "notes": "Cream humid veil in valleys; keep upper ridges crisp."
+    },
+    "spore-twilight": {
+      "rimSRGB": "#7773D1",
+      "horizonHazeSRGB": "#8077A6",
+      "zenithSRGB": "#323862",
+      "lightSRGB": "#D4D4EC",
+      "bodySRGB": "#958EBF",
+      "shadowSRGB": "#564F81",
+      "rimWidthOverRadius": [
+        0.008,
+        0.017
+      ],
+      "rimOpacity": [
+        0.16,
+        0.3
+      ],
+      "nearHazeStrength": 0.34,
+      "projectedCloudCoverageFraction": [
+        0.1,
+        0.25
+      ],
+      "notes": "Local luminous spores retain priority over broad atmospheric glow."
+    },
+    "rose-hour": {
+      "rimSRGB": "#EDACC4",
+      "horizonHazeSRGB": "#F5D4C6",
+      "zenithSRGB": "#9399C3",
+      "lightSRGB": "#FFF2DE",
+      "bodySRGB": "#EBCED8",
+      "shadowSRGB": "#AA92AE",
+      "rimWidthOverRadius": [
+        0.01,
+        0.019
+      ],
+      "rimOpacity": [
+        0.2,
+        0.38
+      ],
+      "nearHazeStrength": 0.23,
+      "projectedCloudCoverageFraction": [
+        0.12,
+        0.28
+      ],
+      "notes": "Pearl rim with dusky lavender undersides; use a few sweeping bands, not pink fog everywhere."
+    },
+    "violet-vapor": {
+      "rimSRGB": "#BA81E6",
+      "horizonHazeSRGB": "#B79ECB",
+      "zenithSRGB": "#655897",
+      "lightSRGB": "#F3DEEA",
+      "bodySRGB": "#CCAAD9",
+      "shadowSRGB": "#8876A3",
+      "rimWidthOverRadius": [
+        0.008,
+        0.021
+      ],
+      "rimOpacity": [
+        0.21,
+        0.39
+      ],
+      "nearHazeStrength": 0.28,
+      "projectedCloudCoverageFraction": [
+        0.12,
+        0.33
+      ],
+      "notes": "Keep outer rim narrow; colored cloud undersides contrast with cool crystals."
+    },
+    "confection-haze": {
+      "rimSRGB": "#D2B1E7",
+      "horizonHazeSRGB": "#F6DAD1",
+      "zenithSRGB": "#99ADCE",
+      "lightSRGB": "#FFF2D2",
+      "bodySRGB": "#EBD6D9",
+      "shadowSRGB": "#B3A1B9",
+      "rimWidthOverRadius": [
+        0.009,
+        0.018
+      ],
+      "rimOpacity": [
+        0.18,
+        0.33
+      ],
+      "nearHazeStrength": 0.2,
+      "projectedCloudCoverageFraction": [
+        0.15,
+        0.31
+      ],
+      "notes": "Warm lit cloud peaks; avoid bright cream interiors over bright frosting."
+    },
+    "storm-front": {
+      "rimSRGB": "#738EAE",
+      "horizonHazeSRGB": "#8494A5",
+      "zenithSRGB": "#364B65",
+      "lightSRGB": "#D2D9DD",
+      "bodySRGB": "#8694AC",
+      "shadowSRGB": "#4A5670",
+      "rimWidthOverRadius": [
+        0.013,
+        0.024
+      ],
+      "rimOpacity": [
+        0.19,
+        0.36
+      ],
+      "nearHazeStrength": 0.46,
+      "projectedCloudCoverageFraction": [
+        0.45,
+        0.68
+      ],
+      "notes": "Dark low bases, cool upper shelves, and clear slots behind advancing fronts."
+    },
+    "rain-clearing": {
+      "rimSRGB": "#AAD6D2",
+      "horizonHazeSRGB": "#D8DED1",
+      "zenithSRGB": "#83A8B7",
+      "lightSRGB": "#F6F4E6",
+      "bodySRGB": "#D9E6DF",
+      "shadowSRGB": "#9AB3B5",
+      "rimWidthOverRadius": [
+        0.009,
+        0.02
+      ],
+      "rimOpacity": [
+        0.17,
+        0.32
+      ],
+      "nearHazeStrength": 0.32,
+      "projectedCloudCoverageFraction": [
+        0.25,
+        0.42
+      ],
+      "notes": "Backlit breaks in post-rain cloud; keep damp lowland haze below ridge lines."
+    },
+    "volcanic-ash": {
+      "rimSRGB": "#B37F81",
+      "horizonHazeSRGB": "#C39683",
+      "zenithSRGB": "#615B72",
+      "lightSRGB": "#E2B8A0",
+      "bodySRGB": "#A07879",
+      "shadowSRGB": "#5E556A",
+      "rimWidthOverRadius": [
+        0.006,
+        0.015
+      ],
+      "rimOpacity": [
+        0.13,
+        0.29
+      ],
+      "nearHazeStrength": 0.31,
+      "projectedCloudCoverageFraction": [
+        0.09,
+        0.22
+      ],
+      "notes": "Dust warms the terminator; ash plumes remain localized to active vents, not a black global layer."
+    },
+    "marine-haze": {
+      "rimSRGB": "#90D4E4",
+      "horizonHazeSRGB": "#C5DCE2",
+      "zenithSRGB": "#678EAC",
+      "lightSRGB": "#F8F0DF",
+      "bodySRGB": "#D6E2E7",
+      "shadowSRGB": "#8DA8B8",
+      "rimWidthOverRadius": [
+        0.01,
+        0.022
+      ],
+      "rimOpacity": [
+        0.24,
+        0.39
+      ],
+      "nearHazeStrength": 0.3,
+      "projectedCloudCoverageFraction": [
+        0.23,
+        0.42
+      ],
+      "notes": "Low offshore banks separate drowned pinnacles from the horizon."
+    },
+    "thin-ice": {
+      "rimSRGB": "#A6DEEE",
+      "horizonHazeSRGB": "#D7E8EE",
+      "zenithSRGB": "#6D99BD",
+      "lightSRGB": "#F4F8FA",
+      "bodySRGB": "#CDDDED",
+      "shadowSRGB": "#9DAEC6",
+      "rimWidthOverRadius": [
+        0.004,
+        0.01
+      ],
+      "rimOpacity": [
+        0.13,
+        0.24
+      ],
+      "nearHazeStrength": 0.12,
+      "projectedCloudCoverageFraction": [
+        0.07,
+        0.18
+      ],
+      "notes": "Fine rim and wispy high clouds; do not wash out snow shadows."
+    },
+    "gold-dust": {
+      "rimSRGB": "#E9B46E",
+      "horizonHazeSRGB": "#EBCAA1",
+      "zenithSRGB": "#8B8BA2",
+      "lightSRGB": "#F8E5C2",
+      "bodySRGB": "#D0B498",
+      "shadowSRGB": "#9C8590",
+      "rimWidthOverRadius": [
+        0.008,
+        0.019
+      ],
+      "rimOpacity": [
+        0.18,
+        0.34
+      ],
+      "nearHazeStrength": 0.32,
+      "projectedCloudCoverageFraction": [
+        0.03,
+        0.16
+      ],
+      "notes": "Sheltered basins collect dust; dune windward ridges stay well defined."
+    },
+    "airless": {
+      "rimSRGB": "#B8BDCE",
+      "horizonHazeSRGB": "#A8AABC",
+      "zenithSRGB": "#34384A",
+      "lightSRGB": "#D5D7DD",
+      "bodySRGB": "#B4B7BF",
+      "shadowSRGB": "#757986",
+      "rimWidthOverRadius": [
+        0,
+        0
+      ],
+      "rimOpacity": [
+        0,
+        0
+      ],
+      "nearHazeStrength": 0,
+      "projectedCloudCoverageFraction": [
+        0,
+        0
+      ],
+      "notes": "No rim shader, volumetric fog, weather or clouds. Colors are placeholders only."
+    }
+  },
+  "worlds": [
+    {
+      "id": "lush-forest",
+      "worldType": "Lush Forest",
+      "featureTags": [
+        "forest",
+        "temperate",
+        "highlands",
+        "river"
+      ],
+      "water": "emerald-inlet",
+      "atmosphere": "verdant-valley",
+      "colorsSRGB": {
+        "ROCK_DARK": "#4A5049",
+        "ROCK_BASE": "#737A69",
+        "ROCK_LIGHT": "#999888",
+        "SOIL": "#785941",
+        "SAND": "#D3BA8C",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#68B6AE",
+        "CRYSTAL_FACE": "#AE8EB8",
+        "CRYSTAL_GLOW": "#9AC7BB",
+        "VEGETATION": "#429252",
+        "VEGETATION_DARK": "#265439",
+        "VEGETATION_LIGHT": "#86AD67",
+        "CORAL": "#D68976",
+        "CORAL_TIP": "#E4A489",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#333736",
+        "CLOUD_LIGHT": "#FBEED2",
+        "CLOUD_BODY": "#D9E4D6",
+        "CLOUD_SHADOW": "#8FA8A6",
+        "ASH": "#5D5B57",
+        "VAPOR": "#CBD8BC",
+        "FOAM": "#E2F7ED",
+        "BIOLUMINESCENT": "#8AEBC7",
+        "WOOD": "#6E503C",
+        "BLOSSOM": "#AE8EB8",
+        "BLOSSOM_LIGHT": "#CAACC1",
+        "BLOSSOM_DARK": "#735B7C",
+        "MINERAL_BAND": "#8DBAAA"
+      },
+      "wetLandRule": "Shallow alluvial flats and river bends; deep channels narrow toward uplands.",
+      "canopyRule": "Broad overlapping crowns on wet toeslopes. Leave meadows and ridgelines open.",
+      "composition": "Layer knuckled ridges behind a continuous river valley. Interrupt the canopy with meadows and outcrops.",
+      "seededAlternative": {
+        "name": "Blue-canopy ochre highlands",
+        "overridesSRGB": {
+          "VEGETATION": "#4178B2",
+          "VEGETATION_DARK": "#294568",
+          "VEGETATION_LIGHT": "#76ACC7",
+          "SOIL": "#B7643B",
+          "ROCK_BASE": "#9A6A61",
+          "ROCK_DARK": "#63464C",
+          "ROCK_LIGHT": "#C69579"
+        }
+      }
+    },
+    {
+      "id": "tropical-coast",
+      "worldType": "Tropical Coast",
+      "featureTags": [
+        "coast",
+        "reef",
+        "humid",
+        "island"
+      ],
+      "water": "tropical-cyan",
+      "atmosphere": "humid-cyan",
+      "colorsSRGB": {
+        "ROCK_DARK": "#4E5A57",
+        "ROCK_BASE": "#798A80",
+        "ROCK_LIGHT": "#9CA296",
+        "SOIL": "#895C48",
+        "SAND": "#F2D29E",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#50AFB2",
+        "CRYSTAL_FACE": "#E58EA6",
+        "CRYSTAL_GLOW": "#90C2BE",
+        "VEGETATION": "#419B67",
+        "VEGETATION_DARK": "#255942",
+        "VEGETATION_LIGHT": "#86B374",
+        "CORAL": "#E67876",
+        "CORAL_TIP": "#EE9B89",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#353E3E",
+        "CLOUD_LIGHT": "#FFF4DB",
+        "CLOUD_BODY": "#EDEFE9",
+        "CLOUD_SHADOW": "#9EAFC9",
+        "ASH": "#606462",
+        "VAPOR": "#BADDE3",
+        "FOAM": "#F0FFF8",
+        "BIOLUMINESCENT": "#7DEADA",
+        "WOOD": "#795241",
+        "BLOSSOM": "#E58EA6",
+        "BLOSSOM_LIGHT": "#ECACB6",
+        "BLOSSOM_DARK": "#945B71",
+        "MINERAL_BAND": "#80B5AE"
+      },
+      "wetLandRule": "Lagoon where bathymetry is shallow; break reef ribbons at passes and follow actual shelf contours.",
+      "canopyRule": "Group palm fans on lee-facing terraces; reserve pale bare sand at the strand.",
+      "composition": "A narrow mountain spine overlooks bright scalloped shoals. Keep the deep channel cutting between two unequal islands.",
+      "seededAlternative": {
+        "name": "Violet lagoons and coral-pink groves",
+        "overridesSRGB": {
+          "WATER_SHALLOW": "#BBA1DE",
+          "WATER_SHELF": "#8467BC",
+          "WATER_DEEP": "#47416D",
+          "FOAM": "#EFE3FF",
+          "VEGETATION": "#C5668E",
+          "VEGETATION_DARK": "#854966",
+          "VEGETATION_LIGHT": "#E4A2B5",
+          "SAND": "#EEE0BC"
+        }
+      }
+    },
+    {
+      "id": "bioluminescent-forest",
+      "worldType": "Bioluminescent Forest",
+      "featureTags": [
+        "forest",
+        "luminous",
+        "humid",
+        "fen"
+      ],
+      "water": "midnight-fen",
+      "atmosphere": "spore-twilight",
+      "colorsSRGB": {
+        "ROCK_DARK": "#323B48",
+        "ROCK_BASE": "#4D5867",
+        "ROCK_LIGHT": "#878687",
+        "SOIL": "#514450",
+        "SAND": "#8E9686",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#5EBABC",
+        "CRYSTAL_FACE": "#A88CDF",
+        "CRYSTAL_GLOW": "#96CAC5",
+        "VEGETATION": "#347966",
+        "VEGETATION_DARK": "#1F4642",
+        "VEGETATION_LIGHT": "#829F73",
+        "CORAL": "#82D3C5",
+        "CORAL_TIP": "#B5D3BD",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#252B35",
+        "CLOUD_LIGHT": "#D4D4EC",
+        "CLOUD_BODY": "#958EBF",
+        "CLOUD_SHADOW": "#564F81",
+        "ASH": "#4C4A56",
+        "VAPOR": "#8077A6",
+        "FOAM": "#A4DFC8",
+        "BIOLUMINESCENT": "#6AE8AD",
+        "WOOD": "#584446",
+        "BLOSSOM": "#A88CDF",
+        "BLOSSOM_LIGHT": "#C7ABDC",
+        "BLOSSOM_DARK": "#6F5A93",
+        "MINERAL_BAND": "#87BDB6"
+      },
+      "wetLandRule": "Wet seep channels catch pale shelf color; shaded lenses stay dark.",
+      "canopyRule": "Dark fan-shaped crowns leave space around the few lit caps and ribs.",
+      "composition": "Make the canopy readable by silhouette on the night side. Use patchy emissive pores, not luminous whole leaves.",
+      "seededAlternative": {
+        "name": "Amber spores over teal mire",
+        "overridesSRGB": {
+          "BIOLUMINESCENT": "#FFB951",
+          "VEGETATION": "#247675",
+          "VEGETATION_DARK": "#234A58",
+          "VEGETATION_LIGHT": "#72B494",
+          "BLOSSOM": "#D08EAF"
+        }
+      }
+    },
+    {
+      "id": "romantic-haven",
+      "worldType": "Romantic Haven",
+      "featureTags": [
+        "forest",
+        "cultivated",
+        "estuary",
+        "blossom"
+      ],
+      "water": "pearl-estuary",
+      "atmosphere": "rose-hour",
+      "colorsSRGB": {
+        "ROCK_DARK": "#5F5258",
+        "ROCK_BASE": "#937D81",
+        "ROCK_LIGHT": "#AC9A96",
+        "SOIL": "#89625B",
+        "SAND": "#E6C6AE",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#9EAECF",
+        "CRYSTAL_FACE": "#DE8FAB",
+        "CRYSTAL_GLOW": "#B8C2D3",
+        "VEGETATION": "#688C77",
+        "VEGETATION_DARK": "#3A504A",
+        "VEGETATION_LIGHT": "#95AA7E",
+        "CORAL": "#D98B8B",
+        "CORAL_TIP": "#E6A595",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#40383E",
+        "CLOUD_LIGHT": "#FFF2DE",
+        "CLOUD_BODY": "#EBCED8",
+        "CLOUD_SHADOW": "#AA92AE",
+        "ASH": "#6D5D63",
+        "VAPOR": "#F5D4C6",
+        "FOAM": "#F6E4E0",
+        "BIOLUMINESCENT": "#EFBAD5",
+        "WOOD": "#79564D",
+        "BLOSSOM": "#DE8FAB",
+        "BLOSSOM_LIGHT": "#E8ACB9",
+        "BLOSSOM_DARK": "#905C74",
+        "MINERAL_BAND": "#B0B4C7"
+      },
+      "wetLandRule": "Pearl shallows trace bends but keep a deeper ribbon along the outer bank.",
+      "canopyRule": "Willow curtains trace canals; flowering crowns cluster along dry terraces, not every bank.",
+      "composition": "Curve soft hills behind the canal. Rose highlights and warm light are focal accents, with quiet areas between.",
+      "seededAlternative": {
+        "name": "Apricot dusk",
+        "overridesSRGB": {
+          "BLOSSOM": "#E79E78",
+          "BLOSSOM_LIGHT": "#F4CC97",
+          "BLOSSOM_DARK": "#A66467",
+          "VEGETATION": "#5C8590",
+          "VEGETATION_DARK": "#365461",
+          "VEGETATION_LIGHT": "#95AFA1"
+        }
+      }
+    },
+    {
+      "id": "alien-wilderness",
+      "worldType": "Alien Wilderness",
+      "featureTags": [
+        "alien",
+        "mineral",
+        "crystal",
+        "arid"
+      ],
+      "water": "amethyst-sea",
+      "atmosphere": "violet-vapor",
+      "colorsSRGB": {
+        "ROCK_DARK": "#4E3F5B",
+        "ROCK_BASE": "#785F86",
+        "ROCK_LIGHT": "#9C8A9A",
+        "SOIL": "#805A5B",
+        "SAND": "#D0AA95",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#49B8BD",
+        "CRYSTAL_FACE": "#B58DE3",
+        "CRYSTAL_GLOW": "#8EC8C6",
+        "VEGETATION": "#579589",
+        "VEGETATION_DARK": "#315553",
+        "VEGETATION_LIGHT": "#8EAF8B",
+        "CORAL": "#D594A8",
+        "CORAL_TIP": "#E3AAA9",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#352D40",
+        "CLOUD_LIGHT": "#F3DEEA",
+        "CLOUD_BODY": "#CCAAD9",
+        "CLOUD_SHADOW": "#8876A3",
+        "ASH": "#5F4E65",
+        "VAPOR": "#B79ECB",
+        "FOAM": "#F3E2F5",
+        "BIOLUMINESCENT": "#94E7C2",
+        "WOOD": "#74514D",
+        "BLOSSOM": "#B58DE3",
+        "BLOSSOM_LIGHT": "#CEABDE",
+        "BLOSSOM_DARK": "#775B95",
+        "MINERAL_BAND": "#7DBCB7"
+      },
+      "wetLandRule": "Pools form only in closed basins; preserve visible shallow/deep hierarchy at unusual hues.",
+      "canopyRule": "Use sparse strange silhouettes; a branching exterior root or crystal spire defines the horizon.",
+      "composition": "Contrast near-symmetric crystal facets with asymmetric root buttresses. Keep negative space through arches.",
+      "seededAlternative": {
+        "name": "Copper landscape, cobalt crystals",
+        "overridesSRGB": {
+          "CRYSTAL": "#5489D8",
+          "CRYSTAL_FACE": "#9476C3",
+          "CRYSTAL_GLOW": "#9CCDEC",
+          "SOIL": "#B76C49",
+          "ROCK_BASE": "#986E68",
+          "ROCK_DARK": "#58434C",
+          "ROCK_LIGHT": "#C39B86"
+        }
+      }
+    },
+    {
+      "id": "storybook-sweetlands",
+      "worldType": "The Storybook Sweetlands",
+      "featureTags": [
+        "fantasy",
+        "forest",
+        "layered",
+        "candy"
+      ],
+      "water": "sherbet-inlet",
+      "atmosphere": "confection-haze",
+      "colorsSRGB": {
+        "ROCK_DARK": "#6F575A",
+        "ROCK_BASE": "#AB8585",
+        "ROCK_LIGHT": "#BC9F99",
+        "SOIL": "#A67057",
+        "SAND": "#E8C398",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#91ADCD",
+        "CRYSTAL_FACE": "#DA83A3",
+        "CRYSTAL_GLOW": "#B0C1D1",
+        "VEGETATION": "#78AC8F",
+        "VEGETATION_DARK": "#436256",
+        "VEGETATION_LIGHT": "#9DBD8F",
+        "CORAL": "#E8A089",
+        "CORAL_TIP": "#EFB194",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#4A3C40",
+        "CLOUD_LIGHT": "#FFF2D2",
+        "CLOUD_BODY": "#EBD6D9",
+        "CLOUD_SHADOW": "#B3A1B9",
+        "ASH": "#7A6165",
+        "VAPOR": "#F6DAD1",
+        "FOAM": "#FCF1CA",
+        "BIOLUMINESCENT": "#F1B8D0",
+        "WOOD": "#8D604B",
+        "BLOSSOM": "#DA83A3",
+        "BLOSSOM_LIGHT": "#E5A6B4",
+        "BLOSSOM_DARK": "#8E5570",
+        "MINERAL_BAND": "#A7B3C5"
+      },
+      "wetLandRule": "Real inlets retain cooler mids and can be darker than candy terrain.",
+      "canopyRule": "Broad sponge-like crown masses against quieter cookie ridges. Keep understory details for descent.",
+      "composition": "Read the land as pastry layers and clustered soft canopies, not a river of shiny pink materials.",
+      "seededAlternative": {
+        "name": "Pistachio nougat",
+        "overridesSRGB": {
+          "BLOSSOM": "#91B980",
+          "BLOSSOM_LIGHT": "#C8D7A0",
+          "BLOSSOM_DARK": "#679578",
+          "WOOD": "#A67450",
+          "SOIL": "#C0946D"
+        }
+      }
+    },
+    {
+      "id": "stormlands",
+      "worldType": "Stormlands",
+      "featureTags": [
+        "storm",
+        "basalt",
+        "escarpment",
+        "coast"
+      ],
+      "water": "squall-water",
+      "atmosphere": "storm-front",
+      "colorsSRGB": {
+        "ROCK_DARK": "#384754",
+        "ROCK_BASE": "#566B7B",
+        "ROCK_LIGHT": "#8B9093",
+        "SOIL": "#5D595B",
+        "SAND": "#A49885",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#6B90B6",
+        "CRYSTAL_FACE": "#B79DC8",
+        "CRYSTAL_GLOW": "#9CAFC1",
+        "VEGETATION": "#507064",
+        "VEGETATION_DARK": "#2D4141",
+        "VEGETATION_LIGHT": "#8B9B72",
+        "CORAL": "#C48780",
+        "CORAL_TIP": "#D9A38F",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#28323C",
+        "CLOUD_LIGHT": "#D2D9DD",
+        "CLOUD_BODY": "#8694AC",
+        "CLOUD_SHADOW": "#4A5670",
+        "ASH": "#505460",
+        "VAPOR": "#8494A5",
+        "FOAM": "#C6D7DC",
+        "BIOLUMINESCENT": "#A5D3F2",
+        "WOOD": "#5E504D",
+        "BLOSSOM": "#B79DC8",
+        "BLOSSOM_LIGHT": "#CFB4CC",
+        "BLOSSOM_DARK": "#786585",
+        "MINERAL_BAND": "#8F9DB1"
+      },
+      "wetLandRule": "Treat headlands as wave-exposed; keep lee water darker and quieter.",
+      "canopyRule": "Low shelter vegetation only; leave crest silhouettes exposed to front.",
+      "composition": "Expose the basalt organs between cloud decks. Offset one clear opening from the dominant storm front.",
+      "seededAlternative": {
+        "name": "Warm front",
+        "overridesSRGB": {
+          "CLOUD_LIGHT": "#E2C5B1",
+          "CLOUD_BODY": "#9B899A",
+          "CLOUD_SHADOW": "#5D5D75",
+          "VAPOR": "#AD9194",
+          "WATER_SHALLOW": "#849598"
+        }
+      }
+    },
+    {
+      "id": "garden-after-rain",
+      "worldType": "Garden After Rain",
+      "featureTags": [
+        "garden",
+        "wet",
+        "cultivated",
+        "blossom"
+      ],
+      "water": "rainwater",
+      "atmosphere": "rain-clearing",
+      "colorsSRGB": {
+        "ROCK_DARK": "#4C5553",
+        "ROCK_BASE": "#768179",
+        "ROCK_LIGHT": "#9B9D91",
+        "SOIL": "#746554",
+        "SAND": "#C6B898",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#84AAA3",
+        "CRYSTAL_FACE": "#D184A1",
+        "CRYSTAL_GLOW": "#A9BFB4",
+        "VEGETATION": "#589869",
+        "VEGETATION_DARK": "#325743",
+        "VEGETATION_LIGHT": "#8EB175",
+        "CORAL": "#B88C83",
+        "CORAL_TIP": "#D1A691",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#343A3B",
+        "CLOUD_LIGHT": "#F6F4E6",
+        "CLOUD_BODY": "#D9E6DF",
+        "CLOUD_SHADOW": "#9AB3B5",
+        "ASH": "#5E5F5F",
+        "VAPOR": "#D8DED1",
+        "FOAM": "#E0EBE0",
+        "BIOLUMINESCENT": "#96DCB2",
+        "WOOD": "#6C5849",
+        "BLOSSOM": "#D184A1",
+        "BLOSSOM_LIGHT": "#DFA6B3",
+        "BLOSSOM_DARK": "#88556E",
+        "MINERAL_BAND": "#9EB1A1"
+      },
+      "wetLandRule": "On dry hills do not render puddles. Reserve wet reflections for actual flow accumulation/depressions.",
+      "canopyRule": "Use flowering stalks in irregular gardens at path or seep edges, not above every hill.",
+      "composition": "Vary wet dark soil against pale stone and a few lit flower spires after a clearing.",
+      "seededAlternative": {
+        "name": "Bluebell clearing",
+        "overridesSRGB": {
+          "BLOSSOM": "#8889D1",
+          "BLOSSOM_LIGHT": "#C1BCDE",
+          "BLOSSOM_DARK": "#5D608E",
+          "VEGETATION": "#58866A",
+          "VEGETATION_LIGHT": "#9FBB84"
+        }
+      }
+    },
+    {
+      "id": "volcanic-badlands",
+      "worldType": "Volcanic Badlands",
+      "featureTags": [
+        "volcano",
+        "lava",
+        "basalt",
+        "arid"
+      ],
+      "water": "ash-pool",
+      "atmosphere": "volcanic-ash",
+      "colorsSRGB": {
+        "ROCK_DARK": "#403843",
+        "ROCK_BASE": "#63545E",
+        "ROCK_LIGHT": "#918582",
+        "SOIL": "#8C5946",
+        "SAND": "#C2A785",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#C68879",
+        "CRYSTAL_FACE": "#B78CAA",
+        "CRYSTAL_GLOW": "#D3AA99",
+        "VEGETATION": "#6D7359",
+        "VEGETATION_DARK": "#3D433C",
+        "VEGETATION_LIGHT": "#979C6B",
+        "CORAL": "#B3917D",
+        "CORAL_TIP": "#CFA98D",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#2D2933",
+        "CLOUD_LIGHT": "#E2B8A0",
+        "CLOUD_BODY": "#A07879",
+        "CLOUD_SHADOW": "#5E556A",
+        "ASH": "#554952",
+        "VAPOR": "#C39683",
+        "FOAM": "#CFB6A0",
+        "BIOLUMINESCENT": "#F0A260",
+        "WOOD": "#7B503F",
+        "BLOSSOM": "#B78CAA",
+        "BLOSSOM_LIGHT": "#CFABB8",
+        "BLOSSOM_DARK": "#785A73",
+        "MINERAL_BAND": "#CE977E"
+      },
+      "wetLandRule": "Use ash pools only if the hydrology has water; lava remains independent of depth-based ocean styling.",
+      "canopyRule": "Sparse heat-tolerant growth on cold cooled ground only.",
+      "composition": "Fissures lead the eye toward a single active vent. Separate basalt fans with unlit oxidized terraces.",
+      "seededAlternative": {
+        "name": "Saffron fissures and violet basalt",
+        "overridesSRGB": {
+          "LAVA": "#FFB23E",
+          "LAVA_EDGE": "#D5582C",
+          "BASALT": "#3C3549",
+          "ROCK_DARK": "#494052",
+          "ROCK_BASE": "#766071",
+          "ROCK_LIGHT": "#AA8A91"
+        }
+      }
+    },
+    {
+      "id": "drowned-kingdom",
+      "worldType": "The Drowned Kingdom",
+      "featureTags": [
+        "coast",
+        "reef",
+        "submerged",
+        "shelf"
+      ],
+      "water": "drowned-shelf",
+      "atmosphere": "marine-haze",
+      "colorsSRGB": {
+        "ROCK_DARK": "#44535A",
+        "ROCK_BASE": "#697E85",
+        "ROCK_LIGHT": "#949B99",
+        "SOIL": "#64706C",
+        "SAND": "#D2C7A3",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#64B9BA",
+        "CRYSTAL_FACE": "#C68BAD",
+        "CRYSTAL_GLOW": "#98C9C3",
+        "VEGETATION": "#4D8F7D",
+        "VEGETATION_DARK": "#2C524D",
+        "VEGETATION_LIGHT": "#8AAC82",
+        "CORAL": "#E28D86",
+        "CORAL_TIP": "#EBA692",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#2F3940",
+        "CLOUD_LIGHT": "#F8F0DF",
+        "CLOUD_BODY": "#D6E2E7",
+        "CLOUD_SHADOW": "#8DA8B8",
+        "ASH": "#585D65",
+        "VAPOR": "#C5DCE2",
+        "FOAM": "#D2EEE3",
+        "BIOLUMINESCENT": "#76D9CA",
+        "WOOD": "#626059",
+        "BLOSSOM": "#C68BAD",
+        "BLOSSOM_LIGHT": "#D8AABA",
+        "BLOSSOM_DARK": "#815A75",
+        "MINERAL_BAND": "#8BBDB4"
+      },
+      "wetLandRule": "Keep actual submersion depth for reefs, ruins and foam rather than placing all assets at sea level.",
+      "canopyRule": "Kelp or reed silhouettes in submerged pockets; never paint forest onto open water.",
+      "composition": "Break the skyline with a few emergent stacks; rim light picks out submerged swim-through arches in the clear shelf.",
+      "seededAlternative": {
+        "name": "Wine-dark sea and apricot reef",
+        "overridesSRGB": {
+          "WATER_SHALLOW": "#AC9AB6",
+          "WATER_SHELF": "#6D7799",
+          "WATER_DEEP": "#464765",
+          "CORAL": "#E3A670",
+          "CORAL_TIP": "#F5C594"
+        }
+      }
+    }
+  ],
+  "futureFamilies": [
+    {
+      "id": "glacier-margins",
+      "worldType": null,
+      "featureTags": [
+        "ice",
+        "frozen",
+        "glacier",
+        "mountain"
+      ],
+      "water": "icewater",
+      "atmosphere": "thin-ice",
+      "colorsSRGB": {
+        "ROCK_DARK": "#4A5B69",
+        "ROCK_BASE": "#738B9C",
+        "ROCK_LIGHT": "#99A3A9",
+        "SOIL": "#756B70",
+        "SAND": "#C8CBD3",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#71C5D3",
+        "CRYSTAL_FACE": "#B9A5CF",
+        "CRYSTAL_GLOW": "#9FD1D6",
+        "VEGETATION": "#748E89",
+        "VEGETATION_DARK": "#415153",
+        "VEGETATION_LIGHT": "#9BAB8B",
+        "CORAL": "#B5BACC",
+        "CORAL_TIP": "#D0C2C2",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#333E48",
+        "CLOUD_LIGHT": "#F4F8FA",
+        "CLOUD_BODY": "#CDDDED",
+        "CLOUD_SHADOW": "#9DAEC6",
+        "ASH": "#5D6571",
+        "VAPOR": "#D7E8EE",
+        "FOAM": "#ECF4F6",
+        "BIOLUMINESCENT": "#ABEBEF",
+        "WOOD": "#6D5C5C",
+        "BLOSSOM": "#B9A5CF",
+        "BLOSSOM_LIGHT": "#D0B9D1",
+        "BLOSSOM_DARK": "#7A6989",
+        "MINERAL_BAND": "#92C6CA"
+      },
+      "wetLandRule": "Icy coastal leads against dark open ocean.",
+      "canopyRule": "Sparse subalpine patches below the snowline only.",
+      "composition": "Use broken glacier tongues and dark nunatak silhouettes; snow is not a uniform emissive layer.",
+      "seededAlternative": {
+        "name": "Rose ice",
+        "overridesSRGB": {
+          "ICE": "#CAB6D2",
+          "SNOW": "#F0E5EC",
+          "CRYSTAL": "#9CC9D8"
+        }
+      }
+    },
+    {
+      "id": "dry-uplands",
+      "worldType": null,
+      "featureTags": [
+        "desert",
+        "dry",
+        "mesa",
+        "dune",
+        "canyon"
+      ],
+      "water": "oasis-water",
+      "atmosphere": "gold-dust",
+      "colorsSRGB": {
+        "ROCK_DARK": "#714E43",
+        "ROCK_BASE": "#AE775E",
+        "ROCK_LIGHT": "#BE9782",
+        "SOIL": "#A46A49",
+        "SAND": "#E1B878",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#89AEB1",
+        "CRYSTAL_FACE": "#C59986",
+        "CRYSTAL_GLOW": "#ABC2BD",
+        "VEGETATION": "#8A9B70",
+        "VEGETATION_DARK": "#4E5946",
+        "VEGETATION_LIGHT": "#A7B37A",
+        "CORAL": "#C39377",
+        "CORAL_TIP": "#D8AA89",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#4B3633",
+        "CLOUD_LIGHT": "#F8E5C2",
+        "CLOUD_BODY": "#D0B498",
+        "CLOUD_SHADOW": "#9C8590",
+        "ASH": "#7C5A52",
+        "VAPOR": "#EBCAA1",
+        "FOAM": "#ECE3C9",
+        "BIOLUMINESCENT": "#C1E4B8",
+        "WOOD": "#8C5C41",
+        "BLOSSOM": "#C59986",
+        "BLOSSOM_LIGHT": "#D8B2A3",
+        "BLOSSOM_DARK": "#816260",
+        "MINERAL_BAND": "#A1B4AD"
+      },
+      "wetLandRule": "Seasonal or no ocean; only real oasis or stream geometry receives water.",
+      "canopyRule": "Vegetation restricted to moist canyon toes and deltas.",
+      "composition": "Cross-bedded dunes sit below broad caprock mesas; preserve an uninterrupted scarp silhouette.",
+      "seededAlternative": {
+        "name": "Blue stone and rose dust",
+        "overridesSRGB": {
+          "ROCK_BASE": "#777B94",
+          "ROCK_DARK": "#4E4E65",
+          "ROCK_LIGHT": "#A69EAE",
+          "SAND": "#CD9A8C",
+          "SOIL": "#A26F68"
+        }
+      }
+    },
+    {
+      "id": "airless-mineral",
+      "worldType": null,
+      "featureTags": [
+        "airless",
+        "mineral",
+        "crystal",
+        "crater"
+      ],
+      "water": "amethyst-sea",
+      "atmosphere": "airless",
+      "colorsSRGB": {
+        "ROCK_DARK": "#534F5B",
+        "ROCK_BASE": "#807886",
+        "ROCK_LIGHT": "#A0979A",
+        "SOIL": "#846E69",
+        "SAND": "#B5A6AA",
+        "SNOW": "#E5EDF3",
+        "ICE": "#83C7DC",
+        "CRYSTAL": "#77B7C5",
+        "CRYSTAL_FACE": "#C198CE",
+        "CRYSTAL_GLOW": "#A2C8CB",
+        "VEGETATION": "#74837B",
+        "VEGETATION_DARK": "#414B4C",
+        "VEGETATION_LIGHT": "#9BA581",
+        "CORAL": "#B38E8A",
+        "CORAL_TIP": "#CFA795",
+        "LAVA": "#FF9136",
+        "LAVA_EDGE": "#BB4529",
+        "BASALT": "#383640",
+        "CLOUD_LIGHT": "#D5D7DD",
+        "CLOUD_BODY": "#B4B7BF",
+        "CLOUD_SHADOW": "#757986",
+        "ASH": "#635A65",
+        "VAPOR": "#A8AABC",
+        "FOAM": "#F3E2F5",
+        "BIOLUMINESCENT": "#B9E6DD",
+        "WOOD": "#765E57",
+        "BLOSSOM": "#C198CE",
+        "BLOSSOM_LIGHT": "#D5B1D0",
+        "BLOSSOM_DARK": "#7E6189",
+        "MINERAL_BAND": "#96BBBE"
+      },
+      "wetLandRule": "No exposed liquid by default. Do not instantiate the optional optical profile unless a future world explicitly supports it.",
+      "canopyRule": "No vegetation unless explicitly supported by game lore.",
+      "composition": "Crystal field and crater ejecta in direct light with a clean silhouette.",
+      "seededAlternative": {
+        "name": "Copper opaline stone",
+        "overridesSRGB": {
+          "CRYSTAL": "#8CCAB6",
+          "CRYSTAL_FACE": "#CB9C82",
+          "CRYSTAL_GLOW": "#BDEADC"
+        }
+      }
+    }
+  ]
+}

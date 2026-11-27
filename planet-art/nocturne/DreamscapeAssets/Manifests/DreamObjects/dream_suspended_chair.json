@@ -1,0 +1,90 @@
+{
+  "id": "dream_suspended_chair",
+  "name": "The Unmoored Seat",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_suspended_chair.blend",
+    "glb": "GLB/DreamObjects/dream_suspended_chair.glb",
+    "preview": "Previews/DreamObjects/dream_suspended_chair.png",
+    "manifest": "Manifests/DreamObjects/dream_suspended_chair.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.69642,
+    "depth_y": 0.6112,
+    "height_z": 1.75961
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.34742,
+      -0.3056,
+      0.31497
+    ],
+    [
+      0.349,
+      0.3056,
+      2.07458
+    ]
+  ],
+  "triangles": 2044,
+  "materials": [
+    "Haze violet ceramic",
+    "Mulberry lacquer",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A human-scale upholstered chair suspended by four kinked, broken threads. Hang from the crown eye (Blender 0,0,2.075) or place root on the floor for a 0.32m float.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        0,
+        0,
+        0.746
+      ],
+      "size_xyz_blender_m": [
+        0.52,
+        0.47,
+        0.17
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 1,
+    "triangles": 2044
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas.",
+  "sockets": [
+    {
+      "name": "crown_hanging_eye",
+      "type": "logical_mount",
+      "position_blender_xyz_m": [
+        0,
+        0,
+        2.018
+      ],
+      "position_gltf_xyz_m": [
+        0,
+        2.018,
+        0
+      ],
+      "direction_blender_xyz": [
+        0,
+        0,
+        1
+      ],
+      "direction_gltf_xyz": [
+        0,
+        1,
+        0
+      ],
+      "description": "Logical hanging point at center of physical brass eye. Tie cord through this point. Crown reaches 2.075 m."
+    }
+  ]
+}

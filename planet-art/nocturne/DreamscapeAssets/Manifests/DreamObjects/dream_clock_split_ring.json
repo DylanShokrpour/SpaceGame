@@ -1,0 +1,106 @@
+{
+  "id": "dream_clock_split_ring",
+  "name": "The Divided Minute",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_clock_split_ring.blend",
+    "glb": "GLB/DreamObjects/dream_clock_split_ring.glb",
+    "preview": "Previews/DreamObjects/dream_clock_split_ring.png",
+    "manifest": "Manifests/DreamObjects/dream_clock_split_ring.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.81728,
+    "depth_y": 0.346,
+    "height_z": 1.24942
+  },
+  "triangles": 4744,
+  "materials": [
+    "Haze violet ceramic",
+    "Ivory porcelain",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A desktop orrery: two dislocated clock sectors float above a forked plinth. Use as an inspectable puzzle prop, not a level landmark.",
+  "colliders": [
+    {
+      "shape": "box",
+      "size_xyz_blender_m": [
+        0.46,
+        0.35,
+        0.32
+      ],
+      "center_xyz_blender_m": [
+        0,
+        0,
+        0.16
+      ]
+    },
+    {
+      "shape": "box",
+      "size_xyz_blender_m": [
+        0.79,
+        0.12,
+        0.88
+      ],
+      "center_xyz_blender_m": [
+        0,
+        0,
+        0.76
+      ]
+    }
+  ],
+  "collider_note": "Suggested proxy bounds, not embedded. Omit for decorative tabletop instances.",
+  "pivots": [
+    {
+      "node": "Hour_Hand",
+      "position_blender_xyz_m": [
+        0.0,
+        -0.095,
+        0.753
+      ],
+      "axis_blender_local": [
+        0,
+        1,
+        0
+      ],
+      "axis_gltf_local": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "node": "Minute_Hand",
+      "position_blender_xyz_m": [
+        0.0,
+        -0.113,
+        0.753
+      ],
+      "axis_blender_local": [
+        0,
+        1,
+        0
+      ],
+      "axis_gltf_local": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "origin": "Floor-center; Blender +Z up, face -Y; glTF +Y up, face +Z.",
+  "validation": {
+    "method": "Actual fresh-scene Blender glTF reimport; mesh count, triangle count, UV0, hand node names and bounds checked.",
+    "mesh_nodes": 3,
+    "triangles": 4744
+  },
+  "variant": "Canonical form",
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas.",
+  "runtime_note": "Rotate Hour_Hand and Minute_Hand locally around the face normal. They ship at authored initial angles; add deltas instead of applying rotations as if both hands pointed to twelve."
+}

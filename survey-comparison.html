@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planet Parade · Survey comparisons</title>
+<style>
+body{max-width:980px;margin:2rem auto;padding:0 1rem;background:#111b23;color:#e9eef1;font:16px/1.5 system-ui}
+h1,h2{line-height:1.2} h2{font-size:1.15rem;margin-bottom:.25rem} p{margin:.3rem 0 1rem;color:#c0cbd1}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}img{display:block;width:100%;border-radius:4px}
+section{margin-bottom:2rem} a{color:#82ddd3} @media(max-width:570px){.views{grid-template-columns:1fr}}
+</style></head><body><a href="./">Planet Parade</a><h1>Survey comparisons</h1>
+<p>Orbit and landing site from the same globe. Each pair uses the same camera settings.</p>
+<a href="?render">Render these seeds again</a> · <a href="planet-art/catalog/fixed-pigments.csv">Assets with fixed pigments</a>
+<output id="status"></output><main><section><h2>Lush Forest · Parade-01 · Coral</h2><div class="views"><img alt="orbit view" src="survey-views/Lush-Forest-Parade-01-orbit.png"><img alt="land view" src="survey-views/Lush-Forest-Parade-01-land.png"></div></section><section><h2>Lush Forest · Parade-03 · Emerald</h2><div class="views"><img alt="orbit view" src="survey-views/Lush-Forest-Parade-03-orbit.png"><img alt="land view" src="survey-views/Lush-Forest-Parade-03-land.png"></div></section><section><h2>Lush Forest · Parade-04 · Saffron</h2><div class="views"><img alt="orbit view" src="survey-views/Lush-Forest-Parade-04-orbit.png"><img alt="land view" src="survey-views/Lush-Forest-Parade-04-land.png"></div></section><section><h2>Lush Forest · Parade-05 · Rosewood</h2><div class="views"><img alt="orbit view" src="survey-views/Lush-Forest-Parade-05-orbit.png"><img alt="land view" src="survey-views/Lush-Forest-Parade-05-land.png"></div></section><section><h2>Lush Forest · Parade-07 · Amethyst</h2><div class="views"><img alt="orbit view" src="survey-views/Lush-Forest-Parade-07-orbit.png"><img alt="land view" src="survey-views/Lush-Forest-Parade-07-land.png"></div></section><section><h2>Lush Forest · Parade-10 · Midnight</h2><div class="views"><img alt="orbit view" src="survey-views/Lush-Forest-Parade-10-orbit.png"><img alt="land view" src="survey-views/Lush-Forest-Parade-10-land.png"></div></section><section><h2>Alien Wilderness · Parade-01 · Coral</h2><div class="views"><img alt="orbit view" src="survey-views/Alien-Wilderness-Parade-01-orbit.png"><img alt="land view" src="survey-views/Alien-Wilderness-Parade-01-land.png"></div></section><section><h2>Alien Wilderness · Parade-04 · Amethyst</h2><div class="views"><img alt="orbit view" src="survey-views/Alien-Wilderness-Parade-04-orbit.png"><img alt="land view" src="survey-views/Alien-Wilderness-Parade-04-land.png"></div></section></main>
+<script>if(new URLSearchParams(location.search).has('render')) document.querySelector('main').replaceChildren();</script>
+<script src="vendor/aframe.min.js"></script><script src="planet-art/trees/tree-factory.js"></script>
+<script src="planet-art/flora/flora.js"></script><script src="planet-art/planet-paint.js"></script>
+<script src="planet-art/planet-art.js"></script><script src="survey-drainage.js"></script>
+<script src="survey-palette.js"></script><script src="survey-geography.js"></script>
+<script src="./survey-water.js"></script>
+<script src="survey-terrain.js"></script><script src="survey-dressing.js"></script>
+<script src="survey-lighting.js"></script><script src="survey-comparison.js"></script></body></html>

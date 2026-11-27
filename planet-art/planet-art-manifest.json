@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "originalAssets": "catalog/original-assets.json",
+  "landmarks": "geology/catalog.json",
+  "trees": "trees/tree-recipes.json",
+  "flora": "flora/flora.json",
+  "weather": "weather/components.json",
+  "weatherRuntime": "weather/weather-module.js",
+  "weatherReferences": "weather/dreamscape-reuse.json",
+  "themes": {
+    "LushForest": ["honeycrown", "lantern-myrtle", "inkcap", "ribbonroot"],
+    "TropicalCoast": ["tidal-feather", "pleated-fan", "ribbon-palm", "ribbonroot"],
+    "BioluminescentForest": ["lantern-myrtle", "inkcap", "prismfern"],
+    "VolcanicBadlands": ["ember-aloe", "prismfern"],
+    "RomanticHaven": ["honeycrown", "sugarflare", "coral-heather"],
+    "AlienWilderness": ["tidepitcher", "prismfern", "mesa-umbrella"],
+    "StorybookSweetlands": ["sugarflare", "inkcap", "lantern-myrtle"],
+    "Stormlands": ["candlepine", "mesa-umbrella", "ribbonroot"],
+    "GardenAfterRain": ["honeycrown", "sugarflare", "inkcap"],
+    "DrownedKingdom": ["tidal-feather", "coral-heather", "tidepitcher"]
+  },
+  "landmarkChoices": {
+    "LushForest": ["karst-mouth", "surf-gate"],
+    "TropicalCoast": ["surf-gate", "karst-mouth"],
+    "BioluminescentForest": ["opal-needles", "karst-mouth"],
+    "VolcanicBadlands": ["ember-caldera", "switchback-mesa"],
+    "RomanticHaven": ["surf-gate", "opal-needles"],
+    "AlienWilderness": ["opal-needles", "switchback-mesa"],
+    "StorybookSweetlands": ["opal-needles", "surf-gate"],
+    "Stormlands": ["switchback-mesa", "karst-mouth"],
+    "GardenAfterRain": ["karst-mouth", "surf-gate"],
+    "DrownedKingdom": ["surf-gate", "opal-needles"]
+  },
+  "paths": "Index and generated part paths are relative to this file. Preserved asset records use paths relative to the game index.html.",
+  "sourcePacks": ["original/world-assets.json", "nocturne/DreamscapeAssets/"],
+  "wildlife": "Preserved in the source collection and excluded from placement."
+}

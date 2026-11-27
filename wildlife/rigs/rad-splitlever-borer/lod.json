@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/rad-splitlever-borer/rad-splitlever-borer-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 3834,
+  "nearTriangles": 5878,
+  "reductionPercent": 34.8,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

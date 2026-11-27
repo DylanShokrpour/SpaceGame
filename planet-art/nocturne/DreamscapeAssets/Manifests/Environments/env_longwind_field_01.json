@@ -1,0 +1,166 @@
+{
+  "id": "env_longwind_field_01",
+  "name": "Longwind Field / Silver Windrows",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_longwind_field_01.blend",
+    "glb": "GLB/Environments/env_longwind_field_01.glb",
+    "preview": "Previews/Environments/env_longwind_field_01.png",
+    "manifest": "Manifests/Environments/env_longwind_field_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      1.6234
+    ],
+    "gltf_xyz": [
+      8.0,
+      1.6234,
+      8.0
+    ]
+  },
+  "triangle_count": 6512,
+  "materials": [
+    "LN_ENV_Foliage",
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Endless grassland tile with wind-swept blade cards and an old drift fence tucked in one quadrant. For fields, instance repeatedly at 8m and rotate some copies by 90\u00b0. All cardinal paths and grass are traversable; optionally include the short corner fence collider.",
+  "collision": {
+    "type": "compound",
+    "support_box_size_blender_xyz": [
+      8,
+      8,
+      0.42
+    ],
+    "support_top_z": 0,
+    "obstacles_blender_x_y_radius_height": [
+      [
+        -2.55,
+        2.64,
+        0.75,
+        1.02
+      ]
+    ],
+    "notes": "Use a box support and simple collision proxies for the listed obstacles, without collider geometry in the visual GLB. Grass and low lichen stones have no collision. The fence is optional scenery."
+  },
+  "sockets": {
+    "socket_east": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ]
+    },
+    "socket_north": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "socket_west": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "socket_south": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root at (0,0,0) on center walk surface. 1m units.",
+  "components": [
+    "01 \u2022 Sea of grass loam",
+    "02 \u2022 Silver windrows",
+    "03 \u2022 Drift fence",
+    "04 \u2022 Lichen and low stones"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export, clean GLB reimport; triangle/extents match, all meshes have UVs and vertex colors; sockets present.",
+    "reimport_triangles": 6512,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      1.6234
+    ],
+    "preview": "Rendered from reimported GLB",
+    "glb_bytes": 719768
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "dream_unusual_handle",
+  "name": "The Crooked Catch",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_unusual_handle.blend",
+    "glb": "GLB/DreamObjects/dream_unusual_handle.glb",
+    "preview": "Previews/DreamObjects/dream_unusual_handle.png",
+    "manifest": "Manifests/DreamObjects/dream_unusual_handle.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.38382,
+    "depth_y": 0.134,
+    "height_z": 0.305
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.092,
+      -0.134,
+      0.0
+    ],
+    [
+      0.29182,
+      0.0,
+      0.305
+    ]
+  ],
+  "triangles": 1476,
+  "materials": [
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A gold crescent lever on an enamel index plate. Mount the root at the bottom-center on a vertical attachment plane; parent it under the moving door when using it as a latch.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        0.09,
+        -0.065,
+        0.149
+      ],
+      "size_xyz_blender_m": [
+        0.37,
+        0.135,
+        0.287
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [
+    {
+      "node": "Latch_Lever",
+      "position_blender_xyz_m": [
+        0.0,
+        -0.05000000074505806,
+        0.1509999930858612
+      ],
+      "position_gltf_xyz_m": [
+        0,
+        0.151,
+        0.05
+      ],
+      "axis_blender_local": [
+        0,
+        1,
+        0
+      ],
+      "axis_gltf_local": [
+        0,
+        0,
+        -1
+      ],
+      "travel_degrees": [
+        0,
+        42
+      ],
+      "return_degrees": 0
+    }
+  ],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 2,
+    "triangles": 1476
+  },
+  "sockets": [
+    {
+      "name": "mounting_plane_bottom_center",
+      "type": "logical",
+      "position_blender_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "position_gltf_xyz_m": [
+        0,
+        0,
+        0
+      ],
+      "direction_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "direction_gltf_xyz": [
+        0,
+        0,
+        1
+      ],
+      "description": "Place flush against wall/door; spindle is 0.151 m up from this mount."
+    },
+    {
+      "name": "spindle_mount",
+      "type": "logical",
+      "position_blender_xyz_m": [
+        0,
+        0,
+        0.151
+      ],
+      "position_gltf_xyz_m": [
+        0,
+        0.151,
+        0
+      ],
+      "direction_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "direction_gltf_xyz": [
+        0,
+        0,
+        1
+      ],
+      "description": "Center latch at approximately 1.0 m above walkable floor by placing the root at height 0.849 m."
+    }
+  ],
+  "runtime_note": "Animate Latch_Lever only, around local Three.js -Z. Positive travel sends the tip down. When reused as a door latch, rider/interaction logic is game code; no scripts ship in the GLB.",
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas."
+}

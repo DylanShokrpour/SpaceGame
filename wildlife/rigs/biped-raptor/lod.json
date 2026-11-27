@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/biped-raptor/biped-raptor-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 6482,
+  "nearTriangles": 10644,
+  "reductionPercent": 39.1,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

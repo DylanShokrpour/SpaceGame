@@ -1,0 +1,620 @@
+{
+  "id": "rad-spring-kernel",
+  "displayName": "Spring Kernel",
+  "family": "crawlers",
+  "archetype": "Furcula-powered thumb-sized hexapod",
+  "glb": "rigs/rad-spring-kernel/rad-spring-kernel.glb",
+  "blend": "../source/rigs/rad-spring-kernel/rad-spring-kernel.blend",
+  "skeletonId": "rad-spring-kernel-bind-v1",
+  "bones": [
+    {
+      "name": "ROOT",
+      "parent": null,
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.01759999990463257,
+        0.0
+      ]
+    },
+    {
+      "name": "trunk",
+      "parent": "ROOT",
+      "headBlenderMeters": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.03849999979138374,
+        0.0
+      ]
+    },
+    {
+      "name": "L0_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.016224998980760574,
+        0.03134999796748161,
+        0.030249999836087227
+      ],
+      "tailBlenderMeters": [
+        -0.023760000243782997,
+        0.033275000751018524,
+        0.02970000170171261
+      ]
+    },
+    {
+      "name": "L0_lower",
+      "parent": "L0_upper",
+      "headBlenderMeters": [
+        -0.023760000243782997,
+        0.033275000751018524,
+        0.02970000170171261
+      ],
+      "tailBlenderMeters": [
+        -0.028599997982382774,
+        0.045649997889995575,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "L0_sole",
+      "parent": "L0_lower",
+      "headBlenderMeters": [
+        -0.028599997982382774,
+        0.045649997889995575,
+        0.001979999942705035
+      ],
+      "tailBlenderMeters": [
+        -0.028599997982382774,
+        0.054999999701976776,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "L1_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.015124999918043613,
+        0.0010999999940395355,
+        0.030249999836087227
+      ],
+      "tailBlenderMeters": [
+        -0.028049999848008156,
+        0.008799999952316284,
+        0.02419999986886978
+      ]
+    },
+    {
+      "name": "L1_lower",
+      "parent": "L1_upper",
+      "headBlenderMeters": [
+        -0.028049999848008156,
+        0.008799999952316284,
+        0.02419999986886978
+      ],
+      "tailBlenderMeters": [
+        -0.03134999796748161,
+        -0.005499999970197678,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "L1_sole",
+      "parent": "L1_lower",
+      "headBlenderMeters": [
+        -0.03134999796748161,
+        -0.005499999970197678,
+        0.001979999942705035
+      ],
+      "tailBlenderMeters": [
+        -0.03134999796748161,
+        0.0038499999791383743,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "L2_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        -0.014024999924004078,
+        -0.028049999848008156,
+        0.0340999998152256
+      ],
+      "tailBlenderMeters": [
+        -0.03739999979734421,
+        -0.04179999977350235,
+        0.03519999980926514
+      ]
+    },
+    {
+      "name": "L2_lower",
+      "parent": "L2_upper",
+      "headBlenderMeters": [
+        -0.03739999979734421,
+        -0.04179999977350235,
+        0.03519999980926514
+      ],
+      "tailBlenderMeters": [
+        -0.03904999792575836,
+        -0.03519999980926514,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "L2_sole",
+      "parent": "L2_lower",
+      "headBlenderMeters": [
+        -0.03904999792575836,
+        -0.03519999980926514,
+        0.001979999942705035
+      ],
+      "tailBlenderMeters": [
+        -0.03904999792575836,
+        -0.025849997997283936,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "R0_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.016224998980760574,
+        0.03134999796748161,
+        0.030249999836087227
+      ],
+      "tailBlenderMeters": [
+        0.023760000243782997,
+        0.033275000751018524,
+        0.02970000170171261
+      ]
+    },
+    {
+      "name": "R0_lower",
+      "parent": "R0_upper",
+      "headBlenderMeters": [
+        0.023760000243782997,
+        0.033275000751018524,
+        0.02970000170171261
+      ],
+      "tailBlenderMeters": [
+        0.028599997982382774,
+        0.045649997889995575,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "R0_sole",
+      "parent": "R0_lower",
+      "headBlenderMeters": [
+        0.028599997982382774,
+        0.045649997889995575,
+        0.001979999942705035
+      ],
+      "tailBlenderMeters": [
+        0.028599997982382774,
+        0.054999999701976776,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "R1_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.015124999918043613,
+        0.0010999999940395355,
+        0.030249999836087227
+      ],
+      "tailBlenderMeters": [
+        0.028049999848008156,
+        0.008799999952316284,
+        0.02419999986886978
+      ]
+    },
+    {
+      "name": "R1_lower",
+      "parent": "R1_upper",
+      "headBlenderMeters": [
+        0.028049999848008156,
+        0.008799999952316284,
+        0.02419999986886978
+      ],
+      "tailBlenderMeters": [
+        0.03134999796748161,
+        -0.005499999970197678,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "R1_sole",
+      "parent": "R1_lower",
+      "headBlenderMeters": [
+        0.03134999796748161,
+        -0.005499999970197678,
+        0.001979999942705035
+      ],
+      "tailBlenderMeters": [
+        0.03134999796748161,
+        0.0038499999791383743,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "R2_upper",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.014024999924004078,
+        -0.028049999848008156,
+        0.0340999998152256
+      ],
+      "tailBlenderMeters": [
+        0.03739999979734421,
+        -0.04179999977350235,
+        0.03519999980926514
+      ]
+    },
+    {
+      "name": "R2_lower",
+      "parent": "R2_upper",
+      "headBlenderMeters": [
+        0.03739999979734421,
+        -0.04179999977350235,
+        0.03519999980926514
+      ],
+      "tailBlenderMeters": [
+        0.03904999792575836,
+        -0.03519999980926514,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "R2_sole",
+      "parent": "R2_lower",
+      "headBlenderMeters": [
+        0.03904999792575836,
+        -0.03519999980926514,
+        0.001979999942705035
+      ],
+      "tailBlenderMeters": [
+        0.03904999792575836,
+        -0.025849997997283936,
+        0.001979999942705035
+      ]
+    },
+    {
+      "name": "furcula",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.0,
+        -0.020349999889731407,
+        0.020349999889731407
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.057749997824430466,
+        0.013199999928474426
+      ]
+    },
+    {
+      "name": "fork_tip",
+      "parent": "furcula",
+      "headBlenderMeters": [
+        0.0,
+        -0.050599999725818634,
+        0.014574998989701271
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        -0.06655000150203705,
+        0.010449999943375587
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "trunk",
+      "headBlenderMeters": [
+        0.0,
+        0.025849999859929085,
+        0.03849999979138374
+      ],
+      "tailBlenderMeters": [
+        0.0,
+        0.050050001591444016,
+        0.04234999790787697
+      ]
+    },
+    {
+      "name": "sensilla_L",
+      "parent": "head",
+      "headBlenderMeters": [
+        -0.011549999937415123,
+        0.04894999787211418,
+        0.045099999755620956
+      ],
+      "tailBlenderMeters": [
+        -0.0170499999076128,
+        0.06545000523328781,
+        0.05445000156760216
+      ]
+    },
+    {
+      "name": "sensilla_R",
+      "parent": "head",
+      "headBlenderMeters": [
+        0.011549999937415123,
+        0.04894999787211418,
+        0.045099999755620956
+      ],
+      "tailBlenderMeters": [
+        0.0170499999076128,
+        0.06545000523328781,
+        0.05445000156760216
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_SOLE_L0",
+    "SOCKET_SOLE_L1",
+    "SOCKET_SOLE_L2",
+    "SOCKET_SOLE_R0",
+    "SOCKET_SOLE_R1",
+    "SOCKET_SOLE_R2",
+    "SOCKET_FURCULA_TIP",
+    "SOCKET_FRONT_SENSOR",
+    "SOCKET_SPAWN_GROUND"
+  ],
+  "slots": {
+    "core-shell": {
+      "hightop": {
+        "nodes": [
+          "PART__core-shell__hightop"
+        ],
+        "default": true
+      },
+      "kayak": {
+        "nodes": [
+          "PART__core-shell__kayak"
+        ],
+        "default": false
+      }
+    },
+    "spring-limbs": {
+      "fan-jump": {
+        "nodes": [
+          "PART__spring-limbs__fan-jump"
+        ],
+        "default": true
+      },
+      "needle-jump": {
+        "nodes": [
+          "PART__spring-limbs__needle-jump"
+        ],
+        "default": false
+      }
+    }
+  },
+  "slotRules": {
+    "core-shell": "Same bind joints and anatomy markers across all combinations",
+    "spring-limbs": "Same bind joints and anatomy markers across all combinations"
+  },
+  "habitats": [
+    "forest-floor",
+    "dense-vegetation",
+    "coastline"
+  ],
+  "ecologicalRole": "peaceful",
+  "animations": [
+    "Idle",
+    "Alert",
+    "Hit",
+    "Defeat",
+    "Walk",
+    "Run",
+    "Flee",
+    "TurnLeft",
+    "TurnRight",
+    "Hop"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.01408,
+    "Run": 0.025252,
+    "Flee": 0.031263,
+    "TurnLeft": 0.0,
+    "TurnRight": 0.0
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.12
+    ],
+    "speciesUniformScale": [
+      0.93,
+      1.07
+    ],
+    "individualScaleRelativeToSpecies": [
+      0.95,
+      1.045
+    ]
+  },
+  "collision": [
+    {
+      "type": "sphere",
+      "center": [
+        0,
+        0.046,
+        0.019
+      ],
+      "radius": 0.037
+    },
+    {
+      "type": "sphere",
+      "center": [
+        0,
+        0.042,
+        -0.042
+      ],
+      "radius": 0.022
+    }
+  ],
+  "materials": [
+    "SKIN_SECONDARY__SpringKernel",
+    "ARMOR__SpringKernel",
+    "BELLY__SpringKernel",
+    "SHELL__SpringKernel",
+    "CLAW__SpringKernel",
+    "EYE__SpringKernel",
+    "PUPIL__SpringKernel",
+    "BIOLUMINESCENT__SpringKernel",
+    "SKIN_PRIMARY__SpringKernel"
+  ],
+  "description": "A leaf-litter invertebrate that releases its folded abdomen lever in a single catapult move. From a distance, a rounded breathing body; up close, a forked impulse tool and three anatomically separate leg pairs.",
+  "sizeCategory": "tiny",
+  "bodyPlanGroup": "arthropod",
+  "morphology": "Six compact paired supports carry a high laterally compressed abdomen; a long ventral fork acts against the ground during launch. A hover phase followed by a synchronized landing is distinct from walking.",
+  "geometryRules": {
+    "core-shell": {
+      "method": "Metric cross-section loft with fixed ventral/thorax seam",
+      "controls": {
+        "hightop": {
+          "tipToChestM": 0.081,
+          "peakHeightM": 0.0764
+        },
+        "kayak": {
+          "tipToChestM": 0.108,
+          "peakHeightM": 0.0621
+        }
+      },
+      "structuralDifference": "Arched short high shell vs elongated flattened tapered abdomen (tail extends 26 mm)."
+    },
+    "spring-limbs": {
+      "method": "Articulated joint sweeps with matched fixed limb pivots",
+      "controls": {
+        "fan-jump": {
+          "hindThighMaxDiameterM": 0.061,
+          "forkSpanM": 0.031
+        },
+        "needle-jump": {
+          "hindThighMaxDiameterM": 0.0167,
+          "forkSpanM": 0.018
+        }
+      },
+      "structuralDifference": "Broad heavy hind thigh and split lever shoes or needle hind leg with short narrow contact toes."
+    }
+  },
+  "spawnConstraints": {
+    "maxRecommendedSlopeDegrees": 12,
+    "role": "peaceful zero aggression",
+    "rarity": "pockets; use 2-6 near forest cover",
+    "groundLayer": "soil, low broadleaf litter; avoid shallow water"
+  },
+  "footContacts": {
+    "Walk": {
+      "stanceFraction": 0.65,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.0176,
+      "seconds": 1.25
+    },
+    "Run": {
+      "stanceFraction": 0.57,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.0242,
+      "seconds": 0.958333
+    },
+    "Flee": {
+      "stanceFraction": 0.57,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": 0.0,
+      "strideMeters": 0.02475,
+      "seconds": 0.791667
+    },
+    "TurnLeft": {
+      "stanceFraction": 0.66,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": 0.30000000000000004,
+      "strideMeters": 0.0,
+      "seconds": 1.333333
+    },
+    "TurnRight": {
+      "stanceFraction": 0.66,
+      "footPhase": {
+        "L0": 0.5,
+        "L1": 0.0,
+        "L2": 0.5,
+        "R0": 0.0,
+        "R1": 0.5,
+        "R2": 0.0
+      },
+      "yawRadiansPerSecond": -0.30000000000000004,
+      "strideMeters": 0.0,
+      "seconds": 1.333333
+    }
+  },
+  "clipPlayback": {
+    "loop": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Flee",
+      "TurnLeft",
+      "TurnRight"
+    ],
+    "oneShot": [
+      "Alert",
+      "Hit",
+      "Defeat",
+      "Hop"
+    ]
+  },
+  "motionProfile": {
+    "controller": "Translate and yaw game root separately. Use clip speed \u00d7 uniformScale \u00d7 playback rate; snap/hold one-shot positions as documented.",
+    "gait": "Tripod ground steps with independent yaw; Hop using coordinated tucked six legs and fork spring release",
+    "estimatedApexLiftM": 0.084,
+    "hop": {
+      "clip": "Hop",
+      "travelAdvice": "Use game-controlled bounded horizontal advance during phase .28-.77, zero launch-toe sliding when rooted before/after. Never also apply vertical physics to the 3D model; world-space collision controller can follow a matching profile.",
+      "releaseNormalized": 0.28,
+      "airborneNormalized": [
+        0.28,
+        0.77
+      ],
+      "landingNormalized": 0.77
+    },
+    "combat": "No offensive clips: peaceful forager. Play Hop/Run as escape."
+  }
+}

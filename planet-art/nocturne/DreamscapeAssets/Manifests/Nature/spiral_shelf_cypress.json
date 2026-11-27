@@ -1,0 +1,28 @@
+{
+  "id": "spiral_shelf_cypress",
+  "name": "Spiral Shelf Cypress",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/spiral_shelf_cypress.blend",
+    "glb": "GLB/Nature/spiral_shelf_cypress.glb",
+    "preview": "Previews/Nature/spiral_shelf_cypress.png"
+  },
+  "dimensions_m": {
+    "width_x": 4.2539,
+    "depth_y_blender": 4.0701,
+    "height_z_blender": 5.5364
+  },
+  "triangles": 2970,
+  "materials": [
+    "Phosphor | sea-glass",
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Darker vertical counterpoint; the needle shelves trace a continuous helix around a sinuous trunk.",
+  "collision_notes": "Vertical 0.29 m radius trunk capsule; needle skirts should be noncolliding.",
+  "placement_clearance": "Place at least 1.8 m from paths for head clearance around low shelves; space trees at least 2.8 m.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "vesper_fan_tree_lod1",
+  "name": "Vesper Fan Tree LOD 1",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/vesper_fan_tree_lod1.blend",
+    "glb": "GLB/Nature/vesper_fan_tree_lod1.glb",
+    "preview": "Previews/Nature/vesper_fan_tree_lod1.png"
+  },
+  "dimensions_m": {
+    "width_x": 4.9931,
+    "depth_y_blender": 3.2967,
+    "height_z_blender": 5.6984
+  },
+  "triangles": 776,
+  "materials": [
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Far-distance replacement for Vesper Fan Tree. Preserves the seven-lobed silhouette and removes suspended seed beads.",
+  "collision_notes": "Reuse the base asset collision and do not respawn colliders during render LOD swaps.",
+  "placement_clearance": "Use the original Vesper Fan Tree placement and clearance; do not mix separate instances at the same position.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source.",
+  "lod_of": "vesper_fan_tree",
+  "lod_level": 1,
+  "recommended_switch_m": 24,
+  "display_only": true,
+  "verified_lod_comparison": {
+    "base_triangles": 2952,
+    "lod_triangles": 776,
+    "triangle_reduction_pct": 73.7,
+    "absolute_axis_delta_m": {
+      "width_x": 0.0578,
+      "depth_y_blender": 0.0063,
+      "height_z_blender": 0.0088
+    },
+    "collision": "Reuse base trunk collider."
+  }
+}

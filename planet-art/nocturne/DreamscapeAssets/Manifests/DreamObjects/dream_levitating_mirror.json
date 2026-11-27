@@ -1,0 +1,69 @@
+{
+  "id": "dream_levitating_mirror",
+  "name": "The Wandering Glass",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_levitating_mirror.blend",
+    "glb": "GLB/DreamObjects/dream_levitating_mirror.glb",
+    "preview": "Previews/DreamObjects/dream_levitating_mirror.png",
+    "manifest": "Manifests/DreamObjects/dream_levitating_mirror.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.89006,
+    "depth_y": 0.45033,
+    "height_z": 1.0574
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.44414,
+      -0.22106,
+      0.12552
+    ],
+    [
+      0.44591,
+      0.22927,
+      1.18292
+    ]
+  ],
+  "triangles": 4524,
+  "materials": [
+    "Blue silver at grazing angles",
+    "Haze violet ceramic",
+    "Midnight enamel",
+    "Moonlit mirror alloy",
+    "Mulberry lacquer",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A convex levitating hand mirror ringed by misaligned solid orbital fragments; rotate the Reflector node to face an observer. Mirrors portable environment lighting, not a live view.",
+  "colliders": [],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [
+    {
+      "node": "Reflector",
+      "position_blender_xyz_m": [
+        0.0,
+        0.0,
+        0.7200000286102295
+      ],
+      "position_gltf_xyz_m": [
+        0,
+        0.72,
+        0
+      ],
+      "suggested_motion": "Yaw around local glTF +Y by \u00b118 degrees. Orbital bits remain still."
+    }
+  ],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 2,
+    "triangles": 4524
+  },
+  "runtime_note": "Front Blender -Y, Three.js +Z. It uses a smooth convex PBR metallic lens, so the runtime needs an irradiance/environment map for portable reflections. To reflect a player or room dynamically on a convex surface, render a low-resolution environment cube from this prop (exclude the prop from that pass); no live/reflection shader is embedded.",
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas."
+}

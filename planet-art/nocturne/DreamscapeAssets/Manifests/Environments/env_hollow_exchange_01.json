@@ -1,0 +1,191 @@
+{
+  "id": "env_hollow_exchange_01",
+  "name": "Hollow Exchange / Last Tram Plaza",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_hollow_exchange_01.blend",
+    "glb": "GLB/Environments/env_hollow_exchange_01.glb",
+    "preview": "Previews/Environments/env_hollow_exchange_01.png",
+    "manifest": "Manifests/Environments/env_hollow_exchange_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      4.4
+    ],
+    "gltf_xyz": [
+      8.0,
+      4.4,
+      8.0
+    ]
+  },
+  "triangle_count": 2954,
+  "materials": [
+    "LN_ENV_Foliage",
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Abandoned city plaza tile with ruined three-story exchange, open window frames and disused tram stop. Keep four cardinal routes open. Quarter-turn tiles; place in clusters for a street canyon.",
+  "collision": {
+    "type": "compound",
+    "support_box_size_blender_xyz": [
+      8,
+      8,
+      0.46
+    ],
+    "support_top_z": 0,
+    "obstacles_blender_x_y_radius_height": [
+      [
+        -2.52,
+        2.56,
+        1.4,
+        3.94
+      ],
+      [
+        2.65,
+        -2.62,
+        0.96,
+        2.41
+      ]
+    ],
+    "notes": "Use a box support and simple collision proxies for the listed obstacles, without collider geometry in the visual GLB. Use the listed boxes for the ruined frame and tram stop instead of the optional radius proxies; the building is scenery, not an accessible interior.",
+    "obstacle_boxes_blender_center_xyz_size_xyz": [
+      [
+        -2.52,
+        2.56,
+        1.97,
+        2.72,
+        2.7,
+        3.94
+      ],
+      [
+        2.65,
+        -2.62,
+        1.205,
+        1.87,
+        1.53,
+        2.41
+      ]
+    ]
+  },
+  "sockets": {
+    "socket_east": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ]
+    },
+    "socket_north": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "socket_west": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "socket_south": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root at (0,0,0) on center walk surface. 1m units.",
+  "components": [
+    "01 \u2022 Cinder plaza",
+    "02 \u2022 Hollow exchange frame",
+    "03 \u2022 Empty terminus",
+    "04 \u2022 Windblown fragments",
+    "05 \u2022 Tram turntable scar"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export, clean GLB reimport; triangle/extents match, all meshes have UVs and vertex colors; sockets present.",
+    "reimport_triangles": 2954,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      4.4
+    ],
+    "preview": "Rendered from reimported GLB",
+    "glb_bytes": 293972
+  }
+}

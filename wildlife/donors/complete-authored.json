@@ -1,0 +1,1640 @@
+{
+  "schemaVersion": 1,
+  "description": "Optional complete original Dreamscape wildlife. These do not expand any new modular rig slot, animation table, or cosmetic combination count.",
+  "donors": [
+    {
+      "id": "donor-amber-needle-crawler",
+      "displayName": "Amber Needle Crawler",
+      "type": "complete-authored-donor",
+      "family": "crawlers",
+      "layout": "completeOnly",
+      "glb": "donors/donor-amber-needle-crawler/donor-amber-needle-crawler.glb",
+      "blend": "../source/donors/donor-amber-needle-crawler/donor-amber-needle-crawler.blend",
+      "skeletonId": "private-to-donor-amber-needle-crawler",
+      "interchangeableParts": false,
+      "animations": [
+        "amber_needle_crawler_Scuttle"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "AlienWilderness",
+        "preferredWorldTypes": [
+          "Alien Wilderness"
+        ],
+        "placementSurfaces": [
+          "low_slope_open_ground",
+          "terraces"
+        ],
+        "siteNotes": "Place at the ground contact plane on relatively flat patches. Locomotion is in place; apply forward travel, terrain following and AI separately.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "ground scavenger / forager",
+        "disposition": "neutral",
+        "rationale": "Low six-legged silhouette with articulated scuttling action.",
+        "authority": "gameplay suggestion only; no AI behavior is contained in the GLB"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          0,
+          0,
+          1
+        ],
+        "childYawDegreesToMatchMinusZ": 180,
+        "uniformScale": [
+          0.78,
+          1.28
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Planet-Surfaces.zip",
+        "member": "public/models/expansion/AlienWilderness/ds5_alien_amber_needle_crawler.glb",
+        "archiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+        "memberSHA256": "6d141b22618f34a5c9271c2411474edfdf3f0885392e3eab2341968f1aac67cb",
+        "deliveredGLBSHA256": "6d141b22618f34a5c9271c2411474edfdf3f0885392e3eab2341968f1aac67cb",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 18,
+        "jointsAffectingVertices": 17,
+        "meshPrimitives": 10,
+        "weightedVertices": 5220,
+        "triangles": 2238,
+        "restBoundsGLBMeters": {
+          "min": [
+            -0.478409,
+            0.032932,
+            -1.1708
+          ],
+          "max": [
+            0.477744,
+            0.497113,
+            0.785245
+          ]
+        },
+        "clips": [
+          {
+            "name": "amber_needle_crawler_Scuttle",
+            "durationSeconds": 1.333333,
+            "animatedChannels": 54,
+            "varyingChannels": 18,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.603048,
+            "movingVerticesOverOneMillimeter": 5220,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -0.598655,
+                -0.035232,
+                -1.222073
+              ],
+              "max": [
+                0.639909,
+                0.604754,
+                0.787677
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-basalt-terraback",
+      "displayName": "Basalt Terraback",
+      "type": "complete-authored-donor",
+      "family": "quadrupeds",
+      "layout": "completeOnly",
+      "glb": "donors/donor-basalt-terraback/donor-basalt-terraback.glb",
+      "blend": "../source/donors/donor-basalt-terraback/donor-basalt-terraback.blend",
+      "skeletonId": "private-to-donor-basalt-terraback",
+      "interchangeableParts": false,
+      "animations": [
+        "basalt_terraback_Amble"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "AlienWilderness",
+        "preferredWorldTypes": [
+          "Alien Wilderness"
+        ],
+        "placementSurfaces": [
+          "low_slope_open_ground",
+          "terraces"
+        ],
+        "siteNotes": "Place at the ground contact plane on relatively flat patches. Locomotion is in place; apply forward travel, terrain following and AI separately.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "armored large forager",
+        "disposition": "passive",
+        "rationale": "Broad protected back and the authored amble support a slow, grounded profile.",
+        "authority": "gameplay suggestion only; no AI behavior is contained in the GLB"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          0,
+          0,
+          1
+        ],
+        "childYawDegreesToMatchMinusZ": 180,
+        "uniformScale": [
+          0.78,
+          1.28
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Planet-Surfaces.zip",
+        "member": "public/models/expansion/AlienWilderness/ds5_alien_basalt_terraback.glb",
+        "archiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+        "memberSHA256": "958d4242c34dc0deaa8506c909409d393980067afcf8b1f49c4d63882afa4810",
+        "deliveredGLBSHA256": "958d4242c34dc0deaa8506c909409d393980067afcf8b1f49c4d63882afa4810",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 14,
+        "jointsAffectingVertices": 13,
+        "meshPrimitives": 11,
+        "weightedVertices": 5322,
+        "triangles": 2210,
+        "restBoundsGLBMeters": {
+          "min": [
+            -0.912965,
+            0.072178,
+            -1.5866
+          ],
+          "max": [
+            0.948425,
+            1.326191,
+            1.107458
+          ]
+        },
+        "clips": [
+          {
+            "name": "basalt_terraback_Amble",
+            "durationSeconds": 1.333333,
+            "animatedChannels": 42,
+            "varyingChannels": 14,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.704606,
+            "movingVerticesOverOneMillimeter": 5322,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -0.990987,
+                -0.032011,
+                -1.634323
+              ],
+              "max": [
+                1.02254,
+                1.352404,
+                1.118366
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-bifoliate-sun-moth",
+      "displayName": "Bifoliate Sun Moth",
+      "type": "complete-authored-donor",
+      "family": "flying",
+      "layout": "completeOnly",
+      "glb": "donors/donor-bifoliate-sun-moth/donor-bifoliate-sun-moth.glb",
+      "blend": "../source/donors/donor-bifoliate-sun-moth/donor-bifoliate-sun-moth.blend",
+      "skeletonId": "private-to-donor-bifoliate-sun-moth",
+      "interchangeableParts": false,
+      "animations": [
+        "bifoliate_sun_moth_HoverFlap"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "AlienWilderness",
+        "preferredWorldTypes": [
+          "Alien Wilderness"
+        ],
+        "placementSurfaces": [
+          "air_volume",
+          "cliff_exterior"
+        ],
+        "siteNotes": "Rest origin is nominal ground. Spawn above obstacles with room for articulated flight. Animation is in place; game steering and vertical drift paths separate.",
+        "medium": "air"
+      },
+      "ecology": {
+        "role": "hovering pollinator",
+        "disposition": "passive",
+        "rationale": "Paired foliate lobes cycle around a hovering body.",
+        "authority": "gameplay suggestion only; no AI behavior is contained in the GLB"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          0,
+          0,
+          1
+        ],
+        "childYawDegreesToMatchMinusZ": 180,
+        "uniformScale": [
+          0.78,
+          1.28
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal baseline; airborne route supplies a sampled hover height"
+      },
+      "source": {
+        "archive": "Dreamscape-Planet-Surfaces.zip",
+        "member": "public/models/expansion/AlienWilderness/ds5_alien_bifoliate_sun_moth.glb",
+        "archiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+        "memberSHA256": "cf622af917a05faf71d7d92776616dc528c38dfa7b72a007a22dbe42488bc0f1",
+        "deliveredGLBSHA256": "cf622af917a05faf71d7d92776616dc528c38dfa7b72a007a22dbe42488bc0f1",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 9,
+        "jointsAffectingVertices": 8,
+        "meshPrimitives": 8,
+        "weightedVertices": 1899,
+        "triangles": 868,
+        "restBoundsGLBMeters": {
+          "min": [
+            -0.572227,
+            0.232,
+            -0.9156
+          ],
+          "max": [
+            0.571538,
+            0.575367,
+            0.41796
+          ]
+        },
+        "clips": [
+          {
+            "name": "bifoliate_sun_moth_HoverFlap",
+            "durationSeconds": 1.333333,
+            "animatedChannels": 27,
+            "varyingChannels": 9,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.3698,
+            "movingVerticesOverOneMillimeter": 1899,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -0.601638,
+                0.065345,
+                -0.931743
+              ],
+              "max": [
+                0.595903,
+                0.723888,
+                0.424375
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-blue-nebula-glider",
+      "displayName": "Blue Nebula Glider",
+      "type": "complete-authored-donor",
+      "family": "flying",
+      "layout": "completeOnly",
+      "glb": "donors/donor-blue-nebula-glider/donor-blue-nebula-glider.glb",
+      "blend": "../source/donors/donor-blue-nebula-glider/donor-blue-nebula-glider.blend",
+      "skeletonId": "private-to-donor-blue-nebula-glider",
+      "interchangeableParts": false,
+      "animations": [
+        "blue_nebula_glider_Glide"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "AlienWilderness",
+        "preferredWorldTypes": [
+          "Alien Wilderness"
+        ],
+        "placementSurfaces": [
+          "air_volume",
+          "cliff_exterior"
+        ],
+        "siteNotes": "Rest origin is nominal ground. Spawn above obstacles with room for articulated flight. Animation is in place; game steering and vertical drift paths separate.",
+        "medium": "air"
+      },
+      "ecology": {
+        "role": "gliding aerial fauna",
+        "disposition": "neutral",
+        "rationale": "Wing bend and tip control suit broad, gently turning routes.",
+        "authority": "gameplay suggestion only; no AI behavior is contained in the GLB"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          0,
+          0,
+          1
+        ],
+        "childYawDegreesToMatchMinusZ": 180,
+        "uniformScale": [
+          0.78,
+          1.28
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal baseline; airborne route supplies a sampled hover height"
+      },
+      "source": {
+        "archive": "Dreamscape-Planet-Surfaces.zip",
+        "member": "public/models/expansion/AlienWilderness/ds5_alien_blue_nebula_glider.glb",
+        "archiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+        "memberSHA256": "8ae36a4bb5eae43e39edb20cfa6f45d0fbfc8be1675d0249a5f8c2d0d5bb4cf7",
+        "deliveredGLBSHA256": "8ae36a4bb5eae43e39edb20cfa6f45d0fbfc8be1675d0249a5f8c2d0d5bb4cf7",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 9,
+        "jointsAffectingVertices": 8,
+        "meshPrimitives": 7,
+        "weightedVertices": 1585,
+        "triangles": 698,
+        "restBoundsGLBMeters": {
+          "min": [
+            -0.972,
+            0.381893,
+            -1.2288
+          ],
+          "max": [
+            0.972,
+            0.662737,
+            0.691068
+          ]
+        },
+        "clips": [
+          {
+            "name": "blue_nebula_glider_Glide",
+            "durationSeconds": 1.333333,
+            "animatedChannels": 27,
+            "varyingChannels": 9,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.423262,
+            "movingVerticesOverOneMillimeter": 1585,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -1.003605,
+                0.257078,
+                -1.241334
+              ],
+              "max": [
+                1.004882,
+                0.742943,
+                0.693347
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-cinderlimb-runner",
+      "displayName": "Cinderlimb Runner",
+      "type": "complete-authored-donor",
+      "family": "bipeds",
+      "layout": "completeOnly",
+      "glb": "donors/donor-cinderlimb-runner/donor-cinderlimb-runner.glb",
+      "blend": "../source/donors/donor-cinderlimb-runner/donor-cinderlimb-runner.blend",
+      "skeletonId": "private-to-donor-cinderlimb-runner",
+      "interchangeableParts": false,
+      "animations": [
+        "cinderlimb_runner_Run"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "AlienWilderness",
+        "preferredWorldTypes": [
+          "Alien Wilderness"
+        ],
+        "placementSurfaces": [
+          "low_slope_open_ground",
+          "terraces"
+        ],
+        "siteNotes": "Place at the ground contact plane on relatively flat patches. Locomotion is in place; apply forward travel, terrain following and AI separately.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "fast terraced-ground runner",
+        "disposition": "neutral",
+        "rationale": "Long hindlimbs and original running clip; no attack clip implied.",
+        "authority": "gameplay suggestion only; no AI behavior is contained in the GLB"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          0,
+          0,
+          1
+        ],
+        "childYawDegreesToMatchMinusZ": 180,
+        "uniformScale": [
+          0.78,
+          1.28
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Planet-Surfaces.zip",
+        "member": "public/models/expansion/AlienWilderness/ds5_alien_cinderlimb_runner.glb",
+        "archiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+        "memberSHA256": "3cf731b56d7a486aaeb94498d47b6727a15cbc95127dc3b0fdaf8ea9656f56f6",
+        "deliveredGLBSHA256": "3cf731b56d7a486aaeb94498d47b6727a15cbc95127dc3b0fdaf8ea9656f56f6",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 10,
+        "jointsAffectingVertices": 9,
+        "meshPrimitives": 10,
+        "weightedVertices": 2839,
+        "triangles": 1170,
+        "restBoundsGLBMeters": {
+          "min": [
+            -0.536101,
+            0.062493,
+            -1.627878
+          ],
+          "max": [
+            0.538489,
+            2.464678,
+            1.409604
+          ]
+        },
+        "clips": [
+          {
+            "name": "cinderlimb_runner_Run",
+            "durationSeconds": 1.333333,
+            "animatedChannels": 30,
+            "varyingChannels": 10,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.703296,
+            "movingVerticesOverOneMillimeter": 2839,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -0.634537,
+                0.016039,
+                -1.668729
+              ],
+              "max": [
+                0.636535,
+                2.529487,
+                1.421127
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-copper-ridgeback",
+      "displayName": "Copper Ridgeback",
+      "type": "complete-authored-donor",
+      "family": "quadrupeds",
+      "layout": "completeOnly",
+      "glb": "donors/donor-copper-ridgeback/donor-copper-ridgeback.glb",
+      "blend": "../source/donors/donor-copper-ridgeback/donor-copper-ridgeback.blend",
+      "skeletonId": "private-to-donor-copper-ridgeback",
+      "interchangeableParts": false,
+      "animations": [
+        "copper_ridgeback_Trot"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "AlienWilderness",
+        "preferredWorldTypes": [
+          "Alien Wilderness"
+        ],
+        "placementSurfaces": [
+          "low_slope_open_ground",
+          "terraces"
+        ],
+        "siteNotes": "Place at the ground contact plane on relatively flat patches. Locomotion is in place; apply forward travel, terrain following and AI separately.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "ridge-traversing quadruped",
+        "disposition": "neutral",
+        "rationale": "Four articulated limbs carry a plated body in a trot.",
+        "authority": "gameplay suggestion only; no AI behavior is contained in the GLB"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          0,
+          0,
+          1
+        ],
+        "childYawDegreesToMatchMinusZ": 180,
+        "uniformScale": [
+          0.78,
+          1.28
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Planet-Surfaces.zip",
+        "member": "public/models/expansion/AlienWilderness/ds5_alien_copper_ridgeback.glb",
+        "archiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+        "memberSHA256": "2421e2e8f019d0fefc200b0920f193d0fba9317cb79d9c528905667a74d99ba6",
+        "deliveredGLBSHA256": "2421e2e8f019d0fefc200b0920f193d0fba9317cb79d9c528905667a74d99ba6",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 14,
+        "jointsAffectingVertices": 13,
+        "meshPrimitives": 12,
+        "weightedVertices": 4577,
+        "triangles": 1966,
+        "restBoundsGLBMeters": {
+          "min": [
+            -0.942898,
+            0.073423,
+            -1.638438
+          ],
+          "max": [
+            0.979521,
+            2.217324,
+            1.460384
+          ]
+        },
+        "clips": [
+          {
+            "name": "copper_ridgeback_Trot",
+            "durationSeconds": 1.333333,
+            "animatedChannels": 42,
+            "varyingChannels": 14,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.565845,
+            "movingVerticesOverOneMillimeter": 4577,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -1.112521,
+                -0.050476,
+                -1.688676
+              ],
+              "max": [
+                1.111153,
+                2.252813,
+                1.468843
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-copper-sixfin-skimmer",
+      "displayName": "Copper Sixfin Skimmer",
+      "type": "complete-authored-donor",
+      "family": "flying",
+      "layout": "completeOnly",
+      "glb": "donors/donor-copper-sixfin-skimmer/donor-copper-sixfin-skimmer.glb",
+      "blend": "../source/donors/donor-copper-sixfin-skimmer/donor-copper-sixfin-skimmer.blend",
+      "skeletonId": "private-to-donor-copper-sixfin-skimmer",
+      "interchangeableParts": false,
+      "animations": [
+        "copper_sixfin_skimmer_SwimAir"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "AlienWilderness",
+        "preferredWorldTypes": [
+          "Alien Wilderness"
+        ],
+        "placementSurfaces": [
+          "air_volume",
+          "cliff_exterior"
+        ],
+        "siteNotes": "Rest origin is nominal ground. Spawn above obstacles with room for articulated flight. Animation is in place; game steering and vertical drift paths separate.",
+        "medium": "air"
+      },
+      "ecology": {
+        "role": "air-swimming skimmer",
+        "disposition": "passive",
+        "rationale": "Paired flukes move in the air; the donor is not an underwater fish.",
+        "authority": "gameplay suggestion only; no AI behavior is contained in the GLB"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          0,
+          0,
+          1
+        ],
+        "childYawDegreesToMatchMinusZ": 180,
+        "uniformScale": [
+          0.78,
+          1.28
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal baseline; airborne route supplies a sampled hover height"
+      },
+      "source": {
+        "archive": "Dreamscape-Planet-Surfaces.zip",
+        "member": "public/models/expansion/AlienWilderness/ds5_alien_copper_sixfin_skimmer.glb",
+        "archiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+        "memberSHA256": "73103e6c4139b2e59479480b5af069388474ff0148688a47cd17ac7e6a648781",
+        "deliveredGLBSHA256": "73103e6c4139b2e59479480b5af069388474ff0148688a47cd17ac7e6a648781",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 11,
+        "jointsAffectingVertices": 10,
+        "meshPrimitives": 8,
+        "weightedVertices": 2079,
+        "triangles": 890,
+        "restBoundsGLBMeters": {
+          "min": [
+            -0.624402,
+            0.3366,
+            -1.1592
+          ],
+          "max": [
+            0.624656,
+            0.826594,
+            0.630092
+          ]
+        },
+        "clips": [
+          {
+            "name": "copper_sixfin_skimmer_SwimAir",
+            "durationSeconds": 1.333333,
+            "animatedChannels": 33,
+            "varyingChannels": 11,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.406371,
+            "movingVerticesOverOneMillimeter": 2079,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -0.652127,
+                0.257823,
+                -1.172029
+              ],
+              "max": [
+                0.652357,
+                0.897662,
+                0.632311
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-lantern-bell-drifter",
+      "displayName": "Lantern Bell Drifter",
+      "type": "complete-authored-donor",
+      "family": "flying",
+      "layout": "completeOnly",
+      "glb": "donors/donor-lantern-bell-drifter/donor-lantern-bell-drifter.glb",
+      "blend": "../source/donors/donor-lantern-bell-drifter/donor-lantern-bell-drifter.blend",
+      "skeletonId": "private-to-donor-lantern-bell-drifter",
+      "interchangeableParts": false,
+      "animations": [
+        "lantern_bell_drifter_Drift"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "AlienWilderness",
+        "preferredWorldTypes": [
+          "Alien Wilderness"
+        ],
+        "placementSurfaces": [
+          "air_volume",
+          "cliff_exterior"
+        ],
+        "siteNotes": "Rest origin is nominal ground. Spawn above obstacles with room for articulated flight. Animation is in place; game steering and vertical drift paths separate.",
+        "medium": "air"
+      },
+      "ecology": {
+        "role": "drifting aerial fauna",
+        "disposition": "passive",
+        "rationale": "Seven tentacular ribbons hang beneath a hovering bell.",
+        "authority": "gameplay suggestion only; no AI behavior is contained in the GLB"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          0,
+          0,
+          1
+        ],
+        "childYawDegreesToMatchMinusZ": 180,
+        "uniformScale": [
+          0.78,
+          1.28
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal baseline; airborne route supplies a sampled hover height"
+      },
+      "source": {
+        "archive": "Dreamscape-Planet-Surfaces.zip",
+        "member": "public/models/expansion/AlienWilderness/ds5_alien_lantern_bell_drifter.glb",
+        "archiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+        "memberSHA256": "7e7620411967c727116105781d0029da39285aafa95922ea68263912e2df1738",
+        "deliveredGLBSHA256": "7e7620411967c727116105781d0029da39285aafa95922ea68263912e2df1738",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 10,
+        "jointsAffectingVertices": 9,
+        "meshPrimitives": 7,
+        "weightedVertices": 2416,
+        "triangles": 976,
+        "restBoundsGLBMeters": {
+          "min": [
+            -0.6546,
+            0.021394,
+            -0.644579
+          ],
+          "max": [
+            0.725098,
+            0.835468,
+            0.644863
+          ]
+        },
+        "clips": [
+          {
+            "name": "lantern_bell_drifter_Drift",
+            "durationSeconds": 1.333333,
+            "animatedChannels": 30,
+            "varyingChannels": 10,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.334041,
+            "movingVerticesOverOneMillimeter": 2416,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -0.757358,
+                -0.146923,
+                -0.75493
+              ],
+              "max": [
+                0.807103,
+                0.914667,
+                0.755323
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-primeval-copperfin",
+      "displayName": "Copperfin · plated grazer",
+      "type": "complete-authored-donor",
+      "family": "quadrupeds",
+      "layout": "completeOnly",
+      "glb": "donors/donor-primeval-copperfin/donor-primeval-copperfin.glb",
+      "blend": "../source/donors/donor-primeval-copperfin/donor-primeval-copperfin.blend",
+      "skeletonId": "private-to-donor-primeval-copperfin",
+      "interchangeableParts": false,
+      "animations": [
+        "Copperfin | Walk"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "PrimevalWilderness",
+        "preferredWorldTypes": [
+          "Primeval Wilderness"
+        ],
+        "placementSurfaces": [
+          "dry_clearing",
+          "floodplain"
+        ],
+        "siteNotes": "Face local +X along open terrain. In-place walk; runtime controls travel.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "herbivore / plated grazer",
+        "disposition": "passive",
+        "rationale": "Original manifest identifies a plated grazer.",
+        "authority": "source diet / role from original manifest; gameplay disposition suggested"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          1,
+          0,
+          0
+        ],
+        "childYawDegreesToMatchMinusZ": 90,
+        "uniformScale": [
+          0.87,
+          1.15
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Phase-5-Runtime-GLBs.zip",
+        "member": "DreamscapePhase5/PrimevalWilderness/GLB/ds5_primeval_copperfin.glb",
+        "archiveSHA256": "b6fa34cce39c95f5662bde85af73f3bedce32db049c8c84cf8af7466ba024a10",
+        "memberSHA256": "07fcd494b67b51e0592cbf4f5970e0b16c3c979b8a2af4c49812cd252aecb350",
+        "deliveredGLBSHA256": "07fcd494b67b51e0592cbf4f5970e0b16c3c979b8a2af4c49812cd252aecb350",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 18,
+        "jointsAffectingVertices": 18,
+        "meshPrimitives": 11,
+        "weightedVertices": 3686,
+        "triangles": 1738,
+        "restBoundsGLBMeters": {
+          "min": [
+            -3.416256,
+            -0.002808,
+            -0.741963
+          ],
+          "max": [
+            2.0859,
+            2.750937,
+            0.741963
+          ]
+        },
+        "clips": [
+          {
+            "name": "Copperfin | Walk",
+            "durationSeconds": 1.0,
+            "animatedChannels": 54,
+            "varyingChannels": 17,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.533341,
+            "movingVerticesOverOneMillimeter": 3160,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -3.51136,
+                -0.035851,
+                -0.938021
+              ],
+              "max": [
+                2.102686,
+                2.750937,
+                0.860447
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-primeval-embercrest",
+      "displayName": "Embercrest · hooked theropod",
+      "type": "complete-authored-donor",
+      "family": "bipeds",
+      "layout": "completeOnly",
+      "glb": "donors/donor-primeval-embercrest/donor-primeval-embercrest.glb",
+      "blend": "../source/donors/donor-primeval-embercrest/donor-primeval-embercrest.blend",
+      "skeletonId": "private-to-donor-primeval-embercrest",
+      "interchangeableParts": false,
+      "animations": [
+        "Embercrest | Walk"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "PrimevalWilderness",
+        "preferredWorldTypes": [
+          "Primeval Wilderness"
+        ],
+        "placementSurfaces": [
+          "forest_floor",
+          "dry_clearing"
+        ],
+        "siteNotes": "Face local +X along a clear trail. In-place walk; runtime controls travel.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "carnivore / hooked theropod",
+        "disposition": "predator",
+        "rationale": "Original manifest identifies a carnivore, but donor has no attack clip.",
+        "authority": "source diet / role from original manifest; gameplay disposition suggested"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          1,
+          0,
+          0
+        ],
+        "childYawDegreesToMatchMinusZ": 90,
+        "uniformScale": [
+          0.87,
+          1.15
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Phase-5-Runtime-GLBs.zip",
+        "member": "DreamscapePhase5/PrimevalWilderness/GLB/ds5_primeval_embercrest.glb",
+        "archiveSHA256": "b6fa34cce39c95f5662bde85af73f3bedce32db049c8c84cf8af7466ba024a10",
+        "memberSHA256": "d637baa26af4244815dac1b606ea4fd4b8cb327cb14980e4a6156013c5cb37f7",
+        "deliveredGLBSHA256": "d637baa26af4244815dac1b606ea4fd4b8cb327cb14980e4a6156013c5cb37f7",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 18,
+        "jointsAffectingVertices": 18,
+        "meshPrimitives": 7,
+        "weightedVertices": 3806,
+        "triangles": 1872,
+        "restBoundsGLBMeters": {
+          "min": [
+            -2.838879,
+            0.013808,
+            -0.535189
+          ],
+          "max": [
+            2.222399,
+            2.61503,
+            0.535189
+          ]
+        },
+        "clips": [
+          {
+            "name": "Embercrest | Walk",
+            "durationSeconds": 1.0,
+            "animatedChannels": 54,
+            "varyingChannels": 17,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.461835,
+            "movingVerticesOverOneMillimeter": 3310,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -2.838892,
+                -0.002836,
+                -0.535189
+              ],
+              "max": [
+                2.228396,
+                2.657336,
+                0.535189
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-primeval-highreach",
+      "displayName": "Highreach · long-neck browser",
+      "type": "complete-authored-donor",
+      "family": "quadrupeds",
+      "layout": "completeOnly",
+      "glb": "donors/donor-primeval-highreach/donor-primeval-highreach.glb",
+      "blend": "../source/donors/donor-primeval-highreach/donor-primeval-highreach.blend",
+      "skeletonId": "private-to-donor-primeval-highreach",
+      "interchangeableParts": false,
+      "animations": [
+        "Highreach | Walk"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "PrimevalWilderness",
+        "preferredWorldTypes": [
+          "Primeval Wilderness"
+        ],
+        "placementSurfaces": [
+          "dry_clearing",
+          "floodplain"
+        ],
+        "siteNotes": "Face local +X along open terrain. In-place walk; runtime controls travel.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "herbivore / long-neck browser",
+        "disposition": "passive",
+        "rationale": "Original manifest identifies a long-neck browser.",
+        "authority": "source diet / role from original manifest; gameplay disposition suggested"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          1,
+          0,
+          0
+        ],
+        "childYawDegreesToMatchMinusZ": 90,
+        "uniformScale": [
+          0.87,
+          1.15
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Phase-5-Runtime-GLBs.zip",
+        "member": "DreamscapePhase5/PrimevalWilderness/GLB/ds5_primeval_highreach.glb",
+        "archiveSHA256": "b6fa34cce39c95f5662bde85af73f3bedce32db049c8c84cf8af7466ba024a10",
+        "memberSHA256": "a8f5aea73f2f1bff37f48b4abf08f90bd407510c875594152ccc3aa40cd50749",
+        "deliveredGLBSHA256": "a8f5aea73f2f1bff37f48b4abf08f90bd407510c875594152ccc3aa40cd50749",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 18,
+        "jointsAffectingVertices": 18,
+        "meshPrimitives": 7,
+        "weightedVertices": 4034,
+        "triangles": 1864,
+        "restBoundsGLBMeters": {
+          "min": [
+            -7.296998,
+            0.01,
+            -1.206322
+          ],
+          "max": [
+            4.828984,
+            6.293862,
+            1.206322
+          ]
+        },
+        "clips": [
+          {
+            "name": "Highreach | Walk",
+            "durationSeconds": 1.0,
+            "animatedChannels": 54,
+            "varyingChannels": 17,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 1.132274,
+            "movingVerticesOverOneMillimeter": 3538,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -7.294871,
+                -0.022798,
+                -1.206323
+              ],
+              "max": [
+                4.941103,
+                6.413755,
+                1.206323
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-primeval-reedsail",
+      "displayName": "Reedsail · long-winged fisher",
+      "type": "complete-authored-donor",
+      "family": "flying",
+      "layout": "completeOnly",
+      "glb": "donors/donor-primeval-reedsail/donor-primeval-reedsail.glb",
+      "blend": "../source/donors/donor-primeval-reedsail/donor-primeval-reedsail.blend",
+      "skeletonId": "private-to-donor-primeval-reedsail",
+      "interchangeableParts": false,
+      "animations": [
+        "Reedsail | Wingbeat"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "PrimevalWilderness",
+        "preferredWorldTypes": [
+          "Primeval Wilderness"
+        ],
+        "placementSurfaces": [
+          "open_air"
+        ],
+        "siteNotes": "Place in open air. The local +X bill indicates forward. In-place wingbeat only.",
+        "medium": "air"
+      },
+      "ecology": {
+        "role": "aerial fisher",
+        "disposition": "neutral",
+        "rationale": "Original manifest identifies a long-winged fisher with one wingbeat.",
+        "authority": "source diet / role from original manifest; gameplay disposition suggested"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          1,
+          0,
+          0
+        ],
+        "childYawDegreesToMatchMinusZ": 90,
+        "uniformScale": [
+          0.87,
+          1.15
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal baseline; airborne route supplies a sampled hover height"
+      },
+      "source": {
+        "archive": "Dreamscape-Phase-5-Runtime-GLBs.zip",
+        "member": "DreamscapePhase5/PrimevalWilderness/GLB/ds5_primeval_reedsail.glb",
+        "archiveSHA256": "b6fa34cce39c95f5662bde85af73f3bedce32db049c8c84cf8af7466ba024a10",
+        "memberSHA256": "ba279edd6e94b09829178db79d2ee34ab94d1be587dfe6cf65be9f3f64ad87df",
+        "deliveredGLBSHA256": "ba279edd6e94b09829178db79d2ee34ab94d1be587dfe6cf65be9f3f64ad87df",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 7,
+        "jointsAffectingVertices": 7,
+        "meshPrimitives": 6,
+        "weightedVertices": 1498,
+        "triangles": 676,
+        "restBoundsGLBMeters": {
+          "min": [
+            -1.082684,
+            0.783237,
+            -3.346993
+          ],
+          "max": [
+            1.61187,
+            2.073314,
+            3.346301
+          ]
+        },
+        "clips": [
+          {
+            "name": "Reedsail | Wingbeat",
+            "durationSeconds": 1.0,
+            "animatedChannels": 21,
+            "varyingChannels": 5,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 1.714528,
+            "movingVerticesOverOneMillimeter": 1168,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -1.082684,
+                -0.301198,
+                -3.417462
+              ],
+              "max": [
+                1.61187,
+                2.402452,
+                3.417398
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-primeval-riverstride",
+      "displayName": "Riverstride · crested duckbill",
+      "type": "complete-authored-donor",
+      "family": "quadrupeds",
+      "layout": "completeOnly",
+      "glb": "donors/donor-primeval-riverstride/donor-primeval-riverstride.glb",
+      "blend": "../source/donors/donor-primeval-riverstride/donor-primeval-riverstride.blend",
+      "skeletonId": "private-to-donor-primeval-riverstride",
+      "interchangeableParts": false,
+      "animations": [
+        "Riverstride | Walk"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "PrimevalWilderness",
+        "preferredWorldTypes": [
+          "Primeval Wilderness"
+        ],
+        "placementSurfaces": [
+          "dry_clearing",
+          "floodplain"
+        ],
+        "siteNotes": "Face local +X along open terrain. In-place walk; runtime controls travel.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "herbivore / crested duckbill",
+        "disposition": "passive",
+        "rationale": "Original manifest identifies a crested duckbill; fore and hind feet have separate authored leg chains.",
+        "authority": "source diet / role from original manifest; gameplay disposition suggested"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          1,
+          0,
+          0
+        ],
+        "childYawDegreesToMatchMinusZ": 90,
+        "uniformScale": [
+          0.87,
+          1.15
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Phase-5-Runtime-GLBs.zip",
+        "member": "DreamscapePhase5/PrimevalWilderness/GLB/ds5_primeval_riverstride.glb",
+        "archiveSHA256": "b6fa34cce39c95f5662bde85af73f3bedce32db049c8c84cf8af7466ba024a10",
+        "memberSHA256": "8468b9ccca0c234c24ee5b1b31a541c7a257385c958bc86b4184a3ee376323fd",
+        "deliveredGLBSHA256": "8468b9ccca0c234c24ee5b1b31a541c7a257385c958bc86b4184a3ee376323fd",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 18,
+        "jointsAffectingVertices": 18,
+        "meshPrimitives": 7,
+        "weightedVertices": 3660,
+        "triangles": 1762,
+        "restBoundsGLBMeters": {
+          "min": [
+            -3.38328,
+            0.006695,
+            -0.620331
+          ],
+          "max": [
+            2.7735,
+            2.542655,
+            0.620331
+          ]
+        },
+        "clips": [
+          {
+            "name": "Riverstride | Walk",
+            "durationSeconds": 1.0,
+            "animatedChannels": 54,
+            "varyingChannels": 17,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.492713,
+            "movingVerticesOverOneMillimeter": 3164,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -3.383058,
+                -0.015766,
+                -0.620331
+              ],
+              "max": [
+                2.773756,
+                2.559173,
+                0.620331
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-primeval-slatehorn",
+      "displayName": "Slatehorn · three-horn browser",
+      "type": "complete-authored-donor",
+      "family": "quadrupeds",
+      "layout": "completeOnly",
+      "glb": "donors/donor-primeval-slatehorn/donor-primeval-slatehorn.glb",
+      "blend": "../source/donors/donor-primeval-slatehorn/donor-primeval-slatehorn.blend",
+      "skeletonId": "private-to-donor-primeval-slatehorn",
+      "interchangeableParts": false,
+      "animations": [
+        "Slatehorn | Walk"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "PrimevalWilderness",
+        "preferredWorldTypes": [
+          "Primeval Wilderness"
+        ],
+        "placementSurfaces": [
+          "dry_clearing",
+          "floodplain"
+        ],
+        "siteNotes": "Face local +X along open terrain. In-place walk; runtime controls travel.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "herbivore / three-horn browser",
+        "disposition": "passive",
+        "rationale": "Original manifest identifies a three-horn browser.",
+        "authority": "source diet / role from original manifest; gameplay disposition suggested"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          1,
+          0,
+          0
+        ],
+        "childYawDegreesToMatchMinusZ": 90,
+        "uniformScale": [
+          0.87,
+          1.15
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Phase-5-Runtime-GLBs.zip",
+        "member": "DreamscapePhase5/PrimevalWilderness/GLB/ds5_primeval_slatehorn.glb",
+        "archiveSHA256": "b6fa34cce39c95f5662bde85af73f3bedce32db049c8c84cf8af7466ba024a10",
+        "memberSHA256": "1156794b84967d28d9109fd37e7d9f2692e373d04ef05ea309df12adcc40d61b",
+        "deliveredGLBSHA256": "1156794b84967d28d9109fd37e7d9f2692e373d04ef05ea309df12adcc40d61b",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 18,
+        "jointsAffectingVertices": 18,
+        "meshPrimitives": 9,
+        "weightedVertices": 3907,
+        "triangles": 1895,
+        "restBoundsGLBMeters": {
+          "min": [
+            -2.930617,
+            -0.008652,
+            -0.823821
+          ],
+          "max": [
+            2.3129,
+            2.39222,
+            0.814943
+          ]
+        },
+        "clips": [
+          {
+            "name": "Slatehorn | Walk",
+            "durationSeconds": 1.0,
+            "animatedChannels": 54,
+            "varyingChannels": 17,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.379521,
+            "movingVerticesOverOneMillimeter": 3621,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -2.930777,
+                -0.044532,
+                -0.847618
+              ],
+              "max": [
+                2.313169,
+                2.396683,
+                0.825733
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "donor-vapor-crown-hexapod",
+      "displayName": "Vapor Crown Hexapod",
+      "type": "complete-authored-donor",
+      "family": "crawlers",
+      "layout": "completeOnly",
+      "glb": "donors/donor-vapor-crown-hexapod/donor-vapor-crown-hexapod.glb",
+      "blend": "../source/donors/donor-vapor-crown-hexapod/donor-vapor-crown-hexapod.blend",
+      "skeletonId": "private-to-donor-vapor-crown-hexapod",
+      "interchangeableParts": false,
+      "animations": [
+        "vapor_crown_hexapod_Step"
+      ],
+      "clipScope": "Original in-place authored demonstration cycle only; no additional gait, attack, idle or turn guaranteed.",
+      "habitat": {
+        "sourceWorld": "AlienWilderness",
+        "preferredWorldTypes": [
+          "Alien Wilderness"
+        ],
+        "placementSurfaces": [
+          "low_slope_open_ground",
+          "terraces"
+        ],
+        "siteNotes": "Place at the ground contact plane on relatively flat patches. Locomotion is in place; apply forward travel, terrain following and AI separately.",
+        "medium": "ground"
+      },
+      "ecology": {
+        "role": "terrace-walking hexapod",
+        "disposition": "neutral",
+        "rationale": "Six articulated limbs under a vapor-crowned body.",
+        "authority": "gameplay suggestion only; no AI behavior is contained in the GLB"
+      },
+      "placement": {
+        "unit": "meters",
+        "upGLB": [
+          0,
+          1,
+          0
+        ],
+        "authoredForwardGLB": [
+          0,
+          0,
+          1
+        ],
+        "childYawDegreesToMatchMinusZ": 180,
+        "uniformScale": [
+          0.78,
+          1.28
+        ],
+        "travel": "in-place; translate the outer entity only. The bind pose is unchanged.",
+        "datum": "source nominal ground baseline, respect lowest moving bounds"
+      },
+      "source": {
+        "archive": "Dreamscape-Planet-Surfaces.zip",
+        "member": "public/models/expansion/AlienWilderness/ds5_alien_vapor_crown_hexapod.glb",
+        "archiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+        "memberSHA256": "d5f53bc139846d50a03d7a7eb47ed6a690c4594272fea79c017a63a65086049d",
+        "deliveredGLBSHA256": "d5f53bc139846d50a03d7a7eb47ed6a690c4594272fea79c017a63a65086049d",
+        "byteIdenticalToMember": true,
+        "nativeSource": "Editable Blender import reconstructed from this same GLB; not claimed to be the original author file."
+      },
+      "materialPolicy": {
+        "mode": "retain-source",
+        "notes": "Complete-authored appearance. No body-region palette guarantee; no claim that these immutable originals support modular swapping."
+      },
+      "verification": {
+        "joints": 18,
+        "jointsAffectingVertices": 17,
+        "meshPrimitives": 11,
+        "weightedVertices": 10075,
+        "triangles": 4526,
+        "restBoundsGLBMeters": {
+          "min": [
+            -0.802492,
+            0.051241,
+            -1.4732
+          ],
+          "max": [
+            0.801377,
+            1.153815,
+            0.997929
+          ]
+        },
+        "clips": [
+          {
+            "name": "vapor_crown_hexapod_Step",
+            "durationSeconds": 1.333333,
+            "animatedChannels": 54,
+            "varyingChannels": 18,
+            "skinMotionSamples": 25,
+            "maxSkinnedVertexMotionMeters": 0.672424,
+            "movingVerticesOverOneMillimeter": 10075,
+            "maxLoopEndpointDifferenceMeters": 0.0,
+            "sweptBoundsGLBMeters": {
+              "min": [
+                -0.96938,
+                -0.044912,
+                -1.522373
+              ],
+              "max": [
+                0.965844,
+                1.210114,
+                1.003506
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

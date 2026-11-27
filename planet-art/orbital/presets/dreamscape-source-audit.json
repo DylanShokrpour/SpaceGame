@@ -1,0 +1,118 @@
+{
+  "sourceArchive": "Dreamscape-Planet-Surfaces.zip",
+  "sourceArchiveSHA256": "00abc4e7d8fb3d765e7f3e6c5f696a305a04300faacfb5ddb08ac6d26e530af2",
+  "glbMembers": 818,
+  "worldAssetIndexPathsVerified": true,
+  "worldCounts": {
+    "LushForest": 46,
+    "TropicalCoast": 50,
+    "BioluminescentForest": 38,
+    "VolcanicBadlands": 54,
+    "RomanticHaven": 111,
+    "AlienWilderness": 119,
+    "StorybookSweetlands": 106,
+    "Stormlands": 97,
+    "GardenAfterRain": 94,
+    "DrownedKingdom": 100,
+    "SharedFestiveAccents": 3
+  },
+  "modelsWithChannels": {
+    "animations": 9,
+    "vertexColors": 194,
+    "textures": 0
+  },
+  "totals": {
+    "primitives": 4138,
+    "materialSlots": 3562
+  },
+  "selectedAdaptations": [
+    {
+      "id": "reuse-pollard-crown",
+      "sourceMember": "public/assets/models/density/LushForest/GLB/ds3_lush_old_pollarded_oak.glb",
+      "displayName": "Pollarded oak",
+      "role": "vegetation",
+      "world": "Lush Forest",
+      "rationale": "Gnarled old-growth crown and visible mossed basal burls."
+    },
+    {
+      "id": "reuse-royal-coconut",
+      "sourceMember": "public/assets/models/density/TropicalCoast/GLB/ds3_coast_royal_coconut.glb",
+      "displayName": "Royal coconut palm",
+      "role": "vegetation",
+      "world": "Tropical Coast",
+      "rationale": "Broad arching fronds and curved segmented trunk."
+    },
+    {
+      "id": "reuse-bracket-step",
+      "sourceMember": "public/assets/models/density/BioluminescentForest/GLB/ds3_bio_bracket_fungus_steps.glb",
+      "displayName": "Living bracket steps",
+      "role": "bioluminescence",
+      "world": "Bioluminescent Forest",
+      "rationale": "Multi-tier living fungal fans with true emissive pore accents."
+    },
+    {
+      "id": "reuse-canal-willow",
+      "sourceMember": "public/models/expansion/RomanticHaven/ds5_romance_canal_willow.glb",
+      "displayName": "Canal willow",
+      "role": "vegetation",
+      "world": "Romantic Haven",
+      "rationale": "Drooping branches frame still canals without representing water geometry."
+    },
+    {
+      "id": "reuse-archiphage",
+      "sourceMember": "public/models/expansion/AlienWilderness/ds5_alien_highroot_archiphage.glb",
+      "displayName": "Highroot archiphage",
+      "role": "alien-vegetation",
+      "world": "Alien Wilderness",
+      "rationale": "Arched vascular buttresses leave open passages and read as a multi-legged silhouette."
+    },
+    {
+      "id": "reuse-sugar-canopy",
+      "sourceMember": "public/models/expansion/StorybookSweetlands/ds4_sweet_cotton_candy_canopy.glb",
+      "displayName": "Cotton-candy canopy",
+      "role": "vegetation",
+      "world": "The Storybook Sweetlands",
+      "rationale": "Fondant crown in three individually controllable tones on a toasted branched stem."
+    },
+    {
+      "id": "reuse-basalt-organ",
+      "sourceMember": "public/models/expansion/Stormlands/ds4_storm_basalt_organ.glb",
+      "displayName": "Storm-cut basalt organ",
+      "role": "geology",
+      "world": "Stormlands",
+      "rationale": "Tight group of cut columnar organ pipes on a rooted bed."
+    },
+    {
+      "id": "reuse-foxglove",
+      "sourceMember": "public/models/expansion/GardenAfterRain/ds4_garden_foxglove_spires.glb",
+      "displayName": "Rain-garden foxglove",
+      "role": "vegetation",
+      "world": "Garden After Rain",
+      "rationale": "Tiered flower bells, curved stalks and broad basal leaves."
+    },
+    {
+      "id": "reuse-breakfall",
+      "sourceMember": "public/assets/models/density/VolcanicBadlands/GLB/ds3_volcanic_basalt_breakfall.glb",
+      "displayName": "Oxidized basalt breakfall",
+      "role": "volcanic-geology",
+      "world": "Volcanic Badlands",
+      "rationale": "Slabbed column fragments step across cold talus below a volcanic flow."
+    },
+    {
+      "id": "reuse-reef-window",
+      "sourceMember": "public/models/expansion/DrownedKingdom/ds4_drown_swimthrough_reef_window.glb",
+      "displayName": "Swim-through reef window",
+      "role": "reef",
+      "world": "The Drowned Kingdom",
+      "rationale": "A rock-framed submerged opening with individually tintable reef caps."
+    },
+    {
+      "id": "reuse-opal-field",
+      "sourceMember": "public/models/expansion/AlienWilderness/ds5_alien_opal_ovoid_cluster.glb",
+      "displayName": "Opal ovoid cluster",
+      "role": "crystal",
+      "world": "Alien Wilderness",
+      "rationale": "Uneven polished mineral nodules on their original support rock; reflective, not inherently emissive."
+    }
+  ]
+}

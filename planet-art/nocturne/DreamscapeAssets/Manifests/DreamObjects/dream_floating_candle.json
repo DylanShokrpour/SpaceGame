@@ -1,0 +1,65 @@
+{
+  "id": "dream_floating_candle",
+  "name": "The Wandering Taper",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_floating_candle.blend",
+    "glb": "GLB/DreamObjects/dream_floating_candle.glb",
+    "preview": "Previews/DreamObjects/dream_floating_candle.png",
+    "manifest": "Manifests/DreamObjects/dream_floating_candle.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.224,
+    "depth_y": 0.224,
+    "height_z": 0.738
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.112,
+      -0.112,
+      0.055
+    ],
+    [
+      0.112,
+      0.112,
+      0.793
+    ]
+  ],
+  "triangles": 1694,
+  "materials": [
+    "Golden flame heart",
+    "Midnight enamel",
+    "Opal wax",
+    "Orchid tallow",
+    "Sand-gold bevel",
+    "Seafoam flame",
+    "Sleeping phosphor",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A hovering ceremonial candle with detached wax pearls, an opal overpour, and an emissive seafoam flame. Place root at desired surface; wax base floats 0.175m above it. Animate flame scale for flicker; add runtime light selectively.",
+  "colliders": [],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [
+    {
+      "node": "Hover_Flame",
+      "position_blender_xyz_m": [
+        0.0,
+        0.0,
+        0.609000027179718
+      ]
+    }
+  ],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 2,
+    "triangles": 1694
+  },
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas.",
+  "variant_group": "wandering_taper",
+  "variant_state": "upright_beacon",
+  "runtime_note": "Scale the Hover_Flame node subtly around its pivot. Material emits in glTF; add a light only if the room needs illumination."
+}

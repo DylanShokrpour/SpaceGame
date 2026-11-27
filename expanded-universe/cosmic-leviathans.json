@@ -1,0 +1,3505 @@
+{
+  "schemaVersion": 1,
+  "description": "Six physically authored space fauna",
+  "coordinateSystem": {
+    "units": "meters",
+    "gltf": "+X right, +Y up, -Z forward",
+    "blender": "+X right, +Y forward, +Z up"
+  },
+  "assetIds": [
+    "astral-jelly",
+    "celestial-whale",
+    "iron-maw",
+    "nebula-ray",
+    "solar-grazer",
+    "void-serpent"
+  ],
+  "assets": [
+    {
+      "id": "astral-jelly",
+      "displayName": "Astral Jelly",
+      "glb": "leviathans/astral-jelly/astral-jelly.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            -0.7071068,
+            0,
+            0,
+            0.7071068
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_bell_center": {
+          "translation": [
+            0,
+            15.9999988,
+            -1e-07
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_oral_tip": {
+          "translation": [
+            4.0034698,
+            -53.84999,
+            -5.5153068
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999998,
+            0.9999999
+          ]
+        },
+        "SOCKET_warning": {
+          "translation": [
+            0,
+            -5.9999997,
+            -3e-07
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_tendril_tip_R": {
+          "translation": [
+            4.728275,
+            -75.9999794,
+            -8.652804
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999997,
+            1,
+            0.9999999
+          ]
+        },
+        "SOCKET_attack_origin": {
+          "translation": [
+            -4.8744982,
+            -57.0400037,
+            -11.5810024
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.0000002,
+            1.0000003,
+            1
+          ]
+        },
+        "SOCKET_tendril_tip_L": {
+          "translation": [
+            -10.0263809,
+            -76.000006,
+            17.1851342
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_interaction": {
+          "translation": [
+            0,
+            11.0000002,
+            -15.9999991
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 11,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Pulse",
+          "seconds": 8.791667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Travel",
+          "seconds": 10.291667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Look",
+          "seconds": 7.0833335,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "WarningPulse",
+          "seconds": 6.7083335,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TentacleStrike",
+          "seconds": 5.7083335,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Retreat",
+          "seconds": 8.041667,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "type": "sphere",
+          "center": [
+            0,
+            15,
+            0
+          ],
+          "radius": 25,
+          "followsAnchor": "SOCKET_bell_center"
+        }
+      ]
+    },
+    {
+      "id": "celestial-whale",
+      "displayName": "Celestial Whale",
+      "glb": "leviathans/celestial-whale/celestial-whale.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            -0.7071068,
+            0,
+            0,
+            0.7071068
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_mouth": {
+          "translation": [
+            0,
+            -4.9999983,
+            -45.9999979
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_interaction": {
+          "translation": [
+            0,
+            8.0000009,
+            -42.999995
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            0.9999999
+          ]
+        },
+        "SOCKET_look": {
+          "translation": [
+            0,
+            1.8e-06,
+            -43.9999973
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            0.9999999
+          ]
+        },
+        "SOCKET_tail": {
+          "translation": [
+            0,
+            5.9999915,
+            63.9999763
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999997,
+            0.9999997
+          ]
+        },
+        "SOCKET_body": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 8.5,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Travel",
+          "seconds": 7.7083335,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Look",
+          "seconds": 6.4166665,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 7,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 7,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "PeacefulInteraction",
+          "seconds": 7.2916665,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Retreat",
+          "seconds": 6.5,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0,
+            -3
+          ],
+          "halfExtents": [
+            16,
+            10,
+            24
+          ],
+          "followsAnchor": "SOCKET_body"
+        },
+        {
+          "type": "sphere",
+          "center": [
+            0,
+            0,
+            -44
+          ],
+          "radius": 10,
+          "followsAnchor": "SOCKET_look"
+        },
+        {
+          "type": "sphere",
+          "center": [
+            0,
+            3,
+            39
+          ],
+          "radius": 5
+        }
+      ]
+    },
+    {
+      "id": "iron-maw",
+      "displayName": "Iron Maw",
+      "glb": "leviathans/iron-maw/iron-maw.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            -0.7071068,
+            0,
+            0,
+            0.7071068
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_attack_origin": {
+          "translation": [
+            0,
+            -3.9999985,
+            -39.9999988
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_head": {
+          "translation": [
+            0,
+            1.0000008,
+            -23.9999991
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_mouth": {
+          "translation": [
+            0,
+            -3.9999985,
+            -38.9999988
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_claw_L": {
+          "translation": [
+            -15.0000025,
+            -4.9999966,
+            -44.0000031
+          ],
+          "rotation": [
+            0,
+            1e-07,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_claw_R": {
+          "translation": [
+            15.0000025,
+            -4.9999966,
+            -44.0000031
+          ],
+          "rotation": [
+            0,
+            -1e-07,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_body": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_aft": {
+          "translation": [
+            0,
+            0.9999967,
+            31.9999935
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999998,
+            1
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 8,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Travel",
+          "seconds": 8.75,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Threat",
+          "seconds": 6,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Charge",
+          "seconds": 4.5,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "MandibleStrike",
+          "seconds": 4.9166665,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 7,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 7,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Retreat",
+          "seconds": 7.4166665,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "halfExtents": [
+            18.5,
+            10,
+            20
+          ],
+          "followsAnchor": "SOCKET_body"
+        },
+        {
+          "type": "box",
+          "center": [
+            0,
+            -2,
+            -26
+          ],
+          "halfExtents": [
+            13.0,
+            8,
+            11
+          ],
+          "followsAnchor": "SOCKET_head"
+        },
+        {
+          "type": "sphere",
+          "center": [
+            0,
+            1,
+            32
+          ],
+          "radius": 7.5,
+          "followsAnchor": "SOCKET_aft"
+        }
+      ]
+    },
+    {
+      "id": "nebula-ray",
+      "displayName": "Nebula Ray",
+      "glb": "leviathans/nebula-ray/nebula-ray.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            -0.7071068,
+            0,
+            0,
+            0.7071068
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_head": {
+          "translation": [
+            0,
+            1.1e-06,
+            -32.9999989
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_interaction": {
+          "translation": [
+            0,
+            4.0000011,
+            -34.9999987
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_braid_L": {
+          "translation": [
+            -16.0000076,
+            1.0000033,
+            63.0000013
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999996,
+            0.9999997
+          ]
+        },
+        "SOCKET_braid_R": {
+          "translation": [
+            16.0000076,
+            1.0000033,
+            63.0000013
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999996,
+            0.9999997
+          ]
+        },
+        "SOCKET_wing_L": {
+          "translation": [
+            -58.0000068,
+            0.999998,
+            12.9999989
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.0000004,
+            1,
+            1
+          ]
+        },
+        "SOCKET_wing_R": {
+          "translation": [
+            58.0000068,
+            0.999998,
+            12.9999989
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1.0000004,
+            1,
+            1
+          ]
+        },
+        "SOCKET_center": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 9.208333,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Soar",
+          "seconds": 8.916667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Glide",
+          "seconds": 11.416667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 8.291667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 8.291667,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Look",
+          "seconds": 6.7083335,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Investigate",
+          "seconds": 7.5,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "halfExtents": [
+            12,
+            6.4,
+            25
+          ],
+          "followsAnchor": "SOCKET_center"
+        },
+        {
+          "type": "sphere",
+          "center": [
+            0,
+            1,
+            -25
+          ],
+          "radius": 10,
+          "followsAnchor": "SOCKET_head"
+        }
+      ]
+    },
+    {
+      "id": "solar-grazer",
+      "displayName": "Solar Grazer",
+      "glb": "leviathans/solar-grazer/solar-grazer.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            -0.7071068,
+            0,
+            0,
+            0.7071068
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_interaction": {
+          "translation": [
+            0,
+            1e-06,
+            -28.999999
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_look": {
+          "translation": [
+            0,
+            8e-07,
+            -22.9999992
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_collector_upper": {
+          "translation": [
+            1.7632934,
+            62.9435569,
+            8.7000036
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1.0000001
+          ]
+        },
+        "SOCKET_collector_lower": {
+          "translation": [
+            -0.7523287,
+            -58.0468046,
+            8.6999983
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            -1e-07,
+            1
+          ],
+          "scale": [
+            0.9999999,
+            0.9999999,
+            1
+          ]
+        },
+        "SOCKET_body": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        },
+        "SOCKET_tendril_tip": {
+          "translation": [
+            13.7836135,
+            32.2593113,
+            41.6738559
+          ],
+          "rotation": [
+            0,
+            2e-07,
+            2e-07,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999997
+          ]
+        },
+        "SOCKET_solar_focus": {
+          "translation": [
+            0,
+            1.2e-06,
+            -35.9999988
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 10.791667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Travel",
+          "seconds": 11.083333,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "SolarFeed",
+          "seconds": 14,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Look",
+          "seconds": 7.9166665,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 9.708333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 9.708333,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "PeacefulInteraction",
+          "seconds": 10.291667,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "type": "sphere",
+          "center": [
+            0,
+            0,
+            -3
+          ],
+          "radius": 13.5,
+          "followsAnchor": "SOCKET_body"
+        }
+      ]
+    },
+    {
+      "id": "void-serpent",
+      "displayName": "Void Serpent",
+      "glb": "leviathans/void-serpent/void-serpent.glb",
+      "anchors": {
+        "ROOT": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            -0.7071068,
+            0,
+            0,
+            0.7071068
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "SOCKET_jaw": {
+          "translation": [
+            0,
+            -5.999999,
+            -21.9999997
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999998
+          ]
+        },
+        "SOCKET_attack_origin": {
+          "translation": [
+            0,
+            8e-07,
+            -28.9999941
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            0.9999999
+          ]
+        },
+        "SOCKET_head": {
+          "translation": [
+            0,
+            1.0000005,
+            -19.9999963
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            0.9999999
+          ]
+        },
+        "SOCKET_mouth": {
+          "translation": [
+            0,
+            -1.9999996,
+            -28.9999918
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            0.9999999
+          ]
+        },
+        "SOCKET_coil_tail": {
+          "translation": [
+            0.1636867,
+            -2.0463565,
+            90.9999894
+          ],
+          "rotation": [
+            1e-07,
+            1e-07,
+            0,
+            1
+          ],
+          "scale": [
+            1.0000004,
+            0.9999997,
+            1
+          ]
+        },
+        "SOCKET_coil_mid": {
+          "translation": [
+            17.9217967,
+            4.931313,
+            53.0000007
+          ],
+          "rotation": [
+            1e-07,
+            0,
+            1e-07,
+            1
+          ],
+          "scale": [
+            1.0000001,
+            1.0000001,
+            1.0000001
+          ]
+        },
+        "SOCKET_core": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            0.9999999,
+            0.9999999
+          ]
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 8.791667,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "Travel",
+          "seconds": 8,
+          "mode": "repeat",
+          "holdLastPose": false
+        },
+        {
+          "name": "TurnLeft",
+          "seconds": 7,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "TurnRight",
+          "seconds": 7,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Threat",
+          "seconds": 5.5,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Lunge",
+          "seconds": 4.9166665,
+          "mode": "once",
+          "holdLastPose": true
+        },
+        {
+          "name": "Retreat",
+          "seconds": 6.7083335,
+          "mode": "once",
+          "holdLastPose": true
+        }
+      ],
+      "localColliders": [
+        {
+          "type": "box",
+          "center": [
+            0,
+            0,
+            -13
+          ],
+          "halfExtents": [
+            8,
+            6,
+            14
+          ],
+          "followsAnchor": "SOCKET_head"
+        },
+        {
+          "type": "sphere",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "radius": 8,
+          "followsAnchor": "SOCKET_core"
+        },
+        {
+          "type": "sphere",
+          "center": [
+            17.921787,
+            4.931315,
+            53
+          ],
+          "radius": 6,
+          "followsAnchor": "SOCKET_coil_mid"
+        },
+        {
+          "type": "sphere",
+          "center": [
+            0.163671,
+            -2.046359,
+            91
+          ],
+          "radius": 4.4,
+          "followsAnchor": "SOCKET_coil_tail"
+        }
+      ]
+    }
+  ],
+  "authoredGroups": {
+    "leviathans": {
+      "category": "leviathans",
+      "schemaVersion": 1,
+      "assets": [
+        {
+          "id": "celestial-whale",
+          "displayName": "Celestial Whale",
+          "category": "leviathan",
+          "behavior": "peaceful",
+          "behaviorClass": "peaceful",
+          "glb": "leviathans/celestial-whale/celestial-whale.glb",
+          "source": "../source/leviathans/celestial-whale/celestial-whale.blend",
+          "blend": "../source/leviathans/celestial-whale/celestial-whale.blend",
+          "farGlb": "leviathans/celestial-whale/celestial-whale-far.glb",
+          "description": "A cobalt-and-orchid baleen giant with light-organ freckles and an expressive pearl underside.",
+          "units": "meters",
+          "axes": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "dimensionsMeters": [
+            78.0,
+            27.6,
+            119.0
+          ],
+          "boundsGLB": {
+            "min": [
+              -39.0,
+              -12.8,
+              -49.0
+            ],
+            "max": [
+              39.0,
+              14.8,
+              70.0
+            ]
+          },
+          "skeletonId": "celestial-whale-bind",
+          "bones": [
+            {
+              "id": "ROOT",
+              "parent": null
+            },
+            {
+              "id": "torso",
+              "parent": "ROOT"
+            },
+            {
+              "id": "brow",
+              "parent": "torso"
+            },
+            {
+              "id": "chin",
+              "parent": "brow"
+            },
+            {
+              "id": "tail0",
+              "parent": "torso"
+            },
+            {
+              "id": "tail1",
+              "parent": "tail0"
+            },
+            {
+              "id": "tail2",
+              "parent": "tail1"
+            },
+            {
+              "id": "L_fluke",
+              "parent": "tail2"
+            },
+            {
+              "id": "R_fluke",
+              "parent": "tail2"
+            },
+            {
+              "id": "L_flipper",
+              "parent": "torso"
+            },
+            {
+              "id": "L_flipper_ext",
+              "parent": "L_flipper"
+            },
+            {
+              "id": "R_flipper",
+              "parent": "torso"
+            },
+            {
+              "id": "R_flipper_ext",
+              "parent": "R_flipper"
+            }
+          ],
+          "anchors": {
+            "SOCKET_look": {
+              "bindPosition": [
+                0,
+                0,
+                -44
+              ],
+              "bone": "brow"
+            },
+            "SOCKET_interaction": {
+              "bindPosition": [
+                0,
+                8,
+                -43
+              ],
+              "bone": "brow"
+            },
+            "SOCKET_mouth": {
+              "bindPosition": [
+                0,
+                -5,
+                -46
+              ],
+              "bone": "chin"
+            },
+            "SOCKET_body": {
+              "bindPosition": [
+                0,
+                0,
+                0
+              ],
+              "bone": "torso"
+            },
+            "SOCKET_tail": {
+              "bindPosition": [
+                0,
+                6,
+                64
+              ],
+              "bone": "tail2"
+            }
+          },
+          "colliders": [
+            {
+              "type": "box",
+              "center": [
+                0,
+                0,
+                -3
+              ],
+              "halfExtents": [
+                16,
+                10,
+                24
+              ],
+              "followsAnchor": "SOCKET_body"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                0,
+                -44
+              ],
+              "radius": 10,
+              "followsAnchor": "SOCKET_look"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                3,
+                39
+              ],
+              "radius": 5
+            }
+          ],
+          "collision": [
+            {
+              "type": "box",
+              "center": [
+                0,
+                0,
+                -3
+              ],
+              "halfExtents": [
+                16,
+                10,
+                24
+              ],
+              "followsAnchor": "SOCKET_body"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                0,
+                -44
+              ],
+              "radius": 10,
+              "followsAnchor": "SOCKET_look"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                3,
+                39
+              ],
+              "radius": 5
+            }
+          ],
+          "restColliderSpace": "glTF actor axes unless boneLocalMeters provided; bone/anchor indicates intended animated location",
+          "materials": [
+            "SKIN_SECONDARY__iris",
+            "GLASS__bright",
+            "SKIN_PRIMARY__skin",
+            "BELLY__belly",
+            "BIOLUMINESCENT__glow",
+            "MOUTH__mouth",
+            "SHELL__shell",
+            "EYE__eye",
+            "PUPIL__dark"
+          ],
+          "lod": {
+            "nearTriangles": 7772,
+            "farTriangles": 4022,
+            "hysteresisHint": "near above 150 projected px; return far below 105 projected px; keep matching clip and phase"
+          },
+          "safeViewing": {
+            "recommendedApproachMeters": 45,
+            "recommendedFullSilhouetteMeters": 208,
+            "avoidCameraForcing": true
+          },
+          "animations": [
+            {
+              "name": "Idle",
+              "durationSeconds": 8.5,
+              "loop": true,
+              "meaning": "Slow articulated pectoral stroke and phased tail flex without actor drift"
+            },
+            {
+              "name": "Travel",
+              "durationSeconds": 7.70833,
+              "loop": true,
+              "meaning": "Slow articulated pectoral stroke and phased tail flex without actor drift"
+            },
+            {
+              "name": "Look",
+              "durationSeconds": 6.41667,
+              "loop": false,
+              "meaning": "Expressive in-place turn and forebody gesture"
+            },
+            {
+              "name": "TurnLeft",
+              "durationSeconds": 7,
+              "loop": false,
+              "meaning": "Expressive in-place turn and forebody gesture"
+            },
+            {
+              "name": "TurnRight",
+              "durationSeconds": 7,
+              "loop": false,
+              "meaning": "Expressive in-place turn and forebody gesture"
+            },
+            {
+              "name": "PeacefulInteraction",
+              "durationSeconds": 7.29167,
+              "loop": false,
+              "meaning": "Expressive in-place turn and forebody gesture"
+            },
+            {
+              "name": "Retreat",
+              "durationSeconds": 6.5,
+              "loop": false,
+              "meaning": "Expressive in-place turn and forebody gesture"
+            }
+          ],
+          "controls": "All clips in place; gameplay owns world translation, aim, request arbitration, camera, triggers and damage.",
+          "encounter": "gentle flyby; optional no-contact observation corridor",
+          "colorRegions": {
+            "skin": "SKIN_PRIMARY",
+            "belly": "BELLY",
+            "vein": "BIOLUMINESCENT"
+          },
+          "notes": "Minimum distances are viewing advice, not collision.",
+          "paletteVariants": [
+            {
+              "id": "authored",
+              "default": true,
+              "materialsSRGBHex": {}
+            },
+            {
+              "id": "aurora-whale",
+              "default": false,
+              "materialsSRGBHex": {
+                "SKIN_PRIMARY__skin": "#316A9D",
+                "SKIN_SECONDARY__iris": "#8D58BC",
+                "BELLY__belly": "#C8BBD8"
+              },
+              "preserveAlphaAndEmission": true
+            }
+          ],
+          "cameraPolicy": "Maintain normal head tracking and player pilot control. No asset camera.",
+          "sizeBasis": "Native 1 unit = 1 meter; measured near bind mesh in glTF local axes.",
+          "encounterFrequencyHint": "rare"
+        },
+        {
+          "id": "void-serpent",
+          "displayName": "Void Serpent",
+          "category": "leviathan",
+          "behavior": "hostile",
+          "behaviorClass": "hostile",
+          "glb": "leviathans/void-serpent/void-serpent.glb",
+          "source": "../source/leviathans/void-serpent/void-serpent.blend",
+          "blend": "../source/leviathans/void-serpent/void-serpent.blend",
+          "farGlb": "leviathans/void-serpent/void-serpent-far.glb",
+          "description": "A sharply armored siphon serpent with warning gills, fanged mandible and a delayed traveling body wave.",
+          "units": "meters",
+          "axes": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "dimensionsMeters": [
+            44.0014,
+            20.3098,
+            172.0
+          ],
+          "boundsGLB": {
+            "min": [
+              -20.0,
+              -8.39,
+              -29.0
+            ],
+            "max": [
+              24.001432,
+              11.919771,
+              143.0
+            ]
+          },
+          "skeletonId": "void-serpent-bind",
+          "bones": [
+            {
+              "id": "ROOT",
+              "parent": null
+            },
+            {
+              "id": "skull",
+              "parent": "ROOT"
+            },
+            {
+              "id": "jaw",
+              "parent": "skull"
+            },
+            {
+              "id": "hood_L",
+              "parent": "skull"
+            },
+            {
+              "id": "hood_R",
+              "parent": "skull"
+            },
+            {
+              "id": "body00",
+              "parent": "ROOT"
+            },
+            {
+              "id": "body01",
+              "parent": "body00"
+            },
+            {
+              "id": "body02",
+              "parent": "body01"
+            },
+            {
+              "id": "body03",
+              "parent": "body02"
+            },
+            {
+              "id": "body04",
+              "parent": "body03"
+            },
+            {
+              "id": "body05",
+              "parent": "body04"
+            },
+            {
+              "id": "body06",
+              "parent": "body05"
+            },
+            {
+              "id": "body07",
+              "parent": "body06"
+            },
+            {
+              "id": "body08",
+              "parent": "body07"
+            },
+            {
+              "id": "body09",
+              "parent": "body08"
+            },
+            {
+              "id": "body10",
+              "parent": "body09"
+            },
+            {
+              "id": "body11",
+              "parent": "body10"
+            }
+          ],
+          "anchors": {
+            "SOCKET_jaw": {
+              "bindPosition": [
+                0,
+                -6,
+                -22
+              ],
+              "bone": "jaw"
+            },
+            "SOCKET_mouth": {
+              "bindPosition": [
+                0,
+                -2,
+                -29
+              ],
+              "bone": "skull"
+            },
+            "SOCKET_attack_origin": {
+              "bindPosition": [
+                0,
+                0,
+                -29
+              ],
+              "bone": "skull"
+            },
+            "SOCKET_head": {
+              "bindPosition": [
+                0,
+                1,
+                -20
+              ],
+              "bone": "skull"
+            },
+            "SOCKET_core": {
+              "bindPosition": [
+                0,
+                0,
+                0
+              ],
+              "bone": "ROOT"
+            },
+            "SOCKET_coil_mid": {
+              "bindPosition": [
+                17.921787,
+                4.931315,
+                53
+              ],
+              "bone": "body04"
+            },
+            "SOCKET_coil_tail": {
+              "bindPosition": [
+                0.163671,
+                -2.046359,
+                91
+              ],
+              "bone": "body07"
+            }
+          },
+          "colliders": [
+            {
+              "type": "box",
+              "center": [
+                0,
+                0,
+                -13
+              ],
+              "halfExtents": [
+                8,
+                6,
+                14
+              ],
+              "followsAnchor": "SOCKET_head"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "radius": 8,
+              "followsAnchor": "SOCKET_core"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                17.921787,
+                4.931315,
+                53
+              ],
+              "radius": 6,
+              "followsAnchor": "SOCKET_coil_mid"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0.163671,
+                -2.046359,
+                91
+              ],
+              "radius": 4.4,
+              "followsAnchor": "SOCKET_coil_tail"
+            }
+          ],
+          "collision": [
+            {
+              "type": "box",
+              "center": [
+                0,
+                0,
+                -13
+              ],
+              "halfExtents": [
+                8,
+                6,
+                14
+              ],
+              "followsAnchor": "SOCKET_head"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "radius": 8,
+              "followsAnchor": "SOCKET_core"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                17.921787,
+                4.931315,
+                53
+              ],
+              "radius": 6,
+              "followsAnchor": "SOCKET_coil_mid"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0.163671,
+                -2.046359,
+                91
+              ],
+              "radius": 4.4,
+              "followsAnchor": "SOCKET_coil_tail"
+            }
+          ],
+          "restColliderSpace": "glTF actor axes unless boneLocalMeters provided; bone/anchor indicates intended animated location",
+          "materials": [
+            "SKIN_PRIMARY__skin",
+            "BELLY__belly",
+            "ARMOR__iris",
+            "ARMOR__dark",
+            "SHELL__bright",
+            "BIOLUMINESCENT__glow",
+            "MOUTH__mouth",
+            "EYE__eye",
+            "CLAW__teeth"
+          ],
+          "lod": {
+            "nearTriangles": 10716,
+            "farTriangles": 5566,
+            "hysteresisHint": "near above 150 projected px; return far below 105 projected px; keep matching clip and phase"
+          },
+          "safeViewing": {
+            "recommendedApproachMeters": 86,
+            "recommendedFullSilhouetteMeters": 267,
+            "avoidCameraForcing": true
+          },
+          "animations": [
+            {
+              "name": "Idle",
+              "durationSeconds": 8.79167,
+              "loop": true,
+              "meaning": "Traveling articulated body wave"
+            },
+            {
+              "name": "Travel",
+              "durationSeconds": 8,
+              "loop": true,
+              "meaning": "Traveling articulated body wave"
+            },
+            {
+              "name": "TurnLeft",
+              "durationSeconds": 7,
+              "loop": false,
+              "meaning": "Local anticipation, crest or jaw response; gameplay translates/fires"
+            },
+            {
+              "name": "TurnRight",
+              "durationSeconds": 7,
+              "loop": false,
+              "meaning": "Local anticipation, crest or jaw response; gameplay translates/fires"
+            },
+            {
+              "name": "Threat",
+              "durationSeconds": 5.5,
+              "loop": false,
+              "meaning": "Local anticipation, crest or jaw response; gameplay translates/fires"
+            },
+            {
+              "name": "Lunge",
+              "durationSeconds": 4.91667,
+              "loop": false,
+              "meaning": "Local anticipation, crest or jaw response; gameplay translates/fires"
+            },
+            {
+              "name": "Retreat",
+              "durationSeconds": 6.70833,
+              "loop": false,
+              "meaning": "Local anticipation, crest or jaw response; gameplay translates/fires"
+            }
+          ],
+          "controls": "All clips in place; gameplay owns world translation, aim, request arbitration, camera, triggers and damage.",
+          "encounter": "Warn well outside runtime approach corridor before committing Lunge. Direction, world travel, hit windows and damage are gameplay-owned.",
+          "warning": "Use Threat face and quiet orange warning gills; do not add rapid intensity flashing.",
+          "paletteVariants": [
+            {
+              "id": "authored",
+              "default": true,
+              "materialsSRGBHex": {}
+            },
+            {
+              "id": "oxide-serpent",
+              "default": false,
+              "materialsSRGBHex": {
+                "SKIN_PRIMARY__skin": "#713252",
+                "ARMOR__iris": "#9F6252",
+                "SHELL__bright": "#CB936F"
+              },
+              "preserveAlphaAndEmission": true
+            }
+          ],
+          "cameraPolicy": "Maintain normal head tracking and player pilot control. No asset camera.",
+          "sizeBasis": "Native 1 unit = 1 meter; measured near bind mesh in glTF local axes.",
+          "encounterFrequencyHint": "rare"
+        },
+        {
+          "id": "nebula-ray",
+          "displayName": "Nebula Ray",
+          "category": "leviathan",
+          "behavior": "peaceful",
+          "behaviorClass": "peaceful",
+          "glb": "leviathans/nebula-ray/nebula-ray.glb",
+          "source": "../source/leviathans/nebula-ray/nebula-ray.blend",
+          "blend": "../source/leviathans/nebula-ray/nebula-ray.blend",
+          "farGlb": "leviathans/nebula-ray/nebula-ray-far.glb",
+          "description": "A violet and sea-glass membrane ray flowing on articulated triple-joint fins and six long braided rear streamers.",
+          "units": "meters",
+          "axes": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "dimensionsMeters": [
+            154.0,
+            23.459,
+            119.0
+          ],
+          "boundsGLB": {
+            "min": [
+              -77.0,
+              -10.6279,
+              -36.0
+            ],
+            "max": [
+              77.0,
+              12.831117,
+              83.0
+            ]
+          },
+          "skeletonId": "nebula-ray-bind",
+          "bones": [
+            {
+              "id": "ROOT",
+              "parent": null
+            },
+            {
+              "id": "body",
+              "parent": "ROOT"
+            },
+            {
+              "id": "head",
+              "parent": "body"
+            },
+            {
+              "id": "keel",
+              "parent": "body"
+            },
+            {
+              "id": "L_streamer",
+              "parent": "keel"
+            },
+            {
+              "id": "L_ribbon",
+              "parent": "L_streamer"
+            },
+            {
+              "id": "L_thread",
+              "parent": "L_ribbon"
+            },
+            {
+              "id": "R_streamer",
+              "parent": "keel"
+            },
+            {
+              "id": "R_ribbon",
+              "parent": "R_streamer"
+            },
+            {
+              "id": "R_thread",
+              "parent": "R_ribbon"
+            },
+            {
+              "id": "L_wing",
+              "parent": "body"
+            },
+            {
+              "id": "L_midWing",
+              "parent": "L_wing"
+            },
+            {
+              "id": "L_blade",
+              "parent": "L_midWing"
+            },
+            {
+              "id": "R_wing",
+              "parent": "body"
+            },
+            {
+              "id": "R_midWing",
+              "parent": "R_wing"
+            },
+            {
+              "id": "R_blade",
+              "parent": "R_midWing"
+            }
+          ],
+          "anchors": {
+            "SOCKET_head": {
+              "bindPosition": [
+                0,
+                0,
+                -33
+              ],
+              "bone": "head"
+            },
+            "SOCKET_interaction": {
+              "bindPosition": [
+                0,
+                4,
+                -35
+              ],
+              "bone": "head"
+            },
+            "SOCKET_center": {
+              "bindPosition": [
+                0,
+                0,
+                0
+              ],
+              "bone": "body"
+            },
+            "SOCKET_wing_L": {
+              "bindPosition": [
+                -58,
+                1,
+                13
+              ],
+              "bone": "L_midWing"
+            },
+            "SOCKET_wing_R": {
+              "bindPosition": [
+                58,
+                1,
+                13
+              ],
+              "bone": "R_midWing"
+            },
+            "SOCKET_braid_L": {
+              "bindPosition": [
+                -16,
+                1,
+                63
+              ],
+              "bone": "L_thread"
+            },
+            "SOCKET_braid_R": {
+              "bindPosition": [
+                16,
+                1,
+                63
+              ],
+              "bone": "R_thread"
+            }
+          },
+          "colliders": [
+            {
+              "type": "box",
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "halfExtents": [
+                12,
+                6.4,
+                25
+              ],
+              "followsAnchor": "SOCKET_center"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                1,
+                -25
+              ],
+              "radius": 10,
+              "followsAnchor": "SOCKET_head"
+            }
+          ],
+          "collision": [
+            {
+              "type": "box",
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "halfExtents": [
+                12,
+                6.4,
+                25
+              ],
+              "followsAnchor": "SOCKET_center"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                1,
+                -25
+              ],
+              "radius": 10,
+              "followsAnchor": "SOCKET_head"
+            }
+          ],
+          "restColliderSpace": "glTF actor axes unless boneLocalMeters provided; bone/anchor indicates intended animated location",
+          "materials": [
+            "SKIN_PRIMARY__skin",
+            "BELLY__belly",
+            "SHELL__shell",
+            "EYE__eye",
+            "PUPIL__dark",
+            "BIOLUMINESCENT__glow",
+            "MEMBRANE__iris",
+            "MEMBRANE__bright"
+          ],
+          "lod": {
+            "nearTriangles": 5452,
+            "farTriangles": 3156,
+            "hysteresisHint": "near above 150 projected px; return far below 105 projected px; keep matching clip and phase"
+          },
+          "safeViewing": {
+            "recommendedApproachMeters": 68,
+            "recommendedFullSilhouetteMeters": 249,
+            "avoidCameraForcing": true
+          },
+          "animations": [
+            {
+              "name": "Idle",
+              "durationSeconds": 9.20833,
+              "loop": true,
+              "meaning": "Membrane flex leads the motion, with the trailing braids following at delayed phase."
+            },
+            {
+              "name": "Soar",
+              "durationSeconds": 8.91667,
+              "loop": true,
+              "meaning": "Membrane flex leads the motion, with the trailing braids following at delayed phase."
+            },
+            {
+              "name": "Glide",
+              "durationSeconds": 11.41667,
+              "loop": true,
+              "meaning": "Membrane flex leads the motion, with the trailing braids following at delayed phase."
+            },
+            {
+              "name": "TurnLeft",
+              "durationSeconds": 8.29167,
+              "loop": false,
+              "meaning": "Membrane flex leads the motion, with the trailing braids following at delayed phase."
+            },
+            {
+              "name": "TurnRight",
+              "durationSeconds": 8.29167,
+              "loop": false,
+              "meaning": "Membrane flex leads the motion, with the trailing braids following at delayed phase."
+            },
+            {
+              "name": "Look",
+              "durationSeconds": 6.70833,
+              "loop": false,
+              "meaning": "Membrane flex leads the motion, with the trailing braids following at delayed phase."
+            },
+            {
+              "name": "Investigate",
+              "durationSeconds": 7.5,
+              "loop": false,
+              "meaning": "Membrane flex leads the motion, with the trailing braids following at delayed phase."
+            }
+          ],
+          "controls": "All clips in place; gameplay owns world translation, aim, request arbitration, camera, triggers and damage.",
+          "encounter": "High, quiet soaring flyby. Membranes are readable encounter clearance references, not invisible solid wall damage.",
+          "paletteVariants": [
+            {
+              "id": "authored",
+              "default": true,
+              "materialsSRGBHex": {}
+            },
+            {
+              "id": "glacier-ray",
+              "default": false,
+              "materialsSRGBHex": {
+                "SKIN_PRIMARY__skin": "#2F6386",
+                "MEMBRANE__iris": "#525EA3",
+                "MEMBRANE__bright": "#65BBCD",
+                "BELLY__belly": "#D9C9E7"
+              },
+              "preserveAlphaAndEmission": true
+            }
+          ],
+          "cameraPolicy": "Maintain normal head tracking and player pilot control. No asset camera.",
+          "sizeBasis": "Native 1 unit = 1 meter; measured near bind mesh in glTF local axes.",
+          "encounterFrequencyHint": "rare"
+        },
+        {
+          "id": "astral-jelly",
+          "displayName": "Astral Jelly",
+          "category": "leviathan",
+          "behavior": "defensive",
+          "behaviorClass": "defensive",
+          "glb": "leviathans/astral-jelly/astral-jelly.glb",
+          "source": "../source/leviathans/astral-jelly/astral-jelly.blend",
+          "blend": "../source/leviathans/astral-jelly/astral-jelly.blend",
+          "farGlb": "leviathans/astral-jelly/astral-jelly-far.glb",
+          "description": "A soft transparent bell reveals organ coils and undersurface cables; nine long tendrils trail beneath its living dome.",
+          "units": "meters",
+          "axes": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "dimensionsMeters": [
+            82.1359,
+            123.8755,
+            81.9489
+          ],
+          "boundsGLB": {
+            "min": [
+              -40.870621,
+              -85.022072,
+              -41.475906
+            ],
+            "max": [
+              41.265274,
+              38.853439,
+              40.472977
+            ]
+          },
+          "skeletonId": "astral-jelly-bind",
+          "bones": [
+            {
+              "id": "ROOT",
+              "parent": null
+            },
+            {
+              "id": "bell",
+              "parent": "ROOT"
+            },
+            {
+              "id": "crown",
+              "parent": "bell"
+            },
+            {
+              "id": "medulla",
+              "parent": "ROOT"
+            },
+            {
+              "id": "oral_00_0",
+              "parent": "medulla"
+            },
+            {
+              "id": "oral_00_1",
+              "parent": "oral_00_0"
+            },
+            {
+              "id": "oral_00_2",
+              "parent": "oral_00_1"
+            },
+            {
+              "id": "oral_00_3",
+              "parent": "oral_00_2"
+            },
+            {
+              "id": "oral_01_0",
+              "parent": "medulla"
+            },
+            {
+              "id": "oral_01_1",
+              "parent": "oral_01_0"
+            },
+            {
+              "id": "oral_01_2",
+              "parent": "oral_01_1"
+            },
+            {
+              "id": "oral_01_3",
+              "parent": "oral_01_2"
+            },
+            {
+              "id": "oral_02_0",
+              "parent": "medulla"
+            },
+            {
+              "id": "oral_02_1",
+              "parent": "oral_02_0"
+            },
+            {
+              "id": "oral_02_2",
+              "parent": "oral_02_1"
+            },
+            {
+              "id": "oral_02_3",
+              "parent": "oral_02_2"
+            },
+            {
+              "id": "oral_03_0",
+              "parent": "medulla"
+            },
+            {
+              "id": "oral_03_1",
+              "parent": "oral_03_0"
+            },
+            {
+              "id": "oral_03_2",
+              "parent": "oral_03_1"
+            },
+            {
+              "id": "oral_03_3",
+              "parent": "oral_03_2"
+            },
+            {
+              "id": "tendril_00_0",
+              "parent": "ROOT"
+            },
+            {
+              "id": "tendril_00_1",
+              "parent": "tendril_00_0"
+            },
+            {
+              "id": "tendril_00_2",
+              "parent": "tendril_00_1"
+            },
+            {
+              "id": "tendril_00_3",
+              "parent": "tendril_00_2"
+            },
+            {
+              "id": "tendril_00_4",
+              "parent": "tendril_00_3"
+            },
+            {
+              "id": "tendril_01_0",
+              "parent": "ROOT"
+            },
+            {
+              "id": "tendril_01_1",
+              "parent": "tendril_01_0"
+            },
+            {
+              "id": "tendril_01_2",
+              "parent": "tendril_01_1"
+            },
+            {
+              "id": "tendril_01_3",
+              "parent": "tendril_01_2"
+            },
+            {
+              "id": "tendril_01_4",
+              "parent": "tendril_01_3"
+            },
+            {
+              "id": "tendril_02_0",
+              "parent": "ROOT"
+            },
+            {
+              "id": "tendril_02_1",
+              "parent": "tendril_02_0"
+            },
+            {
+              "id": "tendril_02_2",
+              "parent": "tendril_02_1"
+            },
+            {
+              "id": "tendril_02_3",
+              "parent": "tendril_02_2"
+            },
+            {
+              "id": "tendril_02_4",
+              "parent": "tendril_02_3"
+            },
+            {
+              "id": "tendril_03_0",
+              "parent": "ROOT"
+            },
+            {
+              "id": "tendril_03_1",
+              "parent": "tendril_03_0"
+            },
+            {
+              "id": "tendril_03_2",
+              "parent": "tendril_03_1"
+            },
+            {
+              "id": "tendril_03_3",
+              "parent": "tendril_03_2"
+            },
+            {
+              "id": "tendril_03_4",
+              "parent": "tendril_03_3"
+            },
+            {
+              "id": "tendril_04_0",
+              "parent": "ROOT"
+            },
+            {
+              "id": "tendril_04_1",
+              "parent": "tendril_04_0"
+            },
+            {
+              "id": "tendril_04_2",
+              "parent": "tendril_04_1"
+            },
+            {
+              "id": "tendril_04_3",
+              "parent": "tendril_04_2"
+            },
+            {
+              "id": "tendril_04_4",
+              "parent": "tendril_04_3"
+            },
+            {
+              "id": "tendril_05_0",
+              "parent": "ROOT"
+            },
+            {
+              "id": "tendril_05_1",
+              "parent": "tendril_05_0"
+            },
+            {
+              "id": "tendril_05_2",
+              "parent": "tendril_05_1"
+            },
+            {
+              "id": "tendril_05_3",
+              "parent": "tendril_05_2"
+            },
+            {
+              "id": "tendril_05_4",
+              "parent": "tendril_05_3"
+            },
+            {
+              "id": "tendril_06_0",
+              "parent": "ROOT"
+            },
+            {
+              "id": "tendril_06_1",
+              "parent": "tendril_06_0"
+            },
+            {
+              "id": "tendril_06_2",
+              "parent": "tendril_06_1"
+            },
+            {
+              "id": "tendril_06_3",
+              "parent": "tendril_06_2"
+            },
+            {
+              "id": "tendril_06_4",
+              "parent": "tendril_06_3"
+            },
+            {
+              "id": "tendril_07_0",
+              "parent": "ROOT"
+            },
+            {
+              "id": "tendril_07_1",
+              "parent": "tendril_07_0"
+            },
+            {
+              "id": "tendril_07_2",
+              "parent": "tendril_07_1"
+            },
+            {
+              "id": "tendril_07_3",
+              "parent": "tendril_07_2"
+            },
+            {
+              "id": "tendril_07_4",
+              "parent": "tendril_07_3"
+            },
+            {
+              "id": "tendril_08_0",
+              "parent": "ROOT"
+            },
+            {
+              "id": "tendril_08_1",
+              "parent": "tendril_08_0"
+            },
+            {
+              "id": "tendril_08_2",
+              "parent": "tendril_08_1"
+            },
+            {
+              "id": "tendril_08_3",
+              "parent": "tendril_08_2"
+            },
+            {
+              "id": "tendril_08_4",
+              "parent": "tendril_08_3"
+            }
+          ],
+          "anchors": {
+            "SOCKET_bell_center": {
+              "bindPosition": [
+                0,
+                16,
+                0
+              ],
+              "bone": "bell"
+            },
+            "SOCKET_warning": {
+              "bindPosition": [
+                0,
+                -6,
+                0
+              ],
+              "bone": "medulla"
+            },
+            "SOCKET_interaction": {
+              "bindPosition": [
+                0,
+                11,
+                -16
+              ],
+              "bone": "ROOT"
+            },
+            "SOCKET_attack_origin": {
+              "bindPosition": [
+                -4.874497,
+                -57.04,
+                -11.581006
+              ],
+              "bone": "tendril_02_3"
+            },
+            "SOCKET_oral_tip": {
+              "bindPosition": [
+                4.00347,
+                -53.85,
+                -5.515303
+              ],
+              "bone": "oral_01_3"
+            },
+            "SOCKET_tendril_tip_L": {
+              "bindPosition": [
+                -10.026373,
+                -76.0,
+                17.185127
+              ],
+              "bone": "tendril_05_4"
+            },
+            "SOCKET_tendril_tip_R": {
+              "bindPosition": [
+                4.728278,
+                -76.0,
+                -8.652803
+              ],
+              "bone": "tendril_01_4"
+            }
+          },
+          "colliders": [
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                15,
+                0
+              ],
+              "radius": 25,
+              "followsAnchor": "SOCKET_bell_center"
+            }
+          ],
+          "collision": [
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                15,
+                0
+              ],
+              "radius": 25,
+              "followsAnchor": "SOCKET_bell_center"
+            }
+          ],
+          "restColliderSpace": "glTF actor axes unless boneLocalMeters provided; bone/anchor indicates intended animated location",
+          "materials": [
+            "MEMBRANE__skin",
+            "BIOLUMINESCENT__glow",
+            "SHELL__shell",
+            "BIOLUMINESCENT__fuchsia",
+            "SHELL__bright",
+            "GLASS__veil",
+            "ORGAN__iris"
+          ],
+          "lod": {
+            "nearTriangles": 28598,
+            "farTriangles": 14640,
+            "hysteresisHint": "near above 150 projected px; return far below 105 projected px; keep matching clip and phase"
+          },
+          "safeViewing": {
+            "recommendedApproachMeters": 68,
+            "recommendedFullSilhouetteMeters": 217,
+            "avoidCameraForcing": true
+          },
+          "animations": [
+            {
+              "name": "Idle",
+              "durationSeconds": 11,
+              "loop": true,
+              "meaning": "Contraction travels from bell into radial tendrils; no detached particles."
+            },
+            {
+              "name": "Pulse",
+              "durationSeconds": 8.79167,
+              "loop": true,
+              "meaning": "Contraction travels from bell into radial tendrils; no detached particles."
+            },
+            {
+              "name": "Travel",
+              "durationSeconds": 10.29167,
+              "loop": true,
+              "meaning": "Contraction travels from bell into radial tendrils; no detached particles."
+            },
+            {
+              "name": "Look",
+              "durationSeconds": 7.08333,
+              "loop": false,
+              "meaning": "Contraction travels from bell into radial tendrils; no detached particles."
+            },
+            {
+              "name": "WarningPulse",
+              "durationSeconds": 6.70833,
+              "loop": false,
+              "meaning": "Contraction travels from bell into radial tendrils; no detached particles."
+            },
+            {
+              "name": "TentacleStrike",
+              "durationSeconds": 5.70833,
+              "loop": false,
+              "meaning": "Contraction travels from bell into radial tendrils; no detached particles."
+            },
+            {
+              "name": "Retreat",
+              "durationSeconds": 8.04167,
+              "loop": false,
+              "meaning": "Contraction travels from bell into radial tendrils; no detached particles."
+            }
+          ],
+          "controls": "All clips in place; gameplay owns world translation, aim, request arbitration, camera, triggers and damage.",
+          "encounter": "Default cruise peacefully; reserve defensive trigger for deliberate disturbance. TentacleStrike shows the pose and actual socket, no active hit/sweep.",
+          "transparency": "Intentional one thin glTF BLEND shell, backface culled; avoid depth-writing it into other transparent layers.",
+          "paletteVariants": [
+            {
+              "id": "authored",
+              "default": true,
+              "materialsSRGBHex": {}
+            },
+            {
+              "id": "lilac-medusa",
+              "default": false,
+              "materialsSRGBHex": {
+                "GLASS__veil": "#A88DE7",
+                "SHELL__shell": "#7669C5",
+                "MEMBRANE__skin": "#AA82D7"
+              },
+              "preserveAlphaAndEmission": true
+            }
+          ],
+          "cameraPolicy": "Maintain normal head tracking and player pilot control. No asset camera.",
+          "sizeBasis": "Native 1 unit = 1 meter; measured near bind mesh in glTF local axes.",
+          "encounterFrequencyHint": "rare"
+        },
+        {
+          "id": "iron-maw",
+          "displayName": "Iron Maw",
+          "category": "leviathan",
+          "behavior": "hostile",
+          "behaviorClass": "hostile",
+          "glb": "leviathans/iron-maw/iron-maw.glb",
+          "source": "../source/leviathans/iron-maw/iron-maw.blend",
+          "blend": "../source/leviathans/iron-maw/iron-maw.blend",
+          "farGlb": "leviathans/iron-maw/iron-maw-far.glb",
+          "description": "A broad rust-and-violet armored hunter with overlapping load-bearing plates and two independently closing raptorial pincers.",
+          "units": "meters",
+          "axes": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "dimensionsMeters": [
+            72.0,
+            30.7407,
+            92.9
+          ],
+          "boundsGLB": {
+            "min": [
+              -36.0,
+              -13.981991,
+              -44.900002
+            ],
+            "max": [
+              36.0,
+              16.758677,
+              48.0
+            ]
+          },
+          "skeletonId": "iron-maw-bind",
+          "bones": [
+            {
+              "id": "ROOT",
+              "parent": null
+            },
+            {
+              "id": "thorax",
+              "parent": "ROOT"
+            },
+            {
+              "id": "skull",
+              "parent": "thorax"
+            },
+            {
+              "id": "jaw",
+              "parent": "skull"
+            },
+            {
+              "id": "L_pincer",
+              "parent": "thorax"
+            },
+            {
+              "id": "L_claw",
+              "parent": "L_pincer"
+            },
+            {
+              "id": "L_opposable",
+              "parent": "L_claw"
+            },
+            {
+              "id": "R_pincer",
+              "parent": "thorax"
+            },
+            {
+              "id": "R_claw",
+              "parent": "R_pincer"
+            },
+            {
+              "id": "R_opposable",
+              "parent": "R_claw"
+            },
+            {
+              "id": "abdomen",
+              "parent": "ROOT"
+            },
+            {
+              "id": "flange",
+              "parent": "abdomen"
+            },
+            {
+              "id": "L_trim",
+              "parent": "abdomen"
+            },
+            {
+              "id": "L_trim_tip",
+              "parent": "L_trim"
+            },
+            {
+              "id": "R_trim",
+              "parent": "abdomen"
+            },
+            {
+              "id": "R_trim_tip",
+              "parent": "R_trim"
+            }
+          ],
+          "anchors": {
+            "SOCKET_body": {
+              "bindPosition": [
+                0,
+                0,
+                0
+              ],
+              "bone": "thorax"
+            },
+            "SOCKET_head": {
+              "bindPosition": [
+                0,
+                1,
+                -24
+              ],
+              "bone": "skull"
+            },
+            "SOCKET_mouth": {
+              "bindPosition": [
+                0,
+                -4,
+                -39
+              ],
+              "bone": "skull"
+            },
+            "SOCKET_attack_origin": {
+              "bindPosition": [
+                0,
+                -4,
+                -40
+              ],
+              "bone": "skull"
+            },
+            "SOCKET_claw_L": {
+              "bindPosition": [
+                -15,
+                -5,
+                -44
+              ],
+              "bone": "L_claw"
+            },
+            "SOCKET_claw_R": {
+              "bindPosition": [
+                15,
+                -5,
+                -44
+              ],
+              "bone": "R_claw"
+            },
+            "SOCKET_aft": {
+              "bindPosition": [
+                0,
+                1,
+                32
+              ],
+              "bone": "flange"
+            }
+          },
+          "colliders": [
+            {
+              "type": "box",
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "halfExtents": [
+                18.5,
+                10,
+                20
+              ],
+              "followsAnchor": "SOCKET_body"
+            },
+            {
+              "type": "box",
+              "center": [
+                0,
+                -2,
+                -26
+              ],
+              "halfExtents": [
+                13.0,
+                8,
+                11
+              ],
+              "followsAnchor": "SOCKET_head"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                1,
+                32
+              ],
+              "radius": 7.5,
+              "followsAnchor": "SOCKET_aft"
+            }
+          ],
+          "collision": [
+            {
+              "type": "box",
+              "center": [
+                0,
+                0,
+                0
+              ],
+              "halfExtents": [
+                18.5,
+                10,
+                20
+              ],
+              "followsAnchor": "SOCKET_body"
+            },
+            {
+              "type": "box",
+              "center": [
+                0,
+                -2,
+                -26
+              ],
+              "halfExtents": [
+                13.0,
+                8,
+                11
+              ],
+              "followsAnchor": "SOCKET_head"
+            },
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                1,
+                32
+              ],
+              "radius": 7.5,
+              "followsAnchor": "SOCKET_aft"
+            }
+          ],
+          "restColliderSpace": "glTF actor axes unless boneLocalMeters provided; bone/anchor indicates intended animated location",
+          "materials": [
+            "MOUTH__mouth",
+            "ARMOR__shell",
+            "SHELL__bright",
+            "ARMOR__iris",
+            "PUPIL__dark",
+            "EYE__eye",
+            "CLAW__tooth",
+            "BIOLUMINESCENT__glow",
+            "BELLY__belly",
+            "SKIN_PRIMARY__skin"
+          ],
+          "lod": {
+            "nearTriangles": 6940,
+            "farTriangles": 4020,
+            "hysteresisHint": "near above 150 projected px; return far below 105 projected px; keep matching clip and phase"
+          },
+          "safeViewing": {
+            "recommendedApproachMeters": 56,
+            "recommendedFullSilhouetteMeters": 172,
+            "avoidCameraForcing": true
+          },
+          "animations": [
+            {
+              "name": "Idle",
+              "durationSeconds": 8,
+              "loop": true,
+              "meaning": "Jointed closing pincers, heavy abdomen rank movement; gameplay supplies actor displacement and physical targeting."
+            },
+            {
+              "name": "Travel",
+              "durationSeconds": 8.75,
+              "loop": true,
+              "meaning": "Jointed closing pincers, heavy abdomen rank movement; gameplay supplies actor displacement and physical targeting."
+            },
+            {
+              "name": "Threat",
+              "durationSeconds": 6,
+              "loop": false,
+              "meaning": "Jointed closing pincers, heavy abdomen rank movement; gameplay supplies actor displacement and physical targeting."
+            },
+            {
+              "name": "Charge",
+              "durationSeconds": 4.5,
+              "loop": false,
+              "meaning": "Jointed closing pincers, heavy abdomen rank movement; gameplay supplies actor displacement and physical targeting."
+            },
+            {
+              "name": "MandibleStrike",
+              "durationSeconds": 4.91667,
+              "loop": false,
+              "meaning": "Jointed closing pincers, heavy abdomen rank movement; gameplay supplies actor displacement and physical targeting."
+            },
+            {
+              "name": "TurnLeft",
+              "durationSeconds": 7,
+              "loop": false,
+              "meaning": "Jointed closing pincers, heavy abdomen rank movement; gameplay supplies actor displacement and physical targeting."
+            },
+            {
+              "name": "TurnRight",
+              "durationSeconds": 7,
+              "loop": false,
+              "meaning": "Jointed closing pincers, heavy abdomen rank movement; gameplay supplies actor displacement and physical targeting."
+            },
+            {
+              "name": "Retreat",
+              "durationSeconds": 7.41667,
+              "loop": false,
+              "meaning": "Jointed closing pincers, heavy abdomen rank movement; gameplay supplies actor displacement and physical targeting."
+            }
+          ],
+          "controls": "All clips in place; gameplay owns world translation, aim, request arbitration, camera, triggers and damage.",
+          "encounter": "Distant Threat telegraph before Charge. No automatic player tracking, velocity or damage. Visual claws are not general proximity hazards.",
+          "paletteVariants": [
+            {
+              "id": "authored",
+              "default": true,
+              "materialsSRGBHex": {}
+            },
+            {
+              "id": "cinder-maw",
+              "default": false,
+              "materialsSRGBHex": {
+                "SKIN_PRIMARY__skin": "#624B64",
+                "ARMOR__iris": "#483552",
+                "ARMOR__shell": "#8B425F",
+                "SHELL__bright": "#DC8664"
+              },
+              "preserveAlphaAndEmission": true
+            }
+          ],
+          "cameraPolicy": "Maintain normal head tracking and player pilot control. No asset camera.",
+          "sizeBasis": "Native 1 unit = 1 meter; measured near bind mesh in glTF local axes.",
+          "encounterFrequencyHint": "rare"
+        },
+        {
+          "id": "solar-grazer",
+          "displayName": "Solar Grazer",
+          "category": "leviathan",
+          "behavior": "peaceful",
+          "behaviorClass": "peaceful",
+          "glb": "leviathans/solar-grazer/solar-grazer.glb",
+          "source": "../source/leviathans/solar-grazer/solar-grazer.blend",
+          "blend": "../source/leviathans/solar-grazer/solar-grazer.blend",
+          "farGlb": "leviathans/solar-grazer/solar-grazer-far.glb",
+          "description": "A colossal six-lobed living astrolabe with radial sight spots and five helical fine filter tendrils.",
+          "units": "meters",
+          "axes": {
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ]
+          },
+          "dimensionsMeters": [
+            111.7983,
+            125.004,
+            80.6879
+          ],
+          "boundsGLB": {
+            "min": [
+              -57.530373,
+              -60.543324,
+              -25.0
+            ],
+            "max": [
+              54.267921,
+              64.460709,
+              55.687859
+            ]
+          },
+          "skeletonId": "solar-grazer-bind",
+          "bones": [
+            {
+              "id": "ROOT",
+              "parent": null
+            },
+            {
+              "id": "bulb",
+              "parent": "ROOT"
+            },
+            {
+              "id": "face",
+              "parent": "bulb"
+            },
+            {
+              "id": "solar_vane_0_0",
+              "parent": "bulb"
+            },
+            {
+              "id": "solar_vane_0_1",
+              "parent": "solar_vane_0_0"
+            },
+            {
+              "id": "solar_vane_0_2",
+              "parent": "solar_vane_0_1"
+            },
+            {
+              "id": "solar_vane_1_0",
+              "parent": "bulb"
+            },
+            {
+              "id": "solar_vane_1_1",
+              "parent": "solar_vane_1_0"
+            },
+            {
+              "id": "solar_vane_1_2",
+              "parent": "solar_vane_1_1"
+            },
+            {
+              "id": "solar_vane_2_0",
+              "parent": "bulb"
+            },
+            {
+              "id": "solar_vane_2_1",
+              "parent": "solar_vane_2_0"
+            },
+            {
+              "id": "solar_vane_2_2",
+              "parent": "solar_vane_2_1"
+            },
+            {
+              "id": "solar_vane_3_0",
+              "parent": "bulb"
+            },
+            {
+              "id": "solar_vane_3_1",
+              "parent": "solar_vane_3_0"
+            },
+            {
+              "id": "solar_vane_3_2",
+              "parent": "solar_vane_3_1"
+            },
+            {
+              "id": "solar_vane_4_0",
+              "parent": "bulb"
+            },
+            {
+              "id": "solar_vane_4_1",
+              "parent": "solar_vane_4_0"
+            },
+            {
+              "id": "solar_vane_4_2",
+              "parent": "solar_vane_4_1"
+            },
+            {
+              "id": "solar_vane_5_0",
+              "parent": "bulb"
+            },
+            {
+              "id": "solar_vane_5_1",
+              "parent": "solar_vane_5_0"
+            },
+            {
+              "id": "solar_vane_5_2",
+              "parent": "solar_vane_5_1"
+            },
+            {
+              "id": "keel",
+              "parent": "ROOT"
+            },
+            {
+              "id": "reef_fibre_0_0",
+              "parent": "keel"
+            },
+            {
+              "id": "reef_fibre_0_1",
+              "parent": "reef_fibre_0_0"
+            },
+            {
+              "id": "reef_fibre_0_2",
+              "parent": "reef_fibre_0_1"
+            },
+            {
+              "id": "reef_fibre_0_3",
+              "parent": "reef_fibre_0_2"
+            },
+            {
+              "id": "reef_fibre_1_0",
+              "parent": "keel"
+            },
+            {
+              "id": "reef_fibre_1_1",
+              "parent": "reef_fibre_1_0"
+            },
+            {
+              "id": "reef_fibre_1_2",
+              "parent": "reef_fibre_1_1"
+            },
+            {
+              "id": "reef_fibre_1_3",
+              "parent": "reef_fibre_1_2"
+            },
+            {
+              "id": "reef_fibre_2_0",
+              "parent": "keel"
+            },
+            {
+              "id": "reef_fibre_2_1",
+              "parent": "reef_fibre_2_0"
+            },
+            {
+              "id": "reef_fibre_2_2",
+              "parent": "reef_fibre_2_1"
+            },
+            {
+              "id": "reef_fibre_2_3",
+              "parent": "reef_fibre_2_2"
+            },
+            {
+              "id": "reef_fibre_3_0",
+              "parent": "keel"
+            },
+            {
+              "id": "reef_fibre_3_1",
+              "parent": "reef_fibre_3_0"
+            },
+            {
+              "id": "reef_fibre_3_2",
+              "parent": "reef_fibre_3_1"
+            },
+            {
+              "id": "reef_fibre_3_3",
+              "parent": "reef_fibre_3_2"
+            },
+            {
+              "id": "reef_fibre_4_0",
+              "parent": "keel"
+            },
+            {
+              "id": "reef_fibre_4_1",
+              "parent": "reef_fibre_4_0"
+            },
+            {
+              "id": "reef_fibre_4_2",
+              "parent": "reef_fibre_4_1"
+            },
+            {
+              "id": "reef_fibre_4_3",
+              "parent": "reef_fibre_4_2"
+            }
+          ],
+          "anchors": {
+            "SOCKET_body": {
+              "bindPosition": [
+                0,
+                0,
+                0
+              ],
+              "bone": "bulb"
+            },
+            "SOCKET_look": {
+              "bindPosition": [
+                0,
+                0,
+                -23
+              ],
+              "bone": "face"
+            },
+            "SOCKET_interaction": {
+              "bindPosition": [
+                0,
+                0,
+                -29
+              ],
+              "bone": "face"
+            },
+            "SOCKET_solar_focus": {
+              "bindPosition": [
+                0,
+                0,
+                -36
+              ],
+              "bone": "ROOT"
+            },
+            "SOCKET_collector_upper": {
+              "bindPosition": [
+                1.763297,
+                62.94355,
+                8.7
+              ],
+              "bone": "solar_vane_1_2"
+            },
+            "SOCKET_collector_lower": {
+              "bindPosition": [
+                -0.752322,
+                -58.046829,
+                8.7
+              ],
+              "bone": "solar_vane_4_2"
+            },
+            "SOCKET_tendril_tip": {
+              "bindPosition": [
+                13.783615,
+                32.259324,
+                41.673858
+              ],
+              "bone": "reef_fibre_0_3"
+            }
+          },
+          "colliders": [
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                0,
+                -3
+              ],
+              "radius": 13.5,
+              "followsAnchor": "SOCKET_body"
+            }
+          ],
+          "collision": [
+            {
+              "type": "sphere",
+              "center": [
+                0,
+                0,
+                -3
+              ],
+              "radius": 13.5,
+              "followsAnchor": "SOCKET_body"
+            }
+          ],
+          "restColliderSpace": "glTF actor axes unless boneLocalMeters provided; bone/anchor indicates intended animated location",
+          "materials": [
+            "SHELL__shell",
+            "BIOLUMINESCENT__glow",
+            "BIOLUMINESCENT__aqua",
+            "BELLY__belly",
+            "SKIN_PRIMARY__skin",
+            "SHELL__bright",
+            "MEMBRANE__iris",
+            "EYE__eye",
+            "PUPIL__dark"
+          ],
+          "lod": {
+            "nearTriangles": 15132,
+            "farTriangles": 7926,
+            "hysteresisHint": "near above 150 projected px; return far below 105 projected px; keep matching clip and phase"
+          },
+          "safeViewing": {
+            "recommendedApproachMeters": 58,
+            "recommendedFullSilhouetteMeters": 210,
+            "avoidCameraForcing": true
+          },
+          "animations": [
+            {
+              "name": "Idle",
+              "durationSeconds": 10.79167,
+              "loop": true,
+              "meaning": "Organic lobes vary independently, body performs gentle star-facing gestures, trailing filters counterbalance."
+            },
+            {
+              "name": "Travel",
+              "durationSeconds": 11.08333,
+              "loop": true,
+              "meaning": "Organic lobes vary independently, body performs gentle star-facing gestures, trailing filters counterbalance."
+            },
+            {
+              "name": "SolarFeed",
+              "durationSeconds": 14,
+              "loop": true,
+              "meaning": "Organic lobes vary independently, body performs gentle star-facing gestures, trailing filters counterbalance."
+            },
+            {
+              "name": "Look",
+              "durationSeconds": 7.91667,
+              "loop": false,
+              "meaning": "Organic lobes vary independently, body performs gentle star-facing gestures, trailing filters counterbalance."
+            },
+            {
+              "name": "TurnLeft",
+              "durationSeconds": 9.70833,
+              "loop": false,
+              "meaning": "Organic lobes vary independently, body performs gentle star-facing gestures, trailing filters counterbalance."
+            },
+            {
+              "name": "TurnRight",
+              "durationSeconds": 9.70833,
+              "loop": false,
+              "meaning": "Organic lobes vary independently, body performs gentle star-facing gestures, trailing filters counterbalance."
+            },
+            {
+              "name": "PeacefulInteraction",
+              "durationSeconds": 10.29167,
+              "loop": false,
+              "meaning": "Organic lobes vary independently, body performs gentle star-facing gestures, trailing filters counterbalance."
+            }
+          ],
+          "controls": "All clips in place; gameplay owns world translation, aim, request arbitration, camera, triggers and damage.",
+          "encounter": "Slow ceremonial SolarFeed gesture; orient its far actor toward stellar source. Soft emissive golden membranes do not pulse shader exposure.",
+          "paletteVariants": [
+            {
+              "id": "authored",
+              "default": true,
+              "materialsSRGBHex": {}
+            },
+            {
+              "id": "late-sunset-grazer",
+              "default": false,
+              "materialsSRGBHex": {
+                "SKIN_PRIMARY__skin": "#9C527D",
+                "MEMBRANE__iris": "#EFA66B",
+                "SHELL__shell": "#784866",
+                "BELLY__belly": "#AD5986"
+              },
+              "preserveAlphaAndEmission": true
+            }
+          ],
+          "cameraPolicy": "Maintain normal head tracking and player pilot control. No asset camera.",
+          "sizeBasis": "Native 1 unit = 1 meter; measured near bind mesh in glTF local axes.",
+          "encounterFrequencyHint": "rare"
+        }
+      ],
+      "defaultScale": 1,
+      "coordinates": "+Y up, -Z forward, +X right in runtime",
+      "behavior": "Peaceful, defensive and hostile are encounter metadata; actors never trigger attacks on their own."
+    }
+  },
+  "pathPolicy": "Asset paths and category manifest paths are relative to runtime/. Blender paths begin ../source/. Use the global asset catalog for exact measured bounds and full material definitions."
+}

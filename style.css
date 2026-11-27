@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  font-family: system-ui, sans-serif;
+}
+
+#distance {
+  z-index: 2;
+  position: fixed;
+  bottom: 1rem;
+  left: 1.5rem;
+  margin: 0;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+#game-over {
+  position: fixed;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 1.5rem 2.5rem;
+  text-align: center;
+  border: 1px solid #516074;
+  background: #101620;
+  border-radius: 0.75rem;
+}
+
+#game-over h1 { margin: 0; }
+#restart { padding: 0.6rem 1.4rem; font: inherit; cursor: pointer; }
+
+#shipyard { position: fixed; inset: 0; z-index: 5; overflow: auto; box-sizing: border-box; background: #0a111c; color: #f1f6fc; padding: clamp(16px, 4vw, 64px); font-family: Inter, system-ui, sans-serif; }
+.yard-heading, .ship-bay header, .yard-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.yard-heading { max-width: 1320px; margin: 0 auto 24px; }
+.yard-heading h1 { font-size: clamp(32px, 5vw, 58px); letter-spacing: -.055em; margin: 0; }
+#yard-balance { color: #ffcd68; font-variant-numeric: tabular-nums; }
+.yard-layout { max-width: 1320px; margin: auto; display: grid; grid-template-columns: minmax(0, 2fr) minmax(235px, 1fr); gap: 20px; }
+.ship-bay, .yard-shop { background: #101b29; padding: clamp(16px, 2.2vw, 32px); border: 1px solid #293a50; border-radius: 14px; }
+#shipyard h2 { margin: 0; font-size: 1.45rem; }
+#ship-view { width: 100%; height: clamp(210px, 45vh, 520px); display: block; touch-action: none; cursor: grab; }
+#ship-status, #upgrade-note { color: #b2c6da; line-height: 1.5; overflow-wrap: anywhere; }
+.yard-actions { justify-content: flex-start; }
+.yard-shop { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+.yard-shop label { display: grid; gap: 6px; font-size: .875rem; }
+#shipyard button, #shipyard select, #return-yard { padding: 9px 12px; border-radius: 7px; border: 1px solid #52687f; background: #1c2b3c; color: white; font: inherit; cursor: pointer; }
+#shipyard button:disabled { opacity: .5; cursor: default; }
+#shipyard #play-ship { margin-top: auto; padding: 12px; background: #b8ecdb; color: #12251f; font-weight: 700; }
+@media (max-width: 760px) { .yard-layout { grid-template-columns: 1fr; } }
+
+.survey-selection { margin: 1.5rem 0 0; padding: .85rem 0 0; border: 0; border-top: 1px solid #34465a; display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
+.survey-selection legend { padding: 0 .6rem 0 0; font-weight: 650; color: #cce6e0; }
+.survey-selection label { display: grid; gap: .3rem; font-size: .82rem; color: #c8d4e1; }
+.survey-selection input { box-sizing: border-box; width: 9rem; padding: 9px 10px; border: 1px solid #52687f; border-radius: 7px; color: white; background: #1c2b3c; font: inherit; }
+#survey-hud { position: fixed; top: 1rem; left: 1rem; z-index: 2; max-width: min(28rem,calc(100vw - 4rem)); padding: .8rem 1rem; border-radius: .5rem; background: rgba(8,20,32,.86); color: #ebf5f7; border-left: 3px solid #a8dcd1; font-size: .86rem; }
+#survey-title { font-size: 1rem; }
+#survey-readout { white-space: pre-line; line-height: 1.45; margin: .3rem 0 .5rem; font-variant-numeric: tabular-nums; color: #d8e3e9; }
+#survey-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
+#survey-buttons button { border: 1px solid #6e898f; border-radius: .35rem; background: #20363e; color: #effdfa; padding: .4rem .65rem; font: inherit; cursor: pointer; }
+#survey-buttons button:disabled { opacity: .55; }
+
+#hangar-tools{display:none}
+.in-hangar #hangar-tools{position:fixed;top:12px;left:12px;z-index:8;display:flex;gap:.6rem;align-items:center;font:14px system-ui}
+#hangar-tools button,#hangar-tools span{background:#122438;color:#edf9ff;border:1px solid #548fa7;border-radius:6px;padding:.5rem .8rem}
+.in-hangar:not(.yard-menu) #shipyard{display:none}
+.in-hangar.yard-menu #shipyard{padding-top:4rem}
+.a-fullscreen .a-enter-vr{z-index:10}
+
+#shipyard > details { max-width: 1320px; margin: 0 auto 1rem; }
+#shipyard > details summary { cursor: pointer; margin-bottom: .5rem; }
+#yard-preview:not([hidden]) { display: block; max-width: 100%; border-radius: 7px; margin: .65rem 0; }

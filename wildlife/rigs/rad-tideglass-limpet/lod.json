@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/rad-tideglass-limpet/rad-tideglass-limpet-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 4530,
+  "nearTriangles": 7444,
+  "reductionPercent": 39.1,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "lamp_pleated_urn",
+  "name": "Pleated Urn Lamp",
+  "category": "Interiors",
+  "worker": "dream_interior",
+  "status": "complete",
+  "paths": {
+    "blend": "Blender/Interiors/lamp_pleated_urn.blend",
+    "glb": "GLB/Interiors/lamp_pleated_urn.glb",
+    "preview": "Previews/Interiors/lamp_pleated_urn.png",
+    "manifest": "Manifests/Interiors/lamp_pleated_urn.json"
+  },
+  "dimensions_m": {
+    "x_width": 0.356,
+    "y_depth": 0.356,
+    "z_height": 0.521
+  },
+  "triangles": 1316,
+  "materials": [
+    "Antique brass",
+    "Lucent sea glass",
+    "Midnight lacquer",
+    "Organza pleat",
+    "Pale gilt",
+    "Plumwood",
+    "Verdigris silk",
+    "Warm organza"
+  ],
+  "procedural_use": "Snap base to a desk or nightstand. Add a low-intensity warm light at GLOW when wanted.",
+  "collider_notes": "No collider needed for normal play; optional interaction sphere at shade.",
+  "sockets": {
+    "GLOW": {
+      "position_m": [
+        0,
+        0,
+        0.378
+      ],
+      "forward": [
+        0,
+        1,
+        0
+      ],
+      "purpose": "Runtime warm point-light anchor; no light exported"
+    }
+  },
+  "socket_space": "Blender right-handed Z-up. Convert to glTF with (x,y,z) -> (x,z,-y).",
+  "orientation": "Blender Z-up source, glTF Y-up export. Root at ground-projected center with applied unit scales.",
+  "qa": {
+    "blender_version": "4.3.2",
+    "clean_glb_reimport": true,
+    "roundtrip_triangles": 1316,
+    "bounds_match_1mm": true,
+    "uv0_all_meshes": true,
+    "all_sockets_reimported": true,
+    "preview_visually_reviewed": true,
+    "finite_exported_positions_and_normals": true,
+    "zero_area_triangles_at_1e_minus_12_m2": 0
+  }
+}

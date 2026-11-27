@@ -1,0 +1,179 @@
+{
+  "id": "env_flooded_vestibule_01",
+  "name": "Flooded Vestibule / Gate of the Former Tide",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_flooded_vestibule_01.blend",
+    "glb": "GLB/Environments/env_flooded_vestibule_01.glb",
+    "preview": "Previews/Environments/env_flooded_vestibule_01.png",
+    "manifest": "Manifests/Environments/env_flooded_vestibule_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      3.3699
+    ],
+    "gltf_xyz": [
+      8.0,
+      3.3699,
+      8.0
+    ]
+  },
+  "triangle_count": 2061,
+  "materials": [
+    "LN_ENV_Foliage",
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Underwater ruins tile with a silted floor, intact corner arch, broken reliquary and kelp. Four 2.1m open mid-edge walk sockets at z=0. Place in water or fog supplied by the game. No water, fog or baked caustics in the GLB.",
+  "collision": {
+    "type": "compound",
+    "support_box_size_blender_xyz": [
+      8,
+      8,
+      0.44
+    ],
+    "support_top_z": 0,
+    "obstacles_blender_x_y_radius_height": [
+      [
+        -3.5,
+        2.67,
+        0.39,
+        1.68
+      ],
+      [
+        -1.54,
+        2.67,
+        0.39,
+        1.68
+      ],
+      [
+        2.66,
+        -2.66,
+        0.78,
+        1.48
+      ]
+    ],
+    "notes": "Use a box support and simple collision proxies for the listed obstacles, without collider geometry in the visual GLB. For the overhead arch only add a box spanning the top of the piers, centered at (-2.52,2.67,2.52), size (2.32,0.60,0.82); leave the gap between the piers clear."
+  },
+  "sockets": {
+    "socket_east": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ]
+    },
+    "socket_north": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "socket_west": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "socket_south": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root at (0,0,0) on center walk surface. 1m units.",
+  "components": [
+    "01 \u2022 Silted vestibule",
+    "02 \u2022 Gate of the former tide",
+    "03 \u2022 Broken reliquary",
+    "04 \u2022 Kelp and sea fans",
+    "05 \u2022 Current rose"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export, clean GLB reimport; triangle/extents match, all meshes have UVs and vertex colors; sockets present.",
+    "reimport_triangles": 2061,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      3.3699
+    ],
+    "preview": "Rendered from reimported GLB",
+    "glb_bytes": 190412
+  }
+}

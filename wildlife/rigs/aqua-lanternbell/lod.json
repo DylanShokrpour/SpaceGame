@@ -1,0 +1,9 @@
+{
+  "glb": "rigs/aqua-lanternbell/aqua-lanternbell-far.glb",
+  "sameBind": true,
+  "sameClipsAndSlotIds": true,
+  "triangles": 3722,
+  "nearTriangles": 5840,
+  "reductionPercent": 36.3,
+  "recommended": "Select when projected creature height is below ~110 px using hysteresis; independently throttle far animation updates. Preserve the same species configuration and playback phase."
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ribboncap_elder",
+  "name": "Ribboncap Elder",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/ribboncap_elder.blend",
+    "glb": "GLB/Nature/ribboncap_elder.glb",
+    "preview": "Previews/Nature/ribboncap_elder.png"
+  },
+  "dimensions_m": {
+    "width_x": 3.3894,
+    "depth_y_blender": 2.4964,
+    "height_z_blender": 3.6172
+  },
+  "triangles": 3684,
+  "materials": [
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "Towering rosewood mushrooms with ivory cap flecks and sculpted gills for elevated eye-level detail.",
+  "collision_notes": "Capsule on tallest stipe only if needed; caps are not walk surfaces.",
+  "placement_clearance": "Keep largest cap at least 1.55 m from the center of a narrow path. Flat ground at the base.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source."
+}

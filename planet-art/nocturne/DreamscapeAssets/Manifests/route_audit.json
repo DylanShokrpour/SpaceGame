@@ -1,0 +1,16 @@
+{
+  "route": [
+    "schoolroom_afterbell",
+    "gallery_of_sleep",
+    "env_lodestar_island_01"
+  ],
+  "hinged_threshold": "lunar_latch",
+  "closed_center_stopped": true,
+  "closed_mesh": "DoorLeaf \u2022 HINGE",
+  "floor_samples": 111,
+  "floor_failures": [],
+  "clearance_rays": 9,
+  "obstacles": [],
+  "note": "Neutral rotation and specific 8m room \u2192 4m hallway \u2192 8m island path only. Not a gameplay physics test.",
+  "passed": true
+}

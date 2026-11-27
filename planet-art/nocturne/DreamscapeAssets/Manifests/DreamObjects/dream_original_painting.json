@@ -1,0 +1,99 @@
+{
+  "id": "dream_original_painting",
+  "name": "River to the Moon",
+  "category": "DreamObjects",
+  "worker": "DreamObjects",
+  "status": "validated",
+  "files": {
+    "blend": "Blender/DreamObjects/dream_original_painting.blend",
+    "glb": "GLB/DreamObjects/dream_original_painting.glb",
+    "preview": "Previews/DreamObjects/dream_original_painting.png",
+    "manifest": "Manifests/DreamObjects/dream_original_painting.json"
+  },
+  "dimensions_m": {
+    "width_x": 0.91,
+    "depth_y": 0.124,
+    "height_z": 0.7
+  },
+  "bounds_blender_xyz_m": [
+    [
+      -0.455,
+      -0.091,
+      0.0
+    ],
+    [
+      0.455,
+      0.033,
+      0.7
+    ]
+  ],
+  "triangles": 1776,
+  "materials": [
+    "Blue charcoal pigment",
+    "Indigo-ground linen",
+    "Ivory porcelain",
+    "Malachite river pigment",
+    "Midnight enamel",
+    "Mulberry lacquer",
+    "Old pale moon pigment",
+    "River haze pigment",
+    "Sand-gold bevel",
+    "Sleeping phosphor",
+    "Twilight violet pigment",
+    "Umber mauve pigment",
+    "Worn orrery brass"
+  ],
+  "intended_use": "A framed, original geometric painting of an uphill, moonlit river and an upside-down tower. Art is embedded as small colored mesh layers, with no texture dependencies or external reference art.",
+  "colliders": [
+    {
+      "shape": "box",
+      "center_xyz_blender_m": [
+        0,
+        -0.032,
+        0.35
+      ],
+      "size_xyz_blender_m": [
+        0.9,
+        0.1,
+        0.7
+      ]
+    }
+  ],
+  "collider_note": "Suggested gameplay proxies, not embedded. Empty means a decorative noncolliding prop.",
+  "pivots": [],
+  "origin": "Placement root is (0,0,0). Blender +Z up, forward -Y; glTF +Y up, forward +Z.",
+  "validation": {
+    "method": "Independently imported the GLB in a new Blender scene; checked mesh names, bounds, UV0, applied scale, triangle count.",
+    "mesh_nodes": 1,
+    "triangles": 1776
+  },
+  "sockets": [
+    {
+      "name": "wall_hanger",
+      "type": "logical",
+      "position_blender_xyz_m": [
+        0,
+        0.033,
+        0.62
+      ],
+      "position_gltf_xyz_m": [
+        0,
+        0.62,
+        -0.033
+      ],
+      "direction_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "direction_gltf_xyz": [
+        0,
+        0,
+        -1
+      ],
+      "description": "Sawtooth point on rear. Align wall plane with Blender Y=0.033 if mounting flush."
+    }
+  ],
+  "coordinates": "Dimensions and collision data in Blender meters unless otherwise labeled: (x,y,z) in Blender = (x,z,-y) in glTF/Three.js.",
+  "uv_usage": "UV0 is local meter-scaled planar projection for tiling or procedural materials, not a unique lightmap or texture atlas."
+}

@@ -1,0 +1,220 @@
+{
+  "id": "env_listening_glade_01",
+  "name": "Listening Glade / Forest Floor Kit",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_listening_glade_01.blend",
+    "glb": "GLB/Environments/env_listening_glade_01.glb",
+    "preview": "Previews/Environments/env_listening_glade_01.png",
+    "manifest": "Manifests/Environments/env_listening_glade_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.0,
+      8.0,
+      1.137
+    ],
+    "gltf_xyz": [
+      8.0,
+      1.137,
+      8.0
+    ]
+  },
+  "triangle_count": 3130,
+  "materials": [
+    "LN_ENV_Foliage",
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Connect the 8m forest floor between biomes or use as a tree chamber. Four cardinal walks, four optional tree-anchor ports in corner soil, and a small stone listening ring. Place tree meshes from the separate Nature kit in the sockets; this tile intentionally has no trunks or canopy.",
+  "collision": {
+    "type": "compound",
+    "support_box_size_blender_xyz": [
+      8,
+      8,
+      0.47
+    ],
+    "support_top_z": 0,
+    "obstacles_blender_x_y_radius_height": [],
+    "notes": "Use a box support and simple collision proxies for the listed obstacles, without collider geometry in the visual GLB. Low roots, hummocks, tiny mushrooms and brass ring are decorative. Add separate colliders for any instanced trees."
+  },
+  "sockets": {
+    "socket_east": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ]
+    },
+    "socket_north": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "socket_west": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "socket_south": {
+      "role": "walk",
+      "width_m": 2.1,
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root at (0,0,0) on center walk surface. 1m units.",
+  "components": [
+    "01 \u2022 Du\ufb00 and exposed roots",
+    "02 \u2022 Root hummocks",
+    "03 \u2022 Root braids",
+    "04 \u2022 Underleaf mosaic",
+    "05 \u2022 Moonferns",
+    "06 \u2022 Ghostcap clusters",
+    "07 \u2022 Listening ring"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export, clean GLB reimport; triangle/extents match, all meshes have UVs and vertex colors; sockets present.",
+    "reimport_triangles": 3130,
+    "reimport_blender_dimensions_m": [
+      8.0,
+      8.0,
+      1.137
+    ],
+    "preview": "Rendered from reimported GLB",
+    "glb_bytes": 342204
+  },
+  "decoration_anchors": {
+    "anchor_tree_01": {
+      "role": "decoration",
+      "position_blender_xyz": [
+        -2.64,
+        2.54,
+        0.121
+      ],
+      "position_gltf_xyz": [
+        -2.64,
+        0.121,
+        -2.54
+      ],
+      "recommended_trunk_radius_m": 0.33
+    },
+    "anchor_tree_02": {
+      "role": "decoration",
+      "position_blender_xyz": [
+        2.57,
+        2.64,
+        0.121
+      ],
+      "position_gltf_xyz": [
+        2.57,
+        0.121,
+        -2.64
+      ],
+      "recommended_trunk_radius_m": 0.33
+    },
+    "anchor_tree_03": {
+      "role": "decoration",
+      "position_blender_xyz": [
+        2.61,
+        -2.55,
+        0.121
+      ],
+      "position_gltf_xyz": [
+        2.61,
+        0.121,
+        2.55
+      ],
+      "recommended_trunk_radius_m": 0.33
+    },
+    "anchor_tree_04": {
+      "role": "decoration",
+      "position_blender_xyz": [
+        -2.53,
+        -2.59,
+        0.121
+      ],
+      "position_gltf_xyz": [
+        -2.53,
+        0.121,
+        2.59
+      ],
+      "recommended_trunk_radius_m": 0.33
+    }
+  }
+}

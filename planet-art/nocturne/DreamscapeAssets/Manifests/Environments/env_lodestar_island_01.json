@@ -1,0 +1,297 @@
+{
+  "id": "env_lodestar_island_01",
+  "name": "Lodestar / Upturned Archipelago",
+  "category": "Environments",
+  "worker": "Environments",
+  "status": "validated",
+  "paths": {
+    "blend": "Blender/Environments/env_lodestar_island_01.blend",
+    "glb": "GLB/Environments/env_lodestar_island_01.glb",
+    "preview": "Previews/Environments/env_lodestar_island_01.png",
+    "manifest": "Manifests/Environments/env_lodestar_island_01.json"
+  },
+  "dimensions_m": {
+    "blender_xyz": [
+      8.4018,
+      8.5734,
+      6.0996
+    ],
+    "gltf_xyz": [
+      8.4018,
+      6.0996,
+      8.5734
+    ]
+  },
+  "triangle_count": 2552,
+  "materials": [
+    "LN_ENV_Foliage",
+    "LN_ENV_Ghostlight",
+    "LN_ENV_Stone",
+    "LN_ENV_Tarnished_Brass"
+  ],
+  "procedural_use": "Floating path intersection, vista or destination. Four 1.8m-wide cardinal landings centered at \u00b14m; center disk diameter 4.4m is free of blocking geometry. Rotate by quarter turns and align a landing to a 4m grid entrance. Keep void around diagonal bluffs.",
+  "collision": {
+    "type": "compound",
+    "walkable_shape": "2D polygon (extruded downward 0.28m), Blender XY outline at z=0",
+    "polygon_blender_xy": [
+      [
+        -4.0,
+        -0.92
+      ],
+      [
+        -3.82,
+        -1.65
+      ],
+      [
+        -4.18,
+        -2.45
+      ],
+      [
+        -3.76,
+        -3.09
+      ],
+      [
+        -3.22,
+        -3.39
+      ],
+      [
+        -2.88,
+        -4.05
+      ],
+      [
+        -1.7,
+        -3.77
+      ],
+      [
+        -0.92,
+        -4.0
+      ],
+      [
+        0.92,
+        -4.0
+      ],
+      [
+        1.65,
+        -3.82
+      ],
+      [
+        2.45,
+        -4.18
+      ],
+      [
+        3.09,
+        -3.76
+      ],
+      [
+        3.39,
+        -3.22
+      ],
+      [
+        4.05,
+        -2.88
+      ],
+      [
+        3.77,
+        -1.7
+      ],
+      [
+        4.0,
+        -0.92
+      ],
+      [
+        4.0,
+        0.92
+      ],
+      [
+        3.82,
+        1.65
+      ],
+      [
+        4.18,
+        2.45
+      ],
+      [
+        3.76,
+        3.09
+      ],
+      [
+        3.22,
+        3.39
+      ],
+      [
+        2.88,
+        4.05
+      ],
+      [
+        1.7,
+        3.77
+      ],
+      [
+        0.92,
+        4.0
+      ],
+      [
+        -0.92,
+        4.0
+      ],
+      [
+        -1.65,
+        3.82
+      ],
+      [
+        -2.45,
+        4.18
+      ],
+      [
+        -3.09,
+        3.76
+      ],
+      [
+        -3.39,
+        3.22
+      ],
+      [
+        -4.05,
+        2.88
+      ],
+      [
+        -3.77,
+        1.7
+      ],
+      [
+        -4.0,
+        0.92
+      ]
+    ],
+    "corner_obstacles_blender_xyz_radius_height": [
+      [
+        -2.8,
+        2.75,
+        0,
+        0.92,
+        1.77
+      ],
+      [
+        2.92,
+        -2.64,
+        0,
+        0.61,
+        0.8
+      ]
+    ],
+    "notes": "Triangulate concave polygon for physics engines that require convex shapes. Ignore lower splinters and reeds."
+  },
+  "sockets": {
+    "socket_east": {
+      "position_blender_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        1,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        4,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        1,
+        0,
+        0
+      ],
+      "width_m": 1.8
+    },
+    "socket_north": {
+      "position_blender_xyz": [
+        0,
+        4,
+        0
+      ],
+      "outward_blender_xyz": [
+        0,
+        1,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        -4
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        -1
+      ],
+      "width_m": 1.8
+    },
+    "socket_west": {
+      "position_blender_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_blender_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "position_gltf_xyz": [
+        -4,
+        0,
+        0
+      ],
+      "outward_gltf_xyz": [
+        -1,
+        0,
+        0
+      ],
+      "width_m": 1.8
+    },
+    "socket_south": {
+      "position_blender_xyz": [
+        0,
+        -4,
+        0
+      ],
+      "outward_blender_xyz": [
+        0,
+        -1,
+        0
+      ],
+      "position_gltf_xyz": [
+        0,
+        0,
+        4
+      ],
+      "outward_gltf_xyz": [
+        0,
+        0,
+        1
+      ],
+      "width_m": 1.8
+    }
+  },
+  "orientation": "Blender +Z up, +Y north. GLB +Y up, -Z north. Root pivot (0,0,0) on walking surface. All mesh transforms identity, 1m units.",
+  "components": [
+    "01 \u2022 Upturned archipelago",
+    "02 \u2022 Hanging basalt splinters",
+    "03 \u2022 Meridian needles",
+    "04 \u2022 Frost sedges",
+    "05 \u2022 Lodestar inlays"
+  ],
+  "validation": {
+    "method": "Blender 4.3.2 export and clean-scene GLB reimport; triangle and extents match, UV0 and vertex colors on all meshes, entry sockets present.",
+    "reimport_triangles": 2552,
+    "reimport_blender_dimensions_m": [
+      8.4018,
+      8.5734,
+      6.0996
+    ],
+    "png_rendered_from": "reimported GLB in temporary studio",
+    "glb_bytes": 301308
+  }
+}

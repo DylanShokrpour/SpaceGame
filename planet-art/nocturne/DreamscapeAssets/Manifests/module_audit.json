@@ -1,0 +1,20 @@
+[
+  {
+    "id": "tidal_stair",
+    "floor_samples": 120,
+    "failure_points": [],
+    "passed": true
+  },
+  {
+    "id": "selenic_bridge",
+    "floor_samples": 120,
+    "failure_points": [],
+    "passed": true
+  },
+  {
+    "id": "meridian_turn",
+    "clearance_rays": 6,
+    "obstacles": [],
+    "passed": true
+  }
+]

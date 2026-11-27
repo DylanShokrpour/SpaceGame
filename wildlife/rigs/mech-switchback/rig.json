@@ -1,0 +1,492 @@
+{
+  "id": "mech-switchback",
+  "displayName": "Switchback",
+  "family": "mechanical",
+  "archetype": "four-legged salvage surveyor",
+  "glb": "rigs/mech-switchback/mech-switchback.glb",
+  "blend": "../source/rigs/mech-switchback/mech-switchback.blend",
+  "skeletonId": "mech-switchback-bind-v1",
+  "bones": [
+    {
+      "name": "root",
+      "parent": null,
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.20000000298023224
+      ]
+    },
+    {
+      "name": "body",
+      "parent": "root",
+      "headBlenderMeters": [
+        -0.0,
+        -0.0,
+        0.7200000286102295
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        0.20999999344348907,
+        0.9300000071525574
+      ]
+    },
+    {
+      "name": "yoke",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.0,
+        0.36000001430511475,
+        0.8500000238418579
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        0.6399999856948853,
+        0.9200000166893005
+      ]
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.0,
+        -0.3799999952316284,
+        0.8899999856948853
+      ],
+      "tailBlenderMeters": [
+        -0.0,
+        -0.7699999809265137,
+        1.0299999713897705
+      ]
+    },
+    {
+      "name": "leg0_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.25699999928474426,
+        0.28999999165534973,
+        0.75
+      ],
+      "tailBlenderMeters": [
+        0.5299999713897705,
+        0.5400000214576721,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "leg0_lower",
+      "parent": "leg0_upper",
+      "headBlenderMeters": [
+        0.5299999713897705,
+        0.5400000214576721,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        0.4749999940395355,
+        0.41999998688697815,
+        0.07999999821186066
+      ]
+    },
+    {
+      "name": "leg0_foot",
+      "parent": "leg0_lower",
+      "headBlenderMeters": [
+        0.4749999940395355,
+        0.41999998688697815,
+        0.07999999821186066
+      ],
+      "tailBlenderMeters": [
+        0.4749999940395355,
+        0.5999999642372131,
+        0.07999999821186066
+      ]
+    },
+    {
+      "name": "leg1_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.25699999928474426,
+        0.28999999165534973,
+        0.75
+      ],
+      "tailBlenderMeters": [
+        -0.5299999713897705,
+        0.5400000214576721,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "leg1_lower",
+      "parent": "leg1_upper",
+      "headBlenderMeters": [
+        -0.5299999713897705,
+        0.5400000214576721,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        -0.4749999940395355,
+        0.41999998688697815,
+        0.07999999821186066
+      ]
+    },
+    {
+      "name": "leg1_foot",
+      "parent": "leg1_lower",
+      "headBlenderMeters": [
+        -0.4749999940395355,
+        0.41999998688697815,
+        0.07999999821186066
+      ],
+      "tailBlenderMeters": [
+        -0.4749999940395355,
+        0.5999999642372131,
+        0.07999999821186066
+      ]
+    },
+    {
+      "name": "leg2_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        0.25699999928474426,
+        -0.28999999165534973,
+        0.7699999809265137
+      ],
+      "tailBlenderMeters": [
+        0.5299999713897705,
+        -0.5400000214576721,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "leg2_lower",
+      "parent": "leg2_upper",
+      "headBlenderMeters": [
+        0.5299999713897705,
+        -0.5400000214576721,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        0.4749999940395355,
+        -0.41999998688697815,
+        0.07999999821186066
+      ]
+    },
+    {
+      "name": "leg2_foot",
+      "parent": "leg2_lower",
+      "headBlenderMeters": [
+        0.4749999940395355,
+        -0.41999998688697815,
+        0.07999999821186066
+      ],
+      "tailBlenderMeters": [
+        0.4749999940395355,
+        -0.23999997973442078,
+        0.07999999821186066
+      ]
+    },
+    {
+      "name": "leg3_upper",
+      "parent": "body",
+      "headBlenderMeters": [
+        -0.25699999928474426,
+        -0.28999999165534973,
+        0.7699999809265137
+      ],
+      "tailBlenderMeters": [
+        -0.5299999713897705,
+        -0.5400000214576721,
+        0.46000000834465027
+      ]
+    },
+    {
+      "name": "leg3_lower",
+      "parent": "leg3_upper",
+      "headBlenderMeters": [
+        -0.5299999713897705,
+        -0.5400000214576721,
+        0.46000000834465027
+      ],
+      "tailBlenderMeters": [
+        -0.4749999940395355,
+        -0.41999998688697815,
+        0.07999999821186066
+      ]
+    },
+    {
+      "name": "leg3_foot",
+      "parent": "leg3_lower",
+      "headBlenderMeters": [
+        -0.4749999940395355,
+        -0.41999998688697815,
+        0.07999999821186066
+      ],
+      "tailBlenderMeters": [
+        -0.4749999940395355,
+        -0.23999997973442078,
+        0.07999999821186066
+      ]
+    }
+  ],
+  "sockets": [
+    "SOCKET_attack",
+    "SOCKET_head",
+    "SOCKET_mod_muzzle",
+    "SOCKET_mod_tailhead",
+    "SOCKET_tail_extent",
+    "SOCKET_foot0",
+    "SOCKET_foot1",
+    "SOCKET_foot2",
+    "SOCKET_foot3",
+    "SOCKET_body",
+    "SOCKET_mod_foot"
+  ],
+  "slots": {
+    "foot": {
+      "talons": {
+        "nodes": [
+          "PART__foot__talons__talons"
+        ],
+        "default": true
+      },
+      "treads": {
+        "nodes": [
+          "PART__foot__treads__treads"
+        ],
+        "default": false
+      }
+    },
+    "muzzle": {
+      "lantern": {
+        "nodes": [
+          "PART__muzzle__lantern__lantern"
+        ],
+        "default": true
+      },
+      "manta": {
+        "nodes": [
+          "PART__muzzle__manta__manta"
+        ],
+        "default": false
+      }
+    },
+    "tailhead": {
+      "counterweight": {
+        "nodes": [
+          "PART__tailhead__counterweight__counterweight"
+        ],
+        "default": false
+      },
+      "fork": {
+        "nodes": [
+          "PART__tailhead__fork__fork"
+        ],
+        "default": true
+      }
+    }
+  },
+  "slotRules": {
+    "foot": {
+      "attachmentSocket": "SOCKET_mod_foot",
+      "socket": "SOCKET_mod_foot",
+      "bone": "body",
+      "choose": 1,
+      "allowedVariants": [
+        "talons",
+        "treads"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "muzzle": {
+      "attachmentSocket": "SOCKET_mod_muzzle",
+      "socket": "SOCKET_mod_muzzle",
+      "bone": "yoke",
+      "choose": 1,
+      "allowedVariants": [
+        "lantern",
+        "manta"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    },
+    "tailhead": {
+      "attachmentSocket": "SOCKET_mod_tailhead",
+      "socket": "SOCKET_mod_tailhead",
+      "bone": "tail",
+      "choose": 1,
+      "allowedVariants": [
+        "fork",
+        "counterweight"
+      ],
+      "requires": [],
+      "excludes": [],
+      "jointLengths": "fixed to native rest rig",
+      "allowedCombination": "full product of slots on this rig only"
+    }
+  },
+  "habitats": [
+    "underground caves",
+    "volcanic terrain",
+    "desert"
+  ],
+  "ecologicalRole": "resource guardian",
+  "animations": [
+    "Idle",
+    "Walk",
+    "Run",
+    "TurnLeft",
+    "TurnRight",
+    "Alert",
+    "Attack",
+    "Hit",
+    "Flee",
+    "Defeat"
+  ],
+  "locomotionSpeedsMps": {
+    "Walk": 0.6271,
+    "Run": 1.0971,
+    "Flee": 1.0971
+  },
+  "parameterRanges": {
+    "uniformScale": [
+      0.88,
+      1.12
+    ],
+    "jointLengthScale": [
+      1,
+      1
+    ]
+  },
+  "collision": [
+    {
+      "shape": "ellipsoid",
+      "attachment": "SOCKET_body",
+      "centerGLTFLocal": [
+        0,
+        0.02,
+        0
+      ],
+      "radiiGLTF": [
+        0.34,
+        0.26,
+        0.54
+      ],
+      "rule": "Multiply radii and animated anchor location by uniform instance scale."
+    }
+  ],
+  "materials": [
+    "ARMOR",
+    "PUPIL",
+    "SHELL",
+    "EMISSIVE",
+    "MECHANICAL",
+    "EYE"
+  ],
+  "description": "A four-linkage salvage hound with a counterbalanced tool tail, split sensors and paired diagonal footfalls.",
+  "clipMetadata": {
+    "Idle": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 3.0,
+      "nominalSpeedMps": 0
+    },
+    "Walk": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 1.2916666666666667,
+      "nominalSpeedMps": 0.6271,
+      "strideMeters": 0.81,
+      "stanceDuty": 0.55,
+      "footPhases": {
+        "leg0_foot": 0,
+        "leg1_foot": 0.51,
+        "leg2_foot": 0.57,
+        "leg3_foot": 0.07
+      }
+    },
+    "Run": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 0.875,
+      "nominalSpeedMps": 1.0971,
+      "strideMeters": 0.96,
+      "stanceDuty": 0.55,
+      "footPhases": {
+        "leg0_foot": 0,
+        "leg1_foot": 0.51,
+        "leg2_foot": 0.57,
+        "leg3_foot": 0.07
+      }
+    },
+    "TurnLeft": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.2916666666666667,
+      "nominalSpeedMps": 0
+    },
+    "TurnRight": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.2916666666666667,
+      "nominalSpeedMps": 0
+    },
+    "Alert": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Attack": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Hit": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.3333333333333333,
+      "nominalSpeedMps": 0
+    },
+    "Flee": {
+      "loop": true,
+      "rootMotion": false,
+      "durationSeconds": 0.875,
+      "nominalSpeedMps": 1.0971,
+      "strideMeters": 0.96,
+      "stanceDuty": 0.55,
+      "footPhases": {
+        "leg0_foot": 0,
+        "leg1_foot": 0.51,
+        "leg2_foot": 0.57,
+        "leg3_foot": 0.07
+      }
+    },
+    "Defeat": {
+      "loop": false,
+      "rootMotion": false,
+      "durationSeconds": 1.6666666666666667,
+      "nominalSpeedMps": 0
+    }
+  },
+  "locomotionStyle": "diagonal paired mechanical trot",
+  "supportedLimbCount": 4,
+  "groundContactSockets": [
+    "SOCKET_foot0",
+    "SOCKET_foot1",
+    "SOCKET_foot2",
+    "SOCKET_foot3"
+  ],
+  "groundClearanceMeters": 0,
+  "attachmentConvention": "GLB variant meshes share full bind space. Socket is a reference only, not a reparent target. Distal foot kits are skinned to their individual foot bones.",
+  "articulation": "rigid single influence per mechanical vertex"
+}

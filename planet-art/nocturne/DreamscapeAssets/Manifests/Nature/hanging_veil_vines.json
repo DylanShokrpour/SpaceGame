@@ -1,0 +1,44 @@
+{
+  "id": "hanging_veil_vines",
+  "name": "Hanging Veil Vines",
+  "category": "Nature",
+  "worker": "Dream Nature",
+  "status": "verified",
+  "paths": {
+    "blend": "Blender/Nature/hanging_veil_vines.blend",
+    "glb": "GLB/Nature/hanging_veil_vines.glb",
+    "preview": "Previews/Nature/hanging_veil_vines.png"
+  },
+  "dimensions_m": {
+    "width_x": 3.2291,
+    "depth_y_blender": 0.5114,
+    "height_z_blender": 3.2683
+  },
+  "triangles": 1884,
+  "materials": [
+    "Phosphor | sea-glass",
+    "Pigment | hand-painted satin"
+  ],
+  "intended_use": "A loose, asymmetrical curtain of suspension vines. Use the top attachment on cave lips, rafters or trees. Long center strands hang almost to the local ground plane.",
+  "collision_notes": "Decorative, never add a single solid mesh collider. It may brush across a trail but should not hide escape routes.",
+  "placement_clearance": "Maintain a 3.3 m tall by 3.3 m wide envelope; connect TOP_DRAPE to the intended overhead anchor.",
+  "pivot": "Ground contact at local origin (0,0,0). Meters; Blender Z up, glTF Y up.",
+  "uv": "UV0 packed nonoverlapping per-face geometric atlas; painted geometry via COLOR_0.",
+  "verification": "Actual exported GLB imported into a blank Blender 4.3.2 scene; UVs, vertex paint, bounds, and mesh triangles checked. Preview rendered from the reimport, not from the unexported source.",
+  "sockets": [
+    {
+      "name": "TOP_DRAPE",
+      "position_blender_xyz": [
+        0,
+        0.1,
+        3.23228
+      ],
+      "outward_blender_xyz": [
+        0,
+        0,
+        1
+      ],
+      "purpose": "Aligned with overhang anchor; exact matching named Empty exported."
+    }
+  ]
+}
