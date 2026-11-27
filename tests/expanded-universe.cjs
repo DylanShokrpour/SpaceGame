@@ -11,7 +11,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
  async function wait(expr){for(let i=0;i<240;i++){try{if(await ev(expr))return;}catch(e){if(i===239)throw e;}await new Promise(r=>setTimeout(r,150));}console.log(await ev('[document.title,document.body.innerText.slice(0,400),typeof yardRoom,typeof yardRoom===\u0022object\u0022 && yardRoom?.active]'));throw Error(expr);}
  await wait("typeof yardRoom!=='undefined' && !!yardRoom?.atlas?.screen");
  console.log('modular wildlife',await ev(`(async()=>{
- const cat=await loadWildlifeCatalog(),fixture=await fetch(new URL('modular-worked-example.json',wildlifeManifest)).then(r=>r.json());
+ const cat=await loadWildlifeCatalog(),fixture=${JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname,"../wildlife/modular-worked-example.json"),"utf8")))};
  const base=fixture.record,rig=discoveryRig(cat,base),atlas=yardRoom.atlas;
  for(const path of [rig.glb,rig.distantVariant.glb,rig.glb]){
    const model=await prepareWildlife(await acquireWildlife(path),path,base,rig,cat);

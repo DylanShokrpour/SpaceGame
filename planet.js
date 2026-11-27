@@ -33,6 +33,7 @@ class Planet {
       this.scale = this.radius / extent;
       this.mesh.scale.setScalar(this.scale);
       this.mesh.position.copy(this.position);
+      cacheFixedHazardTransforms(this.mesh, gltf.animations);
       world.scene.object3D.add(this.mesh);
       this.bodyGroups = this.bindBodyShapes();
       this.mixer = new THREE.AnimationMixer(this.mesh);
@@ -140,4 +141,22 @@ function touchesShape(point, radius, shape) {
   }
   const reach = radius + (shape.radius || 0);
   return x * x + y * y + z * z <= reach * reach;
+}
+
+// Fixed decorations can reuse their local matrix while still following a moving parent.
+function cacheFixedHazardTransforms(root, clips) {
+  const moving = new Set([root]);
+  for (const clip of clips) {
+    for (const track of clip.tracks) {
+      const binding = THREE.PropertyBinding.parseTrackName(track.name);
+      const node = THREE.PropertyBinding.findNode(root, binding.nodeName);
+      if (!node || binding.objectName) return;
+      moving.add(node);
+    }
+  }
+  root.traverse(node => {
+    if (moving.has(node) || node.isBone || !node.matrixAutoUpdate) return;
+    node.updateMatrix();
+    node.matrixAutoUpdate = false;
+  });
 }
