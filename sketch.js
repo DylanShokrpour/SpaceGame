@@ -79,10 +79,11 @@ function prepareRun() {
 function draw() {
   tickShipFlower(flightModel,Math.min(deltaTime/1000,.08));
   updateGroundCombat(Math.min(deltaTime/1000,.05));
+  if(shipyardOpen) stopChaseNow(); // Jack: clean up the pirate chase
   if(shipyardOpen){tickRoom(Math.min(deltaTime/1000,.08));return;}
   if(!ship)return;
   vrPanel.visible = world.scene.is('vr-mode');
-  if (ship.health === 0) return;
+  if (ship.health === 0) { stopChaseNow(); return; } // Jack: clean up the pirate chase on game over
   const seconds = min(deltaTime / 1000, 0.05);
   updatePhenomena(seconds);
   if (!ship.health)return;
@@ -92,6 +93,8 @@ function draw() {
     return;
   }
   ship.update(seconds);
+  updateChase(seconds); // Jack: random pirate chase event
+  if (chaseActive) { recycleStars(); updateHud(); return; } // Jack: planets and coins pause during the chase
   recycleStars();
   updateCoins(seconds); // A pickup on the last frame counts before we bank the run.
   updatePlanets(seconds);
@@ -122,6 +125,8 @@ function restartRun(directSurvey = false) {
 
 function keyPressed(event) {
   if (shipyardOpen || !ship || event?.repeat) return;
+  if (chaseActive) return; // Jack: no landing in the middle of a pirate chase
+  if (key.toLowerCase() === 'p') testChase(); // Jack: P = start a pirate chase (testing)
   if (ship.health === 0) {
     if (key.toLowerCase() === 'r') restartRun();
     return;
