@@ -1,1 +1,16 @@
 /Planet-Parade-*.zip
+
+# Local AI documentation and assistant workflow files (submitted separately).
+AI-assistance*.md
+AI-*.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+CODEX.md
+CODEX-INTEGRATION.md
+.codex/
+.agents/
+.claude/
+.cursor/
+.github/copilot-instructions.md
+/ai-docs/
