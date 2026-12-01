@@ -272,9 +272,13 @@ class Spaceship {
     this.direction = createVector(0, 0);
   }
 
+  
   get score() {
-    return Math.floor(this.distance) + this.coinsCollected * COIN_SCORE_BONUS;
+    return Math.floor(this.distance)
+      + this.coinsCollected * COIN_SCORE_BONUS
+      + (this.comboBonus || 0); // Shuangran: add coin combo bonus
   }
+
 
   update(seconds) {
     const direction = this.direction.set(0, 0);
