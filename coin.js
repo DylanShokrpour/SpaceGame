@@ -50,7 +50,7 @@ class Coin {
   constructor(x, y, z) {
     this.mesh = coinTemplate.clone(); // Mesh clones share the template's geometry and materials.
     this.mesh.position.set(x, y, z);
-    this.radius = PICKUP_RADIUS + .35*equipmentTier('cockpit-tech');
+    this.radius = PICKUP_RADIUS + 0.6 + .35 * equipmentTier('cockpit-tech'); // Shuangran: increase coin pickup radius
     this.collected = false;
     world.scene.object3D.add(this.mesh);
   }
@@ -62,13 +62,21 @@ class Coin {
         ship.position.distanceToSquared(point) <= this.radius * this.radius) this.collect();
   }
 
+  
   collect() {
     if (this.collected) return;
     this.collected = true;
     ship.coinsCollected++;
+
+    // Shuangran: trigger coin combo when collected
+    if (typeof registerCoinCombo === "function") {
+      registerCoinCombo();
+    }
+
     playPickup();
     this.remove();
   }
+
 
   remove() {
     this.mesh.removeFromParent();
