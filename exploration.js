@@ -190,7 +190,7 @@ class SurveyResources {
         saved.materials[node.id]=(saved.materials[node.id]||0)+yieldCount;
         return yieldCount;
       });
-      if(gained){this.flight.landedVisit=true;playPickup();notifySurvey('+'+gained+' '+resourceTypes[node.id][0]);}
+      if(gained){this.flight.landedVisit=true;chaseCargo++;playPickup();notifySurvey('+'+gained+' '+resourceTypes[node.id][0]);}
       this.remove(node);
     }catch(e){notifySurvey('Collection could not be saved');}
     finally{this.busy=false;}

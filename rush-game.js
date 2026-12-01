@@ -23,7 +23,16 @@ class RushGame {
     }
     tickFleetAbility(ship, seconds);
     ship.update(seconds);
+    updateChase(seconds); // Chase flight/combat runs once, after normal ship movement.
     recycleStars();
+    if (!ship.health) {
+      stopChaseNow();
+      byId('survey-hud').hidden = true;
+      return;
+    }
+    // Chases keep flight and the HUD moving, but pause normal pickups,
+    // planet mechanics/spawning and approach-to-surface advancement.
+    if (chaseActive) return;
     updateCoins(seconds); // Bank a last-frame pickup before fatal contact.
     this.updatePlanets(seconds);
     if (ship.health > 0) advanceSurvey(seconds);
@@ -32,6 +41,7 @@ class RushGame {
 
   reset(directSurvey = false) {
     if (savingRun) return;
+    stopChaseNow(); // Clear the old chase before replacing its ship and survey.
     stopFleetAbility(ship);
     resetPhenomena();
     if (ship) {

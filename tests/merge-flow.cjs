@@ -1,0 +1,70 @@
+const fs=require('fs'),os=require('os'),path=require('path'),{pathToFileURL}=require('url'),{spawn}=require('child_process');
+const c=spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--remote-debugging-pipe','--user-data-dir='+path.join(os.tmpdir(),'pp2-'+Date.now())],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+let buffer='',next=0,pending=new Map();
+c.stdio[4].on('data',b=>{buffer+=b;let i;while((i=buffer.indexOf('\0'))>=0){let m=JSON.parse(buffer.slice(0,i));buffer=buffer.slice(i+1);if(pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);}if(m.method==='Runtime.consoleAPICalled' && ['warning','error'].includes(m.params.type))console.log('CONSOLE',m.params.args.map(a=>a.value||a.description).join(' ').slice(0,600));if(m.method==='Runtime.exceptionThrown')console.log('EXCEPTION',m.params.exceptionDetails.exception?.description);}});
+function send(method,params={},sessionId){return new Promise(resolve=>{pending.set(++next,resolve);c.stdio[3].write(JSON.stringify({id:next,method,params,sessionId})+'\0');});}
+(async()=>{
+ const t=await send('Target.createTarget',{url:'about:blank'}),s=(await send('Target.attachToTarget',{targetId:t.result.targetId,flatten:true})).result.sessionId;
+ async function ev(code){const m=(await send('Runtime.evaluate',{expression:code,awaitPromise:true,returnByValue:true},s)).result;if(m.exceptionDetails)throw Error(m.exceptionDetails.exception?.description||m.exceptionDetails.text);return m.result.value;}
+ await send('Runtime.enable',{},s);const url=(process.env.PLANET_TEST_URL || pathToFileURL(path.resolve(__dirname,'../../NYU-PlanetParade-Upload/PlanetParade/index.html')).href)+'?universeDev';
+ await send('Page.navigate',{url},s);
+ async function wait(expr){for(let i=0;i<240;i++){try{if(await ev(expr))return;}catch(e){if(i===239)throw e;}await new Promise(r=>setTimeout(r,150));}console.log(await ev('[document.title,document.body.innerText.slice(0,400),typeof yardRoom,typeof yardRoom===\u0022object\u0022 && yardRoom?.active]'));throw Error(expr);}
+ await wait("typeof yardRoom!=='undefined' && !!yardRoom?.atlas?.screen");
+
+
+ async function checkMergedFlow(){
+   noLoop();await playFromYard(false,true);noLoop();
+   function frame(expected){
+     const calls={phenomena:0,chase:0,stars:0,coins:0,planets:0,survey:0,hud:0,ship:0};
+     const old={updatePhenomena,updateChase,recycleStars,updateCoins,advanceSurvey,updateHud,
+       planets:rushGame.updatePlanets,ship:ship.update};
+     const wrap=(key,fn)=>function(...args){calls[key]++;return fn.apply(this,args);};
+     updatePhenomena=wrap('phenomena',old.updatePhenomena);updateChase=wrap('chase',old.updateChase);
+     recycleStars=wrap('stars',old.recycleStars);updateCoins=wrap('coins',old.updateCoins);
+     advanceSurvey=wrap('survey',old.advanceSurvey);updateHud=wrap('hud',old.updateHud);
+     rushGame.updatePlanets=wrap('planets',old.planets);ship.update=wrap('ship',old.ship);
+     try{draw();}finally{
+       updatePhenomena=old.updatePhenomena;updateChase=old.updateChase;recycleStars=old.recycleStars;
+       updateCoins=old.updateCoins;advanceSurvey=old.advanceSurvey;updateHud=old.updateHud;
+       rushGame.updatePlanets=old.planets;ship.update=old.ship;
+     }
+     for(const [key,value] of Object.entries(expected))if(calls[key]!==value)throw Error(key+' calls: '+JSON.stringify(calls));
+     return calls;
+   }
+   nextPhenomenon=1e9;chaseRun=ship;nextChaseDistance=1e9;
+   const normal=frame({phenomena:1,chase:1,ship:1,stars:1,coins:1,planets:1,survey:1,hud:1});
+   const coin=new Coin(ship.position.x,ship.position.y,ship.position.z);coins.push(coin);
+   startChase(1);
+   const pursuit=frame({phenomena:1,chase:1,ship:1,stars:1,coins:0,planets:0,survey:0,hud:1});
+   if(coin.collected || coin.mesh.visible)throw Error('Normal coin did not pause/hide');
+   const rock=new Asteroid(ship.position.x,ship.position.y,ship.position.z-8);asteroids.push(rock);
+   const bolt=new Bolt(rock.getX(),rock.getY(),rock.getZ(),rock.getX(),rock.getY(),rock.getZ()-10);
+   bolts.push(bolt);const rockHP=rock.health;updateBolts(0);
+   if(rock.health!==rockHP-1)throw Error('Player blaster did not damage asteroid');
+   const enemy=pirates[0],enemyHP=enemy.health;
+   bolts.push(new Bolt(enemy.getX(),enemy.getY(),enemy.getZ(),enemy.getX(),enemy.getY(),enemy.getZ()-10));
+   updateBolts(0);
+   if(enemy.health!==enemyHP-1)throw Error('Player blaster did not damage pirate');
+   const shot=new PirateShot(enemy);shot.shape.setPosition(ship.position.x,ship.position.y,ship.position.z);shots.push(shot);
+   const health=ship.health;ship.cooldown=0;updateShots(0);
+   if(ship.health!==health-1)throw Error('Pirate shot did not damage ship');
+   chaseTimer=CHASE_LENGTH+1;
+   frame({chase:1,ship:1,stars:1,coins:1,planets:1,survey:1,hud:1});
+   if(chaseActive || !coin.mesh.visible)throw Error('Escape did not resume normal space');
+   await survey.begin();survey.update(9);
+   const distance=ship.distance;
+   const surface=frame({phenomena:1,chase:0,ship:0,stars:0,coins:0,planets:0,survey:1,hud:1});
+   if(ship.distance!==distance || !survey.active)throw Error('Flight advanced during survey');
+   if(getComputedStyle(byId('survey-hud')).display==='none')throw Error('Survey HUD stayed hidden after chase');
+   await openShipyard();draw();await playFromYard(false,true);noLoop();
+   startChase(1);draw();restartRun();
+   if(chaseActive || pirates.length || shots.length || bolts.length || asteroids.length || cameraAmount!==0 || ship.health!==ship.maxHealth)throw Error('Restart left chase state');
+   startChase(1);draw();await openShipyard();draw();
+   if(chaseActive || pirates.length || cameraAmount!==0 || !shipyardOpen)throw Error('Shipyard left chase state');
+   await playFromYard(false,true);noLoop();startChase(1);ship.health=0;draw();
+   if(chaseActive || pirates.length || cameraAmount!==0)throw Error('Game over left chase state');
+   ship.health=ship.maxHealth;restartRun();
+   return {normal,pursuit,surface,combat:true,escape:true,restart:true,shipyard:true,gameOver:true};
+ }
+ console.log(await ev('('+checkMergedFlow.toString()+')()'));
+})().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>c.kill());
