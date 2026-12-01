@@ -13,7 +13,8 @@ const surveyLightProfiles={
   DrownedKingdom:['#d6fff3', '#92e4e8', '#e3bf8a', '#105d78', '#378c98', 46, 3.2996, 1.42, 0.005, .05]
 };
 function surveyLighting(globe) {
-  const [sun,fill,bounce,sky,haze,elevation,direct,ambient,fog,night]=surveyLightProfiles[globe.theme.id];
+  const [sun,fill,bounce,sky,haze,elevation,direct,ambient,fog,defaultNight]=surveyLightProfiles[globe.theme.id];
+  const night=globe.landscape?.night ?? defaultNight;
   const rand=(a,b)=>SurveyGeography.random(globe.seed,a,b);
   const angle=THREE.MathUtils.degToRad(elevation+8*(rand(17,31)-.5));
   const bearing=(rand(3,18)<.5?-1:1)*(1.03+.56*rand(5,41));
@@ -21,5 +22,6 @@ function surveyLighting(globe) {
   const blend=(a,b,weight)=>new THREE.Color(a).lerp(new THREE.Color(b),weight);
   const p=globe.palette;
   return {sun:blend(sun,p.sun,.34),fill:blend(fill,p.sky,.35),bounce:blend(bounce,p.ground,.42),
-    sky:blend(sky,p.sky,.42),haze:blend(haze,p.haze,.48),direction,direct,ambient,fog,night,exposure:.94+night*.06};
+    sky:blend(sky,p.sky,.42),haze:blend(haze,p.haze,.48),direction,direct:direct*(1-.60*night)/(1-.60*defaultNight),ambient,
+    fog:fog*(globe.landscape?.fog ?? 1),night,exposure:.94+night*.06};
 }

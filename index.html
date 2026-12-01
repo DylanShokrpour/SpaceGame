@@ -10,6 +10,7 @@
   <script src="./vendor/p5.min.js"></script>
   <script src="./aframep5.js"></script>
   <script src="./planet-registry.js"></script>
+  <script src="./music.js" defer></script>
   <script src="./planet.js"></script>
   <script src="./planet-art/trees/tree-factory.js"></script>
   <script src="./planet-art/flora/flora.js"></script>
@@ -31,6 +32,7 @@
   <script src="./space-events.js"></script>
   <script src="./discovery-atlas.js"></script>
   <script src="./wildlife-activity.js"></script>
+  <script src="./rush-game.js"></script>
   <script src="./sketch.js"></script>
   <script src="./coin.js"></script>
   <script src="./ship-assembly.js"></script>
@@ -39,6 +41,7 @@
   <script src="./planetary-upgrades.js"></script>
   <script src="./premium-yards.js"></script>
   <script src="./asterline.js"></script>
+  <script src="./outposts.js"></script>
   <script src="./shipyard.js"></script>
 </head>
 <body>
@@ -62,11 +65,14 @@
         <header><h2 id="ship-title">Atlas Courier</h2><button id="camera-view">Cockpit view</button></header>
         <canvas id="ship-view" aria-label="Ship preview. Drag to rotate."></canvas>
         <p id="ship-status" role="status">Loading shipyard…</p>
+        <label>Active ship <select id="fleet-ship"></select></label>
         <div class="yard-actions"><button id="reroll">Generate another ship</button><button id="paint">Reroll paint</button><button id="use-ship" disabled>Use this ship</button></div>
         <fieldset class="survey-selection">
           <legend>Planet survey</legend>
           <label>Destination<select id="survey-world"></select></label>
-          <label>World seed<input id="survey-seed" value="Parade-01" maxlength="32" spellcheck="false"></label>
+          <label>Faction signal<select id="survey-faction"><option value="">Natural encounters</option></select></label>
+          <p>Select a faction signal to set course for its territory. Enter the atmosphere and follow the outpost bearing.</p>
+          <label>World seed or landscape words<input id="survey-seed" title="Optional landscape words: islands, mountains, plains, terraces, wetlands, dry, groves, clearings, misty, windy, calm, night, day, teeming, quiet" value="Parade-01" maxlength="32" spellcheck="false"></label>
           <button id="survey-ship" disabled>Explore selected planet</button>
         </fieldset>
       </section>

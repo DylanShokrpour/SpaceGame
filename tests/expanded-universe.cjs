@@ -56,8 +56,8 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
  const out={events:[],mode:survey.mode};for(const kind of universeTest.events){
  if(!universeTest.start(kind))throw Error('start '+kind);
  const e=spaceEvent;await e.ready;if(!e.visible)throw Error('assets '+kind);
- e.update(.016);if(kind==='gravity'){const p=ship.position.clone(); ship.position.copy(e.root.position).addScalar(1);out.pull=e.pull().length();ship.position.copy(p);}
- if(kind==='meteors'){const p=ship.position.clone();ship.position.copy(e.root.position).add(e.cores[0].group.position);e.update(0);out.hp=ship.health;ship.position.copy(p);}
+ e.update(.016);if(kind==='gravity'){const p=ship.position.copy(); ship.position.set(e.position.x+1,e.position.y+1,e.position.z+1);out.pull=e.pull().mag();ship.position.set(p.x,p.y,p.z);}
+ if(kind==='meteors'){const p=ship.position.copy();ship.position.set(e.position.x,e.position.y,e.position.z).add(e.cores[0].position);e.update(0);out.hp=ship.health;ship.position.set(p.x,p.y,p.z);}
  if(kind==='crystals'){const count=ship.coinsCollected;e.reward.collect();e.update(.01);if(ship.coinsCollected!==count+1)throw Error('Crystal reward');}
  out.events.push([kind,e.root.children.length,e.mixers.length]);const p=ship.position.z;ship.position.z=e.root.position.z-90;updatePhenomena(.01);ship.position.z=p;if(spaceEvent)throw Error('cleanup');
  }

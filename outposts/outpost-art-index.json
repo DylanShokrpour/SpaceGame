@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "package": "Planet Parade Outpost Art",
+  "unit": "meters",
+  "scope": "Art, modular geometry, pose/animation clips and integration metadata only. No game logic or state mutations.",
+  "manifestPaths": {
+    "external-assets.json": "external-assets.json",
+    "faction-crosswalk.json": "faction-crosswalk.json",
+    "faction-emblems.json": "faction-emblems.json",
+    "faction-outposts.json": "faction-outposts.json",
+    "faction-security-palettes.json": "faction-security-palettes.json",
+    "faction-soldiers.json": "faction-soldiers.json",
+    "outpost-loot-art.json": "outpost-loot-art.json",
+    "soldier-anatomy.json": "soldier-anatomy.json",
+    "soldier-combat.json": "soldier-combat.json",
+    "specialized-ship-integration.json": "specialized-ship-integration.json"
+  },
+  "roles": [
+    "faction architecture",
+    "biped anatomy",
+    "combat and armor",
+    "security, loot, blueprints",
+    "fleet adapters and ability effects",
+    "faction emblems",
+    "external dependency references"
+  ],
+  "externalResolution": "Resolve original files using external-assets.json and your current project registry; no blanket path rewrites or duplicate donors.",
+  "requiredSectionManifests": [
+    "faction-outposts.json",
+    "faction-soldiers.json",
+    "outpost-loot-art.json",
+    "specialized-ship-integration.json",
+    "faction-emblems.json",
+    "external-assets.json"
+  ]
+}

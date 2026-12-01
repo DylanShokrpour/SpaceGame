@@ -1,0 +1,1755 @@
+{
+  "schemaVersion": 1,
+  "kind": "PlanetParadeFactionSoldiers",
+  "axes": "+X wearer right, +Y up, −Z front in GLB; +X right, +Y front, +Z up in Blender; meter units",
+  "manifests": {
+    "anatomy": "soldier-anatomy.json",
+    "combat": "soldier-combat.json",
+    "factionNamespaceBridge": "faction-crosswalk.json",
+    "externalAssetRegistry": "external-assets.json"
+  },
+  "bodyAssembly": "Select one verified named configuration in soldier-anatomy.json. In each anatomy GLB, all part alternatives initially exist; explicitly show one option per slot by the listed node names. Do not render all of them at once. Always select body and role from the same faction and rig.",
+  "combatAssembly": "Use an exact factionRoleRecipes record from soldier-combat.json. Its verifiedProps and listed clip names govern what prop may be presented. A shared skeleton ID never implies any alternate armor, anatomy choice or held item fit.",
+  "factionRecords": [
+    {
+      "factionId": "crimson_regime",
+      "soldierFactionId": "crimson-regime",
+      "profileId": "soldier-upright",
+      "defaultConfiguration": "soldier-upright::stock-a",
+      "defaultBodySelections": {
+        "torso": "citadel-mantle",
+        "head": "sentinel-mask",
+        "neck": "low-column",
+        "arms": "swept-fist",
+        "legs": "pillar-legs",
+        "feet": "plated-sole",
+        "tail": "sealed-rump",
+        "shoulders": "armored-scapula"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#65253d",
+        "Anatomy_Untershell": "#342337",
+        "Anatomy_Crest": "#aa604f",
+        "Anatomy_Collar": "#b9968a",
+        "Anatomy_Sense": "#ffd18d",
+        "Anatomy_Joints": "#493744",
+        "Anatomy_Highlights": "#db9e7b",
+        "Anatomy_Inner": "#281a2b"
+      },
+      "anatomyGLB": "models/anatomy/soldier-upright.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-upright-far.glb",
+      "armorSetId": "crimson_regime_armor",
+      "armorGLB": "models/combat/crimson_regime_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-upright-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    },
+    {
+      "factionId": "lumen_concord",
+      "soldierFactionId": "lumen-concord",
+      "profileId": "soldier-stilt",
+      "defaultConfiguration": "soldier-stilt::stock-a",
+      "defaultBodySelections": {
+        "torso": "porcelain-fluted",
+        "head": "lark-veil",
+        "neck": "swan-throat",
+        "arms": "graceful-claws",
+        "legs": "sickle-stilts",
+        "feet": "three-point-tarsi",
+        "tail": "banner-tail",
+        "shoulders": "crescent-gills"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#e7cf9b",
+        "Anatomy_Untershell": "#5d6080",
+        "Anatomy_Crest": "#ecb06a",
+        "Anatomy_Collar": "#8d7f86",
+        "Anatomy_Sense": "#75ffff",
+        "Anatomy_Joints": "#676b8f",
+        "Anatomy_Highlights": "#ffe6c8",
+        "Anatomy_Inner": "#36335a"
+      },
+      "anatomyGLB": "models/anatomy/soldier-stilt.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-stilt-far.glb",
+      "armorSetId": "lumen_concord_armor",
+      "armorGLB": "models/combat/lumen_concord_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-stilt-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    },
+    {
+      "factionId": "void_collective",
+      "soldierFactionId": "void-collective",
+      "profileId": "soldier-raptor",
+      "defaultConfiguration": "soldier-raptor::stock-a",
+      "defaultBodySelections": {
+        "torso": "underbite-keel",
+        "head": "teethcrest",
+        "neck": "lean-neck",
+        "arms": "raptor-claws",
+        "legs": "sprung-raptor",
+        "feet": "knife-toes",
+        "tail": "counterbalance",
+        "shoulders": "ridge-shoulders"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#32235b",
+        "Anatomy_Untershell": "#282238",
+        "Anatomy_Crest": "#8450aa",
+        "Anatomy_Collar": "#483d67",
+        "Anatomy_Sense": "#ff8bea",
+        "Anatomy_Joints": "#554366",
+        "Anatomy_Highlights": "#9954be",
+        "Anatomy_Inner": "#191625"
+      },
+      "anatomyGLB": "models/anatomy/soldier-raptor.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-raptor-far.glb",
+      "armorSetId": "void_collective_armor",
+      "armorGLB": "models/combat/void_collective_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-raptor-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    },
+    {
+      "factionId": "viridian_brood",
+      "soldierFactionId": "viridian-brood",
+      "profileId": "soldier-raptor",
+      "defaultConfiguration": "soldier-raptor::stock-b",
+      "defaultBodySelections": {
+        "torso": "frond-carapace",
+        "head": "mantis-crown",
+        "neck": "double-collar",
+        "arms": "mantis-graspers",
+        "legs": "split-chitin-quads",
+        "feet": "spider-tarsi",
+        "tail": "branched-tail",
+        "shoulders": "leaf-shoulders"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#4c8551",
+        "Anatomy_Untershell": "#293a43",
+        "Anatomy_Crest": "#8fbe67",
+        "Anatomy_Collar": "#5e9681",
+        "Anatomy_Sense": "#93ffbc",
+        "Anatomy_Joints": "#375755",
+        "Anatomy_Highlights": "#c0e78f",
+        "Anatomy_Inner": "#212e2e"
+      },
+      "anatomyGLB": "models/anatomy/soldier-raptor.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-raptor-far.glb",
+      "armorSetId": "viridian_brood_armor",
+      "armorGLB": "models/combat/viridian_brood_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-raptor-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    },
+    {
+      "factionId": "iron_syndicate",
+      "soldierFactionId": "iron-syndicate",
+      "profileId": "soldier-heavy",
+      "defaultConfiguration": "soldier-heavy::stock-a",
+      "defaultBodySelections": {
+        "torso": "bulwark-muscle",
+        "head": "ram-furnace",
+        "neck": "brace-collar",
+        "arms": "furnace-gauntlets",
+        "legs": "counterweight-legs",
+        "feet": "mining-plates",
+        "tail": "scuted-rump",
+        "shoulders": "anvil-shoulders"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#bc6241",
+        "Anatomy_Untershell": "#47333d",
+        "Anatomy_Crest": "#e7aa57",
+        "Anatomy_Collar": "#957c79",
+        "Anatomy_Sense": "#ffbf53",
+        "Anatomy_Joints": "#3d393f",
+        "Anatomy_Highlights": "#d9b8a4",
+        "Anatomy_Inner": "#29242b"
+      },
+      "anatomyGLB": "models/anatomy/soldier-heavy.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-heavy-far.glb",
+      "armorSetId": "iron_syndicate_armor",
+      "armorGLB": "models/combat/iron_syndicate_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-heavy-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    },
+    {
+      "factionId": "nexus_network",
+      "soldierFactionId": "nexus-network",
+      "profileId": "soldier-machine",
+      "defaultConfiguration": "soldier-machine::stock-a",
+      "defaultBodySelections": {
+        "torso": "open-reactor",
+        "head": "triangle-optic",
+        "neck": "hydraulic-neck",
+        "arms": "ceramic-actuators",
+        "legs": "servo-forelegs",
+        "feet": "three-ceramic-pads",
+        "tail": "data-tail",
+        "shoulders": "angular-pauldrons"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#9bd6dc",
+        "Anatomy_Untershell": "#294458",
+        "Anatomy_Crest": "#6badd0",
+        "Anatomy_Collar": "#506e8a",
+        "Anatomy_Sense": "#78ffff",
+        "Anatomy_Joints": "#375166",
+        "Anatomy_Highlights": "#e1f3ff",
+        "Anatomy_Inner": "#1d3044"
+      },
+      "anatomyGLB": "models/anatomy/soldier-machine.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-machine-far.glb",
+      "armorSetId": "nexus_network_armor",
+      "armorGLB": "models/combat/nexus_network_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-machine-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    },
+    {
+      "factionId": "sunscourge_clans",
+      "soldierFactionId": "sunscourge-clans",
+      "profileId": "soldier-upright",
+      "defaultConfiguration": "soldier-upright::stock-b",
+      "defaultBodySelections": {
+        "torso": "windscout-torso",
+        "head": "sandfins-mask",
+        "neck": "flutter-throat",
+        "arms": "agile-hand",
+        "legs": "gazelle-legs",
+        "feet": "tapered-toes",
+        "tail": "swept-tail",
+        "shoulders": "spear-scapula"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#a96138",
+        "Anatomy_Untershell": "#573547",
+        "Anatomy_Crest": "#d69556",
+        "Anatomy_Collar": "#9d5850",
+        "Anatomy_Sense": "#fff5bc",
+        "Anatomy_Joints": "#563343",
+        "Anatomy_Highlights": "#eec67d",
+        "Anatomy_Inner": "#311e35"
+      },
+      "anatomyGLB": "models/anatomy/soldier-upright.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-upright-far.glb",
+      "armorSetId": "sunscourge_clans_armor",
+      "armorGLB": "models/combat/sunscourge_clans_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-upright-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    },
+    {
+      "factionId": "glaciate_covenant",
+      "soldierFactionId": "glaciate-covenant",
+      "profileId": "soldier-heavy",
+      "defaultConfiguration": "soldier-heavy::stock-b",
+      "defaultBodySelections": {
+        "torso": "glacier-dome",
+        "head": "ice-vizor",
+        "neck": "frost-ruff",
+        "arms": "winter-gauntlets",
+        "legs": "ice-pads",
+        "feet": "winter-snowshoes",
+        "tail": "short-ice-tail",
+        "shoulders": "ice-flares"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#83bed1",
+        "Anatomy_Untershell": "#3f5982",
+        "Anatomy_Crest": "#c1ebee",
+        "Anatomy_Collar": "#6491ba",
+        "Anatomy_Sense": "#a9ecff",
+        "Anatomy_Joints": "#586a9a",
+        "Anatomy_Highlights": "#dfebf2",
+        "Anatomy_Inner": "#263755"
+      },
+      "anatomyGLB": "models/anatomy/soldier-heavy.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-heavy-far.glb",
+      "armorSetId": "glaciate_covenant_armor",
+      "armorGLB": "models/combat/glaciate_covenant_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-heavy-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    },
+    {
+      "factionId": "psionic_enclave",
+      "soldierFactionId": "psionic-enclave",
+      "profileId": "soldier-stilt",
+      "defaultConfiguration": "soldier-stilt::stock-b",
+      "defaultBodySelections": {
+        "torso": "ribbed-oracle",
+        "head": "halo-crown",
+        "neck": "cascade-neck",
+        "arms": "long-feeler-fist",
+        "legs": "reed-thighs",
+        "feet": "stepped-tarsi",
+        "tail": "forked-tail",
+        "shoulders": "open-wings"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#5f3d8a",
+        "Anatomy_Untershell": "#382c53",
+        "Anatomy_Crest": "#b972c2",
+        "Anatomy_Collar": "#7a67b6",
+        "Anatomy_Sense": "#f8a6f7",
+        "Anatomy_Joints": "#45365b",
+        "Anatomy_Highlights": "#dfa9e8",
+        "Anatomy_Inner": "#2c273f"
+      },
+      "anatomyGLB": "models/anatomy/soldier-stilt.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-stilt-far.glb",
+      "armorSetId": "psionic_enclave_armor",
+      "armorGLB": "models/combat/psionic_enclave_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-stilt-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    },
+    {
+      "factionId": "titan_remnants",
+      "soldierFactionId": "titan-remnants",
+      "profileId": "soldier-machine",
+      "defaultConfiguration": "soldier-machine::stock-b",
+      "defaultBodySelections": {
+        "torso": "relic-quilt",
+        "head": "monolith-mask",
+        "neck": "stacked-collar",
+        "arms": "stone-clamps",
+        "legs": "pillar-actuators",
+        "feet": "masonry-pads",
+        "tail": "ragged-weights",
+        "shoulders": "stratified-towers"
+      },
+      "materialPaletteSRGB": {
+        "Anatomy_Mantle": "#927752",
+        "Anatomy_Untershell": "#3d4645",
+        "Anatomy_Crest": "#caa166",
+        "Anatomy_Collar": "#577673",
+        "Anatomy_Sense": "#80f9e8",
+        "Anatomy_Joints": "#4e5d5b",
+        "Anatomy_Highlights": "#ded8b3",
+        "Anatomy_Inner": "#242c32"
+      },
+      "anatomyGLB": "models/anatomy/soldier-machine.glb",
+      "anatomyFarGLB": "models/anatomy/soldier-machine-far.glb",
+      "armorSetId": "titan_remnants_armor",
+      "armorGLB": "models/combat/titan_remnants_armor.glb",
+      "combatClipsGLB": "models/combat/soldier-machine-combat.glb",
+      "roleIdsWithRecipes": [
+        "scout",
+        "rifleman",
+        "heavy_guard",
+        "close_range_fighter",
+        "shield_guard",
+        "technician",
+        "elite_commander"
+      ],
+      "roleRecipeSource": "soldier-combat.json"
+    }
+  ],
+  "rigProfiles": [
+    {
+      "id": "soldier-upright",
+      "skeletonId": "soldier-upright-bind-v1",
+      "displayName": "Arched patrol biped",
+      "bodyGLB": "models/anatomy/soldier-upright.glb",
+      "farGLB": "models/anatomy/soldier-upright-far.glb",
+      "source": "../blender/models/anatomy/soldier-upright.blend",
+      "anatomicalSlots": {
+        "torso": {
+          "default": "citadel-mantle",
+          "options": [
+            {
+              "id": "citadel-mantle",
+              "nodes": [
+                "PART__torso__citadel-mantle__Skin"
+              ],
+              "nearAuthoredVertexCount": 327
+            },
+            {
+              "id": "windscout-torso",
+              "nodes": [
+                "PART__torso__windscout-torso__Skin"
+              ],
+              "nearAuthoredVertexCount": 279
+            }
+          ]
+        },
+        "head": {
+          "default": "sentinel-mask",
+          "options": [
+            {
+              "id": "sentinel-mask",
+              "nodes": [
+                "PART__head__sentinel-mask__Skin"
+              ],
+              "nearAuthoredVertexCount": 170
+            },
+            {
+              "id": "sandfins-mask",
+              "nodes": [
+                "PART__head__sandfins-mask__Skin"
+              ],
+              "nearAuthoredVertexCount": 226
+            }
+          ]
+        },
+        "neck": {
+          "default": "low-column",
+          "options": [
+            {
+              "id": "low-column",
+              "nodes": [
+                "PART__neck__low-column__Skin"
+              ],
+              "nearAuthoredVertexCount": 144
+            },
+            {
+              "id": "flutter-throat",
+              "nodes": [
+                "PART__neck__flutter-throat__Skin"
+              ],
+              "nearAuthoredVertexCount": 144
+            }
+          ]
+        },
+        "arms": {
+          "default": "swept-fist",
+          "options": [
+            {
+              "id": "swept-fist",
+              "nodes": [
+                "PART__arms__swept-fist__Skin"
+              ],
+              "nearAuthoredVertexCount": 682
+            },
+            {
+              "id": "agile-hand",
+              "nodes": [
+                "PART__arms__agile-hand__Skin"
+              ],
+              "nearAuthoredVertexCount": 682
+            }
+          ]
+        },
+        "legs": {
+          "default": "pillar-legs",
+          "options": [
+            {
+              "id": "pillar-legs",
+              "nodes": [
+                "PART__legs__pillar-legs__Skin"
+              ],
+              "nearAuthoredVertexCount": 556
+            },
+            {
+              "id": "gazelle-legs",
+              "nodes": [
+                "PART__legs__gazelle-legs__Skin"
+              ],
+              "nearAuthoredVertexCount": 556
+            }
+          ]
+        },
+        "feet": {
+          "default": "plated-sole",
+          "options": [
+            {
+              "id": "plated-sole",
+              "nodes": [
+                "PART__feet__plated-sole__Skin"
+              ],
+              "nearAuthoredVertexCount": 348
+            },
+            {
+              "id": "tapered-toes",
+              "nodes": [
+                "PART__feet__tapered-toes__Skin"
+              ],
+              "nearAuthoredVertexCount": 588
+            }
+          ]
+        },
+        "tail": {
+          "default": "sealed-rump",
+          "options": [
+            {
+              "id": "sealed-rump",
+              "nodes": [
+                "PART__tail__sealed-rump__Skin"
+              ],
+              "nearAuthoredVertexCount": 110
+            },
+            {
+              "id": "swept-tail",
+              "nodes": [
+                "PART__tail__swept-tail__Skin"
+              ],
+              "nearAuthoredVertexCount": 154
+            }
+          ]
+        },
+        "shoulders": {
+          "default": "armored-scapula",
+          "options": [
+            {
+              "id": "armored-scapula",
+              "nodes": [
+                "PART__shoulders__armored-scapula__Skin"
+              ],
+              "nearAuthoredVertexCount": 100
+            },
+            {
+              "id": "spear-scapula",
+              "nodes": [
+                "PART__shoulders__spear-scapula__Skin"
+              ],
+              "nearAuthoredVertexCount": 100
+            }
+          ]
+        }
+      },
+      "safeBodyConfigurations": [
+        "soldier-upright::stock-a",
+        "soldier-upright::stock-b",
+        "soldier-upright::cross-1",
+        "soldier-upright::cross-2",
+        "soldier-upright::cross-3",
+        "soldier-upright::cross-4"
+      ],
+      "locomotion": {
+        "Walk": {
+          "gameplaySpeedMpsReference": 1.0376,
+          "nominalStepLengthM": 0.69,
+          "stanceFraction": 0.57,
+          "periodSeconds": 1.1666667,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "Run": {
+          "gameplaySpeedMpsReference": 2.9777,
+          "nominalStepLengthM": 1.07,
+          "stanceFraction": 0.49,
+          "periodSeconds": 0.7333333,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "grounding": "Every modeled foot uses bone-parented sole refs; cycles are authored in place with action-specific planted foot phase."
+      },
+      "bodyClips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "TurnLeft",
+        "TurnRight",
+        "Alert",
+        "Investigate",
+        "Stagger",
+        "Defeat",
+        "ReturnToPatrol"
+      ],
+      "combatCarrier": "models/combat/soldier-upright-combat.glb",
+      "combatClipNames": [
+        "GuardIdle",
+        "Alert",
+        "Investigate",
+        "ReturnToPatrol",
+        "HitReaction",
+        "Defeat",
+        "UseTerminal",
+        "OperateDefense",
+        "MeleeReady",
+        "MeleeSweep",
+        "ShieldReady",
+        "ShieldBlock",
+        "HoldCarbine",
+        "AimCarbine",
+        "FireCarbine",
+        "ChargeCarbine",
+        "HoldCaster",
+        "AimCaster",
+        "FireCaster",
+        "ChargeCaster",
+        "HoldTide",
+        "AimTide",
+        "FireTide",
+        "ChargeTide"
+      ],
+      "namedJointAndSocketSpec": "soldier-anatomy.json",
+      "gripAndRoleCompatibility": "soldier-combat.json",
+      "materialRegions": {
+        "Anatomy_Mantle": [
+          "Anatomy_Mantle"
+        ],
+        "Anatomy_Untershell": [
+          "Anatomy_Untershell"
+        ],
+        "Anatomy_Crest": [
+          "Anatomy_Crest"
+        ],
+        "Anatomy_Collar": [
+          "Anatomy_Collar"
+        ],
+        "Anatomy_Sense": [
+          "Anatomy_Sense"
+        ],
+        "Anatomy_Joints": [
+          "Anatomy_Joints"
+        ],
+        "Anatomy_Highlights": [
+          "Anatomy_Highlights"
+        ],
+        "Anatomy_Inner": [
+          "Anatomy_Inner"
+        ]
+      },
+      "collisionReferences": [
+        {
+          "bone": "Pelvis",
+          "shape": "capsule",
+          "units": "m",
+          "radius": 0.144,
+          "height": 0.786,
+          "role": "approximate body culling/occupancy marker; actual AI/gameplay not authored"
+        }
+      ]
+    },
+    {
+      "id": "soldier-stilt",
+      "skeletonId": "soldier-stilt-bind-v1",
+      "displayName": "Astral stiltsage biped",
+      "bodyGLB": "models/anatomy/soldier-stilt.glb",
+      "farGLB": "models/anatomy/soldier-stilt-far.glb",
+      "source": "../blender/models/anatomy/soldier-stilt.blend",
+      "anatomicalSlots": {
+        "torso": {
+          "default": "porcelain-fluted",
+          "options": [
+            {
+              "id": "porcelain-fluted",
+              "nodes": [
+                "PART__torso__porcelain-fluted__Skin"
+              ],
+              "nearAuthoredVertexCount": 339
+            },
+            {
+              "id": "ribbed-oracle",
+              "nodes": [
+                "PART__torso__ribbed-oracle__Skin"
+              ],
+              "nearAuthoredVertexCount": 291
+            }
+          ]
+        },
+        "head": {
+          "default": "lark-veil",
+          "options": [
+            {
+              "id": "lark-veil",
+              "nodes": [
+                "PART__head__lark-veil__Skin"
+              ],
+              "nearAuthoredVertexCount": 253
+            },
+            {
+              "id": "halo-crown",
+              "nodes": [
+                "PART__head__halo-crown__Skin"
+              ],
+              "nearAuthoredVertexCount": 253
+            }
+          ]
+        },
+        "neck": {
+          "default": "swan-throat",
+          "options": [
+            {
+              "id": "swan-throat",
+              "nodes": [
+                "PART__neck__swan-throat__Skin"
+              ],
+              "nearAuthoredVertexCount": 192
+            },
+            {
+              "id": "cascade-neck",
+              "nodes": [
+                "PART__neck__cascade-neck__Skin"
+              ],
+              "nearAuthoredVertexCount": 240
+            }
+          ]
+        },
+        "arms": {
+          "default": "graceful-claws",
+          "options": [
+            {
+              "id": "graceful-claws",
+              "nodes": [
+                "PART__arms__graceful-claws__Skin"
+              ],
+              "nearAuthoredVertexCount": 682
+            },
+            {
+              "id": "long-feeler-fist",
+              "nodes": [
+                "PART__arms__long-feeler-fist__Skin"
+              ],
+              "nearAuthoredVertexCount": 682
+            }
+          ]
+        },
+        "legs": {
+          "default": "sickle-stilts",
+          "options": [
+            {
+              "id": "sickle-stilts",
+              "nodes": [
+                "PART__legs__sickle-stilts__Skin"
+              ],
+              "nearAuthoredVertexCount": 492
+            },
+            {
+              "id": "reed-thighs",
+              "nodes": [
+                "PART__legs__reed-thighs__Skin"
+              ],
+              "nearAuthoredVertexCount": 492
+            }
+          ]
+        },
+        "feet": {
+          "default": "three-point-tarsi",
+          "options": [
+            {
+              "id": "three-point-tarsi",
+              "nodes": [
+                "PART__feet__three-point-tarsi__Skin"
+              ],
+              "nearAuthoredVertexCount": 588
+            },
+            {
+              "id": "stepped-tarsi",
+              "nodes": [
+                "PART__feet__stepped-tarsi__Skin"
+              ],
+              "nearAuthoredVertexCount": 588
+            }
+          ]
+        },
+        "tail": {
+          "default": "banner-tail",
+          "options": [
+            {
+              "id": "banner-tail",
+              "nodes": [
+                "PART__tail__banner-tail__Skin"
+              ],
+              "nearAuthoredVertexCount": 154
+            },
+            {
+              "id": "forked-tail",
+              "nodes": [
+                "PART__tail__forked-tail__Skin"
+              ],
+              "nearAuthoredVertexCount": 202
+            }
+          ]
+        },
+        "shoulders": {
+          "default": "crescent-gills",
+          "options": [
+            {
+              "id": "crescent-gills",
+              "nodes": [
+                "PART__shoulders__crescent-gills__Skin"
+              ],
+              "nearAuthoredVertexCount": 172
+            },
+            {
+              "id": "open-wings",
+              "nodes": [
+                "PART__shoulders__open-wings__Skin"
+              ],
+              "nearAuthoredVertexCount": 208
+            }
+          ]
+        }
+      },
+      "safeBodyConfigurations": [
+        "soldier-stilt::stock-a",
+        "soldier-stilt::stock-b",
+        "soldier-stilt::cross-1",
+        "soldier-stilt::cross-2",
+        "soldier-stilt::cross-3",
+        "soldier-stilt::cross-4"
+      ],
+      "locomotion": {
+        "Walk": {
+          "gameplaySpeedMpsReference": 0.9984,
+          "nominalStepLengthM": 0.83,
+          "stanceFraction": 0.58,
+          "periodSeconds": 1.4333333,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "Run": {
+          "gameplaySpeedMpsReference": 2.8863,
+          "nominalStepLengthM": 1.32,
+          "stanceFraction": 0.49,
+          "periodSeconds": 0.9333333,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "grounding": "Every modeled foot uses bone-parented sole refs; cycles are authored in place with action-specific planted foot phase."
+      },
+      "bodyClips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "TurnLeft",
+        "TurnRight",
+        "Alert",
+        "Investigate",
+        "Stagger",
+        "Defeat",
+        "ReturnToPatrol"
+      ],
+      "combatCarrier": "models/combat/soldier-stilt-combat.glb",
+      "combatClipNames": [
+        "GuardIdle",
+        "Alert",
+        "Investigate",
+        "ReturnToPatrol",
+        "HitReaction",
+        "Defeat",
+        "UseTerminal",
+        "OperateDefense",
+        "MeleeReady",
+        "MeleeSweep",
+        "ShieldReady",
+        "ShieldBlock",
+        "HoldCarbine",
+        "AimCarbine",
+        "FireCarbine",
+        "ChargeCarbine",
+        "HoldCaster",
+        "AimCaster",
+        "FireCaster",
+        "ChargeCaster",
+        "HoldTide",
+        "AimTide",
+        "FireTide",
+        "ChargeTide"
+      ],
+      "namedJointAndSocketSpec": "soldier-anatomy.json",
+      "gripAndRoleCompatibility": "soldier-combat.json",
+      "materialRegions": {
+        "Anatomy_Mantle": [
+          "Anatomy_Mantle"
+        ],
+        "Anatomy_Untershell": [
+          "Anatomy_Untershell"
+        ],
+        "Anatomy_Crest": [
+          "Anatomy_Crest"
+        ],
+        "Anatomy_Collar": [
+          "Anatomy_Collar"
+        ],
+        "Anatomy_Sense": [
+          "Anatomy_Sense"
+        ],
+        "Anatomy_Joints": [
+          "Anatomy_Joints"
+        ],
+        "Anatomy_Highlights": [
+          "Anatomy_Highlights"
+        ],
+        "Anatomy_Inner": [
+          "Anatomy_Inner"
+        ]
+      },
+      "collisionReferences": [
+        {
+          "bone": "Pelvis",
+          "shape": "capsule",
+          "units": "m",
+          "radius": 0.128,
+          "height": 0.961,
+          "role": "approximate body culling/occupancy marker; actual AI/gameplay not authored"
+        }
+      ]
+    },
+    {
+      "id": "soldier-raptor",
+      "skeletonId": "soldier-raptor-bind-v1",
+      "displayName": "Forward chitin biped",
+      "bodyGLB": "models/anatomy/soldier-raptor.glb",
+      "farGLB": "models/anatomy/soldier-raptor-far.glb",
+      "source": "../blender/models/anatomy/soldier-raptor.blend",
+      "anatomicalSlots": {
+        "torso": {
+          "default": "underbite-keel",
+          "options": [
+            {
+              "id": "underbite-keel",
+              "nodes": [
+                "PART__torso__underbite-keel__Skin"
+              ],
+              "nearAuthoredVertexCount": 327
+            },
+            {
+              "id": "frond-carapace",
+              "nodes": [
+                "PART__torso__frond-carapace__Skin"
+              ],
+              "nearAuthoredVertexCount": 279
+            }
+          ]
+        },
+        "head": {
+          "default": "teethcrest",
+          "options": [
+            {
+              "id": "teethcrest",
+              "nodes": [
+                "PART__head__teethcrest__Skin"
+              ],
+              "nearAuthoredVertexCount": 226
+            },
+            {
+              "id": "mantis-crown",
+              "nodes": [
+                "PART__head__mantis-crown__Skin"
+              ],
+              "nearAuthoredVertexCount": 226
+            }
+          ]
+        },
+        "neck": {
+          "default": "lean-neck",
+          "options": [
+            {
+              "id": "lean-neck",
+              "nodes": [
+                "PART__neck__lean-neck__Skin"
+              ],
+              "nearAuthoredVertexCount": 192
+            },
+            {
+              "id": "double-collar",
+              "nodes": [
+                "PART__neck__double-collar__Skin"
+              ],
+              "nearAuthoredVertexCount": 240
+            }
+          ]
+        },
+        "arms": {
+          "default": "raptor-claws",
+          "options": [
+            {
+              "id": "raptor-claws",
+              "nodes": [
+                "PART__arms__raptor-claws__Skin"
+              ],
+              "nearAuthoredVertexCount": 682
+            },
+            {
+              "id": "mantis-graspers",
+              "nodes": [
+                "PART__arms__mantis-graspers__Skin"
+              ],
+              "nearAuthoredVertexCount": 682
+            }
+          ]
+        },
+        "legs": {
+          "default": "sprung-raptor",
+          "options": [
+            {
+              "id": "sprung-raptor",
+              "nodes": [
+                "PART__legs__sprung-raptor__Skin"
+              ],
+              "nearAuthoredVertexCount": 556
+            },
+            {
+              "id": "split-chitin-quads",
+              "nodes": [
+                "PART__legs__split-chitin-quads__Skin"
+              ],
+              "nearAuthoredVertexCount": 556
+            }
+          ]
+        },
+        "feet": {
+          "default": "knife-toes",
+          "options": [
+            {
+              "id": "knife-toes",
+              "nodes": [
+                "PART__feet__knife-toes__Skin"
+              ],
+              "nearAuthoredVertexCount": 588
+            },
+            {
+              "id": "spider-tarsi",
+              "nodes": [
+                "PART__feet__spider-tarsi__Skin"
+              ],
+              "nearAuthoredVertexCount": 588
+            }
+          ]
+        },
+        "tail": {
+          "default": "counterbalance",
+          "options": [
+            {
+              "id": "counterbalance",
+              "nodes": [
+                "PART__tail__counterbalance__Skin"
+              ],
+              "nearAuthoredVertexCount": 154
+            },
+            {
+              "id": "branched-tail",
+              "nodes": [
+                "PART__tail__branched-tail__Skin"
+              ],
+              "nearAuthoredVertexCount": 202
+            }
+          ]
+        },
+        "shoulders": {
+          "default": "ridge-shoulders",
+          "options": [
+            {
+              "id": "ridge-shoulders",
+              "nodes": [
+                "PART__shoulders__ridge-shoulders__Skin"
+              ],
+              "nearAuthoredVertexCount": 172
+            },
+            {
+              "id": "leaf-shoulders",
+              "nodes": [
+                "PART__shoulders__leaf-shoulders__Skin"
+              ],
+              "nearAuthoredVertexCount": 208
+            }
+          ]
+        }
+      },
+      "safeBodyConfigurations": [
+        "soldier-raptor::stock-a",
+        "soldier-raptor::stock-b",
+        "soldier-raptor::cross-1",
+        "soldier-raptor::cross-2",
+        "soldier-raptor::cross-3",
+        "soldier-raptor::cross-4"
+      ],
+      "locomotion": {
+        "Walk": {
+          "gameplaySpeedMpsReference": 1.4991,
+          "nominalStepLengthM": 0.79,
+          "stanceFraction": 0.51,
+          "periodSeconds": 1.0333333,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "Run": {
+          "gameplaySpeedMpsReference": 3.4694,
+          "nominalStepLengthM": 1.19,
+          "stanceFraction": 0.49,
+          "periodSeconds": 0.7,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "grounding": "Every modeled foot uses bone-parented sole refs; cycles are authored in place with action-specific planted foot phase."
+      },
+      "bodyClips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "TurnLeft",
+        "TurnRight",
+        "Alert",
+        "Investigate",
+        "Stagger",
+        "Defeat",
+        "ReturnToPatrol"
+      ],
+      "combatCarrier": "models/combat/soldier-raptor-combat.glb",
+      "combatClipNames": [
+        "GuardIdle",
+        "Alert",
+        "Investigate",
+        "ReturnToPatrol",
+        "HitReaction",
+        "Defeat",
+        "UseTerminal",
+        "OperateDefense",
+        "MeleeReady",
+        "MeleeSweep",
+        "ShieldReady",
+        "ShieldBlock",
+        "HoldCarbine",
+        "AimCarbine",
+        "FireCarbine",
+        "ChargeCarbine",
+        "HoldCaster",
+        "AimCaster",
+        "FireCaster",
+        "ChargeCaster",
+        "HoldTide",
+        "AimTide",
+        "FireTide",
+        "ChargeTide"
+      ],
+      "namedJointAndSocketSpec": "soldier-anatomy.json",
+      "gripAndRoleCompatibility": "soldier-combat.json",
+      "materialRegions": {
+        "Anatomy_Mantle": [
+          "Anatomy_Mantle"
+        ],
+        "Anatomy_Untershell": [
+          "Anatomy_Untershell"
+        ],
+        "Anatomy_Crest": [
+          "Anatomy_Crest"
+        ],
+        "Anatomy_Collar": [
+          "Anatomy_Collar"
+        ],
+        "Anatomy_Sense": [
+          "Anatomy_Sense"
+        ],
+        "Anatomy_Joints": [
+          "Anatomy_Joints"
+        ],
+        "Anatomy_Highlights": [
+          "Anatomy_Highlights"
+        ],
+        "Anatomy_Inner": [
+          "Anatomy_Inner"
+        ]
+      },
+      "collisionReferences": [
+        {
+          "bone": "Pelvis",
+          "shape": "capsule",
+          "units": "m",
+          "radius": 0.123,
+          "height": 0.728,
+          "role": "approximate body culling/occupancy marker; actual AI/gameplay not authored"
+        }
+      ]
+    },
+    {
+      "id": "soldier-heavy",
+      "skeletonId": "soldier-heavy-bind-v1",
+      "displayName": "Compression-hip heavy biped",
+      "bodyGLB": "models/anatomy/soldier-heavy.glb",
+      "farGLB": "models/anatomy/soldier-heavy-far.glb",
+      "source": "../blender/models/anatomy/soldier-heavy.blend",
+      "anatomicalSlots": {
+        "torso": {
+          "default": "bulwark-muscle",
+          "options": [
+            {
+              "id": "bulwark-muscle",
+              "nodes": [
+                "PART__torso__bulwark-muscle__Skin"
+              ],
+              "nearAuthoredVertexCount": 339
+            },
+            {
+              "id": "glacier-dome",
+              "nodes": [
+                "PART__torso__glacier-dome__Skin"
+              ],
+              "nearAuthoredVertexCount": 291
+            }
+          ]
+        },
+        "head": {
+          "default": "ram-furnace",
+          "options": [
+            {
+              "id": "ram-furnace",
+              "nodes": [
+                "PART__head__ram-furnace__Skin"
+              ],
+              "nearAuthoredVertexCount": 314
+            },
+            {
+              "id": "ice-vizor",
+              "nodes": [
+                "PART__head__ice-vizor__Skin"
+              ],
+              "nearAuthoredVertexCount": 370
+            }
+          ]
+        },
+        "neck": {
+          "default": "brace-collar",
+          "options": [
+            {
+              "id": "brace-collar",
+              "nodes": [
+                "PART__neck__brace-collar__Skin"
+              ],
+              "nearAuthoredVertexCount": 144
+            },
+            {
+              "id": "frost-ruff",
+              "nodes": [
+                "PART__neck__frost-ruff__Skin"
+              ],
+              "nearAuthoredVertexCount": 144
+            }
+          ]
+        },
+        "arms": {
+          "default": "furnace-gauntlets",
+          "options": [
+            {
+              "id": "furnace-gauntlets",
+              "nodes": [
+                "PART__arms__furnace-gauntlets__Skin"
+              ],
+              "nearAuthoredVertexCount": 682
+            },
+            {
+              "id": "winter-gauntlets",
+              "nodes": [
+                "PART__arms__winter-gauntlets__Skin"
+              ],
+              "nearAuthoredVertexCount": 682
+            }
+          ]
+        },
+        "legs": {
+          "default": "counterweight-legs",
+          "options": [
+            {
+              "id": "counterweight-legs",
+              "nodes": [
+                "PART__legs__counterweight-legs__Skin"
+              ],
+              "nearAuthoredVertexCount": 556
+            },
+            {
+              "id": "ice-pads",
+              "nodes": [
+                "PART__legs__ice-pads__Skin"
+              ],
+              "nearAuthoredVertexCount": 556
+            }
+          ]
+        },
+        "feet": {
+          "default": "mining-plates",
+          "options": [
+            {
+              "id": "mining-plates",
+              "nodes": [
+                "PART__feet__mining-plates__Skin"
+              ],
+              "nearAuthoredVertexCount": 384
+            },
+            {
+              "id": "winter-snowshoes",
+              "nodes": [
+                "PART__feet__winter-snowshoes__Skin"
+              ],
+              "nearAuthoredVertexCount": 624
+            }
+          ]
+        },
+        "tail": {
+          "default": "scuted-rump",
+          "options": [
+            {
+              "id": "scuted-rump",
+              "nodes": [
+                "PART__tail__scuted-rump__Skin"
+              ],
+              "nearAuthoredVertexCount": 110
+            },
+            {
+              "id": "short-ice-tail",
+              "nodes": [
+                "PART__tail__short-ice-tail__Skin"
+              ],
+              "nearAuthoredVertexCount": 154
+            }
+          ]
+        },
+        "shoulders": {
+          "default": "anvil-shoulders",
+          "options": [
+            {
+              "id": "anvil-shoulders",
+              "nodes": [
+                "PART__shoulders__anvil-shoulders__Skin"
+              ],
+              "nearAuthoredVertexCount": 172
+            },
+            {
+              "id": "ice-flares",
+              "nodes": [
+                "PART__shoulders__ice-flares__Skin"
+              ],
+              "nearAuthoredVertexCount": 208
+            }
+          ]
+        }
+      },
+      "safeBodyConfigurations": [
+        "soldier-heavy::stock-a",
+        "soldier-heavy::stock-b",
+        "soldier-heavy::cross-1",
+        "soldier-heavy::cross-2",
+        "soldier-heavy::cross-3",
+        "soldier-heavy::cross-4"
+      ],
+      "locomotion": {
+        "Walk": {
+          "gameplaySpeedMpsReference": 0.5354,
+          "nominalStepLengthM": 0.58,
+          "stanceFraction": 0.65,
+          "periodSeconds": 1.6666667,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "Run": {
+          "gameplaySpeedMpsReference": 1.6268,
+          "nominalStepLengthM": 0.93,
+          "stanceFraction": 0.49,
+          "periodSeconds": 1.1666667,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "grounding": "Every modeled foot uses bone-parented sole refs; cycles are authored in place with action-specific planted foot phase."
+      },
+      "bodyClips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "TurnLeft",
+        "TurnRight",
+        "Alert",
+        "Investigate",
+        "Stagger",
+        "Defeat",
+        "ReturnToPatrol"
+      ],
+      "combatCarrier": "models/combat/soldier-heavy-combat.glb",
+      "combatClipNames": [
+        "GuardIdle",
+        "Alert",
+        "Investigate",
+        "ReturnToPatrol",
+        "HitReaction",
+        "Defeat",
+        "UseTerminal",
+        "OperateDefense",
+        "MeleeReady",
+        "MeleeSweep",
+        "ShieldReady",
+        "ShieldBlock",
+        "HoldCarbine",
+        "AimCarbine",
+        "FireCarbine",
+        "ChargeCarbine",
+        "HoldCaster",
+        "AimCaster",
+        "FireCaster",
+        "ChargeCaster",
+        "HoldTide",
+        "AimTide",
+        "FireTide",
+        "ChargeTide"
+      ],
+      "namedJointAndSocketSpec": "soldier-anatomy.json",
+      "gripAndRoleCompatibility": "soldier-combat.json",
+      "materialRegions": {
+        "Anatomy_Mantle": [
+          "Anatomy_Mantle"
+        ],
+        "Anatomy_Untershell": [
+          "Anatomy_Untershell"
+        ],
+        "Anatomy_Crest": [
+          "Anatomy_Crest"
+        ],
+        "Anatomy_Collar": [
+          "Anatomy_Collar"
+        ],
+        "Anatomy_Sense": [
+          "Anatomy_Sense"
+        ],
+        "Anatomy_Joints": [
+          "Anatomy_Joints"
+        ],
+        "Anatomy_Highlights": [
+          "Anatomy_Highlights"
+        ],
+        "Anatomy_Inner": [
+          "Anatomy_Inner"
+        ]
+      },
+      "collisionReferences": [
+        {
+          "bone": "Pelvis",
+          "shape": "capsule",
+          "units": "m",
+          "radius": 0.243,
+          "height": 0.878,
+          "role": "approximate body culling/occupancy marker; actual AI/gameplay not authored"
+        }
+      ]
+    },
+    {
+      "id": "soldier-machine",
+      "skeletonId": "soldier-machine-bind-v1",
+      "displayName": "Column-chassis actuator biped",
+      "bodyGLB": "models/anatomy/soldier-machine.glb",
+      "farGLB": "models/anatomy/soldier-machine-far.glb",
+      "source": "../blender/models/anatomy/soldier-machine.blend",
+      "anatomicalSlots": {
+        "torso": {
+          "default": "open-reactor",
+          "options": [
+            {
+              "id": "open-reactor",
+              "nodes": [
+                "PART__torso__open-reactor__Skin"
+              ],
+              "nearAuthoredVertexCount": 467
+            },
+            {
+              "id": "relic-quilt",
+              "nodes": [
+                "PART__torso__relic-quilt__Skin"
+              ],
+              "nearAuthoredVertexCount": 483
+            }
+          ]
+        },
+        "head": {
+          "default": "triangle-optic",
+          "options": [
+            {
+              "id": "triangle-optic",
+              "nodes": [
+                "PART__head__triangle-optic__Skin"
+              ],
+              "nearAuthoredVertexCount": 314
+            },
+            {
+              "id": "monolith-mask",
+              "nodes": [
+                "PART__head__monolith-mask__Skin"
+              ],
+              "nearAuthoredVertexCount": 406
+            }
+          ]
+        },
+        "neck": {
+          "default": "hydraulic-neck",
+          "options": [
+            {
+              "id": "hydraulic-neck",
+              "nodes": [
+                "PART__neck__hydraulic-neck__Skin"
+              ],
+              "nearAuthoredVertexCount": 192
+            },
+            {
+              "id": "stacked-collar",
+              "nodes": [
+                "PART__neck__stacked-collar__Skin"
+              ],
+              "nearAuthoredVertexCount": 240
+            }
+          ]
+        },
+        "arms": {
+          "default": "ceramic-actuators",
+          "options": [
+            {
+              "id": "ceramic-actuators",
+              "nodes": [
+                "PART__arms__ceramic-actuators__Skin"
+              ],
+              "nearAuthoredVertexCount": 730
+            },
+            {
+              "id": "stone-clamps",
+              "nodes": [
+                "PART__arms__stone-clamps__Skin"
+              ],
+              "nearAuthoredVertexCount": 730
+            }
+          ]
+        },
+        "legs": {
+          "default": "servo-forelegs",
+          "options": [
+            {
+              "id": "servo-forelegs",
+              "nodes": [
+                "PART__legs__servo-forelegs__Skin"
+              ],
+              "nearAuthoredVertexCount": 652
+            },
+            {
+              "id": "pillar-actuators",
+              "nodes": [
+                "PART__legs__pillar-actuators__Skin"
+              ],
+              "nearAuthoredVertexCount": 652
+            }
+          ]
+        },
+        "feet": {
+          "default": "three-ceramic-pads",
+          "options": [
+            {
+              "id": "three-ceramic-pads",
+              "nodes": [
+                "PART__feet__three-ceramic-pads__Skin"
+              ],
+              "nearAuthoredVertexCount": 624
+            },
+            {
+              "id": "masonry-pads",
+              "nodes": [
+                "PART__feet__masonry-pads__Skin"
+              ],
+              "nearAuthoredVertexCount": 624
+            }
+          ]
+        },
+        "tail": {
+          "default": "data-tail",
+          "options": [
+            {
+              "id": "data-tail",
+              "nodes": [
+                "PART__tail__data-tail__Skin"
+              ],
+              "nearAuthoredVertexCount": 154
+            },
+            {
+              "id": "ragged-weights",
+              "nodes": [
+                "PART__tail__ragged-weights__Skin"
+              ],
+              "nearAuthoredVertexCount": 202
+            }
+          ]
+        },
+        "shoulders": {
+          "default": "angular-pauldrons",
+          "options": [
+            {
+              "id": "angular-pauldrons",
+              "nodes": [
+                "PART__shoulders__angular-pauldrons__Skin"
+              ],
+              "nearAuthoredVertexCount": 172
+            },
+            {
+              "id": "stratified-towers",
+              "nodes": [
+                "PART__shoulders__stratified-towers__Skin"
+              ],
+              "nearAuthoredVertexCount": 208
+            }
+          ]
+        }
+      },
+      "safeBodyConfigurations": [
+        "soldier-machine::stock-a",
+        "soldier-machine::stock-b",
+        "soldier-machine::cross-1",
+        "soldier-machine::cross-2",
+        "soldier-machine::cross-3",
+        "soldier-machine::cross-4"
+      ],
+      "locomotion": {
+        "Walk": {
+          "gameplaySpeedMpsReference": 0.9474,
+          "nominalStepLengthM": 0.72,
+          "stanceFraction": 0.6,
+          "periodSeconds": 1.2666667,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "Run": {
+          "gameplaySpeedMpsReference": 2.5624,
+          "nominalStepLengthM": 1.13,
+          "stanceFraction": 0.49,
+          "periodSeconds": 0.9,
+          "relativeMotion": "In-place, -Z glTF creature forward; apply displacement in game only."
+        },
+        "grounding": "Every modeled foot uses bone-parented sole refs; cycles are authored in place with action-specific planted foot phase."
+      },
+      "bodyClips": [
+        "Idle",
+        "Walk",
+        "Run",
+        "TurnLeft",
+        "TurnRight",
+        "Alert",
+        "Investigate",
+        "Stagger",
+        "Defeat",
+        "ReturnToPatrol"
+      ],
+      "combatCarrier": "models/combat/soldier-machine-combat.glb",
+      "combatClipNames": [
+        "GuardIdle",
+        "Alert",
+        "Investigate",
+        "ReturnToPatrol",
+        "HitReaction",
+        "Defeat",
+        "UseTerminal",
+        "OperateDefense",
+        "MeleeReady",
+        "MeleeSweep",
+        "ShieldReady",
+        "ShieldBlock",
+        "HoldCarbine",
+        "AimCarbine",
+        "FireCarbine",
+        "ChargeCarbine",
+        "HoldCaster",
+        "AimCaster",
+        "FireCaster",
+        "ChargeCaster",
+        "HoldTide",
+        "AimTide",
+        "FireTide",
+        "ChargeTide"
+      ],
+      "namedJointAndSocketSpec": "soldier-anatomy.json",
+      "gripAndRoleCompatibility": "soldier-combat.json",
+      "materialRegions": {
+        "Anatomy_Mantle": [
+          "Anatomy_Mantle"
+        ],
+        "Anatomy_Untershell": [
+          "Anatomy_Untershell"
+        ],
+        "Anatomy_Crest": [
+          "Anatomy_Crest"
+        ],
+        "Anatomy_Collar": [
+          "Anatomy_Collar"
+        ],
+        "Anatomy_Sense": [
+          "Anatomy_Sense"
+        ],
+        "Anatomy_Joints": [
+          "Anatomy_Joints"
+        ],
+        "Anatomy_Highlights": [
+          "Anatomy_Highlights"
+        ],
+        "Anatomy_Inner": [
+          "Anatomy_Inner"
+        ]
+      },
+      "collisionReferences": [
+        {
+          "bone": "Pelvis",
+          "shape": "capsule",
+          "units": "m",
+          "radius": 0.205,
+          "height": 1.065,
+          "role": "approximate body culling/occupancy marker; actual AI/gameplay not authored"
+        }
+      ]
+    }
+  ],
+  "scope": "Visual profiles and authored animations. Roles are recipes, not AI, hitpoints, factions rules or spawn policy.",
+  "coverage": {
+    "factions": 10,
+    "rigProfiles": 5,
+    "authoredAnatomySelectors": 80,
+    "verifiedAnatomyConfigurations": 30,
+    "publishedFactionRoleRecipes": 70
+  }
+}

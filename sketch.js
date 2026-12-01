@@ -21,6 +21,7 @@ const FULL_DIFFICULTY_DISTANCE = 1800;
 
 let world;
 let ship;
+let rushGame;
 let starField;
 const starMatrix=new THREE.Matrix4();
 let distanceDisplay;
@@ -69,6 +70,7 @@ function prepareRun() {
   vrPanel.position.set(0, -0.48, -1.6);
   vrPanel.visible = false;
   world.camera.cameraEl.object3D.add(vrPanel);
+  rushGame = new RushGame();
   createStars();
   prepareSurveyChart();
   groundInputs();
@@ -84,40 +86,8 @@ function draw() {
   vrPanel.visible = world.scene.is('vr-mode');
   if (ship.health === 0) return;
   const seconds = min(deltaTime / 1000, 0.05);
-  updatePhenomena(seconds);
-  if (!ship.health)return;
-  if (survey?.active) {
-    advanceSurvey(seconds);
-    if (!shipyardOpen) updateHud();
-    return;
-  }
-  ship.update(seconds);
-  recycleStars();
-  updateCoins(seconds); // A pickup on the last frame counts before we bank the run.
-  updatePlanets(seconds);
-  if (ship.health > 0) advanceSurvey(seconds);
-  else byId('survey-hud').hidden = true;
-  updateHud();
-}
-
-function restartRun(directSurvey = false) {
-  if (savingRun) return;
-  resetPhenomena();
-  if (ship) {
-    world.camera.nudgePosition(-ship.x, -ship.y, ship.distance);
-    recycleStars(true);
-  }
-  for (const planet of planets) planet.remove();
-  for (const coin of coins) coin.remove();
-  coins.length = 0;
-  planets = [];
-  recentModels = [];
-  nextPlanetDistance = FIRST_PLANET_DISTANCE;
-  ship = new Spaceship();
-  startSurveyChart(directSurvey);
-  recordMessage = '';
-  document.getElementById('game-over').hidden = true;
-  updateHud();
+  rushGame.update(seconds);
+  if (!shipyardOpen) updateHud();
 }
 
 function keyPressed(event) {
@@ -126,46 +96,10 @@ function keyPressed(event) {
     if (key.toLowerCase() === 'r') restartRun();
     return;
   }
+  if (key.toLowerCase() === 'v')useFleetAbility();
   if (key.toLowerCase() === 'e') survey?.action();
   if (key.toLowerCase() === 'f') survey?.disembark();
   if (key.toLowerCase() === 'q') survey?.depart();
-}
-
-function updatePlanets(seconds) {
-  while (nextPlanetDistance <= ship.distance + LOOK_AHEAD) {
-    let choices = PLANET_MODELS.filter(model => !unavailableModels.has(model) && !recentModels.includes(model));
-    if (!choices.length) choices = PLANET_MODELS.filter(model => !unavailableModels.has(model));
-    if (choices.length) {
-      const model = random(choices);
-      recentModels.push(model);
-      if (recentModels.length > 8) recentModels.shift();
-      // Centers stay within four meters of the middle. Either outer edge stays clear.
-      planets.push(new Planet(model, launchPosition.x + random(-4, 4),
-        launchPosition.y + random(-2.8, 2.8), launchPosition.z - nextPlanetDistance));
-    }
-    const difficulty = constrain(ship.distance / FULL_DIFFICULTY_DISTANCE, 0, 1);
-    nextPlanetDistance += lerp(START_GAP, MIN_GAP, difficulty);
-  }
-  for (let i = planets.length - 1; i >= 0; i--) {
-    const planet = planets[i];
-    planet.update(seconds);
-    if (planet.request.signal.aborted || (planet.passed && ship.position.z < planet.position.z - 12)) {
-      planet.remove();
-      planets.splice(i, 1);
-    } else if (ship.cooldown === 0 && planet.touchesShip()) {
-      planet.damagedShip = true;
-      damageRushShip();
-      if(!ship.health)break;
-    }
-  }
-}
-
-function damageRushShip(){
-  if(ship.cooldown || !ship.health)return;
-  if(ship.shieldCharges>0)ship.shieldCharges--;
-  else ship.health--;
-  ship.cooldown=1.2+.35*equipmentTier('stability');
-  if(!ship.health){spaceEvent?.close();spaceEvent=null;finishRun();}
 }
 
 function loadProgress() {
@@ -236,6 +170,15 @@ function updateHud() {
     if (survey.active) message += ' · B: depart';
     if (survey.mode === 'parked') message += ' · X: walk';
   }
+  if(flightModel?.userData.fleetId && !survey?.active && ship.health){
+    message+='\n'+(ship.ability?.name || ('Ship ability · V / Y'+(ship.abilityCooldown>0?' · recharging':'')));
+    if(flightModel.userData.fleetId==='rift-lance' && !ship.ability && !ship.slipstreamCharge)message+=' · Fly a near miss to charge';
+    if (!(ship.distance < ship.radarLostUntil) && fleetPhase(ship,'deep-space-sonar',['Sweep'])){
+      const ahead=planets.filter(p=>!p.passed && p.mesh).sort((a,b)=>b.position.z-a.position.z)[0];
+      if(ahead)message+=' · Contact '+Math.round(rushDistance(ahead.position,ship.position))+' m';
+    }
+  }
+  if (ship.health && !survey?.active && ship.distance < ship.encounterMessageUntil) message += '\n' + ship.encounterMessage;
   if(performance.now()<noticeUntil)message+='\n'+surveyNotice;
   if (message !== lastHudText) {
     lastHudText = message;
@@ -249,54 +192,6 @@ function updateHud() {
   vrCanvas.textAlign(CENTER, CENTER);
   vrCanvas.text(message, 384, 72);
   vrPanel.material.map.needsUpdate = true;
-}
-
-class Spaceship {
-  constructor() {
-    this.distance = 0;
-    this.coinsCollected = 0;
-    this.awarded = false;
-    this.x = 0;
-    this.y = 0;
-    this.maxHealth = MAX_HEALTH;
-    this.maxHealth += equipmentTier('hull');
-    this.shieldCharges = equipmentTier('shield');
-    this.health = this.maxHealth;
-    this.cooldown = 0;
-    this.position = launchPosition.clone();
-    this.direction = createVector(0, 0);
-  }
-
-  get score() {
-    return Math.floor(this.distance) + this.coinsCollected * COIN_SCORE_BONUS;
-  }
-
-  update(seconds) {
-    const direction = this.direction.set(0, 0);
-    if (keyIsDown('KeyW')) direction.y += 1;
-    if (keyIsDown('KeyS')) direction.y -= 1;
-    if (keyIsDown('KeyA')) direction.x -= 1;
-    if (keyIsDown('KeyD')) direction.x += 1;
-
-    if(world.scene.is('vr-mode')){
-      const stick=world.getControllerLeftThumbstickRawData() || {};
-      if(Math.abs(stick.x)>.15)direction.x+=stick.x;
-      if(Math.abs(stick.y)>.15)direction.y-=stick.y;
-    }
-    // Preserve the strength of a partial stick tilt and cap diagonal speed.
-    direction.limit(1);
-    const step = STEERING_SPEED * seconds * (1+.16*equipmentTier('maneuverability'));
-    const pull=spaceEvent?.pull();
-    const nextX = constrain(this.x + (pull?.x || 0)*seconds + direction.x * step, -FLIGHT_HALF_WIDTH, FLIGHT_HALF_WIDTH);
-    const nextY = constrain(this.y + (pull?.y || 0)*seconds + direction.y * step, -FLIGHT_HALF_HEIGHT, FLIGHT_HALF_HEIGHT);
-    const forwardStep = FORWARD_SPEED * seconds * (1+.12*equipmentTier('engine'));
-    world.camera.nudgePosition(nextX - this.x, nextY - this.y, -forwardStep);
-    this.x = nextX;
-    this.y = nextY;
-    this.distance += forwardStep;
-    this.position.set(launchPosition.x + nextX, launchPosition.y + nextY, launchPosition.z - this.distance);
-    this.cooldown = Math.max(0, this.cooldown - seconds);
-  }
 }
 
 function createStars() {

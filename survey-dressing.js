@@ -152,7 +152,7 @@ class SurveyDressing {
     const u=(ix+.5)*2/count-1,v=(iy+.5)*2/count-1;
     const area=(2*g.radius/count)**2/(1+u*u+v*v)**1.5;
     const spacing=sparse?1.8:forest||alien?1.32:1.48;
-    const turf=Math.min(2400,Math.ceil(area/(spacing*spacing)));
+    const turf=Math.min(2400,Math.ceil(area*(g.landscape ? g.landscape.cover*(.65+.52*g.woodland(SurveyGeography.onFace(face,u,v))) : 1)/(spacing*spacing)));
     const flowers=new THREE.InstancedMesh(this.flowerMesh,this.tuftMaterial,Math.ceil(turf/5));
     const leaves=new THREE.InstancedMesh(this.leafMesh,this.tuftMaterial,turf);
     let blooming=0,leafCount=0;
@@ -187,6 +187,7 @@ class SurveyDressing {
         else if(moisture>.72 && layer==='wood' && draw(id,38)<.5) layer='understory';
         n.copy(center).addScaledVector(north,(draw(id,22)-.5)*18/g.radius)
           .addScaledVector(east,(draw(id,23)-.5)*18/g.radius).normalize();
+        if(g.outpostSite && n.distanceTo(g.outpostSite.normal)*g.radius<g.outpostSite.radius)continue;
         const sample=g.sample(n), depth=sample.water-sample.ground;
         if(depth>.6 && g.theme.id!=='DrownedKingdom') continue;
         const upDot=slopeAt(n);
@@ -213,6 +214,7 @@ class SurveyDressing {
         const side=Math.ceil(Math.sqrt(turf));
         SurveyGeography.onFace(face,-1+(ix+(i%side+draw(i,1))/side)*2/count,
           -1+(iy+(Math.floor(i/side)+draw(i,2))/side)*2/count,n);
+        if(g.outpostSite && n.distanceTo(g.outpostSite.normal)*g.radius<g.outpostSite.radius)continue;
         const sample=g.sample(n);
         const depth=sample.water-sample.ground;
         const habitat=depth>.3?'submerged':sample.bank<5 || Math.abs(depth)<1.2?'shore':'ground';
@@ -269,6 +271,7 @@ class SurveyDressing {
         const id=i*10+j;
         const n=center.clone().addScaledVector(north,(SurveyGeography.random(seed,id,22)-.5)*18/g.radius)
           .addScaledVector(east,(SurveyGeography.random(seed,id,23)-.5)*18/g.radius).normalize();
+        if(g.outpostSite && n.distanceTo(g.outpostSite.normal)*g.radius<g.outpostSite.radius)continue;
         const sample=g.sample(n);
         if(sample.water>sample.ground || sample.ground>170) continue;
         if(SurveyGeography.random(seed,id,74)>=SurveyGeography.smooth(cliffBareUp,cliffStartUp,slopeAt(n)))continue;

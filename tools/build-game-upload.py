@@ -20,7 +20,14 @@ for name in scripts + ['style.css']:
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / name, dest)
 
+for audio in [root / 'Space.mp3', *(root / 'planet-art/original/public/music').glob('*.mp3')]:
+    dest = out / audio.relative_to(root)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(audio, dest)
+
 tables = [
+    'specialized-ships/specialized-ships','outposts/faction-outposts','outposts/outpost-loot-art',
+    'outposts/faction-soldiers','outposts/soldier-combat','outposts/specialized-ship-integration',
     'asterline/shipyard-assets', 'asterline/shipyard-scene',
     'ground-equipment/ground-equipment-art', 'premium-yards/shipyard-environments',
     'shipyard-assets/ship-parts', 'planetary-upgrades-v1/planetary-upgrades-art',
@@ -48,7 +55,7 @@ kit = json.loads((root / 'asterline/shipyard-assets.json').read_bytes())
 active = {row['assetId'] for row in layout['objects'] if row['scope'] == 'default'}
 members.update(root / 'asterline' / row['glb'] for row in kit['assets'] if row['id'] in active)
 universe_records = '\n'.join(p.read_text(encoding='utf-8-sig') for p in members if p.suffix == '.json' and p.parent.name == 'expanded-universe')
-for directory in ['planet-art/flora','planet-art/geology','planet-art/orbital','planet-art/trees',
+for directory in ['specialized-ships','outposts/ships/abilities','outposts/models/architecture','outposts/models/security','outposts/models/anatomy','outposts/models/combat','planet-art/flora','planet-art/geology','planet-art/orbital','planet-art/trees',
                   'planet-art/weather','PlanetParade-Models','expanded-universe','ground-equipment',
                   'planetary-upgrades-v1','premium-yards','shipyard-assets','wildlife']:
     for model in (root / directory).rglob('*.glb'):

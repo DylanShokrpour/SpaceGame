@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "coordinateSystem": "glTF meters; +Y up, -Z front",
+  "assembly": "Align sock_wall_back to a matching wall mount facing outward; static visual only",
+  "emblems": [
+    {
+      "id": "crimson_regime",
+      "displayName": "Crimson Regime",
+      "path": "models/emblems/crimson_regime.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "talon",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "crimson_regime__enamel",
+        "crimson_regime__casing",
+        "crimson_regime__mark",
+        "crimson_regime__glint"
+      ],
+      "collider": null
+    },
+    {
+      "id": "lumen_concord",
+      "displayName": "Lumen Concord",
+      "path": "models/emblems/lumen_concord.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "orrery",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "lumen_concord__enamel",
+        "lumen_concord__casing",
+        "lumen_concord__mark",
+        "lumen_concord__glint"
+      ],
+      "collider": null
+    },
+    {
+      "id": "void_collective",
+      "displayName": "Void Collective",
+      "path": "models/emblems/void_collective.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "rift",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "void_collective__enamel",
+        "void_collective__casing",
+        "void_collective__mark",
+        "void_collective__glint"
+      ],
+      "collider": null
+    },
+    {
+      "id": "viridian_brood",
+      "displayName": "Viridian Brood",
+      "path": "models/emblems/viridian_brood.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "seeds",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "viridian_brood__enamel",
+        "viridian_brood__casing",
+        "viridian_brood__mark",
+        "viridian_brood__glint"
+      ],
+      "collider": null
+    },
+    {
+      "id": "iron_syndicate",
+      "displayName": "Iron Syndicate",
+      "path": "models/emblems/iron_syndicate.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "forge",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "iron_syndicate__enamel",
+        "iron_syndicate__casing",
+        "iron_syndicate__mark",
+        "iron_syndicate__glint"
+      ],
+      "collider": null
+    },
+    {
+      "id": "nexus_network",
+      "displayName": "Nexus Network",
+      "path": "models/emblems/nexus_network.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "network",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "nexus_network__enamel",
+        "nexus_network__casing",
+        "nexus_network__mark",
+        "nexus_network__glint"
+      ],
+      "collider": null
+    },
+    {
+      "id": "sunscourge_clans",
+      "displayName": "Sunscourge Clans",
+      "path": "models/emblems/sunscourge_clans.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "sun",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "sunscourge_clans__enamel",
+        "sunscourge_clans__casing",
+        "sunscourge_clans__mark",
+        "sunscourge_clans__glint"
+      ],
+      "collider": null
+    },
+    {
+      "id": "glaciate_covenant",
+      "displayName": "Glaciate Covenant",
+      "path": "models/emblems/glaciate_covenant.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "frost",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "glaciate_covenant__enamel",
+        "glaciate_covenant__casing",
+        "glaciate_covenant__mark",
+        "glaciate_covenant__glint"
+      ],
+      "collider": null
+    },
+    {
+      "id": "psionic_enclave",
+      "displayName": "Psionic Enclave",
+      "path": "models/emblems/psionic_enclave.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "eye",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "psionic_enclave__enamel",
+        "psionic_enclave__casing",
+        "psionic_enclave__mark",
+        "psionic_enclave__glint"
+      ],
+      "collider": null
+    },
+    {
+      "id": "titan_remnants",
+      "displayName": "Titan Remnants",
+      "path": "models/emblems/titan_remnants.glb",
+      "backend": "cosmetic wall or terminal plaque",
+      "mountNode": "sock_wall_back",
+      "frontNode": "sock_visible_face",
+      "mountAxisGLTF": [
+        0,
+        0,
+        -1
+      ],
+      "design": "colossus",
+      "maxDimensionsM": [
+        0.7,
+        0.7,
+        0.078
+      ],
+      "materials": [
+        "titan_remnants__enamel",
+        "titan_remnants__casing",
+        "titan_remnants__mark",
+        "titan_remnants__glint"
+      ],
+      "collider": null
+    }
+  ],
+  "gateMounts": [
+    {
+      "factionId": "crimson_regime",
+      "gateAssetId": "crimson_regime_gate",
+      "emblemAssetId": "crimson_regime",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.235559,
+        0.25763,
+        0.0272
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    },
+    {
+      "factionId": "lumen_concord",
+      "gateAssetId": "lumen_concord_gate",
+      "emblemAssetId": "lumen_concord",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.270064,
+        0.26112,
+        0.0288
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    },
+    {
+      "factionId": "void_collective",
+      "gateAssetId": "void_collective_gate",
+      "emblemAssetId": "void_collective",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.235559,
+        0.25763,
+        0.028
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    },
+    {
+      "factionId": "viridian_brood",
+      "gateAssetId": "viridian_brood_gate",
+      "emblemAssetId": "viridian_brood",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.263515,
+        0.24668,
+        0.028
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    },
+    {
+      "factionId": "iron_syndicate",
+      "gateAssetId": "iron_syndicate_gate",
+      "emblemAssetId": "iron_syndicate",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.251295,
+        0.241243,
+        0.0252
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    },
+    {
+      "factionId": "nexus_network",
+      "gateAssetId": "nexus_network_gate",
+      "emblemAssetId": "nexus_network",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.192333,
+        0.18464,
+        0.0288
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    },
+    {
+      "factionId": "sunscourge_clans",
+      "gateAssetId": "sunscourge_clans_gate",
+      "emblemAssetId": "sunscourge_clans",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.262314,
+        0.250933,
+        0.026
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    },
+    {
+      "factionId": "glaciate_covenant",
+      "gateAssetId": "glaciate_covenant_gate",
+      "emblemAssetId": "glaciate_covenant",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.235559,
+        0.25763,
+        0.0288
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    },
+    {
+      "factionId": "psionic_enclave",
+      "gateAssetId": "psionic_enclave_gate",
+      "emblemAssetId": "psionic_enclave",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.267721,
+        0.256576,
+        0.028
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    },
+    {
+      "factionId": "titan_remnants",
+      "gateAssetId": "titan_remnants_gate",
+      "emblemAssetId": "titan_remnants",
+      "gateNode": "sock_faction_emblem",
+      "emblemMountNode": "sock_wall_back",
+      "yawCorrectionRadians": 3.141592653589793,
+      "uniformScale": 0.4,
+      "gateRootLocalPlacementM": [
+        0,
+        3.9100000858306885,
+        0.643
+      ],
+      "socketLocalNormalOffsetM": -0.017,
+      "boundsAfterScaleM": [
+        0.256379,
+        0.234126,
+        0.028
+      ],
+      "visualOnly": true,
+      "checkedGateFrontRays": 25,
+      "minSurfaceZ": 0.64,
+      "maxSurfaceZ": 0.64
+    }
+  ]
+}

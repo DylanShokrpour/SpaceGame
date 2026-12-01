@@ -120,6 +120,7 @@ function roomTheme(){return SurveyGeography.themes[yardRoom.mode==='survey'?yard
 const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Use this ship','open-upgrades':'Upgrades','open-survey':'Destination','launch-survey':'Mini-planet rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
 function roomLabel(spec){
   const {mesh}=spec,command=terminalCommand(spec),r=yardRoom,p=partsById.get(previewUpgrade?.partId),theme=roomTheme();
+  if(command==='use-ship' && Object.keys(progress.blueprintShips || {}).length)return 'Save / cycle fleet: '+(activeFleetShip()?.displayName || 'Starter');
   if(command==='planetary-motion')return gearDisplay?.planetary?.clip || 'Play animation';
   if(command==='planetary-prev')return '<';
   if(command==='planetary-next')return '>';
@@ -163,7 +164,7 @@ function renderRoomPanels(){
   const r=yardRoom,theme=roomTheme(),code=byId('survey-seed').value.trim() || 'Parade-01';
   if(!r.environment && r.planetKey!==theme.id+'/'+code){
     r.outside?.removeFromParent();r.planet?.dispose();
-    const globe=new SurveyGeography.Globe(theme,code,getItem('survey-original-terrain')===code);
+    const globe=destinationGlobe(theme,code);
     r.planet=new SurveyTerrain(globe);r.planet.group.scale.setScalar(.34/globe.radius);
     yardNode(r.layout.primaryAnchors.surveyPlanet).add(r.planet.group);
     const vista=r.layout.objects.find(o=>o.id==='distant-planet-view');
@@ -209,6 +210,11 @@ function roomAction(cmd,step){
   if(!r.active || buying || r.departing || yardBusy)return;
   if(cmd==='yard-tour'){tourYard();return;}
   if(tourHome)return;
+  if(cmd==='use-ship' && Object.keys(progress.blueprintShips || {}).length){
+    if(!activeFleetShip())saveStarter();
+    const control=byId('fleet-ship'), ids=Array.from(control.options).filter(o=>!o.disabled).map(o=>o.value);
+    control.value=ids[(ids.indexOf(control.value)+1)%ids.length];control.onchange();return;
+  }
   if(cmd==='planetary-motion'){playPlanetaryMotion();return;}
   if(cmd.startsWith('planetary-')){
     browsePlanetary(cmd==='planetary-prev'?-1:cmd==='planetary-next'?1:0,cmd==='planetary-inspect');return;

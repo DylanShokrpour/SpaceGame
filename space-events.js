@@ -44,6 +44,12 @@ class SpaceEvent{
   constructor(kind,index){
     this.kind=kind;this.seed=encounterSeed+'/'+index+'/'+kind;
     this.root=new THREE.Group();this.mixers=[];this.cores=[];
+    this.position=createVector(0,0,0);
+    this.force=createVector(0,0,0);
+    this.offset=createVector(0,0,0);
+    this.step=createVector(0,0,0);
+    this.contact=createVector(0,0,0);
+    this.decoyPoint=new THREE.Vector3();
     this.resources=new Set();this.templates=new Map();
     this.ready=this.build().catch(error=>{console.warn('Space event unavailable',error);this.failed=true;});
   }
@@ -79,34 +85,36 @@ class SpaceEvent{
         const speed=2+3*wildlifeDraw(i,this.seed);
         const scale=.25+.24*wildlifeDraw(this.seed,'size'+i);
         group.position.set(side*(10+i*.9),8*wildlifeDraw(this.seed,'height'+i)-4,-i*8);
-        const velocity=new THREE.Vector3(-side*speed,.4*Math.sin(i),.7);
-        group.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,-1),velocity.clone().normalize());
+        const velocity=createVector(-side*speed,.4*sin(i),.7);
+        group.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,-1),new THREE.Vector3(velocity.x,velocity.y,velocity.z).normalize());
         const core=await this.model(variants[i%3],group,scale);
         if(this.closed)return;
         const socket=core.getObjectByName('EMITTER_WAKE_ROOT') || core;
         await this.model('event-meteor-wake',socket,.8+.3*scale);
         if(this.closed)return;
         this.root.add(group);
-        this.cores.push({group,velocity,radius:scale*this.table.assets.find(a=>a.id===variants[i%3]).localColliders[0].radiusMeters});
+        this.cores.push({group,position:createVector(group.position.x,group.position.y,group.position.z),velocity,radius:scale*this.table.assets.find(a=>a.id===variants[i%3]).localColliders[0].radiusMeters});
       }
     }else await this.model(id,this.root,this.kind==='gravity' ? .16 : .42);
     if(this.closed)return;
-    this.root.position.copy(launchPosition);
-    this.root.position.z=ship.position.z-65;
-    if(this.kind!=='meteors')this.root.position.x+=this.kind==='gravity'?7:10;
+    this.position.set(launchPosition.x,launchPosition.y,ship.position.z-65);
+    if(this.kind!=='meteors')this.position.x+=this.kind==='gravity'?7:10;
+    this.root.position.copy(this.position);
     world.scene.object3D.add(this.root);
     if(this.kind==='crystals'){
-      this.reward=new Coin(launchPosition.x+3,launchPosition.y,this.root.position.z);
+      this.reward=new Coin(launchPosition.x+3,launchPosition.y,this.position.z);
       coins.push(this.reward);
     }
-    notifySurvey(this.label+(this.kind==='meteors'?' · Watch for crossing meteor trails':this.kind==='gravity'?' · Steer away from the core':''));
+    notifySurvey(this.label+(this.kind==='meteors'?' Â· Watch for crossing meteor trails':this.kind==='gravity'?' Â· Steer away from the core':''));
     this.visible=true;
   }
   pull(){
-    if(!this.visible || this.kind!=='gravity')return new THREE.Vector2();
-    const offset=this.root.position.clone().sub(ship.position);
-    const strength=Math.max(0,1-offset.length()/35)**2*STEERING_SPEED*.42;
-    return new THREE.Vector2(offset.x,offset.y).normalize().multiplyScalar(strength);
+    this.force.set(0,0,0);
+    if(!this.visible || this.kind!=='gravity')return this.force;
+    this.offset.set(this.position.x-ship.position.x,this.position.y-ship.position.y,
+      this.position.z-ship.position.z);
+    const strength=max(0,1-this.offset.mag()/35)**2*STEERING_SPEED*.42;
+    return this.force.set(this.offset.x,this.offset.y,0).normalize().mult(strength);
   }
   update(dt){
     if(this.failed)return true;
@@ -122,13 +130,26 @@ class SpaceEvent{
     }
     this.mixers.forEach(m=>m.update(dt));
     for(const core of this.cores){
-      core.group.position.addScaledVector(core.velocity,dt);
-      const pos=core.group.position.clone().add(this.root.position);
-      if(!core.hit && pos.distanceTo(ship.position)<core.radius+SHIP_RADIUS && !ship.cooldown){
+      if(fleetPhase(ship,'symbiotic-decoy',['Hover','SporeRelease']) && !core.hit){
+        // Read the authored decoy pose once, then steer using p5 vectors.
+        ship.ability.scene.getWorldPosition(this.decoyPoint);
+        const delta=this.offset.set(this.decoyPoint.x-core.position.x-this.position.x,
+          this.decoyPoint.y-core.position.y-this.position.y,this.decoyPoint.z-core.position.z-this.position.z);
+        if(delta.mag()<17){
+          if(delta.mag()<core.radius+1){core.hit=true;core.group.visible=false;stopFleetAbility(ship);continue;}
+          const speed=core.velocity.mag();
+          core.velocity.lerp(delta.normalize().mult(speed),Math.min(1,dt*4));
+        }
+      }
+      this.step.set(core.velocity.x,core.velocity.y,core.velocity.z).mult(dt);
+      core.position.add(this.step);
+      core.group.position.copy(core.position);
+      const pos=this.contact.set(core.position.x,core.position.y,core.position.z).add(this.position);
+      if(!core.hit && rushDistanceSquared(pos,ship.position)<sq(core.radius+SHIP_RADIUS) && !ship.cooldown){
         core.hit=true;damageRushShip();
       }
     }
-    return ship.position.z<this.root.position.z-(this.kind==='meteors'?68:25);
+    return ship.position.z<this.position.z-(this.kind==='meteors'?68:25);
   }
   release(){for(const resource of this.resources)resource.dispose();this.resources.clear();}
   close(){

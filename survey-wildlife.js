@@ -248,7 +248,7 @@ class SurveyWildlife {
     let ordinaryCount=[...this.animals.keys()].filter(key=>!key.includes('/encounter/')).length;
     for (const {home,key,landmark=false} of nearest) {
       if (this.defeated?.has(key) || this.animals.has(key)) continue;
-      if(!landmark && ordinaryCount>=8)continue;
+      if(!landmark && ordinaryCount>=(this.globe.landscape?.animals ?? 8))continue;
       const sample=this.globe.sample(home);
       sample.ground=this.flight.terrain.ground(home);
       const habitat=this.habitat(sample,key);

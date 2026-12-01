@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "idUsage": "Bridge the faction ID namespaces exactly as authored; do not infer rig compatibility from spelling or visual similarity. These entries are art associations only.",
+  "factions": [
+    {
+      "factionId": "crimson_regime",
+      "architectureFactionId": "crimson_regime",
+      "soldierFactionId": "crimson-regime",
+      "emblemId": "crimson_regime",
+      "defaultBodyProfileId": "soldier-upright",
+      "armorSetId": "crimson_regime_armor",
+      "architectureAssetIds": [
+        "crimson_regime_yard",
+        "crimson_regime_hall",
+        "crimson_regime_vault",
+        "crimson_regime_wall",
+        "crimson_regime_tower",
+        "crimson_regime_gate",
+        "common_arch_link",
+        "common_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "crimson_regime",
+        "gateAssetId": "crimson_regime_gate",
+        "emblemAssetId": "crimson_regime",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.235559,
+          0.25763,
+          0.0272
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    },
+    {
+      "factionId": "lumen_concord",
+      "architectureFactionId": "lumen_concord",
+      "soldierFactionId": "lumen-concord",
+      "emblemId": "lumen_concord",
+      "defaultBodyProfileId": "soldier-stilt",
+      "armorSetId": "lumen_concord_armor",
+      "architectureAssetIds": [
+        "lumen_concord_yard",
+        "lumen_concord_hall",
+        "lumen_concord_vault",
+        "lumen_concord_wall",
+        "lumen_concord_tower",
+        "lumen_concord_gate",
+        "common_arch_link",
+        "common_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "lumen_concord",
+        "gateAssetId": "lumen_concord_gate",
+        "emblemAssetId": "lumen_concord",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.270064,
+          0.26112,
+          0.0288
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    },
+    {
+      "factionId": "void_collective",
+      "architectureFactionId": "void_collective",
+      "soldierFactionId": "void-collective",
+      "emblemId": "void_collective",
+      "defaultBodyProfileId": "soldier-raptor",
+      "armorSetId": "void_collective_armor",
+      "architectureAssetIds": [
+        "void_collective_yard",
+        "void_collective_hall",
+        "void_collective_vault",
+        "void_collective_wall",
+        "void_collective_tower",
+        "void_collective_gate",
+        "common_arch_link",
+        "common_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "void_collective",
+        "gateAssetId": "void_collective_gate",
+        "emblemAssetId": "void_collective",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.235559,
+          0.25763,
+          0.028
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    },
+    {
+      "factionId": "viridian_brood",
+      "architectureFactionId": "viridian_brood",
+      "soldierFactionId": "viridian-brood",
+      "emblemId": "viridian_brood",
+      "defaultBodyProfileId": "soldier-raptor",
+      "armorSetId": "viridian_brood_armor",
+      "architectureAssetIds": [
+        "viridian_brood_yard",
+        "viridian_brood_hall",
+        "viridian_brood_vault",
+        "viridian_brood_wall",
+        "viridian_brood_tower",
+        "viridian_brood_gate",
+        "graft_arch_link",
+        "graft_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "viridian_brood",
+        "gateAssetId": "viridian_brood_gate",
+        "emblemAssetId": "viridian_brood",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.263515,
+          0.24668,
+          0.028
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    },
+    {
+      "factionId": "iron_syndicate",
+      "architectureFactionId": "iron_syndicate",
+      "soldierFactionId": "iron-syndicate",
+      "emblemId": "iron_syndicate",
+      "defaultBodyProfileId": "soldier-heavy",
+      "armorSetId": "iron_syndicate_armor",
+      "architectureAssetIds": [
+        "iron_syndicate_yard",
+        "iron_syndicate_hall",
+        "iron_syndicate_vault",
+        "iron_syndicate_wall",
+        "iron_syndicate_tower",
+        "iron_syndicate_gate",
+        "common_arch_link",
+        "common_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "iron_syndicate",
+        "gateAssetId": "iron_syndicate_gate",
+        "emblemAssetId": "iron_syndicate",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.251295,
+          0.241243,
+          0.0252
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    },
+    {
+      "factionId": "nexus_network",
+      "architectureFactionId": "nexus_network",
+      "soldierFactionId": "nexus-network",
+      "emblemId": "nexus_network",
+      "defaultBodyProfileId": "soldier-machine",
+      "armorSetId": "nexus_network_armor",
+      "architectureAssetIds": [
+        "nexus_network_yard",
+        "nexus_network_hall",
+        "nexus_network_vault",
+        "nexus_network_wall",
+        "nexus_network_tower",
+        "nexus_network_gate",
+        "common_arch_link",
+        "common_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "nexus_network",
+        "gateAssetId": "nexus_network_gate",
+        "emblemAssetId": "nexus_network",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.192333,
+          0.18464,
+          0.0288
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    },
+    {
+      "factionId": "sunscourge_clans",
+      "architectureFactionId": "sunscourge_clans",
+      "soldierFactionId": "sunscourge-clans",
+      "emblemId": "sunscourge_clans",
+      "defaultBodyProfileId": "soldier-upright",
+      "armorSetId": "sunscourge_clans_armor",
+      "architectureAssetIds": [
+        "sunscourge_clans_yard",
+        "sunscourge_clans_hall",
+        "sunscourge_clans_vault",
+        "sunscourge_clans_wall",
+        "sunscourge_clans_tower",
+        "sunscourge_clans_gate",
+        "graft_arch_link",
+        "graft_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "sunscourge_clans",
+        "gateAssetId": "sunscourge_clans_gate",
+        "emblemAssetId": "sunscourge_clans",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.262314,
+          0.250933,
+          0.026
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    },
+    {
+      "factionId": "glaciate_covenant",
+      "architectureFactionId": "glaciate_covenant",
+      "soldierFactionId": "glaciate-covenant",
+      "emblemId": "glaciate_covenant",
+      "defaultBodyProfileId": "soldier-heavy",
+      "armorSetId": "glaciate_covenant_armor",
+      "architectureAssetIds": [
+        "glaciate_covenant_yard",
+        "glaciate_covenant_hall",
+        "glaciate_covenant_vault",
+        "glaciate_covenant_wall",
+        "glaciate_covenant_tower",
+        "glaciate_covenant_gate",
+        "common_arch_link",
+        "common_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "glaciate_covenant",
+        "gateAssetId": "glaciate_covenant_gate",
+        "emblemAssetId": "glaciate_covenant",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.235559,
+          0.25763,
+          0.0288
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    },
+    {
+      "factionId": "psionic_enclave",
+      "architectureFactionId": "psionic_enclave",
+      "soldierFactionId": "psionic-enclave",
+      "emblemId": "psionic_enclave",
+      "defaultBodyProfileId": "soldier-stilt",
+      "armorSetId": "psionic_enclave_armor",
+      "architectureAssetIds": [
+        "psionic_enclave_yard",
+        "psionic_enclave_hall",
+        "psionic_enclave_vault",
+        "psionic_enclave_wall",
+        "psionic_enclave_tower",
+        "psionic_enclave_gate",
+        "graft_arch_link",
+        "graft_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "psionic_enclave",
+        "gateAssetId": "psionic_enclave_gate",
+        "emblemAssetId": "psionic_enclave",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.267721,
+          0.256576,
+          0.028
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    },
+    {
+      "factionId": "titan_remnants",
+      "architectureFactionId": "titan_remnants",
+      "soldierFactionId": "titan-remnants",
+      "emblemId": "titan_remnants",
+      "defaultBodyProfileId": "soldier-machine",
+      "armorSetId": "titan_remnants_armor",
+      "architectureAssetIds": [
+        "titan_remnants_yard",
+        "titan_remnants_hall",
+        "titan_remnants_vault",
+        "titan_remnants_wall",
+        "titan_remnants_tower",
+        "titan_remnants_gate",
+        "common_arch_link",
+        "common_arch_rise_link"
+      ],
+      "gateEmblemFit": {
+        "factionId": "titan_remnants",
+        "gateAssetId": "titan_remnants_gate",
+        "emblemAssetId": "titan_remnants",
+        "gateNode": "sock_faction_emblem",
+        "emblemMountNode": "sock_wall_back",
+        "yawCorrectionRadians": 3.141592653589793,
+        "uniformScale": 0.4,
+        "gateRootLocalPlacementM": [
+          0,
+          3.9100000858306885,
+          0.643
+        ],
+        "socketLocalNormalOffsetM": -0.017,
+        "boundsAfterScaleM": [
+          0.256379,
+          0.234126,
+          0.028
+        ],
+        "visualOnly": true,
+        "checkedGateFrontRays": 25,
+        "minSurfaceZ": 0.64,
+        "maxSurfaceZ": 0.64
+      },
+      "gameplayEligibility": null
+    }
+  ]
+}

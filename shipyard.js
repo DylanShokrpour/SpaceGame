@@ -89,6 +89,7 @@ function setupViewer() {
 }
 
 function shopControls() {
+  for(const id of ['reroll','paint','preview-upgrade','upgrade-path','upgrade-variant'])byId(id).disabled=!!activeFleetShip();
   const candidate = previewUpgrade;
   const owned=candidate && progress.ownedUpgrades[candidate.path+'/'+candidate.tier];
   const draftChanged=JSON.stringify(draft)!==JSON.stringify(savedStarter);
@@ -111,7 +112,7 @@ function shopControls() {
   }
   byId('upgrade-note').textContent=note;
   byId('play-ship').textContent = draftChanged ? 'Mini-planet rush (saved ship)' : 'Mini-planet rush';
-  byId('yard-balance').textContent = progress.totalCoins + ' coins';
+  byId('yard-balance').textContent = progress.totalCoins + ' coins'+(progress.finalVictory?' · Final victory':'');
   byId('yard-inventory').textContent=Object.entries(progress.materials||{}).filter(([,n])=>n>0).map(([id,n])=>resourceTypes[id][0]+' '+n).join(', ') || 'No materials collected';
   byId('use-ship').disabled = !shownShip || !!candidate || buying;
   byId('cancel-upgrade').disabled = !candidate || buying;
@@ -132,14 +133,26 @@ async function showDraft() {
   try {
     const equipment = { ...progress.equippedUpgrades };
     if (previewUpgrade) equipment[previewUpgrade.path] = previewUpgrade;
-    const model = await assembleShip(draft, equipment, request.signal);
+    const special=activeFleetShip();
+    let model;
+    if(special){
+      try {model=(await authoredModel(fleetBase,special.glb,request.signal)).scene;}
+      catch(error){
+        if(request.signal.aborted)throw error;
+        console.warn('Using starter while fleet hull is unavailable',error);
+      }
+    }
+    const usingFleet=!!model;
+    if(usingFleet)model.userData.fleetId=special.id;
+    model ??= await assembleShip(draft, equipment, request.signal);
     if (request.signal.aborted) { releaseAssembly(model); return; }
     shownShip = model;
     model.userData.previewBounds = new THREE.Box3().setFromObject(model);
     previewScene.add(model);
     dockShip();
     renderViewer();
-    byId('ship-status').textContent = catalog.paintPatterns[draft.paintPattern].label + ' · ' + draft.palette;
+    byId('ship-title').textContent=usingFleet?special.displayName:draft.name;
+    byId('ship-status').textContent = special ? (usingFleet?special.identity:'Fleet hull unavailable. Flying saved starter.') : catalog.paintPatterns[draft.paintPattern].label + ' · ' + draft.palette;
   } catch (error) {
     if (request.signal.aborted) return;
     byId('ship-status').textContent = 'Ship unavailable: ' + error.message + '. Play opens basic flight.';
@@ -150,6 +163,7 @@ async function showDraft() {
 }
 
 function selectUpgrade() {
+  if(activeFleetShip())return;
   const id=byId('upgrade-variant').value;
   const part=byId('upgrade-path').value==='hullflower'?{id,tier:Number(id.slice(-1)),upgradePath:'hullflower'}:partsById.get(id);
   if (!part) return;
@@ -218,6 +232,7 @@ async function playFromYard(directSurvey = false, doorsReady = false) {
 }
 
 async function openShipyard() {
+  stopFleetAbility(ship);
   resetPhenomena();
   shipyardOpen = true;
   byId('survey-hud').hidden = true;
@@ -258,6 +273,7 @@ async function openShipyard() {
       byId('camera-view').textContent = cockpitView ? 'Exterior view' : 'Cockpit view';
       renderViewer();
     };
+    try { await setupFleet(); } catch(error) { console.warn("Fleet unavailable",error); }
     await showDraft();
     try {
       await openSelectedYard();

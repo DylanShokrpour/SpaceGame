@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "status": "Optional art palette variants; transform and material slot names checked. No new GLBs required.",
+  "source": "outpost-loot-art.json",
+  "colorSpace": "sRGB hex",
+  "onlyAssetIds": {
+    "security-alarm-spire": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge",
+      "Inset enamel"
+    ],
+    "security-data-terminal": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge",
+      "Inset enamel"
+    ],
+    "security-energy-barrier": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge"
+    ],
+    "security-patrol-drone": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge",
+      "Inset enamel"
+    ],
+    "security-phase-door": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge",
+      "Inset enamel"
+    ],
+    "security-repair-station": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge"
+    ],
+    "security-sensor": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge",
+      "Inset enamel"
+    ],
+    "security-sentinel": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge",
+      "Inset enamel"
+    ],
+    "security-shield-generator": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge",
+      "Inset enamel"
+    ],
+    "security-vault-iris": [
+      "Architectural flank",
+      "Sculpted shade",
+      "Ceramic edge",
+      "Inset enamel"
+    ]
+  },
+  "neverTintAssetType": [
+    "blueprint",
+    "loot",
+    "hologram-projector"
+  ],
+  "preserveMaterialRegions": [
+    "Ink gasket",
+    "Controlled glow",
+    "Signal lens",
+    "Dark lucid glass",
+    "Polished transit film",
+    "Resonant lattice film"
+  ],
+  "applyRule": "Modify only base color for exact listed name and asset allowlist. Do not alter emissive colors, opacity, shader settings, roughness, metalness, original materials, collision or mesh. Cache one immutable variant per source material/faction.",
+  "factionPalettes": [
+    {
+      "factionId": "crimson_regime",
+      "baseColorByMaterial": {
+        "Architectural flank": "#37404D",
+        "Sculpted shade": "#8D1D39",
+        "Ceramic edge": "#D6404D",
+        "Inset enamel": "#AB4651"
+      }
+    },
+    {
+      "factionId": "lumen_concord",
+      "baseColorByMaterial": {
+        "Architectural flank": "#C7D6DD",
+        "Sculpted shade": "#497B96",
+        "Ceramic edge": "#F3D48B",
+        "Inset enamel": "#ECF4F0"
+      }
+    },
+    {
+      "factionId": "void_collective",
+      "baseColorByMaterial": {
+        "Architectural flank": "#26213F",
+        "Sculpted shade": "#534578",
+        "Ceramic edge": "#8D348A",
+        "Inset enamel": "#5E335F"
+      }
+    },
+    {
+      "factionId": "viridian_brood",
+      "baseColorByMaterial": {
+        "Architectural flank": "#28574E",
+        "Sculpted shade": "#428C68",
+        "Ceramic edge": "#9BBF64",
+        "Inset enamel": "#927E5A"
+      }
+    },
+    {
+      "factionId": "iron_syndicate",
+      "baseColorByMaterial": {
+        "Architectural flank": "#374753",
+        "Sculpted shade": "#BF6A37",
+        "Ceramic edge": "#EDA44B",
+        "Inset enamel": "#AD563D"
+      }
+    },
+    {
+      "factionId": "nexus_network",
+      "baseColorByMaterial": {
+        "Architectural flank": "#A7DBE1",
+        "Sculpted shade": "#477B9A",
+        "Ceramic edge": "#50C8E7",
+        "Inset enamel": "#D6ECEF"
+      }
+    },
+    {
+      "factionId": "sunscourge_clans",
+      "baseColorByMaterial": {
+        "Architectural flank": "#754C49",
+        "Sculpted shade": "#BD6951",
+        "Ceramic edge": "#EFA35D",
+        "Inset enamel": "#A0334A"
+      }
+    },
+    {
+      "factionId": "glaciate_covenant",
+      "baseColorByMaterial": {
+        "Architectural flank": "#93BACB",
+        "Sculpted shade": "#4F90AE",
+        "Ceramic edge": "#C5F2F6",
+        "Inset enamel": "#E3FAF1"
+      }
+    },
+    {
+      "factionId": "psionic_enclave",
+      "baseColorByMaterial": {
+        "Architectural flank": "#6B5295",
+        "Sculpted shade": "#845AA8",
+        "Ceramic edge": "#E6A6D2",
+        "Inset enamel": "#B780B5"
+      }
+    },
+    {
+      "factionId": "titan_remnants",
+      "baseColorByMaterial": {
+        "Architectural flank": "#7C807E",
+        "Sculpted shade": "#506472",
+        "Ceramic edge": "#BC9B60",
+        "Inset enamel": "#A39481"
+      }
+    }
+  ]
+}

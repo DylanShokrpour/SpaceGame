@@ -1,0 +1,840 @@
+{
+  "schemaVersion": 1,
+  "pathPolicy": "An external asset resolves within the corresponding existing pack root, never within the outpost pack. Do not make a second local copy if the game already carries the exact GLB. Hash confirms exact compatible fixture revision. Existing live deployment not audited.",
+  "packs": {
+    "specialized_ships": {
+      "displayName": "Planet-Parade-Specialized-Ships.zip",
+      "manifest": "specialized-ships.json",
+      "rootInsidePack": "runtime/"
+    },
+    "ground_equipment": {
+      "displayName": "Planet-Parade-Ground-Equipment.zip",
+      "manifest": "ground-equipment-art.json",
+      "rootInsidePack": "runtime/"
+    },
+    "wildlife_v3": {
+      "displayName": "Planet-Parade-Procedural-Wildlife-V3.zip",
+      "manifest": "procedural-creatures.json",
+      "rootInsidePack": "runtime/"
+    },
+    "planetary_upgrades": {
+      "displayName": "Planet-Parade-Planetary-Upgrades-Art.zip",
+      "manifest": "planetary-upgrades-art.json",
+      "rootInsidePack": "runtime/"
+    },
+    "expanded_universe": {
+      "displayName": "Planet-Parade-Expanded-Universe.zip",
+      "manifest": "universe-assets.json",
+      "rootInsidePack": "runtime/"
+    },
+    "dreamscape_clockwork": {
+      "displayName": "Existing Dreamscape Phase 6 / Clockwork Foundry asset set",
+      "manifest": null,
+      "rootInsidePack": "Use the existing project asset placement."
+    },
+    "dreamscape_surfaces": {
+      "displayName": "Dreamscape-Planet-Surfaces.zip",
+      "manifest": "public/assets/models",
+      "rootInsidePack": "Use the existing project asset placement."
+    },
+    "starter_shipyard": {
+      "displayName": "Planet-Parade-Modular-Shipyard.zip",
+      "manifest": null,
+      "rootInsidePack": "Use the existing project asset placement."
+    }
+  },
+  "references": {
+    "originalShips": [
+      {
+        "pack": "specialized_ships",
+        "id": "celestial-sovereign",
+        "path": "ships/celestial-sovereign/celestial-sovereign.glb",
+        "bytes": 755052,
+        "sha256": "1dd940760dce5166d1f92064438a639dcf22e1f79c04f872f41ab741043b5282",
+        "authoredMeshes": 22,
+        "clips": [
+          "canopy_open",
+          "canopy_close",
+          "scanner_sweep",
+          "engine_idle",
+          "engine_activate",
+          "engine_shutdown",
+          "thrust",
+          "gear_deploy",
+          "gear_retract",
+          "shield_activate",
+          "shield_stow"
+        ],
+        "originalSocketNames": [
+          "SHIP_ROOT",
+          "ENGINE_EXHAUST_L",
+          "ENGINE_EXHAUST_R",
+          "GEAR_LEFT",
+          "GEAR_NOSE",
+          "GEAR_RIGHT",
+          "SEAT_CAMERA_ANCHOR",
+          "SLOT_ARMOR",
+          "SLOT_CANOPY",
+          "SLOT_CARGO",
+          "SLOT_COCKPIT_TECH",
+          "SLOT_DASHBOARD",
+          "SLOT_ENGINE_CENTER",
+          "SLOT_GEAR",
+          "GEAR_CONTACT_LEFT",
+          "GEAR_CONTACT_NOSE",
+          "GEAR_CONTACT_RIGHT",
+          "SLOT_MANEUVER",
+          "SLOT_SHIELD",
+          "SLOT_WINGS",
+          "SLOT_YOKE"
+        ],
+        "lootPolicy": "victory_only"
+      },
+      {
+        "pack": "specialized_ships",
+        "id": "rift-lance",
+        "path": "ships/rift-lance/rift-lance.glb",
+        "bytes": 526704,
+        "sha256": "6e41d241ce8e4ed914103d373980008292b0b086568611968860aa66c0d31aee",
+        "authoredMeshes": 21,
+        "clips": [
+          "canopy_open",
+          "canopy_close",
+          "engine_activate",
+          "engine_shutdown",
+          "thrust",
+          "engine_idle",
+          "maneuver_pulse",
+          "gear_deploy",
+          "gear_retract",
+          "airbrake_open",
+          "airbrake_close"
+        ],
+        "originalSocketNames": [
+          "SHIP_ROOT",
+          "SEAT_CAMERA_ANCHOR",
+          "SLOT_ACCESSORY",
+          "SLOT_CANOPY",
+          "SLOT_COCKPIT_TECH",
+          "SLOT_DASHBOARD",
+          "SLOT_ENGINE_CENTER",
+          "SLOT_ENGINE_LEFT",
+          "SLOT_ENGINE_RIGHT",
+          "SLOT_MANEUVER",
+          "SLOT_RIFT_CHASSIS",
+          "SLOT_RIFT_GEAR",
+          "GEAR_LEFT",
+          "GEAR_LEFT_\u2022_surface_groups",
+          "GEAR_NOSE",
+          "GEAR_NOSE_\u2022_surface_groups",
+          "GEAR_RIGHT",
+          "GEAR_RIGHT_\u2022_surface_groups",
+          "SLOT_RIFT_NACELLES",
+          "SLOT_WINGS",
+          "SLOT_YOKE"
+        ],
+        "lootPolicy": "blueprint_candidate"
+      },
+      {
+        "pack": "specialized_ships",
+        "id": "aegis-bastion",
+        "path": "ships/aegis-bastion/aegis-bastion.glb",
+        "bytes": 786616,
+        "sha256": "11f54afa9e30fb3df19cf7701b038a4c78911310a8841404a4016a6590ab7781",
+        "authoredMeshes": 68,
+        "clips": [
+          "canopy_open",
+          "canopy_close",
+          "engine_activate",
+          "engine_shutdown",
+          "thrust",
+          "engine_idle",
+          "gear_deploy",
+          "gear_retract",
+          "vernier_burst",
+          "shield_activate",
+          "shield_deactivate"
+        ],
+        "originalSocketNames": [
+          "SHIP_ROOT",
+          "SLOT_ARMOR",
+          "SLOT_CARGO",
+          "SLOT_COCKPIT",
+          "SEAT_CAMERA_ANCHOR",
+          "SLOT_COCKPIT_TECH",
+          "SLOT_DASHBOARD",
+          "SLOT_YOKE",
+          "SLOT_ENGINE_CENTER",
+          "ENGINE_L1",
+          "ENGINE_L2",
+          "ENGINE_R1",
+          "ENGINE_R2",
+          "SLOT_GEAR",
+          "GEAR_TRUNNION_L1",
+          "GEAR_PAD_L1",
+          "GEAR_CONTACT_L1",
+          "GEAR_TRUNNION_L2",
+          "GEAR_PAD_L2",
+          "GEAR_CONTACT_L2",
+          "GEAR_TRUNNION_R1",
+          "GEAR_PAD_R1",
+          "GEAR_CONTACT_R1",
+          "GEAR_TRUNNION_R2",
+          "GEAR_PAD_R2",
+          "GEAR_CONTACT_R2",
+          "SLOT_HULL",
+          "SLOT_MANEUVER",
+          "SLOT_SHIELD"
+        ],
+        "lootPolicy": "blueprint_candidate"
+      },
+      {
+        "pack": "specialized_ships",
+        "id": "nebula-manta",
+        "path": "ships/nebula-manta/nebula-manta.glb",
+        "bytes": 623700,
+        "sha256": "78162a2777bf6fbc119852367f805251781e398ee1b237feadfcfabbadcaf4b7",
+        "authoredMeshes": 57,
+        "clips": [
+          "canopy_open",
+          "canopy_close",
+          "engine_idle",
+          "engine_activate",
+          "engine_shutdown",
+          "thrust",
+          "gear_deploy",
+          "gear_retract",
+          "survey_sweep"
+        ],
+        "originalSocketNames": [
+          "SHIP_ROOT",
+          "SLOT_ACCESSORY",
+          "SLOT_CANOPY",
+          "SLOT_COCKPIT",
+          "SEAT_CAMERA_ANCHOR",
+          "SLOT_COCKPIT_TECH",
+          "SLOT_DASHBOARD",
+          "SLOT_YOKE",
+          "SLOT_ENGINE_CENTER",
+          "ENGINE_L",
+          "ENGINE_R",
+          "SLOT_GEAR",
+          "GEAR_HINGE_NOSE",
+          "GEAR_HINGE_PORT",
+          "GEAR_HINGE_STARBOARD",
+          "GEAR_CONTACT_NOSE",
+          "GEAR_FOOT_NOSE",
+          "GEAR_CONTACT_PORT",
+          "GEAR_FOOT_PORT",
+          "GEAR_CONTACT_STARBOARD",
+          "GEAR_FOOT_STARBOARD",
+          "SLOT_HULL",
+          "SLOT_SCANNER",
+          "SLOT_WINGS"
+        ],
+        "lootPolicy": "blueprint_candidate"
+      },
+      {
+        "pack": "specialized_ships",
+        "id": "verdant-warden",
+        "path": "ships/verdant-warden/verdant-warden.glb",
+        "bytes": 992984,
+        "sha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe",
+        "authoredMeshes": 22,
+        "clips": [
+          "sensor_sweep",
+          "canopy_open",
+          "canopy_close",
+          "core_breathe",
+          "engine_idle",
+          "engine_activate",
+          "engine_shutdown",
+          "thrust",
+          "gear_deploy",
+          "gear_retract",
+          "foil_trim"
+        ],
+        "originalSocketNames": [
+          "SHIP_ROOT",
+          "ANCHOR_ENGINE_LEFT",
+          "ANCHOR_ENGINE_RIGHT",
+          "ANCHOR_GEAR_FORE",
+          "ANCHOR_GEAR_PORT",
+          "ANCHOR_GEAR_STARBOARD",
+          "SEAT_CAMERA_ANCHOR",
+          "SLOT_ACCESSORY",
+          "SLOT_ARMOR",
+          "SLOT_CANOPY",
+          "SLOT_COCKPIT",
+          "SLOT_COCKPIT_TECH",
+          "SLOT_DASHBOARD",
+          "SLOT_ENERGY_CORE",
+          "SLOT_ENGINE_CENTER",
+          "SLOT_LANDING_GEAR",
+          "SLOT_WINGS",
+          "SLOT_YOKE"
+        ],
+        "lootPolicy": "blueprint_candidate"
+      },
+      {
+        "pack": "specialized_ships",
+        "id": "stormbreaker-harrier",
+        "path": "ships/stormbreaker-harrier/stormbreaker-harrier.glb",
+        "bytes": 528748,
+        "sha256": "93f20ec5af0936ca92211dd5125fe633564e8b69333d60e2bb72c87affabcc86",
+        "authoredMeshes": 29,
+        "clips": [
+          "canopy_open",
+          "canopy_close",
+          "engine_activate",
+          "engine_shutdown",
+          "thrust",
+          "engine_idle",
+          "gear_deploy",
+          "gear_retract",
+          "maneuver_burst",
+          "regulator_open",
+          "regulator_close",
+          "stabilizer_fold",
+          "stabilizer_unfold"
+        ],
+        "originalSocketNames": [
+          "SHIP_ROOT",
+          "ENGINE_EXHAUST_L",
+          "ENGINE_EXHAUST_R",
+          "GEAR_ANCHOR_AFT_L",
+          "GEAR_ANCHOR_AFT_R",
+          "GEAR_ANCHOR_FORE",
+          "SEAT_CAMERA_ANCHOR",
+          "SLOT_ACCESSORY",
+          "SLOT_CANOPY",
+          "SLOT_COCKPIT",
+          "SLOT_COCKPIT_TECH",
+          "SLOT_DASHBOARD",
+          "SLOT_ENGINE_CENTER",
+          "SLOT_FORE_TINES",
+          "SLOT_GEAR",
+          "SLOT_MANEUVER",
+          "SLOT_POWER_CELL",
+          "SLOT_SEAT",
+          "SLOT_WINGS",
+          "SLOT_YOKE"
+        ],
+        "lootPolicy": "blueprint_candidate"
+      }
+    ],
+    "originalGroundEquipment": [
+      {
+        "pack": "ground_equipment",
+        "id": "cinder-cleaver",
+        "path": "equipment/cinder-cleaver.glb",
+        "bytes": 159096,
+        "sha256": "8ef78ddef4272e58b307dabb7f22b6651fc4c1960ceb64777ced1de6b79ab219",
+        "authoredMeshes": 8,
+        "clips": [
+          "Idle",
+          "Charge",
+          "MoltenImpact"
+        ],
+        "anchors": [
+          "grip_right",
+          "grip_left",
+          "blade_start",
+          "blade_end",
+          "charge_origin",
+          "effect_origin"
+        ]
+      },
+      {
+        "pack": "ground_equipment",
+        "id": "thornweaver-blade",
+        "path": "equipment/thornweaver-blade.glb",
+        "bytes": 268484,
+        "sha256": "d0afb2a5691a3348a1142bc9a34333fb11a601b8b2b102d94ab794432e46a71b",
+        "authoredMeshes": 11,
+        "clips": [
+          "Idle",
+          "Charge",
+          "VineRelease"
+        ],
+        "anchors": [
+          "grip_right",
+          "grip_left",
+          "blade_start",
+          "blade_end",
+          "charge_origin",
+          "effect_origin",
+          "vine_origin"
+        ]
+      },
+      {
+        "pack": "ground_equipment",
+        "id": "stormglass-saber",
+        "path": "equipment/stormglass-saber.glb",
+        "bytes": 131760,
+        "sha256": "bcbbdf908095ba463f9cfa154ae6276e741b7fc74047ef679cd0fca5cf7d4f9b",
+        "authoredMeshes": 8,
+        "clips": [
+          "Idle",
+          "Charge",
+          "Discharge"
+        ],
+        "anchors": [
+          "grip_right",
+          "grip_left",
+          "blade_start",
+          "blade_end",
+          "charge_origin",
+          "effect_origin"
+        ]
+      },
+      {
+        "pack": "ground_equipment",
+        "id": "sporelight-carbine",
+        "path": "equipment/sporelight-carbine.glb",
+        "bytes": 265312,
+        "sha256": "d50a2bcb8069c519a01a200facb940cd9420588fb471c9c84dfe39832cacbb65",
+        "authoredMeshes": 6,
+        "clips": [
+          "Idle",
+          "Charge",
+          "Fire"
+        ],
+        "anchors": [
+          "grip_right",
+          "grip_left",
+          "support_grip",
+          "muzzle",
+          "charge_origin",
+          "effect_origin"
+        ]
+      },
+      {
+        "pack": "ground_equipment",
+        "id": "xeno-displacer",
+        "path": "equipment/xeno-displacer.glb",
+        "bytes": 214976,
+        "sha256": "a61d065ba67999396893238792272b6aec7a2c69f7f183dd09f60e6b4181537d",
+        "authoredMeshes": 3,
+        "clips": [
+          "Idle",
+          "Charge",
+          "Fire"
+        ],
+        "anchors": [
+          "grip_right",
+          "grip_left",
+          "muzzle",
+          "charge_origin",
+          "effect_origin"
+        ]
+      },
+      {
+        "pack": "ground_equipment",
+        "id": "tideburst-cannon",
+        "path": "equipment/tideburst-cannon.glb",
+        "bytes": 416780,
+        "sha256": "c1fe042675c6e9540ad68575fa38710e2a31848a5a0747b6ed8e09baa7e80014",
+        "authoredMeshes": 4,
+        "clips": [
+          "Idle",
+          "Charge",
+          "Fire"
+        ],
+        "anchors": [
+          "grip_right",
+          "grip_left",
+          "support_grip",
+          "muzzle",
+          "charge_origin",
+          "effect_origin"
+        ]
+      },
+      {
+        "pack": "ground_equipment",
+        "id": "reefguard-buckler",
+        "path": "equipment/reefguard-buckler.glb",
+        "bytes": 515336,
+        "sha256": "5af5c869a04c9bded4438f711eeffcce058d4cd4a077afcfcfacdb15145e4cee",
+        "authoredMeshes": 15,
+        "clips": [
+          "PerfectDeflection",
+          "Idle",
+          "Activate",
+          "Impact",
+          "Recharge"
+        ],
+        "anchors": [
+          "grip_left",
+          "forearm_visual",
+          "shield_center",
+          "shield_normal",
+          "effect_origin",
+          "charge_origin"
+        ]
+      },
+      {
+        "pack": "ground_equipment",
+        "id": "taffy-bulwark",
+        "path": "equipment/taffy-bulwark.glb",
+        "bytes": 329400,
+        "sha256": "9d57f3bb776d818a2a227451aa9b0287cf31bbb79927ffbc8dea018c216b123a",
+        "authoredMeshes": 16,
+        "clips": [
+          "Deplete",
+          "CollapseDepleted",
+          "Recharge",
+          "Expand",
+          "BarrierHold",
+          "Collapse",
+          "Idle"
+        ],
+        "anchors": [
+          "grip_left",
+          "forearm_visual",
+          "shield_center",
+          "shield_normal",
+          "effect_origin",
+          "expand_origin",
+          "charge_origin"
+        ]
+      }
+    ],
+    "wildlifeBipedDonors": [
+      {
+        "pack": "wildlife_v3",
+        "id": "mech-tollkeeper",
+        "path": "rigs/mech-tollkeeper/mech-tollkeeper.glb",
+        "bytes": 649768,
+        "sha256": "b7f8367989c66b83ef645fd686fb706ba31d39880cbd0b2d1b2ebf4cd3cea45f",
+        "authoredMeshes": 7,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Run",
+          "TurnLeft",
+          "TurnRight",
+          "Alert",
+          "Attack",
+          "Hit",
+          "Flee",
+          "Defeat"
+        ],
+        "profile": "two-legged industrial counterweight walker",
+        "policy": "original complete wildlife remains available; not a generic combat retarget source"
+      },
+      {
+        "pack": "wildlife_v3",
+        "id": "rad-anvilwake",
+        "path": "rigs/rad-anvilwake/rad-anvilwake.glb",
+        "bytes": 1412984,
+        "sha256": "9bd9c92b87c2d6846d6e047f924bc6d15beb206a760fa619da1f9919f3d64b4a",
+        "authoredMeshes": 10,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Run",
+          "Flee",
+          "TurnLeft",
+          "TurnRight",
+          "Alert",
+          "Hit",
+          "Defeat",
+          "Sounding",
+          "Attack"
+        ],
+        "profile": "armless ballast biped with pendular tail",
+        "policy": "original complete wildlife remains available; not a generic combat retarget source"
+      },
+      {
+        "pack": "wildlife_v3",
+        "id": "rad-hushbud",
+        "path": "rigs/rad-hushbud/rad-hushbud.glb",
+        "bytes": 981612,
+        "sha256": "675687b8488bf568d7c7e1ecf6a9e9f21958ef8206f9c02c559c681d1e8ef383",
+        "authoredMeshes": 6,
+        "clips": [
+          "Idle",
+          "Hop",
+          "Bound",
+          "Flee",
+          "TurnLeft",
+          "TurnRight",
+          "Alert",
+          "Hit",
+          "Defeat",
+          "Snuffle"
+        ],
+        "profile": "low elastic mantle hopper",
+        "policy": "original complete wildlife remains available; not a generic combat retarget source"
+      },
+      {
+        "pack": "wildlife_v3",
+        "id": "rad-threadweaver",
+        "path": "rigs/rad-threadweaver/rad-threadweaver.glb",
+        "bytes": 1589044,
+        "sha256": "45dca7df647c0a6a07125eb5959b608e3aed208a0cd2e293dde99f8616b12273",
+        "authoredMeshes": 10,
+        "clips": [
+          "Idle",
+          "Walk",
+          "Run",
+          "Flee",
+          "TurnLeft",
+          "TurnRight",
+          "Alert",
+          "Hit",
+          "Defeat",
+          "SeamSpin",
+          "Attack"
+        ],
+        "profile": "four-grasper suspension biped",
+        "policy": "original complete wildlife remains available; not a generic combat retarget source"
+      }
+    ],
+    "optionalExistingScenery": [
+      {
+        "pack": "expanded_universe",
+        "id": "ruin-part-buried-core",
+        "path": "ruins/ruin-part-buried-core/ruin-part-buried-core.glb",
+        "bytes": 42392,
+        "sha256": "dab68a2c4f8522aebd807bd09a1c5a46c65a8efd71b53e2dec6279e7619e576e",
+        "authoredMeshes": 5,
+        "clips": [
+          "core_ash_rise",
+          "core_ash_reset"
+        ],
+        "candidateFactions": [
+          "iron_syndicate",
+          "titan_remnants"
+        ],
+        "use": "inactive industrial ruin backdrop",
+        "boundsGLTFM": {
+          "min": [
+            -0.9852443,
+            0,
+            -0.9852443
+          ],
+          "max": [
+            0.9852443,
+            2.0204664,
+            0.9852443
+          ],
+          "dimensions": [
+            1.9704887,
+            2.0204664,
+            1.9704887
+          ]
+        },
+        "anchorCandidates": [
+          "ROOT",
+          "ANCHOR_GROUND_PLACEMENT",
+          "ANCHOR_INTERACT_ASH",
+          "ANCHOR_ARTIFACT_ASH"
+        ]
+      },
+      {
+        "pack": "expanded_universe",
+        "id": "ruin-part-fractured-temple-wall",
+        "path": "ruins/ruin-part-fractured-temple-wall/ruin-part-fractured-temple-wall.glb",
+        "bytes": 31720,
+        "sha256": "ed235c616612b665fce213193899521bfcf5e8cfab3ff60efc8f494491a94db8",
+        "authoredMeshes": 4,
+        "clips": [],
+        "candidateFactions": [
+          "titan_remnants"
+        ],
+        "use": "standalone ruined wall outside route",
+        "boundsGLTFM": {
+          "min": [
+            -1.9,
+            0,
+            -0.455
+          ],
+          "max": [
+            1.9,
+            3.55,
+            0.463
+          ],
+          "dimensions": [
+            3.8,
+            3.55,
+            0.918
+          ]
+        },
+        "anchorCandidates": [
+          "ROOT",
+          "ANCHOR_GROUND_PLACEMENT",
+          "SOCKET_WALL_ROOTL",
+          "SOCKET_WALL_ROOTR"
+        ]
+      },
+      {
+        "pack": "expanded_universe",
+        "id": "ruin-part-orrery-machine",
+        "path": "ruins/ruin-part-orrery-machine/ruin-part-orrery-machine.glb",
+        "bytes": 154872,
+        "sha256": "e6f4d6d1b9b39562331f13c005b25802d3a52591f32e3706fac7e926983bcacf",
+        "authoredMeshes": 12,
+        "clips": [
+          "orrery_sidestep_idle",
+          "orrery_realign",
+          "orrery_reset"
+        ],
+        "candidateFactions": [
+          "lumen_concord",
+          "psionic_enclave"
+        ],
+        "use": "oversized ceremonial machinery outside route",
+        "boundsGLTFM": {
+          "min": [
+            -3.0523269,
+            0,
+            -1.0603878
+          ],
+          "max": [
+            3.0521207,
+            5.5294828,
+            1.1456364
+          ],
+          "dimensions": [
+            6.1044476,
+            5.5294828,
+            2.2060241
+          ]
+        },
+        "anchorCandidates": [
+          "ROOT",
+          "ANCHOR_GROUND_PLACEMENT",
+          "ANCHOR_INSPECT_ORRERY"
+        ]
+      },
+      {
+        "pack": "expanded_universe",
+        "id": "ruin-part-prism-pier",
+        "path": "ruins/ruin-part-prism-pier/ruin-part-prism-pier.glb",
+        "bytes": 23032,
+        "sha256": "4a21a9a52f9bd621709a45c97c7a4c23b96e21bc54c660ee8d5b77d5187b6787",
+        "authoredMeshes": 3,
+        "clips": [],
+        "candidateFactions": [
+          "glaciate_covenant",
+          "psionic_enclave"
+        ],
+        "use": "side-bay support ornament; not structural nav topology",
+        "boundsGLTFM": {
+          "min": [
+            -0.7113872,
+            0,
+            -0.7113872
+          ],
+          "max": [
+            0.7113872,
+            2.8414681,
+            0.7113872
+          ],
+          "dimensions": [
+            1.4227744,
+            2.8414681,
+            1.4227744
+          ]
+        },
+        "anchorCandidates": [
+          "ROOT",
+          "ANCHOR_GROUND_PLACEMENT"
+        ]
+      },
+      {
+        "pack": "expanded_universe",
+        "id": "ruin-part-relic-guardian-husk",
+        "path": "ruins/ruin-part-relic-guardian-husk/ruin-part-relic-guardian-husk.glb",
+        "bytes": 47008,
+        "sha256": "9b068fe808495182f59bd189c5bc173c4d48fdc7000fb0910b303fc1a186e04b",
+        "authoredMeshes": 7,
+        "clips": [],
+        "candidateFactions": [
+          "titan_remnants"
+        ],
+        "use": "inactive distant set dressing; not an animated soldier",
+        "boundsGLTFM": {
+          "min": [
+            -0.8091465,
+            -0.01605,
+            -1.04
+          ],
+          "max": [
+            0.8091465,
+            1.0431477,
+            1.04
+          ],
+          "dimensions": [
+            1.618293,
+            1.0591977,
+            2.0799999
+          ]
+        },
+        "anchorCandidates": [
+          "ROOT",
+          "ANCHOR_GROUND_PLACEMENT"
+        ]
+      },
+      {
+        "pack": "dreamscape_surfaces",
+        "id": "vb_furnace_gate_ruin",
+        "path": "public/assets/models/VolcanicBadlands/vb_furnace_gate_ruin.glb",
+        "bytes": 232812,
+        "sha256": "cb903100325c6e44e019c91744b428f98ec158b4620968c67ae393725b4ab72c",
+        "authoredMeshes": 2,
+        "clips": [],
+        "candidateFactions": [
+          "iron_syndicate",
+          "crimson_regime"
+        ],
+        "use": "volcanic flank dressing; do not substitute for matched doorway"
+      },
+      {
+        "pack": "dreamscape_surfaces",
+        "id": "bf_lichengrown_ruin",
+        "path": "public/assets/models/BioluminescentForest/bf_lichengrown_ruin.glb",
+        "bytes": 285824,
+        "sha256": "40bf33481f2bf7a36fa74a25bf5e62f7ca26c9dae953cecbb68b1201e434e75d",
+        "authoredMeshes": 1,
+        "clips": [],
+        "candidateFactions": [
+          "viridian_brood",
+          "titan_remnants"
+        ],
+        "use": "flank ruin vegetation"
+      },
+      {
+        "pack": "dreamscape_clockwork",
+        "id": "ds6_cf_crane_transfer_depot",
+        "path": "ds6_cf_crane_transfer_depot.glb",
+        "bytes": 2040244,
+        "sha256": "617612987e16d4cc2e752110800756f21db34d122548256a2cc83870f04950d2",
+        "authoredMeshes": 18,
+        "clips": [],
+        "candidateFactions": [
+          "iron_syndicate"
+        ],
+        "use": "external crane yard fixture, not plug-compatible with core outpost placement",
+        "referenceAvailability": "optional, only if already in the project"
+      },
+      {
+        "pack": "dreamscape_clockwork",
+        "id": "ds6_cf_high_pressure_manifold",
+        "path": "ds6_cf_high_pressure_manifold.glb",
+        "bytes": 1729948,
+        "sha256": "d1182104249494434c4ec13a95033a6fe06e68aa012e0086abbd844754047c4d",
+        "authoredMeshes": 15,
+        "clips": [],
+        "candidateFactions": [
+          "iron_syndicate"
+        ],
+        "use": "external industrial subscene; reserve its own terrain footprint",
+        "referenceAvailability": "optional, only if already in the project"
+      }
+    ]
+  },
+  "placementPolicy": "Optional scenery has verified file identity only, not interchangeability, runtime collision integration or route fit. Put it outside the playable module connectors and recheck terrain, colliders and clearance."
+}

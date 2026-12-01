@@ -49,6 +49,7 @@ function playPickup() {
 class Coin {
   constructor(x, y, z) {
     this.mesh = coinTemplate.clone(); // Mesh clones share the template's geometry and materials.
+    this.position = createVector(x, y, z);
     this.mesh.position.set(x, y, z);
     this.radius = PICKUP_RADIUS + .35*equipmentTier('cockpit-tech');
     this.collected = false;
@@ -57,9 +58,10 @@ class Coin {
 
   update(seconds) {
     this.mesh.rotation.y += seconds * 1.8;
-    const point = this.mesh.position;
+    this.mesh.position.copy(this.position); // Visual follows gameplay state.
+    const point = this.position;
     if (Math.abs(ship.position.z - point.z) <= this.radius &&
-        ship.position.distanceToSquared(point) <= this.radius * this.radius) this.collect();
+        rushDistanceSquared(ship.position, point) <= this.radius * this.radius) this.collect();
   }
 
   collect() {
@@ -107,7 +109,7 @@ function updateCoins(seconds) {
   for (let i = coins.length - 1; i >= 0; i--) {
     const coin = coins[i];
     coin.update(seconds);
-    if (coin.collected || ship.position.z < coin.mesh.position.z - coin.radius) {
+    if (coin.collected || ship.position.z < coin.position.z - coin.radius) {
       coin.remove();
       coins.splice(i, 1);
     }

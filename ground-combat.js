@@ -34,17 +34,27 @@ class GroundCombat {
   }
   releaseHand(h){h.mount.removeFromParent();removeWildlifeModel(h.model);}
   node(h,name){return h.model.scene.getObjectByName(name);}
-  targets(){return [...this.flight.wildlife.animals.values()].filter(a=>a.model && /predator|hostile|guardian|mechanical protector/i.test(a.rig.ecologicalRole) && !/peaceful/i.test(a.rig.ecologicalRole));}
+  targets(){return [...this.flight.outpost.guards,...this.flight.wildlife.animals.values()].filter(a=>a.model && /predator|hostile|guardian|mechanical protector/i.test(a.rig.ecologicalRole) && !/peaceful/i.test(a.rig.ecologicalRole));}
   hit(actor,damage){
+    if(actor.soldier){
+      const post=this.flight.outpost;
+      post.raiseAlarm();
+      if(post.fieldBlocks(actor))return;
+      if(actor.role==='shield_guard' && post.alerted && actor.shieldReady!==false){
+        post.playGuard(actor,'ShieldBlock');actor.shieldReady=false;return;
+      }
+      post.playGuard(actor,'HitReaction');
+    }
     actor.hitUntil=this.flight.wildlife.time+.32;
     actor.groundHP=(actor.groundHP??(3+Math.ceil(actor.clearance)))-damage;
     if(actor.groundHP<=0){
+      if(actor.soldier){this.flight.outpost.removeGuard(actor);return;}
       this.flight.wildlife.defeated??=new Set();this.flight.wildlife.defeated.add(actor.key);
       this.flight.wildlife.remove(actor);
     }
   }
   push(actor,direction,meters){
-    if(actor.rig?.generation?.encounter==='landmark')return;
+    if(actor.soldier || actor.rig?.generation?.encounter==='landmark')return;
     const n=actor.normal.clone().addScaledVector(direction,meters/((1+actor.clearance)*this.flight.globe.radius)).normalize();
     if(this.flight.wildlife.fitsSite(actor.rig,n,actor.scale))actor.normal.copy(n);
   }
@@ -175,20 +185,46 @@ class GroundCombat {
     this.shieldPhase=down && taffy?'BarrierHold':'Idle';
     this.phaseAt=this.time+gearClip(h.model,taffy?(down?'Expand':'Collapse'):(down?'Activate':'Recharge'));
   }
+  fireOutpostBolt(pos,target,kind){
+    const bolt={pos,dir:target.clone().sub(pos).normalize(),kind,life:4,outpost:true};
+    this.incoming.push(bolt);this.effect('fx-'+kind+'-bolt',pos,4,bolt);
+  }
   guardianBolts(dt){
     const eye=this.point(world.scene.camera);
+    const post=this.flight.outpost;
+    post.securityTick(this,eye,dt);
     for(const actor of this.targets()){
       if(!/guardian|mechanical protector/i.test(actor.rig.ecologicalRole) || actor.fireAt>this.time)continue;
-      const pos=actor.group.position.clone().addScaledVector(actor.normal,Math.min(actor.clearance,1.5));
+      const pos=actor.muzzle?this.point(actor.muzzle):actor.group.position.clone().addScaledVector(actor.normal,Math.min(actor.clearance,1.5));
       const delta=eye.clone().sub(pos),range=delta.length();
+      if(actor.soldier){
+        if(range>15 || post.wallBetween(pos,eye))continue;
+        if(!actor.muzzle){
+          if(actor.role==='technician' && post.alerted && !post.unlocked && range>3){
+            post.playGuard(actor,'OperateDefense');actor.fireAt=this.time+6;
+            for(const d of post.devices)d.cooldown=Math.min(d.cooldown,this.time+1);
+          }else if(range<2.2){
+            post.playGuard(actor,actor.attackClip || 'Alert');actor.fireAt=this.time+2;
+            this.receiveAttack(actor);
+          }
+          continue;
+        }
+        if(range<1)continue;
+        actor.fireAt=this.time+(actor.role==='elite_commander'?2:4);
+        post.playGuard(actor,actor.attackClip);
+        const kind=actor.weapon==='sporelight-carbine'?'spore':actor.weapon==='tideburst-cannon'?'tide':'xeno';
+        this.fireOutpostBolt(pos,eye,kind);continue;
+      }
       if(range<2 || range>10 || actor.normal.distanceTo(actor.home)*this.flight.globe.radius>14)continue;
       actor.fireAt=this.time+4;
-      const bolt={pos,dir:delta.normalize(),kind:'xeno',life:2};this.incoming.push(bolt);
-      this.effect('fx-xeno-bolt',pos,2,bolt);
+      const kind=actor.weapon==='sporelight-carbine'?'spore':actor.weapon==='tideburst-cannon'?'tide':'xeno';
+      const bolt={pos,dir:delta.normalize(),kind,life:2};this.incoming.push(bolt);
+      this.effect('fx-'+kind+'-bolt',pos,2,bolt);
     }
     for(const bolt of this.incoming){
       const from=bolt.pos.clone();
       bolt.pos.addScaledVector(bolt.dir,dt*7);bolt.life-=dt;
+      if(bolt.outpost && post.wallBetween(from,bolt.pos)){bolt.life=0;continue;}
       const guard=this.shieldHit(from,bolt.pos);
       if(guard){
         const perfect=this.blockEffect(guard);

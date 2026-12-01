@@ -1,0 +1,2907 @@
+{
+  "schemaVersion": 1,
+  "kind": "PlanetParadeOutpostSecurityLootArt",
+  "metersPerUnit": 1,
+  "coordinateSystem": {
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "propInteractionFront": [
+      0,
+      0,
+      1
+    ],
+    "authenticShipNose": [
+      0,
+      0,
+      -1
+    ],
+    "allowRotatedWorldPlacements": true,
+    "notes": "Prop +Z faces incoming actor. Parent MOUNT_BASE to exact floor plane or use a world yaw."
+  },
+  "assets": [
+    {
+      "id": "blueprint-aegis-bastion",
+      "name": "Aegis Bastion Blueprint",
+      "style": "titan",
+      "role": "blueprintArtifact",
+      "footprintMeters": [
+        0.291,
+        0.225
+      ],
+      "mount": "SOCKET_REWARD",
+      "shipId": "aegis-bastion",
+      "designNote": "Fortress protocol archive",
+      "showAuthenticShipOnlyOn": "loot-hologram-projector",
+      "glb": "models/security/blueprint-aegis-bastion.glb",
+      "blender": "../blender/models/security/blueprint-aegis-bastion.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INSPECT_PIVOT": {
+          "position": [
+            0,
+            0.163,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Center when examining handheld collectible, not a world placement promise.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_HOLOGRAM": {
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Same visual spawn datum as projector for mounting preview; hologram not included in this collectible.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REVEAL": {
+          "position": [
+            0,
+            0.34,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Local cipher glow; game owns reward event.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.166667,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.766667,
+          "loop": false
+        },
+        {
+          "name": "Inspect",
+          "seconds": 2.366667,
+          "loop": true
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Controlled glow",
+        "Signal lens",
+        "Warm joinery"
+      ],
+      "runtimeBytes": 90392,
+      "sourceBytes": 122976,
+      "triangles": 1240,
+      "drawPrimitives": 19,
+      "restBoundsMeters": [
+        [
+          -0.143,
+          0.0,
+          -0.104
+        ],
+        [
+          0.143,
+          0.298,
+          0.104
+        ]
+      ],
+      "previewImage": "../qa/security/blueprint-aegis-bastion.jpg",
+      "sha256": "bbd2afa3f66f8c4798209b6378601c16efe8cf040e9ae98eb2404507c08ddd71",
+      "externalCompleteShip": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "aegis-bastion",
+        "path": "ships/aegis-bastion/aegis-bastion.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "11f54afa9e30fb3df19cf7701b038a4c78911310a8841404a4016a6590ab7781"
+      }
+    },
+    {
+      "id": "blueprint-nebula-manta",
+      "name": "Nebula Manta Blueprint",
+      "style": "glaciate",
+      "role": "blueprintArtifact",
+      "footprintMeters": [
+        0.291,
+        0.225
+      ],
+      "mount": "SOCKET_REWARD",
+      "shipId": "nebula-manta",
+      "designNote": "Wide-spectrum sonar archive",
+      "showAuthenticShipOnlyOn": "loot-hologram-projector",
+      "glb": "models/security/blueprint-nebula-manta.glb",
+      "blender": "../blender/models/security/blueprint-nebula-manta.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INSPECT_PIVOT": {
+          "position": [
+            0,
+            0.163,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Center when examining handheld collectible, not a world placement promise.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_HOLOGRAM": {
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Same visual spawn datum as projector for mounting preview; hologram not included in this collectible.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REVEAL": {
+          "position": [
+            0,
+            0.34,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Local cipher glow; game owns reward event.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.166667,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.766667,
+          "loop": false
+        },
+        {
+          "name": "Inspect",
+          "seconds": 2.366667,
+          "loop": true
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Controlled glow",
+        "Signal lens",
+        "Warm joinery",
+        "Inset enamel"
+      ],
+      "runtimeBytes": 88280,
+      "sourceBytes": 123484,
+      "triangles": 1206,
+      "drawPrimitives": 19,
+      "restBoundsMeters": [
+        [
+          -0.143,
+          0.0,
+          -0.145789
+        ],
+        [
+          0.175541,
+          0.309,
+          0.162526
+        ]
+      ],
+      "previewImage": "../qa/security/blueprint-nebula-manta.jpg",
+      "sha256": "f6647526a788f9974ef4ad62f723cb4af2d46745312ec0c3b8858c3385c3ecee",
+      "externalCompleteShip": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "nebula-manta",
+        "path": "ships/nebula-manta/nebula-manta.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "78162a2777bf6fbc119852367f805251781e398ee1b237feadfcfabbadcaf4b7"
+      }
+    },
+    {
+      "id": "blueprint-rift-lance",
+      "name": "Rift Lance Blueprint",
+      "style": "sunscourge",
+      "role": "blueprintArtifact",
+      "footprintMeters": [
+        0.291,
+        0.225
+      ],
+      "mount": "SOCKET_REWARD",
+      "shipId": "rift-lance",
+      "designNote": "Near-miss slipstream archive",
+      "showAuthenticShipOnlyOn": "loot-hologram-projector",
+      "glb": "models/security/blueprint-rift-lance.glb",
+      "blender": "../blender/models/security/blueprint-rift-lance.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INSPECT_PIVOT": {
+          "position": [
+            0,
+            0.163,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Center when examining handheld collectible, not a world placement promise.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_HOLOGRAM": {
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Same visual spawn datum as projector for mounting preview; hologram not included in this collectible.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REVEAL": {
+          "position": [
+            0,
+            0.34,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Local cipher glow; game owns reward event.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.166667,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.766667,
+          "loop": false
+        },
+        {
+          "name": "Inspect",
+          "seconds": 2.366667,
+          "loop": true
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Controlled glow",
+        "Signal lens",
+        "Warm joinery",
+        "Inset enamel",
+        "Sculpted shade"
+      ],
+      "runtimeBytes": 82996,
+      "sourceBytes": 121549,
+      "triangles": 1084,
+      "drawPrimitives": 20,
+      "restBoundsMeters": [
+        [
+          -0.143,
+          0.0,
+          -0.104
+        ],
+        [
+          0.143,
+          0.371,
+          0.104
+        ]
+      ],
+      "previewImage": "../qa/security/blueprint-rift-lance.jpg",
+      "sha256": "9eab6c6882ba0927ef1c2de5322076dd6acfe143c0d77afb378d0ebc12324499",
+      "externalCompleteShip": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "rift-lance",
+        "path": "ships/rift-lance/rift-lance.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "6e41d241ce8e4ed914103d373980008292b0b086568611968860aa66c0d31aee"
+      }
+    },
+    {
+      "id": "blueprint-stormbreaker-harrier",
+      "name": "Stormbreaker Harrier Blueprint",
+      "style": "void",
+      "role": "blueprintArtifact",
+      "footprintMeters": [
+        0.291,
+        0.225
+      ],
+      "mount": "SOCKET_REWARD",
+      "shipId": "stormbreaker-harrier",
+      "designNote": "Lateral arc archive",
+      "showAuthenticShipOnlyOn": "loot-hologram-projector",
+      "glb": "models/security/blueprint-stormbreaker-harrier.glb",
+      "blender": "../blender/models/security/blueprint-stormbreaker-harrier.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INSPECT_PIVOT": {
+          "position": [
+            0,
+            0.163,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Center when examining handheld collectible, not a world placement promise.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_HOLOGRAM": {
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Same visual spawn datum as projector for mounting preview; hologram not included in this collectible.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REVEAL": {
+          "position": [
+            0,
+            0.34,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Local cipher glow; game owns reward event.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.166667,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.766667,
+          "loop": false
+        },
+        {
+          "name": "Inspect",
+          "seconds": 2.366667,
+          "loop": true
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Ceramic edge",
+        "Controlled glow",
+        "Signal lens",
+        "Warm joinery",
+        "Inset enamel",
+        "Sculpted shade"
+      ],
+      "runtimeBytes": 81604,
+      "sourceBytes": 122348,
+      "triangles": 1080,
+      "drawPrimitives": 18,
+      "restBoundsMeters": [
+        [
+          -0.143,
+          0.0,
+          -0.104
+        ],
+        [
+          0.143,
+          0.352123,
+          0.104
+        ]
+      ],
+      "previewImage": "../qa/security/blueprint-stormbreaker-harrier.jpg",
+      "sha256": "80ca67e17b82b4119a678ee72d0336342d8f2e6a393fa0d7ec1ebea7d6695b99",
+      "externalCompleteShip": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "stormbreaker-harrier",
+        "path": "ships/stormbreaker-harrier/stormbreaker-harrier.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "93f20ec5af0936ca92211dd5125fe633564e8b69333d60e2bb72c87affabcc86"
+      }
+    },
+    {
+      "id": "blueprint-verdant-warden",
+      "name": "Verdant Warden Blueprint",
+      "style": "viridian",
+      "role": "blueprintArtifact",
+      "footprintMeters": [
+        0.291,
+        0.225
+      ],
+      "mount": "SOCKET_REWARD",
+      "shipId": "verdant-warden",
+      "designNote": "Living symbiosis archive",
+      "showAuthenticShipOnlyOn": "loot-hologram-projector",
+      "glb": "models/security/blueprint-verdant-warden.glb",
+      "blender": "../blender/models/security/blueprint-verdant-warden.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INSPECT_PIVOT": {
+          "position": [
+            0,
+            0.163,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Center when examining handheld collectible, not a world placement promise.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_HOLOGRAM": {
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Same visual spawn datum as projector for mounting preview; hologram not included in this collectible.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REVEAL": {
+          "position": [
+            0,
+            0.34,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Local cipher glow; game owns reward event.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.166667,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.766667,
+          "loop": false
+        },
+        {
+          "name": "Inspect",
+          "seconds": 2.366667,
+          "loop": true
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Controlled glow",
+        "Signal lens",
+        "Warm joinery",
+        "Polished ceramic"
+      ],
+      "runtimeBytes": 86488,
+      "sourceBytes": 122733,
+      "triangles": 1160,
+      "drawPrimitives": 19,
+      "restBoundsMeters": [
+        [
+          -0.143,
+          0.0,
+          -0.104
+        ],
+        [
+          0.143,
+          0.348935,
+          0.104
+        ]
+      ],
+      "previewImage": "../qa/security/blueprint-verdant-warden.jpg",
+      "sha256": "e12350da2a68d20333cf8469a7cd3de71da3e145e097c9d07c03f46c17e0a99a",
+      "externalCompleteShip": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "verdant-warden",
+        "path": "ships/verdant-warden/verdant-warden.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe"
+      }
+    },
+    {
+      "id": "loot-blueprint-casket",
+      "name": "Radiant Cipher Casket",
+      "style": "lumen",
+      "role": "blueprintChest",
+      "footprintMeters": [
+        1.35,
+        0.91
+      ],
+      "mount": "MOUNT_CHEST",
+      "tier": "rare",
+      "glb": "models/security/loot-blueprint-casket.glb",
+      "blender": "../blender/models/security/loot-blueprint-casket.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_REWARD": {
+          "position": [
+            0,
+            0.88,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Empty loot placement; no permanent item, odds or reward metadata.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REVEAL": {
+          "position": [
+            0,
+            0.6983999999999999,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Can present optional reward accent here; this datum does not activate inventory.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            0,
+            0.91,
+            1.198
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Stand in front of chest outside swing and outline.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "sock_faction_emblem": {
+          "position": [
+            0,
+            0.31679999999999997,
+            0.43456
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Optional small herald plate; choose architecture matched appearance.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "ClosedIdle",
+          "seconds": 1.633333,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.533333,
+          "loop": false
+        },
+        {
+          "name": "Open",
+          "seconds": 1.133333,
+          "loop": false
+        },
+        {
+          "name": "OpenIdle",
+          "seconds": 2.2,
+          "loop": true
+        },
+        {
+          "name": "Reveal",
+          "seconds": 1.466667,
+          "loop": false
+        },
+        {
+          "name": "Close",
+          "seconds": 1.133333,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Architectural flank",
+        "Ceramic edge",
+        "Controlled glow",
+        "Signal lens",
+        "Warm joinery",
+        "Ink gasket",
+        "Sculpted shade",
+        "Polished ceramic",
+        "Dark lucid glass"
+      ],
+      "runtimeBytes": 197440,
+      "sourceBytes": 150444,
+      "triangles": 3120,
+      "drawPrimitives": 30,
+      "restBoundsMeters": [
+        [
+          -0.669,
+          0.0,
+          -0.441194
+        ],
+        [
+          0.669,
+          1.007,
+          0.472462
+        ]
+      ],
+      "previewImage": "../qa/security/loot-blueprint-casket.jpg",
+      "sha256": "28373b8f6503667d325d52a6e99126bd98fb0d20c4dc5d3972f7d0faac5ac582",
+      "rewardAnchor": "SOCKET_REWARD",
+      "interactAnchor": "INTERACT_FRONT",
+      "revealPhase": "Reveal",
+      "openingPhase": "Open",
+      "cooldownOrOddsBaked": false,
+      "clearance": {
+        "minimumFreeMetersInFront": 0.75,
+        "minimumFreeMetersBehindHinge": 0.48
+      },
+      "lootAllowedWhenOpenOnly": true
+    },
+    {
+      "id": "loot-hologram-projector",
+      "name": "Orbital Schema Loom",
+      "style": "void",
+      "role": "projector",
+      "footprintMeters": [
+        0.97,
+        0.93
+      ],
+      "mount": "MOUNT_TERMINAL",
+      "displayRadiusMeters": 0.745,
+      "displayExternal": true,
+      "glb": "models/security/loot-hologram-projector.glb",
+      "blender": "../blender/models/security/loot-hologram-projector.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_HOLOGRAM": {
+          "position": [
+            0,
+            1.58,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Attach offset+uniform-scale authentic complete ship. Clear .745m sphere. Rotate child orientation root only.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_ARTIFACT": {
+          "position": [
+            0,
+            0.674,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Artifact resting foot if not simultaneously showing the ship. Stop it before revealing projection.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            0,
+            1.2,
+            1.14
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Shallow approach. Do not place overlapping the hall route.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REVEAL": {
+          "position": [
+            0,
+            0.666,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Control data-only projection and not reward ownership.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 1.9,
+          "loop": true
+        },
+        {
+          "name": "Activate",
+          "seconds": 0.833333,
+          "loop": false
+        },
+        {
+          "name": "RevealHold",
+          "seconds": 2.933333,
+          "loop": true
+        },
+        {
+          "name": "Deactivate",
+          "seconds": 0.7,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Signal lens",
+        "Warm joinery",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Dark lucid glass",
+        "Polished transit film",
+        "Resonant lattice film",
+        "Controlled glow",
+        "Inset enamel"
+      ],
+      "runtimeBytes": 190276,
+      "sourceBytes": 138567,
+      "triangles": 3228,
+      "drawPrimitives": 24,
+      "restBoundsMeters": [
+        [
+          -0.469,
+          0.0,
+          -0.444148
+        ],
+        [
+          0.469,
+          1.580031,
+          0.444148
+        ]
+      ],
+      "previewImage": "../qa/security/loot-hologram-projector.jpg",
+      "sha256": "b0cc727f4d8739a58bca842bc336dda4ead5ea3bc92ca426158b659eb9a21fdd",
+      "volume": {
+        "centerAnchor": "SOCKET_HOLOGRAM",
+        "reservedRadiusMeters": 0.745,
+        "physicalDeckContactBelowMeters": 0.7,
+        "clearOnlyDuring": "RevealHold",
+        "projectionParentMayRotate": true,
+        "uniformScaleOnly": true
+      }
+    },
+    {
+      "id": "loot-resource-case",
+      "name": "Survey Resource Case",
+      "style": "sunscourge",
+      "role": "resourceChest",
+      "footprintMeters": [
+        0.96,
+        0.67
+      ],
+      "mount": "MOUNT_CHEST",
+      "tier": "ordinary",
+      "glb": "models/security/loot-resource-case.glb",
+      "blender": "../blender/models/security/loot-resource-case.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_REWARD": {
+          "position": [
+            0,
+            0.547,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Empty loot placement; no permanent item, odds or reward metadata.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REVEAL": {
+          "position": [
+            0,
+            0.37539,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Can present optional reward accent here; this datum does not activate inventory.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            0,
+            0.91,
+            1.081
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Stand in front of chest outside swing and outline.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "sock_faction_emblem": {
+          "position": [
+            0,
+            0.17028000000000001,
+            0.32107
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Optional small herald plate; choose architecture matched appearance.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "ClosedIdle",
+          "seconds": 1.633333,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.533333,
+          "loop": false
+        },
+        {
+          "name": "Open",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "OpenIdle",
+          "seconds": 2.2,
+          "loop": true
+        },
+        {
+          "name": "Reveal",
+          "seconds": 0.933333,
+          "loop": false
+        },
+        {
+          "name": "Close",
+          "seconds": 0.766667,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Architectural flank",
+        "Ceramic edge",
+        "Controlled glow",
+        "Signal lens",
+        "Ink gasket",
+        "Sculpted shade",
+        "Warm joinery",
+        "Polished ceramic",
+        "Dark lucid glass"
+      ],
+      "runtimeBytes": 153480,
+      "sourceBytes": 137096,
+      "triangles": 2262,
+      "drawPrimitives": 27,
+      "restBoundsMeters": [
+        [
+          -0.478,
+          0.0,
+          -0.331
+        ],
+        [
+          0.478,
+          0.49,
+          0.362482
+        ]
+      ],
+      "previewImage": "../qa/security/loot-resource-case.jpg",
+      "sha256": "591f2e80c6e0c0fe5f28d3b41ef2dc4332ca3c9e46eeca67d826c02f2ca1ee98",
+      "rewardAnchor": "SOCKET_REWARD",
+      "interactAnchor": "INTERACT_FRONT",
+      "revealPhase": "Reveal",
+      "openingPhase": "Open",
+      "cooldownOrOddsBaked": false,
+      "clearance": {
+        "minimumFreeMetersInFront": 0.75,
+        "minimumFreeMetersBehindHinge": 0.48
+      },
+      "lootAllowedWhenOpenOnly": true
+    },
+    {
+      "id": "loot-secure-container",
+      "name": "Armored Quorum Strongbox",
+      "style": "iron",
+      "role": "secureChest",
+      "footprintMeters": [
+        1.4,
+        0.78
+      ],
+      "mount": "MOUNT_CHEST",
+      "tier": "secure",
+      "glb": "models/security/loot-secure-container.glb",
+      "blender": "../blender/models/security/loot-secure-container.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_REWARD": {
+          "position": [
+            0,
+            0.747,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Empty loot placement; no permanent item, odds or reward metadata.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REVEAL": {
+          "position": [
+            0,
+            0.56939,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Can present optional reward accent here; this datum does not activate inventory.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            0,
+            0.91,
+            1.138
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Stand in front of chest outside swing and outline.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "sock_faction_emblem": {
+          "position": [
+            0,
+            0.25828,
+            0.37636000000000003
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Optional small herald plate; choose architecture matched appearance.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "ClosedIdle",
+          "seconds": 1.633333,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.533333,
+          "loop": false
+        },
+        {
+          "name": "Open",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "OpenIdle",
+          "seconds": 2.2,
+          "loop": true
+        },
+        {
+          "name": "Reveal",
+          "seconds": 0.933333,
+          "loop": false
+        },
+        {
+          "name": "Close",
+          "seconds": 0.766667,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Architectural flank",
+        "Ceramic edge",
+        "Controlled glow",
+        "Signal lens",
+        "Ink gasket",
+        "Sculpted shade",
+        "Warm joinery",
+        "Dark lucid glass"
+      ],
+      "runtimeBytes": 156832,
+      "sourceBytes": 139660,
+      "triangles": 2358,
+      "drawPrimitives": 26,
+      "restBoundsMeters": [
+        [
+          -0.698,
+          0.0,
+          -0.39736
+        ],
+        [
+          0.69832,
+          0.759,
+          0.416062
+        ]
+      ],
+      "previewImage": "../qa/security/loot-secure-container.jpg",
+      "sha256": "1126e3a19e05f81757409c6fcdc56170053aeae75545e2bb750c8946d3348f69",
+      "rewardAnchor": "SOCKET_REWARD",
+      "interactAnchor": "INTERACT_FRONT",
+      "revealPhase": "Reveal",
+      "openingPhase": "Open",
+      "cooldownOrOddsBaked": false,
+      "clearance": {
+        "minimumFreeMetersInFront": 0.75,
+        "minimumFreeMetersBehindHinge": 0.48
+      },
+      "lootAllowedWhenOpenOnly": true
+    },
+    {
+      "id": "security-alarm-spire",
+      "name": "Rook Communication Spire",
+      "style": "iron",
+      "role": "alarm-communication",
+      "footprintMeters": [
+        1.2,
+        1.2
+      ],
+      "mount": "MOUNT_SECURITY",
+      "glb": "models/security/security-alarm-spire.glb",
+      "blender": "../blender/models/security/security-alarm-spire.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_ALERT": {
+          "position": [
+            0,
+            2.57,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Use no rapid strobe or headset-screen flash.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.7,
+          "loop": true
+        },
+        {
+          "name": "Activate",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "Alert",
+          "seconds": 2.6,
+          "loop": true
+        },
+        {
+          "name": "Disable",
+          "seconds": 0.933333,
+          "loop": false
+        },
+        {
+          "name": "Shutdown",
+          "seconds": 0.833333,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Controlled glow",
+        "Signal lens",
+        "Warm joinery",
+        "Inset enamel"
+      ],
+      "runtimeBytes": 97060,
+      "sourceBytes": 122221,
+      "triangles": 1344,
+      "drawPrimitives": 23,
+      "restBoundsMeters": [
+        [
+          -0.57,
+          0.0,
+          -0.55
+        ],
+        [
+          0.57,
+          2.43,
+          0.55
+        ]
+      ],
+      "previewImage": "../qa/security/security-alarm-spire.jpg",
+      "sha256": "cefb4c29a2f00651e46fb67f862090b64766d40599e11406cee15856daffd1b9"
+    },
+    {
+      "id": "security-data-terminal",
+      "name": "Obsidian Archive Terminal",
+      "style": "titan",
+      "role": "terminal",
+      "footprintMeters": [
+        0.84,
+        0.62
+      ],
+      "mount": "MOUNT_TERMINAL",
+      "dataContent": "empty runtime-mapped display",
+      "glb": "models/security/security-data-terminal.glb",
+      "blender": "../blender/models/security/security-data-terminal.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SCREEN_HIT": {
+          "position": [
+            0,
+            0.138,
+            0.114
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Actual dynamic display node center (follows tilt). +Z local face.",
+          "attachedTo": "DISPLAY_PIVOT"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            0,
+            1.31,
+            0.82
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Standing spot line in +Z, not a player head pose.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "sock_faction_emblem": {
+          "position": [
+            0,
+            0.54,
+            0.204
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Optional plaque below screen, maximum .24m width.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.1,
+          "loop": true
+        },
+        {
+          "name": "Activate",
+          "seconds": 0.7,
+          "loop": false
+        },
+        {
+          "name": "Read",
+          "seconds": 1.633333,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.733333,
+          "loop": false
+        },
+        {
+          "name": "Disable",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Ceramic edge",
+        "Controlled glow",
+        "Signal lens",
+        "Sculpted shade",
+        "Polished ceramic",
+        "Warm joinery",
+        "Dark lucid glass",
+        "Inset enamel"
+      ],
+      "runtimeBytes": 74860,
+      "sourceBytes": 119086,
+      "triangles": 822,
+      "drawPrimitives": 25,
+      "restBoundsMeters": [
+        [
+          -0.415,
+          0.0,
+          -0.309
+        ],
+        [
+          0.415,
+          1.239065,
+          0.309
+        ]
+      ],
+      "previewImage": "../qa/security/security-data-terminal.jpg",
+      "sha256": "97c05288aa14d462e2f7b2767c33a10af682418317a4c4dea691b1a65a3ecf4b",
+      "displaySurface": {
+        "node": "SCREEN_DYNAMIC",
+        "anchor": "SCREEN_HIT",
+        "sizeMeters": [
+          0.508,
+          0.247
+        ],
+        "textureCoordinates": true,
+        "bakedItemOrText": false
+      }
+    },
+    {
+      "id": "security-energy-barrier",
+      "name": "Candescent Lattice",
+      "style": "psionic",
+      "role": "barrier",
+      "footprintMeters": [
+        3.22,
+        0.64
+      ],
+      "mount": "MOUNT_DOOR",
+      "minimumOpenPortalMeters": [
+        2.6,
+        2.7
+      ],
+      "collisionRole": "visualFieldOnly",
+      "glb": "models/security/security-energy-barrier.glb",
+      "blender": "../blender/models/security/security-energy-barrier.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_ORIGIN": {
+          "position": [
+            0,
+            1.36,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Decorative origin. Eligibility/blocking comes from runtime.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Activate",
+          "seconds": 0.733333,
+          "loop": false
+        },
+        {
+          "name": "Hold",
+          "seconds": 1.6,
+          "loop": true
+        },
+        {
+          "name": "Impact",
+          "seconds": 0.466667,
+          "loop": false
+        },
+        {
+          "name": "Disable",
+          "seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "DisabledIdle",
+          "seconds": 1.5,
+          "loop": true
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Dark lucid glass",
+        "Polished transit film",
+        "Resonant lattice film",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Controlled glow",
+        "Signal lens"
+      ],
+      "runtimeBytes": 214032,
+      "sourceBytes": 153978,
+      "triangles": 3716,
+      "drawPrimitives": 10,
+      "restBoundsMeters": [
+        [
+          -1.62,
+          0.0,
+          -0.283
+        ],
+        [
+          1.62,
+          2.77,
+          0.283
+        ]
+      ],
+      "previewImage": "../qa/security/security-energy-barrier.jpg",
+      "sha256": "38ecae8449fd95eb1910d0e4a92df68c791809cd9daa44350b25eec6756f3ef3",
+      "dynamicBlockingProxy": {
+        "shape": "box",
+        "center": [
+          0,
+          1.35,
+          0
+        ],
+        "size": [
+          2.6,
+          2.7,
+          0.22
+        ],
+        "managedByGame": true
+      },
+      "decorativeDisableClearsTraversalVisual": true
+    },
+    {
+      "id": "security-patrol-drone",
+      "name": "Glimmerwing Patrol Drone",
+      "style": "nexus",
+      "role": "droneAppearance",
+      "footprintMeters": [
+        0.92,
+        0.71
+      ],
+      "mount": "AIR_PATH_ROOT",
+      "controlsRootMotion": false,
+      "glb": "models/security/security-patrol-drone.glb",
+      "blender": "../blender/models/security/security-patrol-drone.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_SENSOR": {
+          "position": [
+            0,
+            -0.015,
+            0.346
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Decorative scan direction +Z.",
+          "attachedTo": "HOVER_RIG"
+        }
+      },
+      "animations": [
+        {
+          "name": "Hover",
+          "seconds": 1.933333,
+          "loop": true
+        },
+        {
+          "name": "PatrolIdle",
+          "seconds": 2.466667,
+          "loop": true
+        },
+        {
+          "name": "Detect",
+          "seconds": 0.766667,
+          "loop": false
+        },
+        {
+          "name": "Alert",
+          "seconds": 0.6,
+          "loop": false
+        },
+        {
+          "name": "Disable",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Controlled glow",
+        "Signal lens",
+        "Inset enamel",
+        "Dark lucid glass"
+      ],
+      "runtimeBytes": 68440,
+      "sourceBytes": 120509,
+      "triangles": 508,
+      "drawPrimitives": 24,
+      "restBoundsMeters": [
+        [
+          -0.471214,
+          0.096576,
+          -0.272
+        ],
+        [
+          0.472532,
+          0.488361,
+          0.334034
+        ]
+      ],
+      "previewImage": "../qa/security/security-patrol-drone.jpg",
+      "sha256": "025f78f5640393653b0e6d7c968428ecebfd8ea3b6154817541fb5f27feff7b4"
+    },
+    {
+      "id": "security-phase-door",
+      "name": "Phase Lock Threshold",
+      "style": "nexus",
+      "role": "door",
+      "footprintMeters": [
+        5.44,
+        0.55
+      ],
+      "mount": "MOUNT_DOOR",
+      "minimumOpenPortalMeters": [
+        2.6,
+        2.7
+      ],
+      "thresholdY": 0,
+      "interactionBoundsMeters": [
+        0.65,
+        1.3,
+        0.75
+      ],
+      "collisionRole": "visualPanelsOnly",
+      "keepBlockUntil": "Open finishes",
+      "protectSweepWhenClosing": true,
+      "glb": "models/security/security-phase-door.glb",
+      "blender": "../blender/models/security/security-phase-door.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            1.66,
+            1.26,
+            0.84
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "World placement for user interaction; do not block center.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FLOOR_CLEAR": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Center threshold, no raised collision sill.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "sock_faction_emblem": {
+          "position": [
+            0,
+            2.98,
+            0.321
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Optional compact herald decal; fit <=0.36 m wide, do not obstruct aperture.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_ACTIVATE": {
+          "position": [
+            0,
+            2.82,
+            0.29700000000000004
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Independent activation lighting datum",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "ClosedIdle",
+          "seconds": 1.8,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.533333,
+          "loop": false
+        },
+        {
+          "name": "Open",
+          "seconds": 0.9,
+          "loop": false
+        },
+        {
+          "name": "OpenIdle",
+          "seconds": 1.9,
+          "loop": true
+        },
+        {
+          "name": "Close",
+          "seconds": 0.9,
+          "loop": false
+        },
+        {
+          "name": "Disabled",
+          "seconds": 0.533333,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Controlled glow",
+        "Signal lens",
+        "Inset enamel"
+      ],
+      "runtimeBytes": 98376,
+      "sourceBytes": 121792,
+      "triangles": 1200,
+      "drawPrimitives": 25,
+      "restBoundsMeters": [
+        [
+          -2.72,
+          0.0,
+          -0.275
+        ],
+        [
+          2.72,
+          3.1,
+          0.372
+        ]
+      ],
+      "previewImage": "../qa/security/security-phase-door.jpg",
+      "sha256": "a9c3aa5c0c56633aaec095e11319f6f9102a2772bfce5c9e1653163ceb88ca19",
+      "attachAxes": {
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "incomingPlayer": [
+          0,
+          0,
+          1
+        ]
+      },
+      "panelNodeNames": [
+        "DOOR_LEFT",
+        "DOOR_RIGHT"
+      ],
+      "panelPocketsHalfWidthMeters": 2.72,
+      "dynamicBlockingProxy": {
+        "shape": "box",
+        "center": [
+          0,
+          1.35,
+          0
+        ],
+        "size": [
+          2.6,
+          2.7,
+          0.36
+        ],
+        "managedByGame": true
+      },
+      "frontApproachRoute": {
+        "localStart": [
+          0,
+          0,
+          1.1
+        ],
+        "localEnd": [
+          0,
+          0,
+          -1.1
+        ],
+        "minPlayerPathWidthMeters": 1.2
+      },
+      "statesOnInteraction": {
+        "idleLocked": "ClosedIdle",
+        "unlock": "Unlock",
+        "open": "Open",
+        "openHold": "OpenIdle",
+        "close": "Close",
+        "inactiveLocked": "Disabled"
+      }
+    },
+    {
+      "id": "security-repair-station",
+      "name": "Bellows Restoration Node",
+      "style": "viridian",
+      "role": "repair-station",
+      "footprintMeters": [
+        1.25,
+        0.81
+      ],
+      "mount": "MOUNT_SECURITY",
+      "glb": "models/security/security-repair-station.glb",
+      "blender": "../blender/models/security/security-repair-station.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            0,
+            0.94,
+            0.82
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Approach corridor beyond stationary work surface.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_REPAIR": {
+          "position": [
+            0,
+            0.9,
+            0.09
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Purely cosmetic cue. Game owns restore gameplay.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.4,
+          "loop": true
+        },
+        {
+          "name": "Activate",
+          "seconds": 0.766667,
+          "loop": false
+        },
+        {
+          "name": "Restore",
+          "seconds": 1.2,
+          "loop": false
+        },
+        {
+          "name": "Deactivate",
+          "seconds": 0.733333,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Warm joinery",
+        "Signal lens",
+        "Controlled glow"
+      ],
+      "runtimeBytes": 92136,
+      "sourceBytes": 124415,
+      "triangles": 964,
+      "drawPrimitives": 31,
+      "restBoundsMeters": [
+        [
+          -0.602,
+          0.0,
+          -0.39
+        ],
+        [
+          0.602,
+          0.987137,
+          0.39
+        ]
+      ],
+      "previewImage": "../qa/security/security-repair-station.jpg",
+      "sha256": "75150e90bf704cba69da6ad421aaea7dd5555cb05782561cc63ec2754d5c9142"
+    },
+    {
+      "id": "security-sensor",
+      "name": "Triad Survey Eye",
+      "style": "nexus",
+      "role": "sensor",
+      "footprintMeters": [
+        0.7,
+        0.66
+      ],
+      "mount": "MOUNT_SECURITY",
+      "glb": "models/security/security-sensor.glb",
+      "blender": "../blender/models/security/security-sensor.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SENSOR_ORIGIN": {
+          "position": [
+            0,
+            0.07,
+            0.164
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Gun-free detection artwork, orient sensor by world script only.",
+          "attachedTo": "SENSOR_SWIVEL"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.8,
+          "loop": true
+        },
+        {
+          "name": "Detect",
+          "seconds": 0.666667,
+          "loop": false
+        },
+        {
+          "name": "Alert",
+          "seconds": 0.533333,
+          "loop": false
+        },
+        {
+          "name": "Disable",
+          "seconds": 0.733333,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Signal lens",
+        "Warm joinery",
+        "Ceramic edge",
+        "Controlled glow",
+        "Inset enamel",
+        "Polished ceramic"
+      ],
+      "runtimeBytes": 86344,
+      "sourceBytes": 120616,
+      "triangles": 1102,
+      "drawPrimitives": 22,
+      "restBoundsMeters": [
+        [
+          -0.348,
+          0.0,
+          -0.318093
+        ],
+        [
+          0.348,
+          0.719537,
+          0.352184
+        ]
+      ],
+      "previewImage": "../qa/security/security-sensor.jpg",
+      "sha256": "b8021d95fc508cd582673c99960667f9ae7a610e4dbcb2f227358917deaa8a65"
+    },
+    {
+      "id": "security-sentinel",
+      "name": "Sentinel Prism Projector",
+      "style": "crimson",
+      "role": "turretAppearance",
+      "footprintMeters": [
+        1.05,
+        1.05
+      ],
+      "mount": "MOUNT_SECURITY",
+      "noBallistics": true,
+      "glb": "models/security/security-sentinel.glb",
+      "blender": "../blender/models/security/security-sentinel.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_DISCHARGE": {
+          "position": [
+            0,
+            0.113,
+            0.52
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Cosmetic cue forward +Z. Game provides effects positions and collision.",
+          "attachedTo": "AIM_ELEVATION"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            0.56,
+            0.77,
+            0.68
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Access is offset from equipment footprint.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.9,
+          "loop": true
+        },
+        {
+          "name": "Detect",
+          "seconds": 0.666667,
+          "loop": false
+        },
+        {
+          "name": "Alert",
+          "seconds": 0.633333,
+          "loop": false
+        },
+        {
+          "name": "Fire",
+          "seconds": 0.466667,
+          "loop": false
+        },
+        {
+          "name": "Disable",
+          "seconds": 0.833333,
+          "loop": false
+        },
+        {
+          "name": "Shutdown",
+          "seconds": 1.0,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Controlled glow",
+        "Signal lens",
+        "Inset enamel",
+        "Warm joinery"
+      ],
+      "runtimeBytes": 136296,
+      "sourceBytes": 133266,
+      "triangles": 1852,
+      "drawPrimitives": 27,
+      "restBoundsMeters": [
+        [
+          -0.49,
+          0.0,
+          -0.46
+        ],
+        [
+          0.49,
+          0.922285,
+          0.46
+        ]
+      ],
+      "previewImage": "../qa/security/security-sentinel.jpg",
+      "sha256": "f08afe6c65c09e1853c6282c496892a6e446de8258b0048f56534ce2df677c2f"
+    },
+    {
+      "id": "security-shield-generator",
+      "name": "Tessellated Ward Loom",
+      "style": "glaciate",
+      "role": "shield-generator",
+      "footprintMeters": [
+        1.18,
+        1.01
+      ],
+      "mount": "MOUNT_SECURITY",
+      "optionalExternal": [
+        {
+          "pack": "Planet-Parade-Planetary-Upgrades-Art",
+          "id": "shared-aegis-field",
+          "path": "fx/shared-aegis-field.glb",
+          "resolveAgainst": "original asset manifest; logical ID authoritative"
+        }
+      ],
+      "glb": "models/security/security-shield-generator.glb",
+      "blender": "../blender/models/security/security-shield-generator.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_FIELD": {
+          "position": [
+            0,
+            1.29,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Separate optional shield visual origin; do not attach damage logic or gameplay bounds.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            0.381,
+            0.92,
+            0.82
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Module access point offset from field.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "Idle",
+          "seconds": 2.3,
+          "loop": true
+        },
+        {
+          "name": "Activate",
+          "seconds": 0.9,
+          "loop": false
+        },
+        {
+          "name": "Hold",
+          "seconds": 2.266667,
+          "loop": true
+        },
+        {
+          "name": "Impact",
+          "seconds": 0.533333,
+          "loop": false
+        },
+        {
+          "name": "Disable",
+          "seconds": 0.933333,
+          "loop": false
+        },
+        {
+          "name": "Recharge",
+          "seconds": 0.833333,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Controlled glow",
+        "Signal lens",
+        "Inset enamel",
+        "Warm joinery"
+      ],
+      "runtimeBytes": 147588,
+      "sourceBytes": 137041,
+      "triangles": 2078,
+      "drawPrimitives": 27,
+      "restBoundsMeters": [
+        [
+          -0.57,
+          0.0,
+          -0.5
+        ],
+        [
+          0.57,
+          1.28234,
+          0.5
+        ]
+      ],
+      "previewImage": "../qa/security/security-shield-generator.jpg",
+      "sha256": "4e1b0f430fb7adc2289b32240460a93e6019053407b667ae8b30f263595669cf"
+    },
+    {
+      "id": "security-vault-iris",
+      "name": "Sanctum Vault Iris",
+      "style": "titan",
+      "role": "vault",
+      "footprintMeters": [
+        5.58,
+        0.65
+      ],
+      "mount": "MOUNT_VAULT",
+      "minimumOpenPortalMeters": [
+        2.6,
+        2.7
+      ],
+      "thresholdY": 0,
+      "collisionRole": "visualPanelsOnly",
+      "keepBlockUntil": "Open finishes",
+      "protectSweepWhenClosing": true,
+      "glb": "models/security/security-vault-iris.glb",
+      "blender": "../blender/models/security/security-vault-iris.blend",
+      "anchors": {
+        "MOUNT_BASE": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Place floor datum; local +Y up; +Z front in GLB.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "INTERACT_FRONT": {
+          "position": [
+            1.66,
+            1.26,
+            0.84
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "World placement for user interaction; do not block center.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FLOOR_CLEAR": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Center threshold, no raised collision sill.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "sock_faction_emblem": {
+          "position": [
+            0,
+            3.3,
+            0.371
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Optional compact herald decal; fit <=0.36 m wide, do not obstruct aperture.",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "FX_ACTIVATE": {
+          "position": [
+            0,
+            2.82,
+            0.34700000000000003
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Independent activation lighting datum",
+          "attachedTo": "ASSET_ROOT"
+        },
+        "SOCKET_REWARD": {
+          "position": [
+            0,
+            1.18,
+            -0.59
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            0.9999999403953552
+          ],
+          "notes": "Unbound rear chamber loot marker; use architecture actual space before spawning.",
+          "attachedTo": "ASSET_ROOT"
+        }
+      },
+      "animations": [
+        {
+          "name": "ClosedIdle",
+          "seconds": 1.8,
+          "loop": true
+        },
+        {
+          "name": "Unlock",
+          "seconds": 0.533333,
+          "loop": false
+        },
+        {
+          "name": "Open",
+          "seconds": 1.166667,
+          "loop": false
+        },
+        {
+          "name": "OpenIdle",
+          "seconds": 1.9,
+          "loop": true
+        },
+        {
+          "name": "Close",
+          "seconds": 1.166667,
+          "loop": false
+        },
+        {
+          "name": "Disabled",
+          "seconds": 0.533333,
+          "loop": false
+        },
+        {
+          "name": "Reveal",
+          "seconds": 1.266667,
+          "loop": false
+        }
+      ],
+      "materialRegions": [
+        "Ink gasket",
+        "Architectural flank",
+        "Sculpted shade",
+        "Ceramic edge",
+        "Polished ceramic",
+        "Controlled glow",
+        "Signal lens",
+        "Warm joinery",
+        "Inset enamel"
+      ],
+      "runtimeBytes": 167156,
+      "sourceBytes": 133932,
+      "triangles": 2408,
+      "drawPrimitives": 28,
+      "restBoundsMeters": [
+        [
+          -2.79,
+          0.0,
+          -0.325
+        ],
+        [
+          2.79,
+          3.42,
+          0.422
+        ]
+      ],
+      "previewImage": "../qa/security/security-vault-iris.jpg",
+      "sha256": "af7adc455125fe37a6f1c4433a27313acd78d2d19ebbc06797481d1faf0d45c9",
+      "attachAxes": {
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "incomingPlayer": [
+          0,
+          0,
+          1
+        ]
+      },
+      "panelNodeNames": [
+        "DOOR_LEFT",
+        "DOOR_RIGHT"
+      ],
+      "panelPocketsHalfWidthMeters": 2.79,
+      "dynamicBlockingProxy": {
+        "shape": "box",
+        "center": [
+          0,
+          1.35,
+          0
+        ],
+        "size": [
+          2.6,
+          2.7,
+          0.36
+        ],
+        "managedByGame": true
+      },
+      "frontApproachRoute": {
+        "localStart": [
+          0,
+          0,
+          1.1
+        ],
+        "localEnd": [
+          0,
+          0,
+          -1.1
+        ],
+        "minPlayerPathWidthMeters": 1.2
+      },
+      "statesOnInteraction": {
+        "idleLocked": "ClosedIdle",
+        "unlock": "Unlock",
+        "open": "Open",
+        "openHold": "OpenIdle",
+        "close": "Close",
+        "inactiveLocked": "Disabled"
+      }
+    }
+  ],
+  "securityIds": [
+    "security-alarm-spire",
+    "security-data-terminal",
+    "security-energy-barrier",
+    "security-patrol-drone",
+    "security-phase-door",
+    "security-repair-station",
+    "security-sensor",
+    "security-sentinel",
+    "security-shield-generator"
+  ],
+  "chestTypes": [
+    "loot-blueprint-casket",
+    "loot-resource-case",
+    "loot-secure-container"
+  ],
+  "vaultIds": [
+    "security-vault-iris"
+  ],
+  "projectorIds": [
+    "loot-hologram-projector"
+  ],
+  "blueprints": [
+    {
+      "id": "blueprint-aegis-bastion",
+      "assetId": "blueprint-aegis-bastion",
+      "shipId": "aegis-bastion",
+      "authenticDisplay": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "aegis-bastion",
+        "path": "ships/aegis-bastion/aegis-bastion.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "11f54afa9e30fb3df19cf7701b038a4c78911310a8841404a4016a6590ab7781"
+      },
+      "projectorAssetId": "loot-hologram-projector",
+      "fit": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1735677,
+        "offsetAfterScalingM": [
+          0,
+          -0.2178275,
+          -0.0111084
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "suggestedFactions": [
+        "crimson-regime"
+      ],
+      "factionOwnershipBaked": false,
+      "playbackRule": "Play projector Activate before attaching ship to SOCKET_HOLOGRAM. Detach before Deactivate. Hide artifact before showing ship. No ship clips; clone optional display materials.",
+      "measuredNeutralPreview": "../qa/security/blueprint-aegis-bastion-authentic-display.jpg"
+    },
+    {
+      "id": "blueprint-nebula-manta",
+      "assetId": "blueprint-nebula-manta",
+      "shipId": "nebula-manta",
+      "authenticDisplay": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "nebula-manta",
+        "path": "ships/nebula-manta/nebula-manta.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "78162a2777bf6fbc119852367f805251781e398ee1b237feadfcfabbadcaf4b7"
+      },
+      "projectorAssetId": "loot-hologram-projector",
+      "fit": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1263218,
+        "offsetAfterScalingM": [
+          0,
+          -0.1171588,
+          -0.1086368
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "suggestedFactions": [
+        "lumen-concord"
+      ],
+      "factionOwnershipBaked": false,
+      "playbackRule": "Play projector Activate before attaching ship to SOCKET_HOLOGRAM. Detach before Deactivate. Hide artifact before showing ship. No ship clips; clone optional display materials.",
+      "measuredNeutralPreview": "../qa/security/blueprint-nebula-manta-authentic-display.jpg"
+    },
+    {
+      "id": "blueprint-rift-lance",
+      "assetId": "blueprint-rift-lance",
+      "shipId": "rift-lance",
+      "authenticDisplay": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "rift-lance",
+        "path": "ships/rift-lance/rift-lance.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "6e41d241ce8e4ed914103d373980008292b0b086568611968860aa66c0d31aee"
+      },
+      "projectorAssetId": "loot-hologram-projector",
+      "fit": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1562442,
+        "offsetAfterScalingM": [
+          0,
+          -0.1641345,
+          0.1825713
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "suggestedFactions": [
+        "sunscourge-clans"
+      ],
+      "factionOwnershipBaked": false,
+      "playbackRule": "Play projector Activate before attaching ship to SOCKET_HOLOGRAM. Detach before Deactivate. Hide artifact before showing ship. No ship clips; clone optional display materials.",
+      "measuredNeutralPreview": "../qa/security/blueprint-rift-lance-authentic-display.jpg"
+    },
+    {
+      "id": "blueprint-stormbreaker-harrier",
+      "assetId": "blueprint-stormbreaker-harrier",
+      "shipId": "stormbreaker-harrier",
+      "authenticDisplay": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "stormbreaker-harrier",
+        "path": "ships/stormbreaker-harrier/stormbreaker-harrier.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "93f20ec5af0936ca92211dd5125fe633564e8b69333d60e2bb72c87affabcc86"
+      },
+      "projectorAssetId": "loot-hologram-projector",
+      "fit": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1729571,
+        "offsetAfterScalingM": [
+          0,
+          -0.1762433,
+          0.1262587
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "suggestedFactions": [
+        "nexus-network"
+      ],
+      "factionOwnershipBaked": false,
+      "playbackRule": "Play projector Activate before attaching ship to SOCKET_HOLOGRAM. Detach before Deactivate. Hide artifact before showing ship. No ship clips; clone optional display materials.",
+      "measuredNeutralPreview": "../qa/security/blueprint-stormbreaker-harrier-authentic-display.jpg"
+    },
+    {
+      "id": "blueprint-verdant-warden",
+      "assetId": "blueprint-verdant-warden",
+      "shipId": "verdant-warden",
+      "authenticDisplay": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "verdant-warden",
+        "path": "ships/verdant-warden/verdant-warden.glb",
+        "manifest": "runtime/specialized-ships.json",
+        "sha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe"
+      },
+      "projectorAssetId": "loot-hologram-projector",
+      "fit": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1631121,
+        "offsetAfterScalingM": [
+          0,
+          -0.1704521,
+          0.0138645
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "suggestedFactions": [
+        "viridian-brood"
+      ],
+      "factionOwnershipBaked": false,
+      "playbackRule": "Play projector Activate before attaching ship to SOCKET_HOLOGRAM. Detach before Deactivate. Hide artifact before showing ship. No ship clips; clone optional display materials.",
+      "measuredNeutralPreview": "../qa/security/blueprint-verdant-warden-authentic-display.jpg"
+    }
+  ],
+  "legacyOriginalShipManifestSha256": "4d5eea6ae01affed3c42ec9076cf84e8033fa1be2c2ef5000d8358a34051fc3b",
+  "lockedOutpostBlueprintIds": [
+    "celestial-sovereign"
+  ],
+  "gameplayDataBaked": false,
+  "recommendedLoadPolicy": "Attach only installed security fixtures and loot selected by gameplay. Load authentic display ship only when inspected. Do not splice ships into a cached shared projector.",
+  "assetNotes": "File paths relative to final runtime directory except typed external references. A typed external ref resolves against its named original package manifest, not this catalog."
+}

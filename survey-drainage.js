@@ -62,7 +62,7 @@ class SurveyRivers {
       const lat=((Math.floor(i/width)+.5)/rows-.5)*Math.PI, lon=(i%width)/width*Math.PI*2;
       n.x=Math.cos(lat)*Math.sin(lon); n.y=Math.sin(lat); n.z=Math.cos(lat)*Math.cos(lon);
       raw[i]=globe.baseHeight(n);
-      rain[i]=Math.cos(lat)*(.85+.45*SurveyGeography.noise(globe.seed+8,n.x*9,n.y*9,n.z*9));
+      rain[i]=(globe.landscape?.rain ?? 1)*Math.cos(lat)*(.85+.45*SurveyGeography.noise(globe.seed+8,n.x*9,n.y*9,n.z*9));
       xyz.set([n.x*globe.radius,n.y*globe.radius,n.z*globe.radius],i*3);
     }
     return {rows,width,raw,xyz,...surveyDrain(raw,rain,width,rows)};
@@ -80,7 +80,7 @@ class SurveyRivers {
       const lake=level[i]-raw[i]>1.2;
       if(!lake && flow[i]<26) continue;
       const a=new THREE.Vector3().fromArray(xyz,3*i), b=new THREE.Vector3().fromArray(xyz,3*j), delta=b.clone().sub(a);
-      const widthM=lake ? Math.min(55,18+level[i]-raw[i]) : Math.min(30,3+.82*Math.sqrt(flow[i]));
+      const widthM=lake ? Math.min(55,18+level[i]-raw[i]) : Math.min(46,(globe.landscape?.width ?? 1)*Math.min(30,3+.82*Math.sqrt(flow[i])));
       const side=a.clone().cross(delta).normalize();
       const bend=lake?0:widthM*(SurveyGeography.random(globe.seed,i,32)-.5)*1.9;
       const reach={a,b,delta,side,bend,length2:delta.lengthSq(),start:level[i],end:level[j],width:widthM,lake};

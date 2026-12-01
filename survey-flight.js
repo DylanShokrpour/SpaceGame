@@ -2,7 +2,7 @@
 // planet moves in a local eye frame, keeping headset tracking and cockpit scale intact.
 class SurveyFlight {
   constructor(theme,code,encounterDistance) {
-    this.globe=new SurveyGeography.Globe(theme,code,getItem('survey-original-terrain')===code);
+    this.globe=destinationGlobe(theme,code);
     this.terrain=new SurveyTerrain(this.globe);
     this.root=new THREE.Group();
     this.root.add(this.terrain.group);
@@ -11,6 +11,7 @@ class SurveyFlight {
     this.art=new SurveyDressing(this.globe,this.root);
     this.wildlife=new SurveyWildlife(this);
     this.resources=new SurveyResources(this);
+    this.outpost=new SurfaceOutpost(this);
     this.encounterDistance=encounterDistance;
     this.orbitScale=19/this.globe.radius;
     this.orbitPosition=new THREE.Vector3(launchPosition.x+27,launchPosition.y+8,launchPosition.z-encounterDistance);
@@ -82,7 +83,8 @@ class SurveyFlight {
       const {createWeather}=await import('./planet-art/weather/weather-module.js');
       if(this.closed || !this.active || this.weatherCycle!==cycle) return;
       this.weather=createWeather(THREE,{theme:this.globe.theme.id,seed:this.globe.seed,
-        palette:this.globe.palette,radius:75,height:45,surface:{root:this.root,radius:this.globe.radius,
+        intensity:this.globe.landscape?.weather ?? 1,wind:[this.globe.landscape?.wind ?? 1,.28],
+          palette:this.globe.palette,radius:75,height:45,surface:{root:this.root,radius:this.globe.radius,
           normal:this.normal.clone(),heightAt:n=>this.globe.height(n)}});
       this.scene.add(this.weather.group);
     } catch(error) { console.warn('Local weather unavailable',error); }
@@ -113,8 +115,8 @@ class SurveyFlight {
         this.waterWorker=new Worker('./survey-water-worker.js');
         this.waterWorker.onmessage=event=>finish(event.data);
         this.waterWorker.onerror=()=>finish();
-        const {theme,seed,radius}=this.globe;
-        this.waterWorker.postMessage({theme,seed,radius});
+        const {theme,seed,radius,landscape}=this.globe;
+        this.waterWorker.postMessage({theme,seed,radius,landscape});
       } catch {finish();}
     });
   }
@@ -150,6 +152,7 @@ class SurveyFlight {
     if(this.forward.lengthSq()<.0001) this.forward.copy(SurveyGeography.northAt(this.normal));
     this.forward.normalize();
     await this.geographyReady;
+    if(!this.closed && !this.outpost.site)try {await this.outpost.prepare();} catch(e){console.warn("Outpost site unavailable",e);}
     if(!this.closed && this.mode==='preparing') this.enterSurface();
   }
   enterSurface() {
@@ -190,7 +193,7 @@ class SurveyFlight {
     this.transitionPose(0);
   }
   floor(normal) {
-    const h=this.terrain.ground(normal);
+    const h=Math.max(this.terrain.ground(normal),this.outpost.deckHeight(normal));
     return this.globe.theme.id==='DrownedKingdom'?h:Math.max(this.globe.sample(normal).water,h);
   }
   waterlineHeight() {return this.floor(this.normal)+this.altitude;}
@@ -243,7 +246,7 @@ class SurveyFlight {
       this.fog.color.copy(this.sky.material.uniforms.haze.value).lerp(this.sky.material.uniforms.water.value,submerged);
       // Near the ground, use a shorter atmospheric range for small scenery.
       const groundHaze=1-SurveyGeography.smooth(60,320,this.altitude);
-      this.fog.density=SurveyGeography.mix(Math.max(p.fog,(this.groundFog??.009)*groundHaze),.019,submerged)*air/scale;
+      this.fog.density=SurveyGeography.mix(Math.max(p.fog,(this.groundFog??.009)*(this.globe.landscape?.fog ?? 1)*groundHaze),.019,submerged)*air/scale;
     } else this.scene.fog=this.oldFog;
     const crossing=this.mode==='entry' || this.mode==='departure';
     const clearance=crossing ? Math.max(0,seaAltitude-this.floor(normal)) : this.altitude;
@@ -276,6 +279,8 @@ class SurveyFlight {
     renderer.shadowMap.enabled=previous.shadows;
     renderer.shadowMap.type=previous.type;
     this.weather?.group.removeFromParent();
+    this.outpost.group.visible=false;
+    for(const guard of this.outpost.guards)guard.group.visible=false;
     this.weather?.dispose();
     this.weather=null;
     starField.visible=true;
@@ -303,6 +308,7 @@ class SurveyFlight {
     if(!this.active) {if(this.available) this.begin();}
     else if(this.mode==='flight') this.mode='landing';
     else if(this.mode==='parked') this.mode='liftoff';
+    else if(this.mode==='walk' && this.outpost.near)this.outpost.interact().catch(console.warn);
     else if(this.mode==='walk' && this.resources.nearest)this.resources.harvest();
     else if(this.mode==='walk') this.board(false);
   }
@@ -334,7 +340,7 @@ class SurveyFlight {
   move(tangent,meters) {
     if(!meters)return;
     const next=this.normal.clone().addScaledVector(tangent,meters/this.globe.radius).normalize();
-    if(this.mode==='walk' && this.wildlife.blocksStep(this.normal,next,this.floor(next)))return;
+    if(this.mode==='walk' && (this.outpost.blocksStep(this.normal,next) || this.wildlife.blocksStep(this.normal,next,this.floor(next))))return;
     this.normal.copy(next);
     this.forward.addScaledVector(this.normal,-this.normal.dot(this.forward)).normalize();
   }
@@ -396,6 +402,7 @@ class SurveyFlight {
       recordSurvey(this,'Surveyed');this.lastAtlasNormal=this.normal.clone();
     }
     this.wildlife.update(dt);
+    this.outpost.update(dt);
     this.resources.update(dt);
     if(this.mode==='walk' && this.normal.distanceTo(this.parkNormal)*this.globe.radius>=3)this.landedVisit=true;
     if(this.mode==='landing') {
@@ -414,6 +421,7 @@ class SurveyFlight {
   }
   dispose() {
     this.closed=true;
+    this.outpost.clear();
     this.waterWorker?.terminate();
     if(this.mode==='preparing') this.mode='orbit';
     if(this.mode==='walk') this.board(true);

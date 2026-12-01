@@ -144,7 +144,7 @@ class DiscoveryDesk{
       details.forEach((t,i)=>{if(t)line(t,287+i*33,26,'#c1dde6');});
       if(this.category==='planet'){
         const theme=SurveyGeography.themes.find(t=>t.id===row.theme);
-        const g=new SurveyGeography.Globe(theme,row.seed,row.terrainProfile==='original relief');
+        const g=new SurveyGeography.Globe(theme,row.seed,row.terrainProfile==='original relief',!row.terrainProfile?.startsWith('regional v1'));
         this.planet=new SurveyTerrain(g);this.planet.group.scale.setScalar(.28/g.radius);
         this.desk.getObjectByName('ANCHOR_ATLAS_PLANET_PREVIEW').add(this.planet.group);
       }else if(this.category==='cosmic' && row.model)this.previewCosmic(row,version).catch(e=>console.warn('Atlas preview',e));

@@ -1,0 +1,3604 @@
+{
+  "kind": "PlanetParadeSpecializedShipIntegration",
+  "schemaVersion": 1,
+  "coordinateSystem": {
+    "space": "right handed glTF",
+    "units": "m",
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "shipForward": [
+      0,
+      0,
+      -1
+    ],
+    "right": [
+      1,
+      0,
+      0
+    ]
+  },
+  "runtimeManifestDependencies": [
+    {
+      "pack": "Planet-Parade-Specialized-Ships",
+      "id": "specialized-ships",
+      "path": "runtime/specialized-ships.json",
+      "sha256": "4d5eea6ae01affed3c42ec9076cf84e8033fa1be2c2ef5000d8358a34051fc3b"
+    },
+    {
+      "pack": "Planet-Parade-Planetary-Upgrades-Art",
+      "id": "planetary-upgrades-art",
+      "path": "runtime/planetary-upgrades-art.json",
+      "sha256": "0ca6be14763e7464aee1acbdec40e9f5575e031cc7201c7d3e2c08db6410ec63"
+    }
+  ],
+  "scope": {
+    "shipsIncludedAsNewGeometry": false,
+    "standaloneGameLogicIncluded": false,
+    "headsetCertified": false,
+    "sameExistingCompleteGLBIds": true
+  },
+  "ships": [
+    {
+      "id": "celestial-sovereign",
+      "name": "Celestial Sovereign",
+      "existingCompleteModel": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "celestial-sovereign",
+        "path": "runtime/ships/celestial-sovereign/celestial-sovereign.glb",
+        "sha256": "1dd940760dce5166d1f92064438a639dcf22e1f79c04f872f41ab741043b5282"
+      },
+      "retainsShipId": true,
+      "shipRoot": "SHIP_ROOT",
+      "newOrdinaryBlueprintAllowed": false,
+      "blueprintId": null,
+      "unlock": {
+        "path": "existing-final-victory-reward",
+        "factionHardcoded": false
+      },
+      "cockpit": {
+        "anchor": "SEAT_CAMERA_ANCHOR",
+        "pilotForward": [
+          0,
+          0,
+          -1
+        ],
+        "knownPositionInNeutralGLB": {
+          "position": [
+            0,
+            1.62,
+            0.11
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "scope": "Direct sightline checks only. Keep the game camera and head tracking external. Wider/downward rays intentionally meet cabin framing. No headset, device comfort, handedness, user control reach or human seat clearance certificate.",
+        "modelDirectTest": {
+          "neutralEye": [
+            0,
+            1.62,
+            0.11
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "headSamples": 27,
+          "raysPerHeadSample": 4,
+          "directRaysTested": 108,
+          "blocked": 0,
+          "blockedDetails": [],
+          "modelNeutralOnly": true,
+          "transparentCabinFilmIgnored": true,
+          "scope": "Reference plane sightline sanity only; no headset or hand ergonomics test."
+        },
+        "abilitySampleDirectRays": [
+          {
+            "effectId": "celestial-nova",
+            "directRays": 2268,
+            "blocked": 0,
+            "origin": [
+              0,
+              2.07,
+              0.12
+            ],
+            "exampleScale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "stockClips": [
+        "canopy_open",
+        "canopy_close",
+        "scanner_sweep",
+        "engine_idle",
+        "engine_activate",
+        "engine_shutdown",
+        "thrust",
+        "gear_deploy",
+        "gear_retract",
+        "shield_activate",
+        "shield_stow"
+      ],
+      "visualBoundsMeters": {
+        "min": [
+          -4.2199998,
+          -0.07468,
+          -4.2800002
+        ],
+        "max": [
+          4.2199998,
+          2.24,
+          3.1800001
+        ],
+        "size": [
+          8.4399996,
+          2.31468,
+          7.4600003
+        ]
+      },
+      "actualSocketSubset": {
+        "SEAT_CAMERA_ANCHOR": {
+          "position": [
+            0,
+            1.62,
+            0.11
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_YOKE": {
+          "position": [
+            0,
+            0.91,
+            -0.4
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_DASHBOARD": {
+          "position": [
+            0,
+            1,
+            -0.8
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_COCKPIT_TECH": {
+          "position": [
+            0,
+            0.98,
+            -0.72
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_SHIELD": {
+          "position": [
+            0,
+            1.4,
+            1.91
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_MANEUVER": {
+          "position": [
+            0,
+            0.64,
+            -0.23
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ENGINE_CENTER": {
+          "position": [
+            0,
+            0.73,
+            2
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_WINGS": {
+          "position": [
+            0,
+            0.74,
+            0.55
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ARMOR": {
+          "position": [
+            0,
+            0.73,
+            -0.44
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ENGINE_EXHAUST_L": {
+          "position": [
+            -1.11,
+            0.765,
+            3.29
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ENGINE_EXHAUST_R": {
+          "position": [
+            1.11,
+            0.765,
+            3.29
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "allAuthoredAttachmentNames": [
+        "SHIP_ROOT",
+        "ENGINE_EXHAUST_L",
+        "ENGINE_EXHAUST_R",
+        "GEAR_LEFT",
+        "GEAR_NOSE",
+        "GEAR_RIGHT",
+        "SEAT_CAMERA_ANCHOR",
+        "SLOT_ARMOR",
+        "SLOT_CANOPY",
+        "SLOT_CARGO",
+        "SLOT_COCKPIT_TECH",
+        "SLOT_DASHBOARD",
+        "SLOT_ENGINE_CENTER",
+        "SLOT_GEAR",
+        "GEAR_CONTACT_LEFT",
+        "GEAR_CONTACT_NOSE",
+        "GEAR_CONTACT_RIGHT",
+        "SLOT_MANEUVER",
+        "SLOT_SHIELD",
+        "SLOT_WINGS",
+        "SLOT_YOKE"
+      ],
+      "builtInAbilityArt": {
+        "ability": "celestial-nova",
+        "effectIds": [
+          "celestial-nova"
+        ],
+        "hostClips": [],
+        "visualMounts": [
+          {
+            "role": "goldCompassAndWave",
+            "parent": "SHIP_ROOT",
+            "shipLocalPosition": [
+              0,
+              2.07,
+              0.12
+            ],
+            "orientationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "sequence": [
+          "Charge",
+          "Activation",
+          "Protect",
+          "Cooldown"
+        ],
+        "restriction": "Victory reward only. Retain original canopy, tools and gold palette. No purchased gear autoassignment."
+      },
+      "verifiedUpgradeFitIds": [],
+      "verifiedHybridAssemblyIds": [],
+      "restrictions": [
+        "Not a starter hull; load as authored. Use only measured secondary fits. Do not scale cockpit for docking.",
+        "Listed socket presence is not evidence of a fit for any unlisted module. Keep the exact host assembly and verified receipt.",
+        "No starter hull conversion, cockpit restructuring, free ownership or broad weapon/engine/wing replacements."
+      ],
+      "dockReference": {
+        "widthMeters": 8.9,
+        "lengthMeters": 8.9,
+        "passesWidthAndLengthOnly": true,
+        "runtimeRouteTested": false
+      },
+      "issues": []
+    },
+    {
+      "id": "rift-lance",
+      "name": "Rift Lance",
+      "existingCompleteModel": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "rift-lance",
+        "path": "runtime/ships/rift-lance/rift-lance.glb",
+        "sha256": "6e41d241ce8e4ed914103d373980008292b0b086568611968860aa66c0d31aee"
+      },
+      "retainsShipId": true,
+      "shipRoot": "SHIP_ROOT",
+      "newOrdinaryBlueprintAllowed": true,
+      "blueprintId": "blueprint-rift-lance",
+      "unlock": {
+        "path": "blueprint-eligibility-defined-by-game",
+        "factionHardcoded": false
+      },
+      "cockpit": {
+        "anchor": "SEAT_CAMERA_ANCHOR",
+        "pilotForward": [
+          0,
+          0,
+          -1
+        ],
+        "knownPositionInNeutralGLB": {
+          "position": [
+            0,
+            1.54,
+            0.05
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "scope": "Direct sightline checks only. Keep the game camera and head tracking external. Wider/downward rays intentionally meet cabin framing. No headset, device comfort, handedness, user control reach or human seat clearance certificate.",
+        "modelDirectTest": {
+          "neutralEye": [
+            0,
+            1.54,
+            0.05
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "headSamples": 27,
+          "raysPerHeadSample": 4,
+          "directRaysTested": 108,
+          "blocked": 0,
+          "blockedDetails": [],
+          "modelNeutralOnly": true,
+          "transparentCabinFilmIgnored": true,
+          "scope": "Reference plane sightline sanity only; no headset or hand ergonomics test."
+        },
+        "abilitySampleDirectRays": [
+          {
+            "effectId": "slipstream-surge",
+            "directRays": 2268,
+            "blocked": 0,
+            "origin": [
+              0,
+              0.68,
+              3.49
+            ],
+            "exampleScale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "effectId": "slipstream-surge",
+            "directRays": 2268,
+            "blocked": 0,
+            "origin": [
+              0,
+              1.43,
+              4.52
+            ],
+            "exampleScale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "stockClips": [
+        "canopy_open",
+        "canopy_close",
+        "engine_activate",
+        "engine_shutdown",
+        "thrust",
+        "engine_idle",
+        "maneuver_pulse",
+        "gear_deploy",
+        "gear_retract",
+        "airbrake_open",
+        "airbrake_close"
+      ],
+      "visualBoundsMeters": {
+        "min": [
+          -1.97,
+          0.035,
+          -5.7399998
+        ],
+        "max": [
+          1.97,
+          2.066,
+          3.4030001
+        ],
+        "size": [
+          3.9400001,
+          2.031,
+          9.1429999
+        ]
+      },
+      "actualSocketSubset": {
+        "SEAT_CAMERA_ANCHOR": {
+          "position": [
+            0,
+            1.54,
+            0.05
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_YOKE": {
+          "position": [
+            0,
+            0.83,
+            -0.39
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_DASHBOARD": {
+          "position": [
+            0,
+            0.88,
+            -0.72
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_COCKPIT_TECH": {
+          "position": [
+            0.38,
+            0.9,
+            -0.66
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ACCESSORY": {
+          "position": [
+            0,
+            0.841,
+            -2.1400001
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_MANEUVER": {
+          "position": [
+            0,
+            0.54,
+            -0.01
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ENGINE_CENTER": {
+          "position": [
+            0,
+            0.65,
+            2.54
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_WINGS": {
+          "position": [
+            0,
+            0.59,
+            1.6900001
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ENGINE_LEFT": {
+          "position": [
+            -0.916,
+            0.69,
+            2.6800001
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ENGINE_RIGHT": {
+          "position": [
+            0.916,
+            0.69,
+            2.6800001
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "allAuthoredAttachmentNames": [
+        "SHIP_ROOT",
+        "SEAT_CAMERA_ANCHOR",
+        "SLOT_ACCESSORY",
+        "SLOT_CANOPY",
+        "SLOT_COCKPIT_TECH",
+        "SLOT_DASHBOARD",
+        "SLOT_ENGINE_CENTER",
+        "SLOT_ENGINE_LEFT",
+        "SLOT_ENGINE_RIGHT",
+        "SLOT_MANEUVER",
+        "SLOT_RIFT_CHASSIS",
+        "SLOT_RIFT_GEAR",
+        "GEAR_LEFT",
+        "GEAR_LEFT_•_surface_groups",
+        "GEAR_NOSE",
+        "GEAR_NOSE_•_surface_groups",
+        "GEAR_RIGHT",
+        "GEAR_RIGHT_•_surface_groups",
+        "SLOT_RIFT_NACELLES",
+        "SLOT_WINGS",
+        "SLOT_YOKE"
+      ],
+      "builtInAbilityArt": {
+        "ability": "slipstream-surge",
+        "effectIds": [
+          "slipstream-surge"
+        ],
+        "hostClips": [
+          "thrust"
+        ],
+        "visualMounts": [
+          {
+            "role": "stock aft wake",
+            "parent": "SHIP_ROOT",
+            "shipLocalPosition": [
+              0,
+              0.68,
+              3.49
+            ],
+            "orientationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "forward": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "role": "Thunderdrive aft wake",
+            "parent": "SHIP_ROOT",
+            "requiresFit": "rift-dorsal-transom",
+            "shipLocalPosition": [
+              0,
+              1.43,
+              4.52
+            ],
+            "orientationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "forward": [
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        "sequence": [
+          "Charge",
+          "Surge",
+          "Sustain",
+          "Cooldown"
+        ],
+        "restriction": "Built-in visual survives the verified Thunderdrive replacement. With Thunderdrive use its own engine animation; do not invoke removed stock drive tracks."
+      },
+      "verifiedUpgradeFitIds": [
+        "rift-dorsal-transom"
+      ],
+      "verifiedHybridAssemblyIds": [],
+      "restrictions": [
+        "Not a starter hull; load as authored. Use only measured secondary fits. Do not scale cockpit for docking.",
+        "Listed socket presence is not evidence of a fit for any unlisted module. Keep the exact host assembly and verified receipt.",
+        "No starter hull conversion, cockpit restructuring, free ownership or broad weapon/engine/wing replacements."
+      ],
+      "dockReference": {
+        "widthMeters": 8.9,
+        "lengthMeters": 8.9,
+        "passesWidthAndLengthOnly": false,
+        "runtimeRouteTested": false
+      },
+      "issues": []
+    },
+    {
+      "id": "aegis-bastion",
+      "name": "Aegis Bastion",
+      "existingCompleteModel": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "aegis-bastion",
+        "path": "runtime/ships/aegis-bastion/aegis-bastion.glb",
+        "sha256": "11f54afa9e30fb3df19cf7701b038a4c78911310a8841404a4016a6590ab7781"
+      },
+      "retainsShipId": true,
+      "shipRoot": "SHIP_ROOT",
+      "newOrdinaryBlueprintAllowed": true,
+      "blueprintId": "blueprint-aegis-bastion",
+      "unlock": {
+        "path": "blueprint-eligibility-defined-by-game",
+        "factionHardcoded": false
+      },
+      "cockpit": {
+        "anchor": "SEAT_CAMERA_ANCHOR",
+        "pilotForward": [
+          0,
+          0,
+          -1
+        ],
+        "knownPositionInNeutralGLB": {
+          "position": [
+            0,
+            2.4300001,
+            -0.01
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "scope": "Direct sightline checks only. Keep the game camera and head tracking external. Wider/downward rays intentionally meet cabin framing. No headset, device comfort, handedness, user control reach or human seat clearance certificate.",
+        "modelDirectTest": {
+          "neutralEye": [
+            0,
+            2.4300001,
+            -0.01
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "headSamples": 27,
+          "raysPerHeadSample": 4,
+          "directRaysTested": 108,
+          "blocked": 0,
+          "blockedDetails": [],
+          "modelNeutralOnly": true,
+          "transparentCabinFilmIgnored": true,
+          "scope": "Reference plane sightline sanity only; no headset or hand ergonomics test."
+        },
+        "abilitySampleDirectRays": [
+          {
+            "effectId": "fortress-protocol",
+            "directRays": 1728,
+            "blocked": 0,
+            "origin": [
+              0,
+              0.94,
+              -3.84
+            ],
+            "exampleScale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "stockClips": [
+        "canopy_open",
+        "canopy_close",
+        "engine_activate",
+        "engine_shutdown",
+        "thrust",
+        "engine_idle",
+        "gear_deploy",
+        "gear_retract",
+        "vernier_burst",
+        "shield_activate",
+        "shield_deactivate"
+      ],
+      "visualBoundsMeters": {
+        "min": [
+          -3.3299999,
+          -0.52,
+          -3.23
+        ],
+        "max": [
+          3.3299999,
+          3.03,
+          3.3580004
+        ],
+        "size": [
+          6.6599998,
+          3.55,
+          6.5880004
+        ]
+      },
+      "actualSocketSubset": {
+        "SEAT_CAMERA_ANCHOR": {
+          "position": [
+            0,
+            2.4300001,
+            -0.01
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_YOKE": {
+          "position": [
+            0,
+            1.72,
+            -0.68
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_DASHBOARD": {
+          "position": [
+            0,
+            1.73,
+            -1.12
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_COCKPIT_TECH": {
+          "position": [
+            0.51,
+            1.8,
+            -0.98
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_SHIELD": {
+          "position": [
+            0,
+            1.793,
+            1.6
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_MANEUVER": {
+          "position": [
+            0,
+            0.84,
+            -1.5700001
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ENGINE_CENTER": {
+          "position": [
+            0,
+            0.95,
+            2.26
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ARMOR": {
+          "position": [
+            0,
+            0.82,
+            0.32
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "allAuthoredAttachmentNames": [
+        "SHIP_ROOT",
+        "SLOT_ARMOR",
+        "SLOT_CARGO",
+        "SLOT_COCKPIT",
+        "SEAT_CAMERA_ANCHOR",
+        "SLOT_COCKPIT_TECH",
+        "SLOT_DASHBOARD",
+        "SLOT_YOKE",
+        "SLOT_ENGINE_CENTER",
+        "ENGINE_L1",
+        "ENGINE_L2",
+        "ENGINE_R1",
+        "ENGINE_R2",
+        "SLOT_GEAR",
+        "GEAR_TRUNNION_L1",
+        "GEAR_PAD_L1",
+        "GEAR_CONTACT_L1",
+        "GEAR_TRUNNION_L2",
+        "GEAR_PAD_L2",
+        "GEAR_CONTACT_L2",
+        "GEAR_TRUNNION_R1",
+        "GEAR_PAD_R1",
+        "GEAR_CONTACT_R1",
+        "GEAR_TRUNNION_R2",
+        "GEAR_PAD_R2",
+        "GEAR_CONTACT_R2",
+        "SLOT_HULL",
+        "SLOT_MANEUVER",
+        "SLOT_SHIELD"
+      ],
+      "builtInAbilityArt": {
+        "ability": "fortress-protocol",
+        "effectIds": [
+          "fortress-protocol"
+        ],
+        "hostClips": [
+          "shield_activate",
+          "shield_deactivate"
+        ],
+        "visualMounts": [
+          {
+            "role": "projected armored mantlets",
+            "parent": "SHIP_ROOT",
+            "shipLocalPosition": [
+              0,
+              0.94,
+              -3.84
+            ],
+            "orientationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "forward": [
+              0,
+              0,
+              -1
+            ]
+          }
+        ],
+        "sequence": [
+          "Deploy",
+          "Fortify",
+          "Retract"
+        ],
+        "restriction": "Play real stock shield shutters and separate stylized projection together; base armor and cargo meshes stay installed. No new physical plating collider or activation impacts are provided."
+      },
+      "verifiedUpgradeFitIds": [
+        "aegis-brass-utility-saddle"
+      ],
+      "verifiedHybridAssemblyIds": [],
+      "restrictions": [
+        "Not a starter hull; load as authored. Use only measured secondary fits. Do not scale cockpit for docking.",
+        "Listed socket presence is not evidence of a fit for any unlisted module. Keep the exact host assembly and verified receipt.",
+        "No starter hull conversion, cockpit restructuring, free ownership or broad weapon/engine/wing replacements."
+      ],
+      "dockReference": {
+        "widthMeters": 8.9,
+        "lengthMeters": 8.9,
+        "passesWidthAndLengthOnly": true,
+        "runtimeRouteTested": false
+      },
+      "issues": []
+    },
+    {
+      "id": "nebula-manta",
+      "name": "Nebula Manta",
+      "existingCompleteModel": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "nebula-manta",
+        "path": "runtime/ships/nebula-manta/nebula-manta.glb",
+        "sha256": "78162a2777bf6fbc119852367f805251781e398ee1b237feadfcfabbadcaf4b7"
+      },
+      "retainsShipId": true,
+      "shipRoot": "SHIP_ROOT",
+      "newOrdinaryBlueprintAllowed": true,
+      "blueprintId": "blueprint-nebula-manta",
+      "unlock": {
+        "path": "blueprint-eligibility-defined-by-game",
+        "factionHardcoded": false
+      },
+      "cockpit": {
+        "anchor": "SEAT_CAMERA_ANCHOR",
+        "pilotForward": [
+          0,
+          0,
+          -1
+        ],
+        "knownPositionInNeutralGLB": {
+          "position": [
+            0,
+            1.48,
+            -0.24
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "scope": "Direct sightline checks only. Keep the game camera and head tracking external. Wider/downward rays intentionally meet cabin framing. No headset, device comfort, handedness, user control reach or human seat clearance certificate.",
+        "modelDirectTest": {
+          "neutralEye": [
+            0,
+            1.48,
+            -0.24
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "headSamples": 27,
+          "raysPerHeadSample": 4,
+          "directRaysTested": 108,
+          "blocked": 0,
+          "blockedDetails": [],
+          "modelNeutralOnly": true,
+          "transparentCabinFilmIgnored": true,
+          "scope": "Reference plane sightline sanity only; no headset or hand ergonomics test."
+        },
+        "abilitySampleDirectRays": [
+          {
+            "effectId": "deep-space-sonar",
+            "directRays": 1728,
+            "blocked": 0,
+            "origin": [
+              0,
+              1.05,
+              1.63
+            ],
+            "exampleScale": [
+              6.55,
+              6.55,
+              6.55
+            ]
+          }
+        ]
+      },
+      "stockClips": [
+        "canopy_open",
+        "canopy_close",
+        "engine_idle",
+        "engine_activate",
+        "engine_shutdown",
+        "thrust",
+        "gear_deploy",
+        "gear_retract",
+        "survey_sweep"
+      ],
+      "visualBoundsMeters": {
+        "min": [
+          -5.7199998,
+          -0.2250749,
+          -2.72
+        ],
+        "max": [
+          5.7199998,
+          2.0799999,
+          4.4400001
+        ],
+        "size": [
+          11.4399996,
+          2.3050748,
+          7.1600001
+        ]
+      },
+      "actualSocketSubset": {
+        "SEAT_CAMERA_ANCHOR": {
+          "position": [
+            0,
+            1.48,
+            -0.24
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_YOKE": {
+          "position": [
+            0,
+            0.83,
+            -0.91
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_DASHBOARD": {
+          "position": [
+            0,
+            0.78,
+            -1.32
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_COCKPIT_TECH": {
+          "position": [
+            0.65,
+            0.84,
+            -1.18
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ACCESSORY": {
+          "position": [
+            0,
+            0.765,
+            -2.5
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_SCANNER": {
+          "position": [
+            0,
+            1.05,
+            1.63
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ENGINE_CENTER": {
+          "position": [
+            0,
+            0.6,
+            0.64
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_WINGS": {
+          "position": [
+            0,
+            0.55,
+            0.2
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ENGINE_L": {
+          "position": [
+            -1.47,
+            0.63,
+            2.1099999
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ENGINE_R": {
+          "position": [
+            1.47,
+            0.63,
+            2.1099999
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "allAuthoredAttachmentNames": [
+        "SHIP_ROOT",
+        "SLOT_ACCESSORY",
+        "SLOT_CANOPY",
+        "SLOT_COCKPIT",
+        "SEAT_CAMERA_ANCHOR",
+        "SLOT_COCKPIT_TECH",
+        "SLOT_DASHBOARD",
+        "SLOT_YOKE",
+        "SLOT_ENGINE_CENTER",
+        "ENGINE_L",
+        "ENGINE_R",
+        "SLOT_GEAR",
+        "GEAR_HINGE_NOSE",
+        "GEAR_HINGE_PORT",
+        "GEAR_HINGE_STARBOARD",
+        "GEAR_CONTACT_NOSE",
+        "GEAR_FOOT_NOSE",
+        "GEAR_CONTACT_PORT",
+        "GEAR_FOOT_PORT",
+        "GEAR_CONTACT_STARBOARD",
+        "GEAR_FOOT_STARBOARD",
+        "SLOT_HULL",
+        "SLOT_SCANNER",
+        "SLOT_WINGS"
+      ],
+      "builtInAbilityArt": {
+        "ability": "deep-space-sonar",
+        "effectIds": [
+          "deep-space-sonar",
+          "sonar-contact-bracket"
+        ],
+        "hostClips": [
+          "survey_sweep"
+        ],
+        "visualMounts": [
+          {
+            "role": "scan pulse",
+            "parent": "SLOT_SCANNER",
+            "slotLocalPosition": [
+              0,
+              0,
+              0
+            ],
+            "shipLocalPosition": [
+              0,
+              1.05,
+              1.63
+            ],
+            "orientationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "uniformScaleExample": 6.55
+          },
+          {
+            "role": "optional contact mark",
+            "anchor": "independent game-approved world transform on revealed actor",
+            "effectId": "sonar-contact-bracket"
+          }
+        ],
+        "sequence": [
+          "Charge",
+          "Sweep",
+          "Cooldown"
+        ],
+        "markerSequence": [
+          "Mark",
+          "Hold",
+          "Release"
+        ],
+        "restriction": "Keep the original scanner array. This near-sparse arc is not a screen layer; center cone cutout must stay aligned to ship nose when ship outboard trail wraps. Radius is configurable for art, not authoritative detection."
+      },
+      "verifiedUpgradeFitIds": [
+        "nebula-tidal"
+      ],
+      "verifiedHybridAssemblyIds": [
+        "nebula-manta-flourishing-aegis",
+        "nebula-manta-prismatic-reef-shield"
+      ],
+      "restrictions": [
+        "Not a starter hull; load as authored. Use only measured secondary fits. Do not scale cockpit for docking.",
+        "Listed socket presence is not evidence of a fit for any unlisted module. Keep the exact host assembly and verified receipt.",
+        "No starter hull conversion, cockpit restructuring, free ownership or broad weapon/engine/wing replacements."
+      ],
+      "dockReference": {
+        "widthMeters": 8.9,
+        "lengthMeters": 8.9,
+        "passesWidthAndLengthOnly": false,
+        "runtimeRouteTested": false
+      },
+      "issues": []
+    },
+    {
+      "id": "verdant-warden",
+      "name": "Verdant Warden",
+      "existingCompleteModel": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "verdant-warden",
+        "path": "runtime/ships/verdant-warden/verdant-warden.glb",
+        "sha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe"
+      },
+      "retainsShipId": true,
+      "shipRoot": "SHIP_ROOT",
+      "newOrdinaryBlueprintAllowed": true,
+      "blueprintId": "blueprint-verdant-warden",
+      "unlock": {
+        "path": "blueprint-eligibility-defined-by-game",
+        "factionHardcoded": false
+      },
+      "cockpit": {
+        "anchor": "SEAT_CAMERA_ANCHOR",
+        "pilotForward": [
+          0,
+          0,
+          -1
+        ],
+        "knownPositionInNeutralGLB": {
+          "position": [
+            0,
+            1.5599999,
+            -0.52
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "scope": "Direct sightline checks only. Keep the game camera and head tracking external. Wider/downward rays intentionally meet cabin framing. No headset, device comfort, handedness, user control reach or human seat clearance certificate.",
+        "modelDirectTest": {
+          "neutralEye": [
+            0,
+            1.5599999,
+            -0.52
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "headSamples": 27,
+          "raysPerHeadSample": 4,
+          "directRaysTested": 108,
+          "blocked": 0,
+          "blockedDetails": [],
+          "modelNeutralOnly": true,
+          "transparentCabinFilmIgnored": true,
+          "scope": "Reference plane sightline sanity only; no headset or hand ergonomics test."
+        },
+        "abilitySampleDirectRays": [
+          {
+            "effectId": "symbiotic-decoy",
+            "directRays": 2268,
+            "blocked": 0,
+            "origin": [
+              0.3,
+              0.66,
+              5.04
+            ],
+            "exampleScale": [
+              1.55,
+              1.55,
+              1.55
+            ]
+          }
+        ]
+      },
+      "stockClips": [
+        "sensor_sweep",
+        "canopy_open",
+        "canopy_close",
+        "core_breathe",
+        "engine_idle",
+        "engine_activate",
+        "engine_shutdown",
+        "thrust",
+        "gear_deploy",
+        "gear_retract",
+        "foil_trim"
+      ],
+      "visualBoundsMeters": {
+        "min": [
+          -4.404808,
+          0.04,
+          -4.3200002
+        ],
+        "max": [
+          4.404808,
+          2.05,
+          4.1500001
+        ],
+        "size": [
+          8.809616,
+          2.01,
+          8.4700003
+        ]
+      },
+      "actualSocketSubset": {
+        "SEAT_CAMERA_ANCHOR": {
+          "position": [
+            0,
+            1.5599999,
+            -0.52
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_YOKE": {
+          "position": [
+            0,
+            0.75,
+            -1.04
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_DASHBOARD": {
+          "position": [
+            0,
+            0.88,
+            -1.47
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_COCKPIT_TECH": {
+          "position": [
+            0.5,
+            0.96,
+            -1.45
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ACCESSORY": {
+          "position": [
+            0,
+            0.82,
+            -2.55
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ENGINE_CENTER": {
+          "position": [
+            0,
+            0.52,
+            1.8
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_WINGS": {
+          "position": [
+            0,
+            0.6,
+            0.48
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ARMOR": {
+          "position": [
+            0,
+            1,
+            0.5
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ANCHOR_ENGINE_LEFT": {
+          "position": [
+            -1.26,
+            0.57,
+            3.77
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ANCHOR_ENGINE_RIGHT": {
+          "position": [
+            1.26,
+            0.57,
+            3.77
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "allAuthoredAttachmentNames": [
+        "SHIP_ROOT",
+        "ANCHOR_ENGINE_LEFT",
+        "ANCHOR_ENGINE_RIGHT",
+        "ANCHOR_GEAR_FORE",
+        "ANCHOR_GEAR_PORT",
+        "ANCHOR_GEAR_STARBOARD",
+        "SEAT_CAMERA_ANCHOR",
+        "SLOT_ACCESSORY",
+        "SLOT_ARMOR",
+        "SLOT_CANOPY",
+        "SLOT_COCKPIT",
+        "SLOT_COCKPIT_TECH",
+        "SLOT_DASHBOARD",
+        "SLOT_ENERGY_CORE",
+        "SLOT_ENGINE_CENTER",
+        "SLOT_LANDING_GEAR",
+        "SLOT_WINGS",
+        "SLOT_YOKE"
+      ],
+      "builtInAbilityArt": {
+        "ability": "symbiotic-decoy",
+        "effectIds": [
+          "symbiotic-decoy"
+        ],
+        "hostClips": [
+          "core_breathe"
+        ],
+        "visualMounts": [
+          {
+            "role": "safe exterior seed launch visual",
+            "parent": "SHIP_ROOT",
+            "shipLocalPosition": [
+              0.3,
+              0.66,
+              5.04
+            ],
+            "orientationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "previewUniformScale": 1.55
+          }
+        ],
+        "sequence": [
+          "Deploy",
+          "Hover",
+          "SporeRelease",
+          "Dissolve"
+        ],
+        "restriction": "Detach seed wrapper into the game-supplied authorized world pose. No physical bay is invented. Do not give this visual a gameplay behavior absent a game-specified decoy actor."
+      },
+      "verifiedUpgradeFitIds": [
+        "warden-organic-shoulder-perch",
+        "warden-organic-shoulder-perch-flourishing"
+      ],
+      "verifiedHybridAssemblyIds": [],
+      "restrictions": [
+        "Not a starter hull; load as authored. Use only measured secondary fits. Do not scale cockpit for docking.",
+        "Listed socket presence is not evidence of a fit for any unlisted module. Keep the exact host assembly and verified receipt.",
+        "No starter hull conversion, cockpit restructuring, free ownership or broad weapon/engine/wing replacements."
+      ],
+      "dockReference": {
+        "widthMeters": 8.9,
+        "lengthMeters": 8.9,
+        "passesWidthAndLengthOnly": true,
+        "runtimeRouteTested": false
+      },
+      "issues": [
+        {
+          "id": "centerline-flowers-obscure-direct-view",
+          "policy": "Do not propagate original bow-centered Warden Hullflower seats into a cockpit-safe install list. See any new verified off-axis perch fits above."
+        }
+      ]
+    },
+    {
+      "id": "stormbreaker-harrier",
+      "name": "Stormbreaker Harrier",
+      "existingCompleteModel": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "stormbreaker-harrier",
+        "path": "runtime/ships/stormbreaker-harrier/stormbreaker-harrier.glb",
+        "sha256": "93f20ec5af0936ca92211dd5125fe633564e8b69333d60e2bb72c87affabcc86"
+      },
+      "retainsShipId": true,
+      "shipRoot": "SHIP_ROOT",
+      "newOrdinaryBlueprintAllowed": true,
+      "blueprintId": "blueprint-stormbreaker-harrier",
+      "unlock": {
+        "path": "blueprint-eligibility-defined-by-game",
+        "factionHardcoded": false
+      },
+      "cockpit": {
+        "anchor": "SEAT_CAMERA_ANCHOR",
+        "pilotForward": [
+          0,
+          0,
+          -1
+        ],
+        "knownPositionInNeutralGLB": {
+          "position": [
+            0,
+            1.49,
+            0.08
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "scope": "Direct sightline checks only. Keep the game camera and head tracking external. Wider/downward rays intentionally meet cabin framing. No headset, device comfort, handedness, user control reach or human seat clearance certificate.",
+        "modelDirectTest": {
+          "neutralEye": [
+            0,
+            1.49,
+            0.08
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "headSamples": 27,
+          "raysPerHeadSample": 4,
+          "directRaysTested": 108,
+          "blocked": 0,
+          "blockedDetails": [],
+          "modelNeutralOnly": true,
+          "transparentCabinFilmIgnored": true,
+          "scope": "Reference plane sightline sanity only; no headset or hand ergonomics test."
+        },
+        "abilitySampleDirectRays": [
+          {
+            "effectId": "arc-dash",
+            "directRays": 2268,
+            "blocked": 0,
+            "origin": [
+              3.49,
+              0.84,
+              0.64
+            ],
+            "exampleScale": [
+              2.68,
+              1.25,
+              1.3
+            ]
+          }
+        ]
+      },
+      "stockClips": [
+        "canopy_open",
+        "canopy_close",
+        "engine_activate",
+        "engine_shutdown",
+        "thrust",
+        "engine_idle",
+        "gear_deploy",
+        "gear_retract",
+        "maneuver_burst",
+        "regulator_open",
+        "regulator_close",
+        "stabilizer_fold",
+        "stabilizer_unfold"
+      ],
+      "visualBoundsMeters": {
+        "min": [
+          -3.47,
+          -0.025,
+          -4.4200001
+        ],
+        "max": [
+          3.47,
+          2.063,
+          2.96
+        ],
+        "size": [
+          6.9400001,
+          2.088,
+          7.3800001
+        ]
+      },
+      "actualSocketSubset": {
+        "SEAT_CAMERA_ANCHOR": {
+          "position": [
+            0,
+            1.49,
+            0.08
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_YOKE": {
+          "position": [
+            0,
+            0.87,
+            -0.57
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_DASHBOARD": {
+          "position": [
+            0,
+            0.79,
+            -0.84
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_COCKPIT_TECH": {
+          "position": [
+            0.37,
+            0.84,
+            -0.86
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ACCESSORY": {
+          "position": [
+            0,
+            0.806,
+            -1.355
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_MANEUVER": {
+          "position": [
+            0,
+            0.63,
+            -0.39
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_ENGINE_CENTER": {
+          "position": [
+            0,
+            0.78,
+            1.66
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "SLOT_WINGS": {
+          "position": [
+            0,
+            0.59,
+            0.87
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ENGINE_EXHAUST_L": {
+          "position": [
+            -1.25,
+            1.11,
+            2.75
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "ENGINE_EXHAUST_R": {
+          "position": [
+            1.25,
+            1.11,
+            2.75
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "allAuthoredAttachmentNames": [
+        "SHIP_ROOT",
+        "ENGINE_EXHAUST_L",
+        "ENGINE_EXHAUST_R",
+        "GEAR_ANCHOR_AFT_L",
+        "GEAR_ANCHOR_AFT_R",
+        "GEAR_ANCHOR_FORE",
+        "SEAT_CAMERA_ANCHOR",
+        "SLOT_ACCESSORY",
+        "SLOT_CANOPY",
+        "SLOT_COCKPIT",
+        "SLOT_COCKPIT_TECH",
+        "SLOT_DASHBOARD",
+        "SLOT_ENGINE_CENTER",
+        "SLOT_FORE_TINES",
+        "SLOT_GEAR",
+        "SLOT_MANEUVER",
+        "SLOT_POWER_CELL",
+        "SLOT_SEAT",
+        "SLOT_WINGS",
+        "SLOT_YOKE"
+      ],
+      "builtInAbilityArt": {
+        "ability": "arc-dash",
+        "effectIds": [
+          "arc-dash"
+        ],
+        "hostClips": [
+          "maneuver_burst",
+          "regulator_open",
+          "regulator_close"
+        ],
+        "visualMounts": [
+          {
+            "role": "starboard charge/exit",
+            "parent": "SHIP_ROOT",
+            "shipLocalPosition": [
+              3.49,
+              0.84,
+              0.64
+            ],
+            "orientationQuaternion": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "forward": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "role": "port charge/exit",
+            "parent": "SHIP_ROOT",
+            "shipLocalPosition": [
+              -3.49,
+              0.84,
+              0.64
+            ],
+            "orientationQuaternion": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "forward": [
+              -1,
+              0,
+              0
+            ]
+          },
+          {
+            "role": "detached movement echo",
+            "anchor": "game-provided side position",
+            "localLengthAxis": "X",
+            "positionReferenceOnly": true
+          }
+        ],
+        "sequence": [
+          "Charge",
+          "Dash",
+          "Completion",
+          "Cooldown"
+        ],
+        "restriction": "No teleport sequence or ship-root motion in the visual. The ship animation clips show only hardware. Determine gameplay movement, endpoint and safety outside these assets."
+      },
+      "verifiedUpgradeFitIds": [
+        "harrier-lumen-bow-spine"
+      ],
+      "verifiedHybridAssemblyIds": [
+        "stormbreaker-harrier-phase-lance",
+        "stormbreaker-harrier-overcharged-lumen-beam"
+      ],
+      "restrictions": [
+        "Not a starter hull; load as authored. Use only measured secondary fits. Do not scale cockpit for docking.",
+        "Listed socket presence is not evidence of a fit for any unlisted module. Keep the exact host assembly and verified receipt.",
+        "No starter hull conversion, cockpit restructuring, free ownership or broad weapon/engine/wing replacements."
+      ],
+      "dockReference": {
+        "widthMeters": 8.9,
+        "lengthMeters": 8.9,
+        "passesWidthAndLengthOnly": true,
+        "runtimeRouteTested": false
+      },
+      "issues": []
+    }
+  ],
+  "blueprintPresentation": [
+    {
+      "id": "blueprint-rift-lance",
+      "shipId": "rift-lance",
+      "externalPackage": "Planet-Parade-Specialized-Ships",
+      "originalManifest": "runtime/specialized-ships.json",
+      "relativeGLB": "ships/rift-lance/rift-lance.glb",
+      "sha256": "6e41d241ce8e4ed914103d373980008292b0b086568611968860aa66c0d31aee",
+      "display": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1562442,
+        "offsetAfterScalingM": [
+          0,
+          -0.1641345,
+          0.1825713
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "originalAsset": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "rift-lance",
+        "path": "runtime/ships/rift-lance/rift-lance.glb",
+        "sha256": "6e41d241ce8e4ed914103d373980008292b0b086568611968860aa66c0d31aee"
+      },
+      "ordinaryLootEligibility": "game assigned",
+      "referencesAuthenticOriginal": true,
+      "copiesOriginalGLB": false
+    },
+    {
+      "id": "blueprint-aegis-bastion",
+      "shipId": "aegis-bastion",
+      "externalPackage": "Planet-Parade-Specialized-Ships",
+      "originalManifest": "runtime/specialized-ships.json",
+      "relativeGLB": "ships/aegis-bastion/aegis-bastion.glb",
+      "sha256": "11f54afa9e30fb3df19cf7701b038a4c78911310a8841404a4016a6590ab7781",
+      "display": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1735677,
+        "offsetAfterScalingM": [
+          0,
+          -0.2178275,
+          -0.0111084
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "originalAsset": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "aegis-bastion",
+        "path": "runtime/ships/aegis-bastion/aegis-bastion.glb",
+        "sha256": "11f54afa9e30fb3df19cf7701b038a4c78911310a8841404a4016a6590ab7781"
+      },
+      "ordinaryLootEligibility": "game assigned",
+      "referencesAuthenticOriginal": true,
+      "copiesOriginalGLB": false
+    },
+    {
+      "id": "blueprint-nebula-manta",
+      "shipId": "nebula-manta",
+      "externalPackage": "Planet-Parade-Specialized-Ships",
+      "originalManifest": "runtime/specialized-ships.json",
+      "relativeGLB": "ships/nebula-manta/nebula-manta.glb",
+      "sha256": "78162a2777bf6fbc119852367f805251781e398ee1b237feadfcfabbadcaf4b7",
+      "display": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1263218,
+        "offsetAfterScalingM": [
+          0,
+          -0.1171588,
+          -0.1086368
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "originalAsset": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "nebula-manta",
+        "path": "runtime/ships/nebula-manta/nebula-manta.glb",
+        "sha256": "78162a2777bf6fbc119852367f805251781e398ee1b237feadfcfabbadcaf4b7"
+      },
+      "ordinaryLootEligibility": "game assigned",
+      "referencesAuthenticOriginal": true,
+      "copiesOriginalGLB": false
+    },
+    {
+      "id": "blueprint-verdant-warden",
+      "shipId": "verdant-warden",
+      "externalPackage": "Planet-Parade-Specialized-Ships",
+      "originalManifest": "runtime/specialized-ships.json",
+      "relativeGLB": "ships/verdant-warden/verdant-warden.glb",
+      "sha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe",
+      "display": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1631121,
+        "offsetAfterScalingM": [
+          0,
+          -0.1704521,
+          0.0138645
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "originalAsset": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "verdant-warden",
+        "path": "runtime/ships/verdant-warden/verdant-warden.glb",
+        "sha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe"
+      },
+      "ordinaryLootEligibility": "game assigned",
+      "referencesAuthenticOriginal": true,
+      "copiesOriginalGLB": false
+    },
+    {
+      "id": "blueprint-stormbreaker-harrier",
+      "shipId": "stormbreaker-harrier",
+      "externalPackage": "Planet-Parade-Specialized-Ships",
+      "originalManifest": "runtime/specialized-ships.json",
+      "relativeGLB": "ships/stormbreaker-harrier/stormbreaker-harrier.glb",
+      "sha256": "93f20ec5af0936ca92211dd5125fe633564e8b69333d60e2bb72c87affabcc86",
+      "display": {
+        "mount": "SOCKET_HOLOGRAM",
+        "uniformScale": 0.1729571,
+        "offsetAfterScalingM": [
+          0,
+          -0.1762433,
+          0.1262587
+        ],
+        "rotatableRadiusM": 0.745,
+        "maxRestSpanMeters": 1.45,
+        "baselinePose": "Pristine complete GLB with no playing clips, original gear/canopy rest; center on quaternion rotation root before applying display offset; do not modify cached original materials.",
+        "designForward": [
+          0,
+          0,
+          -1
+        ],
+        "displayClips": [],
+        "optionalPaletteTint": "If using monochrome hologram projection, clone materials for display. Keep authored silhouette and preserve actual game instance materials."
+      },
+      "originalAsset": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "stormbreaker-harrier",
+        "path": "runtime/ships/stormbreaker-harrier/stormbreaker-harrier.glb",
+        "sha256": "93f20ec5af0936ca92211dd5125fe633564e8b69333d60e2bb72c87affabcc86"
+      },
+      "ordinaryLootEligibility": "game assigned",
+      "referencesAuthenticOriginal": true,
+      "copiesOriginalGLB": false
+    }
+  ],
+  "abilityEffects": [
+    {
+      "id": "celestial-nova",
+      "glb": "ships/abilities/celestial-nova.glb",
+      "source": "../blender/ships/abilities/celestial-nova.blend",
+      "preview": "../qa/ships/celestial-nova.jpg",
+      "animations": [
+        {
+          "name": "Charge",
+          "durationSeconds": 0.6,
+          "loop": false,
+          "nativeFrames": [
+            1,
+            19
+          ]
+        },
+        {
+          "name": "Activation",
+          "durationSeconds": 0.566667,
+          "loop": false,
+          "nativeFrames": [
+            20,
+            37
+          ]
+        },
+        {
+          "name": "Protect",
+          "durationSeconds": 1.166667,
+          "loop": true,
+          "nativeFrames": [
+            38,
+            73
+          ]
+        },
+        {
+          "name": "Cooldown",
+          "durationSeconds": 0.866667,
+          "loop": false,
+          "nativeFrames": [
+            74,
+            100
+          ]
+        }
+      ],
+      "name": "Celestial Nova",
+      "hostShipId": "celestial-sovereign",
+      "orientation": {
+        "primaryAxis": [
+          0,
+          1,
+          0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "runtimeNotes": "Golden star charge on the dedicated shield mount. Main circular waves follow the ship wrapper; avoid a light flash or camera overlay. Preserve original Victory hull and authored equipment.",
+      "renderOnly": true,
+      "textureDependencies": [],
+      "anchors": {
+        "FX_ORIGIN": {
+          "position": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "FX_OUTWARD": {
+          "position": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "materials": [
+        "PPFX_Amber",
+        "PPFX_AntiqueGold",
+        "PPFX_Starlight",
+        "PPFX_Sunlit"
+      ],
+      "glbBytes": 164856,
+      "sourceBytes": 126349,
+      "sha256": "628efc7af898fe3d7fb4809fdbac4dcb03a4cd0390859b9b9c3d8a5cffc9e471",
+      "boundsMeters": [
+        -4.9751185,
+        0.0001176,
+        -4.9735814,
+        4.9700209,
+        1.2130895,
+        4.9738916
+      ],
+      "triangles": 2656,
+      "primitiveCount": 11,
+      "texturesOrPostprocessRequired": false
+    },
+    {
+      "id": "slipstream-surge",
+      "glb": "ships/abilities/slipstream-surge.glb",
+      "source": "../blender/ships/abilities/slipstream-surge.blend",
+      "preview": "../qa/ships/slipstream-surge.jpg",
+      "animations": [
+        {
+          "name": "Charge",
+          "durationSeconds": 0.766667,
+          "loop": false,
+          "nativeFrames": [
+            1,
+            24
+          ]
+        },
+        {
+          "name": "Surge",
+          "durationSeconds": 0.366667,
+          "loop": false,
+          "nativeFrames": [
+            25,
+            36
+          ]
+        },
+        {
+          "name": "Sustain",
+          "durationSeconds": 0.9,
+          "loop": true,
+          "nativeFrames": [
+            37,
+            64
+          ]
+        },
+        {
+          "name": "Cooldown",
+          "durationSeconds": 0.633333,
+          "loop": false,
+          "nativeFrames": [
+            65,
+            84
+          ]
+        }
+      ],
+      "name": "Slipstream Surge",
+      "hostShipId": "rift-lance",
+      "orientation": {
+        "primaryAxis": [
+          0,
+          0,
+          1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "runtimeNotes": "Aft +Z trails rooted beyond the rear of the legacy hull, independently of purchased engine visual. No baked flight movement.",
+      "renderOnly": true,
+      "textureDependencies": [],
+      "anchors": {
+        "FX_AFT": {
+          "position": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "FX_ORIGIN": {
+          "position": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "materials": [
+        "PPFX_Cerulean",
+        "PPFX_CyanMint",
+        "PPFX_PrismWhite",
+        "PPFX_Skylacquer"
+      ],
+      "glbBytes": 112412,
+      "sourceBytes": 116501,
+      "sha256": "10bddd15c3eec4952b08557ea93e74fe6e47689911c2c1995157fa2e1a86e750",
+      "boundsMeters": [
+        -2.6003668,
+        -0.0826067,
+        -0.0008636,
+        2.5995772,
+        0.673323,
+        4.993366
+      ],
+      "triangles": 1736,
+      "primitiveCount": 8,
+      "texturesOrPostprocessRequired": false
+    },
+    {
+      "id": "fortress-protocol",
+      "glb": "ships/abilities/fortress-protocol.glb",
+      "source": "../blender/ships/abilities/fortress-protocol.blend",
+      "preview": "../qa/ships/fortress-protocol.jpg",
+      "animations": [
+        {
+          "name": "Deploy",
+          "durationSeconds": 0.533333,
+          "loop": false,
+          "nativeFrames": [
+            1,
+            17
+          ]
+        },
+        {
+          "name": "Fortify",
+          "durationSeconds": 0.966667,
+          "loop": true,
+          "nativeFrames": [
+            18,
+            47
+          ]
+        },
+        {
+          "name": "Retract",
+          "durationSeconds": 0.633333,
+          "loop": false,
+          "nativeFrames": [
+            48,
+            67
+          ]
+        }
+      ],
+      "name": "Fortress Protocol",
+      "hostShipId": "aegis-bastion",
+      "orientation": {
+        "primaryAxis": [
+          0,
+          0,
+          -1
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "runtimeNotes": "Dorsal brass and seafoam frontal protection placed forward of the hull, combined with the same stock rotating shutter clip. These detached mantlets are a holographic protective shell, not physical armor colliders.",
+      "renderOnly": true,
+      "textureDependencies": [],
+      "anchors": {
+        "FX_BOW": {
+          "position": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "FX_ORIGIN": {
+          "position": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "materials": [
+        "PPFX_FortBrass",
+        "PPFX_GateWarm",
+        "PPFX_HarborPatina",
+        "PPFX_IndigoHull",
+        "PPFX_PanelGlow"
+      ],
+      "glbBytes": 50284,
+      "sourceBytes": 101843,
+      "sha256": "6f3151112b86dc2545a611e87b94975b57a788f5af4e5ff446595f824089f686",
+      "boundsMeters": [
+        -2.8180659,
+        -0.1299731,
+        -0.400157,
+        2.8180659,
+        0.9149351,
+        0.4560579
+      ],
+      "triangles": 516,
+      "primitiveCount": 12,
+      "texturesOrPostprocessRequired": false
+    },
+    {
+      "id": "deep-space-sonar",
+      "glb": "ships/abilities/deep-space-sonar.glb",
+      "source": "../blender/ships/abilities/deep-space-sonar.blend",
+      "preview": "../qa/ships/deep-space-sonar.jpg",
+      "animations": [
+        {
+          "name": "Charge",
+          "durationSeconds": 0.666667,
+          "loop": false,
+          "nativeFrames": [
+            1,
+            21
+          ]
+        },
+        {
+          "name": "Sweep",
+          "durationSeconds": 1.3,
+          "loop": false,
+          "nativeFrames": [
+            22,
+            61
+          ]
+        },
+        {
+          "name": "Cooldown",
+          "durationSeconds": 0.7,
+          "loop": false,
+          "nativeFrames": [
+            62,
+            83
+          ]
+        }
+      ],
+      "name": "Deep-Space Sonar",
+      "hostShipId": "nebula-manta",
+      "orientation": {
+        "primaryAxis": [
+          0,
+          1,
+          0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "runtimeNotes": "Center at the existing bathyscope emitter; scale the independent sweep wrapper outward uniformly to the desired world scan radius. Bands are sparse, never a full transparent bubble. The game decides what counts as revealed.",
+      "renderOnly": true,
+      "textureDependencies": [],
+      "anchors": {
+        "FX_ORIGIN": {
+          "position": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "FX_WORLD_UP": {
+          "position": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "materials": [
+        "PPFX_AccentOrchid",
+        "PPFX_MarkerMint",
+        "PPFX_SurveyGlass",
+        "PPFX_SurveyTeal"
+      ],
+      "glbBytes": 153712,
+      "sourceBytes": 124736,
+      "sha256": "ebb181291ac270cc6877885f6f76c4ed9ee2d632f41fe7062ffd2d059f92b5e9",
+      "boundsMeters": [
+        -1.0700915,
+        -0.5685061,
+        -0.9105142,
+        1.0700915,
+        0.6222291,
+        1.0668219
+      ],
+      "triangles": 2628,
+      "primitiveCount": 6,
+      "texturesOrPostprocessRequired": false
+    },
+    {
+      "id": "sonar-contact-bracket",
+      "glb": "ships/abilities/sonar-contact-bracket.glb",
+      "source": "../blender/ships/abilities/sonar-contact-bracket.blend",
+      "preview": "../qa/ships/sonar-contact-bracket.jpg",
+      "animations": [
+        {
+          "name": "Mark",
+          "durationSeconds": 0.533333,
+          "loop": false,
+          "nativeFrames": [
+            1,
+            17
+          ]
+        },
+        {
+          "name": "Hold",
+          "durationSeconds": 1.1,
+          "loop": true,
+          "nativeFrames": [
+            18,
+            51
+          ]
+        },
+        {
+          "name": "Release",
+          "durationSeconds": 0.5,
+          "loop": false,
+          "nativeFrames": [
+            52,
+            67
+          ]
+        }
+      ],
+      "name": "Sonar Contact Bracket",
+      "hostShipId": "nebula-manta",
+      "orientation": {
+        "primaryAxis": [
+          0,
+          1,
+          0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "runtimeNotes": "Independent instance at each game-revealed contact. Does not provide a screen highlight or reveal a hidden object until the game approves.",
+      "renderOnly": true,
+      "textureDependencies": [],
+      "anchors": {
+        "FX_ORIGIN": {
+          "position": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "FX_WORLD_UP": {
+          "position": [
+            0.0,
+            0.5,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "materials": [
+        "PPFX_AccentOrchid",
+        "PPFX_MarkerMint",
+        "PPFX_SurveyGlass",
+        "PPFX_SurveyTeal"
+      ],
+      "glbBytes": 27800,
+      "sourceBytes": 95020,
+      "sha256": "786810df4342f5df025979f73055aa65c19c550bfaa9d993632791f4b4d4b9ee",
+      "boundsMeters": [
+        -0.4748943,
+        0.0001096,
+        -0.4748943,
+        0.4748943,
+        0.4729094,
+        0.4748943
+      ],
+      "triangles": 288,
+      "primitiveCount": 5,
+      "texturesOrPostprocessRequired": false
+    },
+    {
+      "id": "symbiotic-decoy",
+      "glb": "ships/abilities/symbiotic-decoy.glb",
+      "source": "../blender/ships/abilities/symbiotic-decoy.blend",
+      "preview": "../qa/ships/symbiotic-decoy.jpg",
+      "animations": [
+        {
+          "name": "Deploy",
+          "durationSeconds": 0.733333,
+          "loop": false,
+          "nativeFrames": [
+            1,
+            23
+          ]
+        },
+        {
+          "name": "Hover",
+          "durationSeconds": 1.366667,
+          "loop": true,
+          "nativeFrames": [
+            24,
+            65
+          ]
+        },
+        {
+          "name": "SporeRelease",
+          "durationSeconds": 0.766667,
+          "loop": false,
+          "nativeFrames": [
+            66,
+            89
+          ]
+        },
+        {
+          "name": "Dissolve",
+          "durationSeconds": 0.9,
+          "loop": false,
+          "nativeFrames": [
+            90,
+            117
+          ]
+        }
+      ],
+      "name": "Symbiotic Decoy",
+      "hostShipId": "verdant-warden",
+      "orientation": {
+        "primaryAxis": [
+          0,
+          1,
+          0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "runtimeNotes": "A separate organic pod actor visual. Use the measured body-local ventral departure point, then detach with the live world transform. Hover, spore release and decay are independent visual animations, not movement or threat policy.",
+      "renderOnly": true,
+      "textureDependencies": [],
+      "anchors": {
+        "FX_ORIGIN": {
+          "position": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "FX_WORLD_UP": {
+          "position": [
+            0.0,
+            0.5,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "materials": [
+        "PPFX_BudIvory",
+        "PPFX_CalyxAqua",
+        "PPFX_LeafWood",
+        "PPFX_RoseGrowth",
+        "PPFX_YoungSap"
+      ],
+      "glbBytes": 97768,
+      "sourceBytes": 113739,
+      "sha256": "efa738e7b8118dbf62e24291a93faa28da2dfb81e3d884183a3500d220021383",
+      "boundsMeters": [
+        -0.7836296,
+        -0.674655,
+        -0.7731796,
+        0.7241234,
+        1.012309,
+        0.7548835
+      ],
+      "triangles": 1200,
+      "primitiveCount": 14,
+      "texturesOrPostprocessRequired": false
+    },
+    {
+      "id": "arc-dash",
+      "glb": "ships/abilities/arc-dash.glb",
+      "source": "../blender/ships/abilities/arc-dash.blend",
+      "preview": "../qa/ships/arc-dash.jpg",
+      "animations": [
+        {
+          "name": "Charge",
+          "durationSeconds": 0.5,
+          "loop": false,
+          "nativeFrames": [
+            1,
+            16
+          ]
+        },
+        {
+          "name": "Dash",
+          "durationSeconds": 0.333333,
+          "loop": false,
+          "nativeFrames": [
+            17,
+            27
+          ]
+        },
+        {
+          "name": "Completion",
+          "durationSeconds": 0.466667,
+          "loop": false,
+          "nativeFrames": [
+            28,
+            42
+          ]
+        },
+        {
+          "name": "Cooldown",
+          "durationSeconds": 0.666667,
+          "loop": false,
+          "nativeFrames": [
+            43,
+            63
+          ]
+        }
+      ],
+      "name": "Arc Dash",
+      "hostShipId": "stormbreaker-harrier",
+      "orientation": {
+        "primaryAxis": [
+          1,
+          0,
+          0
+        ],
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "runtimeNotes": "Attach charge to measured stabilizer-side point. For detached trail, orient local +X along supplied world lateral vector. Scale X along optional measured path length, no teleport or camera path in GLB.",
+      "renderOnly": true,
+      "textureDependencies": [],
+      "anchors": {
+        "FX_ORIGIN": {
+          "position": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "FX_SIDE": {
+          "position": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "materials": [
+        "PPFX_ArcWhite",
+        "PPFX_CyanBolt",
+        "PPFX_PowerDark",
+        "PPFX_StormHalo"
+      ],
+      "glbBytes": 100188,
+      "sourceBytes": 113920,
+      "sha256": "a845c7916cf0650276552ad17989701fc0d9141394fb08e817eda22c1eac9a58",
+      "boundsMeters": [
+        -0.0009275,
+        -0.3351938,
+        -0.3488731,
+        1.0297819,
+        0.3487603,
+        0.3460901
+      ],
+      "triangles": 1510,
+      "primitiveCount": 10,
+      "texturesOrPostprocessRequired": false
+    }
+  ],
+  "upgradeMountFits": [
+    {
+      "id": "rift-dorsal-transom",
+      "hostShipId": "rift-lance",
+      "upgradeId": "thunderdrive-thrusters",
+      "status": "verifiedSampledExactShip",
+      "installedSlot": "SLOT_ENGINE_CENTER",
+      "adapter": {
+        "id": "rift-dorsal-transom",
+        "glb": "ships/adapters/rift-dorsal-transom.glb",
+        "source": "../blender/ships/adapters/rift-dorsal-transom.blend",
+        "sha256": "efdb1d6c3ae95f000dcb23aaa6f7b35785c256e11647ccb7cc4c86ac7392ae58",
+        "sourceSocket": "SOCKET_BASE",
+        "hostParent": "SHIP_ROOT",
+        "shipLocalPosition": [
+          0,
+          1.5,
+          2.8
+        ],
+        "shipLocalRotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1,
+        "receiver": "SOCKET_INSTALLED"
+      },
+      "model": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "thunderdrive-thrusters",
+        "path": "runtime/propulsion/thunderdrive-thrusters.glb",
+        "sha256": "0adeaa1f3535bfc9cf4e142e87647cf96bf009fb592abbb29760e53907bceb42"
+      },
+      "modelMount": "MOUNT_BASE",
+      "externalFixture": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "rift-lance",
+        "path": "runtime/ships/rift-lance/rift-lance.glb",
+        "sha256": "6e41d241ce8e4ed914103d373980008292b0b086568611968860aa66c0d31aee"
+      },
+      "removeOnlyNamedNodes": [
+        {
+          "parent": "SLOT_ENGINE_CENTER",
+          "node": "PART_VORTEX_TWINS"
+        }
+      ],
+      "matrixColumnMajorShipSpace": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1.5,
+        2.8,
+        1
+      ],
+      "precedence": "Use evaluated receiver and MOUNT_BASE matrices; baked resolved matrix is exact reference for this unmodified fixture.",
+      "scope": {
+        "headReferenceRays": 3348,
+        "solidAdapterAndHostPoses": 29,
+        "solidModulePoses": 37,
+        "shaftOrHeadsetMotionCertified": false,
+        "geometryContacts": {
+          "aH": 0,
+          "mH": 0,
+          "mA": 0,
+          "aHplanned": 1363,
+          "mAplanned": 1406
+        },
+        "allowedContact": "Only named, explicitly modeled gasket/sole and socket/module seating faces, not hull penetration by installed module."
+      },
+      "exclusiveEquippedVisualGroup": "thunderdrive-thrusters",
+      "preview": "../qa/ships/rift-dorsal-transom.jpg"
+    },
+    {
+      "id": "aegis-brass-utility-saddle",
+      "hostShipId": "aegis-bastion",
+      "upgradeId": "renewal-core",
+      "status": "verifiedSampledExactShip",
+      "installedSlot": "SHIP_ROOT exact adapter",
+      "adapter": {
+        "id": "aegis-brass-utility-saddle",
+        "glb": "ships/adapters/aegis-brass-utility-saddle.glb",
+        "source": "../blender/ships/adapters/aegis-brass-utility-saddle.blend",
+        "sha256": "05126b2050720fb594ae2c1cd1efacca67dbc433037e22b52cb907de71dd767c",
+        "sourceSocket": "SOCKET_BASE",
+        "hostParent": "SHIP_ROOT",
+        "shipLocalPosition": [
+          2.21,
+          1.748,
+          -1.19
+        ],
+        "shipLocalRotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1,
+        "receiver": "SOCKET_INSTALLED"
+      },
+      "model": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "renewal-core",
+        "path": "runtime/defense/renewal-core.glb",
+        "sha256": "fe50b99da5204dc8e81a809d25f44b6a19c740aa80ae599945395b15cc1f1e44"
+      },
+      "modelMount": "MOUNT_BASE",
+      "externalFixture": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "aegis-bastion",
+        "path": "runtime/ships/aegis-bastion/aegis-bastion.glb",
+        "sha256": "11f54afa9e30fb3df19cf7701b038a4c78911310a8841404a4016a6590ab7781"
+      },
+      "removeOnlyNamedNodes": [],
+      "matrixColumnMajorShipSpace": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2.21,
+        1.748,
+        -1.19,
+        1
+      ],
+      "precedence": "Use evaluated receiver and MOUNT_BASE matrices; baked resolved matrix is exact reference for this unmodified fixture.",
+      "scope": {
+        "headReferenceRays": 2808,
+        "solidAdapterAndHostPoses": 45,
+        "solidModulePoses": 31,
+        "shaftOrHeadsetMotionCertified": false,
+        "geometryContacts": {
+          "aH": 0,
+          "mH": 0,
+          "mA": 0,
+          "aHplanned": 810,
+          "mAplanned": 806
+        },
+        "allowedContact": "Only named, explicitly modeled gasket/sole and socket/module seating faces, not hull penetration by installed module."
+      },
+      "exclusiveEquippedVisualGroup": "renewal-core",
+      "preview": "../qa/ships/aegis-brass-utility-saddle.jpg"
+    },
+    {
+      "id": "harrier-lumen-bow-spine",
+      "hostShipId": "stormbreaker-harrier",
+      "upgradeId": "lumen-beam",
+      "status": "verifiedSampledExactShip",
+      "installedSlot": "SHIP_ROOT exact adapter",
+      "adapter": {
+        "id": "harrier-lumen-bow-spine",
+        "glb": "ships/adapters/harrier-lumen-bow-spine.glb",
+        "source": "../blender/ships/adapters/harrier-lumen-bow-spine.blend",
+        "sha256": "4c04093ceae41b8c6c87029e8fce32811a1f0eb17ccb33badbefc3079301ad9a",
+        "sourceSocket": "SOCKET_BASE",
+        "hostParent": "SHIP_ROOT",
+        "shipLocalPosition": [
+          0,
+          0.648,
+          -2.76
+        ],
+        "shipLocalRotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1,
+        "receiver": "SOCKET_INSTALLED"
+      },
+      "model": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "lumen-beam",
+        "path": "runtime/xeno/lumen-beam.glb",
+        "sha256": "dcc3de423922753a3e6491c610c985ab373cb7f64974e48425f72c14213fde89"
+      },
+      "modelMount": "MOUNT_BASE",
+      "externalFixture": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "stormbreaker-harrier",
+        "path": "runtime/ships/stormbreaker-harrier/stormbreaker-harrier.glb",
+        "sha256": "93f20ec5af0936ca92211dd5125fe633564e8b69333d60e2bb72c87affabcc86"
+      },
+      "removeOnlyNamedNodes": [],
+      "matrixColumnMajorShipSpace": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.648,
+        -2.76,
+        1
+      ],
+      "precedence": "Use evaluated receiver and MOUNT_BASE matrices; baked resolved matrix is exact reference for this unmodified fixture.",
+      "scope": {
+        "headReferenceRays": 3348,
+        "solidAdapterAndHostPoses": 53,
+        "solidModulePoses": 37,
+        "shaftOrHeadsetMotionCertified": false,
+        "geometryContacts": {
+          "aH": 0,
+          "mH": 0,
+          "mA": 0,
+          "aHplanned": 2968,
+          "mAplanned": 740
+        },
+        "allowedContact": "Only named, explicitly modeled gasket/sole and socket/module seating faces, not hull penetration by installed module."
+      },
+      "exclusiveEquippedVisualGroup": "lumen-beam",
+      "preview": "../qa/ships/harrier-lumen-bow-spine.jpg"
+    },
+    {
+      "id": "warden-organic-shoulder-perch",
+      "hostShipId": "verdant-warden",
+      "upgradeId": "living-hullflower",
+      "status": "verifiedSampledExactShip",
+      "installedSlot": "SHIP_ROOT exact adapter",
+      "adapter": {
+        "id": "warden-organic-shoulder-perch",
+        "glb": "ships/adapters/warden-organic-shoulder-perch.glb",
+        "source": "../blender/ships/adapters/warden-organic-shoulder-perch.blend",
+        "sha256": "80be124857ae0895c6c72041ec065b0c5fd4bca8c92bf622f603ee5f74ddb892",
+        "sourceSocket": "SOCKET_BASE",
+        "hostParent": "SHIP_ROOT",
+        "shipLocalPosition": [
+          0.75,
+          1.5071,
+          1.5
+        ],
+        "shipLocalRotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1,
+        "receiver": "SOCKET_INSTALLED"
+      },
+      "model": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "living-hullflower",
+        "path": "runtime/volcanic/living-hullflower.glb",
+        "sha256": "d7fefbfb7015eed72a45012ccca270a6cf4a54143eab5ff712488201ec7917b4"
+      },
+      "modelMount": "MOUNT_BASE",
+      "externalFixture": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "verdant-warden",
+        "path": "runtime/ships/verdant-warden/verdant-warden.glb",
+        "sha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe"
+      },
+      "removeOnlyNamedNodes": [],
+      "matrixColumnMajorShipSpace": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.75,
+        1.5071,
+        1.5,
+        1
+      ],
+      "precedence": "Use evaluated receiver and MOUNT_BASE matrices; baked resolved matrix is exact reference for this unmodified fixture.",
+      "scope": {
+        "headReferenceRays": 2808,
+        "solidAdapterAndHostPoses": 45,
+        "solidModulePoses": 31,
+        "shaftOrHeadsetMotionCertified": false,
+        "geometryContacts": {
+          "aH": 0,
+          "mH": 0,
+          "mA": 0,
+          "aHplanned": 1170,
+          "mAplanned": 496
+        },
+        "allowedContact": "Only named, explicitly modeled gasket/sole and socket/module seating faces, not hull penetration by installed module."
+      },
+      "exclusiveEquippedVisualGroup": "botanicalTier",
+      "preview": "../qa/ships/warden-organic-shoulder-perch.jpg"
+    },
+    {
+      "id": "warden-organic-shoulder-perch-flourishing",
+      "hostShipId": "verdant-warden",
+      "upgradeId": "flourishing-hullflower",
+      "status": "verifiedSampledExactShip",
+      "installedSlot": "SHIP_ROOT exact adapter",
+      "adapter": {
+        "id": "warden-organic-shoulder-perch",
+        "glb": "ships/adapters/warden-organic-shoulder-perch.glb",
+        "source": "../blender/ships/adapters/warden-organic-shoulder-perch.blend",
+        "sha256": "80be124857ae0895c6c72041ec065b0c5fd4bca8c92bf622f603ee5f74ddb892",
+        "sourceSocket": "SOCKET_BASE",
+        "hostParent": "SHIP_ROOT",
+        "shipLocalPosition": [
+          0.75,
+          1.5071,
+          1.5
+        ],
+        "shipLocalRotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1,
+        "receiver": "SOCKET_INSTALLED"
+      },
+      "model": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "flourishing-hullflower",
+        "path": "runtime/volcanic/flourishing-hullflower.glb",
+        "sha256": "f422f8f137f33f9e8061810296eda24d837a65ad4cdab9d6d4ec41a752e96aeb"
+      },
+      "modelMount": "MOUNT_BASE",
+      "externalFixture": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "verdant-warden",
+        "path": "runtime/ships/verdant-warden/verdant-warden.glb",
+        "sha256": "fdd1986f11801b4094e815edc66a5cc589d9a971454456e95368d3b5d4872efe"
+      },
+      "removeOnlyNamedNodes": [],
+      "matrixColumnMajorShipSpace": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0.75,
+        1.5071,
+        1.5,
+        1
+      ],
+      "precedence": "Use evaluated receiver and MOUNT_BASE matrices; baked resolved matrix is exact reference for this unmodified fixture.",
+      "scope": {
+        "headReferenceRays": 2808,
+        "solidAdapterAndHostPoses": 45,
+        "solidModulePoses": 31,
+        "shaftOrHeadsetMotionCertified": false,
+        "geometryContacts": {
+          "aH": 0,
+          "mH": 0,
+          "mA": 0,
+          "aHplanned": 1170,
+          "mAplanned": 496
+        },
+        "allowedContact": "Only named, explicitly modeled gasket/sole and socket/module seating faces, not hull penetration by installed module."
+      },
+      "exclusiveEquippedVisualGroup": "botanicalTier",
+      "preview": "../qa/ships/warden-organic-shoulder-perch-flourishing.jpg"
+    },
+    {
+      "id": "nebula-tidal",
+      "hostShipId": "nebula-manta",
+      "upgradeId": "tidal-aegis",
+      "status": "verifiedPriorExactFitAndCurrentPilot",
+      "adapter": {
+        "external": {
+          "pack": "Planet-Parade-Planetary-Upgrades-Art",
+          "id": "nebula-aegis-keel",
+          "path": "runtime/adapters/nebula-aegis-keel.glb",
+          "sha256": "ba63b23867b2728706aca8bf2c6fa1ab8f1efc35c6c481a4085961571d31aabf"
+        },
+        "hostParent": "SHIP_ROOT",
+        "shipLocalPosition": [
+          1.41,
+          1.098,
+          1.327
+        ],
+        "shipLocalRotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "uniformScale": 1,
+        "receiver": "SOCKET_INSTALLED"
+      },
+      "model": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "tidal-aegis",
+        "path": "runtime/defense/tidal-aegis.glb",
+        "sha256": "c89fce030052675231bd8db6721bdf215bd441257e1d681f5772285dbec3adc3"
+      },
+      "modelMount": "MOUNT_BASE",
+      "removeOnlyNamedNodes": [],
+      "externalFixture": {
+        "pack": "Planet-Parade-Specialized-Ships",
+        "id": "nebula-manta",
+        "path": "runtime/ships/nebula-manta/nebula-manta.glb",
+        "sha256": "78162a2777bf6fbc119852367f805251781e398ee1b237feadfcfabbadcaf4b7"
+      },
+      "matrixColumnMajorShipSpace": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1.41,
+        1.098,
+        1.327,
+        1
+      ],
+      "previousProof": {
+        "manifest": {
+          "pack": "Planet-Parade-Planetary-Upgrades-Art",
+          "id": "mount-compatibility",
+          "path": "runtime/mount-compatibility.json",
+          "sha256": "e1fe01a31ae292bfe25d019cd9ddc5bb9c3af747cfaa6387fc217e2eca781125"
+        },
+        "rowId": "nebula-tidal",
+        "sameLoadedHashes": true,
+        "contactProof": {
+          "testResult": "verified-sampled-install",
+          "sampledModulePoses": 36,
+          "sampledHostPoses": 5,
+          "measuredMountAnchorStationaryDriftM": 0,
+          "unplannedIntersectingTrianglePairs": 0,
+          "coveredAdapterSolePoints": 12
+        },
+        "currentAddedArtDirectRays": 3888
+      },
+      "installNotes": "Shield and caps are mounted independently of the built-in physical survey array and crescent wings. No replacement wings verified for this hull."
+    }
+  ],
+  "hybridAssemblyFits": [
+    {
+      "id": "stormbreaker-harrier-phase-lance",
+      "hostShipId": "stormbreaker-harrier",
+      "modeId": "phase-lance",
+      "baseFitId": "harrier-lumen-bow-spine",
+      "base": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "lumen-beam",
+        "path": "runtime/xeno/lumen-beam.glb",
+        "sha256": "dcc3de423922753a3e6491c610c985ab373cb7f64974e48425f72c14213fde89"
+      },
+      "hybrid": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "phase-lance",
+        "path": "runtime/xeno/phase-lance.glb",
+        "sha256": "88582db1580749e25d24fc867f08c6bad0ac83a432fcda05b06d66310df3c8e8"
+      },
+      "receiver": "HYBRID_LUMEN_MODE",
+      "sourceAnchor": "MOUNT_BASE",
+      "relativeMatrixColumnMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.26499998569488525,
+        -0.6679999828338623,
+        1
+      ],
+      "fitTested": true,
+      "testedPoseCombinations": 19000,
+      "directViewRays": 51300,
+      "equipOnePerReceiver": true,
+      "keepBaseInstalled": true
+    },
+    {
+      "id": "stormbreaker-harrier-overcharged-lumen-beam",
+      "hostShipId": "stormbreaker-harrier",
+      "modeId": "overcharged-lumen-beam",
+      "baseFitId": "harrier-lumen-bow-spine",
+      "base": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "lumen-beam",
+        "path": "runtime/xeno/lumen-beam.glb",
+        "sha256": "dcc3de423922753a3e6491c610c985ab373cb7f64974e48425f72c14213fde89"
+      },
+      "hybrid": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "overcharged-lumen-beam",
+        "path": "runtime/xeno/overcharged-lumen-beam.glb",
+        "sha256": "55f84294351404296fce65499e193cb498b2ef575f276b86c893a1bed5327055"
+      },
+      "receiver": "HYBRID_LUMEN_MODE",
+      "sourceAnchor": "MOUNT_BASE",
+      "relativeMatrixColumnMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.26499998569488525,
+        -0.6679999828338623,
+        1
+      ],
+      "fitTested": true,
+      "testedPoseCombinations": 19000,
+      "directViewRays": 51300,
+      "equipOnePerReceiver": true,
+      "keepBaseInstalled": true
+    },
+    {
+      "id": "nebula-manta-flourishing-aegis",
+      "hostShipId": "nebula-manta",
+      "modeId": "flourishing-aegis",
+      "baseFitId": "nebula-tidal",
+      "base": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "tidal-aegis",
+        "path": "runtime/defense/tidal-aegis.glb",
+        "sha256": "c89fce030052675231bd8db6721bdf215bd441257e1d681f5772285dbec3adc3"
+      },
+      "hybrid": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "flourishing-aegis",
+        "path": "runtime/defense/flourishing-aegis.glb",
+        "sha256": "ad0cd7f874abb28538e9976b2a221e559e717d93d4c127a2e52af2acf6a5ea71"
+      },
+      "receiver": "HYBRID_FLOURISH",
+      "sourceAnchor": "MOUNT_BASE",
+      "relativeMatrixColumnMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.3109999895095825,
+        0,
+        1
+      ],
+      "fitTested": true,
+      "testedPoseCombinations": 12936,
+      "directViewRays": 49896,
+      "equipOnePerReceiver": true,
+      "keepBaseInstalled": true
+    },
+    {
+      "id": "nebula-manta-prismatic-reef-shield",
+      "hostShipId": "nebula-manta",
+      "modeId": "prismatic-reef-shield",
+      "baseFitId": "nebula-tidal",
+      "base": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "tidal-aegis",
+        "path": "runtime/defense/tidal-aegis.glb",
+        "sha256": "c89fce030052675231bd8db6721bdf215bd441257e1d681f5772285dbec3adc3"
+      },
+      "hybrid": {
+        "pack": "Planet-Parade-Planetary-Upgrades-Art",
+        "id": "prismatic-reef-shield",
+        "path": "runtime/defense/prismatic-reef-shield.glb",
+        "sha256": "66cafa861c9ce50c5779167ef548ae20e0a6022281a804e58a789a16f36db8c5"
+      },
+      "receiver": "HYBRID_PRISM",
+      "sourceAnchor": "MOUNT_BASE",
+      "relativeMatrixColumnMajor": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.3109999895095825,
+        0,
+        1
+      ],
+      "fitTested": true,
+      "testedPoseCombinations": 12936,
+      "directViewRays": 49896,
+      "equipOnePerReceiver": true,
+      "keepBaseInstalled": true
+    }
+  ],
+  "qa": {
+    "externalFleetHashesAndDirectView": "../qa/ships/fleet-original-audit.json",
+    "threeAbility": "../qa/ships/abilities-three.json",
+    "mountAndPilot": "../qa/ships/mount-and-visibility.json",
+    "sourceReopen": "../qa/ships/native-sources.json",
+    "triangleMountEvidence": "../qa/ships/install-geometry.json",
+    "readme": "../qa/ships/SHIP-INTEGRATION-VALIDATION.md"
+  },
+  "limits": {
+    "wholeShipGeometryDuplicated": false,
+    "starshipCameraControl": false,
+    "separateAbilityStateFromPurchasedUpgrade": true,
+    "requireExactFixtureHashes": true,
+    "doNotExtrapolateToOtherHullCosmetics": true,
+    "abilityEffectsMayUseRenderLayers": "Store art-only FX and optional captions outside the camera; test XR comfort in game. No controls/skill results are authored."
+  }
+}
