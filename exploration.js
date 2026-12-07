@@ -51,10 +51,21 @@ function craftProblem(save,item){
 async function changeProgress(edit){
   const commit=()=>{
     const saved=loadProgress();
+    const before=discoverySnapshot(saved);
+    const previousShips=new Set(Object.keys(saved.blueprintShips || {}));
+    const won=!!saved.finalVictory;
     const result=edit(saved);
     if(result===false) return false;
+    const discoveries=rewardNewDiscoveries(saved,before);
+    const achievements=unlockAchievements(saved);
     storeItem(SAVE_KEY,saved);
     progress=saved;
+    // Only display feedback after the whole transaction has saved successfully.
+    showSavedFeedback(discoveries,achievements);
+    for(const id of Object.keys(saved.blueprintShips || {}))if(!previousShips.has(id)) {
+      announce({type:'achievement',title:'Ship blueprint recovered',name:fleetList.find(s=>s.id===id)?.displayName || id.replaceAll('-',' '),detail:'Available in your shipyard'});
+    }
+    if(!won && saved.finalVictory)announce({type:'victory',title:'Final victory',name:'Celestial Sovereign unlocked',detail:'Your fleet is complete.'});
     return result;
   };
   return navigator.locks ? navigator.locks.request(SAVE_KEY,commit) : commit();

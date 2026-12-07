@@ -73,7 +73,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
  await browseGround(0);
  if(!gearDisplay || gearDisplay.model.scene.getObjectByName('blade_end')==null)throw Error('Missing actual equipment preview');
  await craftGround();if(loadProgress().groundOwned?.[data.items[0].id])throw Error('Free craft');
- const combat=new GroundCombat({root:world.scene.object3D,wildlife:{animals:new Map()}});
+ const combat=new GroundCombat({root:world.scene.object3D,wildlife:{animals:new Map()},outpost:{guards:[]}});
  for(const [i,item] of data.items.entries()){
    gearIndex=i;await browseGround(0);
    const recipe=gearRecipe(item),side=gearSlot(item);
@@ -154,7 +154,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    survey.normal.copy(n);survey.forward.copy(f);site=true;
  }
  if(!site)throw Error('Missing dry test site');
- survey.update(.001);
+ // Spawn at the checked free site before streaming can place another actor there.
  const key=await groundTest.encounter(),actor=survey.wildlife.animals.get(key);
  if(!actor?.model || !groundCombat.targets().includes(actor))throw Error('Real hostile unavailable');
  const origin=actor.group.position.clone().addScaledVector(actor.normal,.4);

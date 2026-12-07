@@ -101,6 +101,7 @@ class RushGame {
     if(fleetPhase(ship,'symbiotic-decoy',['Hover','SporeRelease'])){stopFleetAbility(ship);return;}
     if(ship.shieldCharges>0)ship.shieldCharges--;
     else ship.health--;
+    gameAudio?.hit();
     ship.cooldown=1.2+.35*equipmentTier('stability');
     if(!ship.health){spaceEvent?.close();spaceEvent=null;finishRun();}
   }

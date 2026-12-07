@@ -1,43 +1,126 @@
-// HTML audio streams the original music; playback begins with a player gesture.
-(() => {
-  const tracks = {LushForest:'ForestJungly', TropicalCoast:'Tropical',
-    BioluminescentForest:'magical', VolcanicBadlands:'lava', RomanticHaven:'romantic',
-    AlienWilderness:'electricWorld', StorybookSweetlands:'happy', Stormlands:'loud_thunder',
-    GardenAfterRain:'ForestJungly', DrownedKingdom:'murky'};
-  const audio = new Audio();
-  audio.loop = true;
-  audio.preload = 'none';
-  let enabled = false, current = '', volume = .3, muted = false;
-  try {
-    const saved = JSON.parse(localStorage.getItem('planet-parade-music'));
-    if(saved && Number.isFinite(saved.volume))volume=Math.max(0,Math.min(1,saved.volume));
-    muted=!!saved?.muted;
-  } catch {}
-  const bar = document.createElement('div');
-  bar.id = 'music-controls';
-  bar.style.cssText='position:fixed;bottom:12px;right:12px;z-index:1000;background:#142138;color:white;padding:8px;border-radius:8px;font:14px sans-serif';
-  bar.innerHTML='<button type="button">Mute music</button> <label>Music <input aria-label="Music volume" type="range" min="0" max="100"></label>';
-  document.body.append(bar);
-  const button=bar.querySelector('button'), slider=bar.querySelector('input');
-  function settings(){
-    audio.volume=volume; audio.muted=muted;
-    button.textContent=muted?'Unmute music':'Mute music';
-    button.setAttribute('aria-pressed',String(muted)); slider.value=volume*100;
-    try {localStorage.setItem('planet-parade-music',JSON.stringify({volume,muted}));} catch {}
+// p5 draw selects music; Web Audio loops only the first 30 seconds of the lobby.
+const worldMusic = {
+  LushForest:'ForestJungly', TropicalCoast:'Tropical',
+  BioluminescentForest:'magical', VolcanicBadlands:'lava',
+  RomanticHaven:'romantic', AlienWilderness:'electricWorld',
+  StorybookSweetlands:'happy', Stormlands:'neon',
+  GardenAfterRain:'calm', DrownedKingdom:'murky'
+};
+let gameAudio;
+function playUIClick() { gameAudio?.click(); }
+
+class GameAudio {
+  constructor() {
+    this.music=new Audio();this.music.loop=true;this.music.preload='none';
+    this.enabled=false;this.current='';this.volume=.3;this.muted=false;this.lastClick=-Infinity;
+    try {
+      const saved=JSON.parse(localStorage.getItem('planet-parade-music'));
+      if(Number.isFinite(saved?.volume))this.volume=Math.max(0,Math.min(1,saved.volume));
+      this.muted=!!saved?.muted;
+    } catch {}
+    const bar=createDiv('').id('music-controls').elt;
+    bar.innerHTML='<button type="button">Mute music</button> <label>Music <input aria-label="Music volume" type="range" min="0" max="100"></label>';
+    bar.style.cssText='position:fixed;bottom:12px;right:12px;z-index:1000;background:#142138;color:white;padding:8px;border-radius:8px;font:14px sans-serif';
+    this.button=bar.querySelector('button');this.slider=bar.querySelector('input');
+    this.button.onclick=()=>{this.muted=!this.muted;this.settings();this.tick();};
+    this.slider.oninput=()=>{this.volume=Number(this.slider.value)/100;this.settings();};
+    this.settings();
+    const unlock=()=>{this.unlock().catch(error=>console.warn('Game audio unavailable',error));};
+    window.addEventListener('pointerdown',unlock);window.addEventListener('keydown',unlock);
+    document.addEventListener('visibilitychange',()=>this.tick());
+    // Delegation includes buttons added later and keyboard activation.
+    document.addEventListener('click',event=>{
+      const control=event.target.closest?.('button,[role="button"],summary,select,input[type="button"],input[type="submit"]');
+      if(control && !control.disabled && control.getAttribute('aria-disabled')!=='true')playUIClick();
+    },true);
+    this.music.addEventListener('error',()=>console.warn('Music failed to load',this.music.currentSrc));
   }
-  button.onclick=()=>{muted=!muted;settings();tick();};
-  slider.oninput=()=>{volume=Number(slider.value)/100;settings();};
-  function tick(){
+  settings() {
+    this.music.volume=this.volume;this.music.muted=this.muted;
+    if(this.lobbyGain)this.lobbyGain.gain.value=this.muted?0:this.volume;
+    this.button.textContent=this.muted?'Unmute music':'Mute music';
+    this.button.setAttribute('aria-pressed',String(this.muted));this.slider.value=this.volume*100;
+    try{localStorage.setItem('planet-parade-music',JSON.stringify({volume:this.volume,muted:this.muted}));}catch{}
+  }
+  async unlock() {
+    this.enabled=true;
+    if(window.AudioContext) {
+      this.context ??= new AudioContext();
+      await this.context.resume();
+      this.loading ??= this.loadShortSounds();
+      await this.loading;
+    }
+    this.tick();
+  }
+  async loadShortSounds() {
+    // Independent requests: the longer lobby recording cannot delay impact audio.
+    await Promise.all([['hit','hit.wav'],['click','click.mp3'],['lobby','lobby.mp3']].map(async ([name,file])=>{
+      try {
+        const response=await fetch(`./audio/${file}`);
+        if(!response.ok)throw Error(name+' HTTP '+response.status);
+        const buffer=await this.context.decodeAudioData(await response.arrayBuffer());
+        this[name+'Buffer']=buffer;
+        if(name==='hit') {
+          let peak=0;
+          for(let c=0;c<buffer.numberOfChannels;c++)for(const sample of buffer.getChannelData(c))peak=Math.max(peak,Math.abs(sample));
+          this.hitGain=peak ? .85/peak : 1;
+        }
+      } catch(error){console.warn('Could not load '+name+' audio',error);}
+    }));
+  }
+  stopLobby() {
+    if(!this.lobbySource)return;
+    this.lobbySource.stop();this.lobbySource.disconnect();this.lobbyGain.disconnect();
+    this.lobbySource=null;this.lobbyGain=null;
+  }
+  startLobby() {
+    if(this.lobbySource || !this.lobbyBuffer || this.context.state!=='running')return;
+    const source=this.context.createBufferSource(),gain=this.context.createGain();
+    source.buffer=this.lobbyBuffer;source.loop=true;source.loopStart=0;
+    source.loopEnd=Math.min(30,this.lobbyBuffer.duration);
+    gain.gain.value=this.muted?0:this.volume;
+    source.connect(gain).connect(this.context.destination);source.start();
+    this.lobbySource=source;this.lobbyGain=gain;
+  }
+  async click() {
+    const now=performance.now();
+    // An in-world panel can forward to an HTML button: count that as one click.
+    if(now-this.lastClick<80)return;
+    this.lastClick=now;
+    try {
+      await this.unlock();
+      if(!this.clickBuffer || this.context.state!=='running' || document.hidden)return;
+      const source=this.context.createBufferSource(),gain=this.context.createGain();
+      source.buffer=this.clickBuffer;gain.gain.value=.5;
+      source.connect(gain).connect(this.context.destination);source.start();
+      source.onended=()=>{source.disconnect();gain.disconnect();};
+      this.clickCount=(this.clickCount || 0)+1;
+    } catch(error){console.warn('UI click unavailable',error);}
+  }
+  // Called only when the shared ship-damage handler accepts an impact.
+  hit() {
+    if(!this.hitBuffer || this.context.state!=='running' || document.hidden)return;
+    const source=this.context.createBufferSource(),gain=this.context.createGain();
+    source.buffer=this.hitBuffer;gain.gain.value=this.hitGain;
+    this.duckUntil=performance.now()+300;
+    this.music.volume=Math.min(this.volume*.3,.1); // Let the brief impact cut through the music.
+    source.connect(gain).connect(this.context.destination);source.start();
+    source.onended=()=>{source.disconnect();gain.disconnect();};
+    this.hitCount=(this.hitCount || 0)+1;
+  }
+  tick() {
+    const level=performance.now()<(this.duckUntil || 0)?Math.min(this.volume*.3,.1):this.volume;
+    if(this.music.volume!==level)this.music.volume=level;
     const theme=typeof survey!=='undefined' && survey?.active ? survey.globe.theme.id : '';
-    const track=tracks[theme];
-    const src=track?'planet-art/original/public/music/'+track+'.mp3':'Space.mp3';
-    if(src!==current){current=src;audio.src=src;}
-    if(!enabled || document.hidden){audio.pause();return;}
-    if(audio.paused)audio.play().catch(()=>{});
+    const key=shipyardOpen?'lobby':worldMusic[theme] || 'space';
+    if(this.current!==key) {
+      this.stopLobby();this.music.pause();this.current=key;
+      if(key!=='lobby')this.music.src=key==='space'?'Space.mp3':`planet-art/original/public/music/${key}.mp3`;
+    }
+    if(!this.enabled || document.hidden) {this.stopLobby();this.music.pause();return;}
+    if(key==='lobby') {this.music.pause();this.startLobby();}
+    else if(this.music.paused && !this.playing) {
+      this.playing=this.music.play().catch(()=>{}).finally(()=>{this.playing=null;});
+    }
   }
-  function unlock(){enabled=true;tick();}
-  window.addEventListener('pointerdown',unlock);
-  window.addEventListener('keydown',unlock);
-  document.addEventListener('visibilitychange',tick);
-  settings();setInterval(tick,1000);
-})();
+}

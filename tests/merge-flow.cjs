@@ -1,7 +1,7 @@
 const fs=require('fs'),os=require('os'),path=require('path'),{pathToFileURL}=require('url'),{spawn}=require('child_process');
 const c=spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--remote-debugging-pipe','--user-data-dir='+path.join(os.tmpdir(),'pp2-'+Date.now())],{stdio:['ignore','ignore','ignore','pipe','pipe']});
 let buffer='',next=0,pending=new Map();
-c.stdio[4].on('data',b=>{buffer+=b;let i;while((i=buffer.indexOf('\0'))>=0){let m=JSON.parse(buffer.slice(0,i));buffer=buffer.slice(i+1);if(pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);}if(m.method==='Runtime.consoleAPICalled' && ['warning','error'].includes(m.params.type))console.log('CONSOLE',m.params.args.map(a=>a.value||a.description).join(' ').slice(0,600));if(m.method==='Runtime.exceptionThrown')console.log('EXCEPTION',m.params.exceptionDetails.exception?.description);}});
+c.stdio[4].on('data',b=>{buffer+=b;let i;while((i=buffer.indexOf('\0'))>=0){let m=JSON.parse(buffer.slice(0,i));buffer=buffer.slice(i+1);if(pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);}if(m.method==='Fetch.requestPaused')send('Fetch.failRequest',{requestId:m.params.requestId,errorReason:'Failed'},m.sessionId);if(m.method==='Runtime.consoleAPICalled' && ['warning','error'].includes(m.params.type))console.log('CONSOLE',m.params.args.map(a=>a.value||a.description).join(' ').slice(0,600));if(m.method==='Runtime.exceptionThrown')console.log('EXCEPTION',m.params.exceptionDetails.exception?.description);}});
 function send(method,params={},sessionId){return new Promise(resolve=>{pending.set(++next,resolve);c.stdio[3].write(JSON.stringify({id:next,method,params,sessionId})+'\0');});}
 (async()=>{
  const t=await send('Target.createTarget',{url:'about:blank'}),s=(await send('Target.attachToTarget',{targetId:t.result.targetId,flatten:true})).result.sessionId;
@@ -11,6 +11,24 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
  async function wait(expr){for(let i=0;i<240;i++){try{if(await ev(expr))return;}catch(e){if(i===239)throw e;}await new Promise(r=>setTimeout(r,150));}console.log(await ev('[document.title,document.body.innerText.slice(0,400),typeof yardRoom,typeof yardRoom===\u0022object\u0022 && yardRoom?.active]'));throw Error(expr);}
  await wait("typeof yardRoom!=='undefined' && !!yardRoom?.atlas?.screen");
 
+
+ async function checkHubStartup(){
+   const assert=(ok,why)=>{if(!ok)throw Error(why);};
+   assert(gameReady && gameAudio instanceof GameAudio && yardRoom.active,'Core initialization did not complete');
+   assert(byId('startup').hidden && getComputedStyle(byId('shipyard')).display==='none','Old menu or loading screen obstructs the hub');
+   assert(!byId('ship-view') && !byId('camera-view'),'Obsolete preview UI still exists');
+   assert(document.querySelectorAll('canvas[data-engine]').length===1,'Hub should use only the A-Frame renderer');
+   assert([...document.scripts].filter(s=>s.src).every(s=>new URL(s.src).searchParams.has('v')),'Scripts must bypass the old cached release');
+   byId('yard-controls').click();
+   assert(getComputedStyle(byId('shipyard')).display!=='none' && byId('yard-controls').getAttribute('aria-expanded')==='true','Settings do not open');
+   assert(byId('survey-world').options.length===10 && byId('upgrade-path').options.length>0,'Settings lost their game bindings');
+   byId('shipyard').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));
+   assert(getComputedStyle(byId('shipyard')).display==='none','Escape did not close Settings');
+   byId('yard-controls').click();byId('close-yard-controls').click();
+   assert(getComputedStyle(byId('shipyard')).display==='none' && yardRoom.active,'Back button did not return to the hub');
+   return {startup:true,oneRenderer:true,versionedScripts:true,settings:true};
+ }
+ console.log('Hub startup',await ev('('+checkHubStartup.toString()+')()'));
 
  async function checkMergedFlow(){
    noLoop();await playFromYard(false,true);noLoop();
@@ -67,4 +85,15 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    return {normal,pursuit,surface,combat:true,escape:true,restart:true,shipyard:true,gameOver:true};
  }
  console.log(await ev('('+checkMergedFlow.toString()+')()'));
+ // A missing p5 script fails before the body exists: preserve that error until DOM readiness.
+ await send('Fetch.enable',{patterns:[{urlPattern:'*vendor/p5.min.js*',requestStage:'Request'}]},s);
+ await send('Page.navigate',{url},s);
+ await wait("document.getElementById('startup')?.dataset.failed==='true' && !document.getElementById('startup-retry').hidden");
+ const failed=await ev("({message:byId('startup-message').textContent,oldMenuHidden:getComputedStyle(byId('shipyard')).display==='none'})");
+ if(!failed.message.includes('p5.min.js') || !failed.oldMenuHidden)throw Error('Missing script did not show a usable loading error: '+JSON.stringify(failed));
+ console.log('Missing-script recovery UI',failed);
+ await send('Fetch.disable',{},s);
+ await send('Page.navigate',{url},s);
+ await wait("typeof yardRoom!=='undefined' && !!yardRoom?.atlas?.screen && document.getElementById('startup').hidden");
+ console.log('Reload recovered the 3D hub');
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>c.kill());

@@ -482,6 +482,7 @@ function updatePirates(seconds) {
     }
 
     if (p.health <= 0) {
+      recordEnemyDefeat();
       ship.coinsCollected += 2;   // reward for taking a pirate down
       // TODO: explosion sound
       world.remove(p.body);

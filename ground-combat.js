@@ -36,6 +36,7 @@ class GroundCombat {
   node(h,name){return h.model.scene.getObjectByName(name);}
   targets(){return [...this.flight.outpost.guards,...this.flight.wildlife.animals.values()].filter(a=>a.model && /predator|hostile|guardian|mechanical protector/i.test(a.rig.ecologicalRole) && !/peaceful/i.test(a.rig.ecologicalRole));}
   hit(actor,damage){
+    if(actor.defeated)return;
     if(actor.soldier){
       const post=this.flight.outpost;
       post.raiseAlarm();
@@ -48,6 +49,7 @@ class GroundCombat {
     actor.hitUntil=this.flight.wildlife.time+.32;
     actor.groundHP=(actor.groundHP??(3+Math.ceil(actor.clearance)))-damage;
     if(actor.groundHP<=0){
+      actor.defeated=true;recordEnemyDefeat();
       if(actor.soldier){this.flight.outpost.removeGuard(actor);return;}
       this.flight.wildlife.defeated??=new Set();this.flight.wildlife.defeated.add(actor.key);
       this.flight.wildlife.remove(actor);

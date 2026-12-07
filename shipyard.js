@@ -6,8 +6,7 @@ pathLabels.hullflower = 'Living Hullflower';
 const byId = id => document.getElementById(id);
 let shipyardOpen = true;
 let draft, savedStarter, previewUpgrade, shownShip, flightModel, assemblyRequest;
-let previewScene, previewCamera, viewer;
-let cockpitView = false, yaw = 0.62, pitch = 0.27, buying = false;
+let buying = false;
 
 function designParts() {
   const selected = draft.components.map(id => partsById.get(id));
@@ -36,56 +35,12 @@ function listVariants() {
   fillSelect('upgrade-variant', choices);
 }
 
-function renderViewer() {
-  if (!viewer || !shownShip || !shipyardOpen) return;
-  const canvas = viewer.domElement;
-  const width = canvas.clientWidth, height = canvas.clientHeight;
-  if (!width || !height) return;
-  viewer.setSize(width, height, false);
-  previewCamera.aspect = width / height;
-  previewCamera.updateProjectionMatrix();
-  shownShip.rotation.set(0, 0, 0);
-  if (cockpitView) {
-    const seat = shownShip.getObjectByName('SEAT_CAMERA_ANCHOR');
-    seat.getWorldPosition(previewCamera.position);
-    seat.getWorldQuaternion(previewCamera.quaternion);
-    previewCamera.rotateY(yaw);
-    previewCamera.rotateX(pitch);
-  } else {
-    const bounds = shownShip.userData.previewBounds;
-    const center = bounds.getCenter(new THREE.Vector3());
-    const radius = bounds.getSize(new THREE.Vector3()).length() / 2;
-    const distance = radius * 1.06 / Math.sin(Math.min(previewCamera.fov * Math.PI / 360,
-      Math.atan(Math.tan(previewCamera.fov * Math.PI / 360) * previewCamera.aspect)));
-    previewCamera.position.set(Math.sin(yaw)*Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw)*Math.cos(pitch));
-    previewCamera.position.multiplyScalar(distance).add(center);
-    previewCamera.lookAt(center);
-  }
-  viewer.render(previewScene, previewCamera);
-}
-
-function setupViewer() {
-  const canvas = byId('ship-view');
-  viewer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  viewer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  previewScene = new THREE.Scene();
-  previewScene.background = new THREE.Color(0x101b29);
-  previewScene.add(new THREE.HemisphereLight(0xf1faff, 0x7590a6, 2));
-  const light = new THREE.DirectionalLight(0xffebcf, 2.5);
-  light.position.set(4,7,-4);
-  previewScene.add(light);
-  previewCamera = new THREE.PerspectiveCamera(48, 1, 0.025, 150);
-  let last;
-  canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); last = [e.clientX,e.clientY]; };
-  canvas.onpointermove = e => {
-    if (!last) return;
-    yaw += (last[0] - e.clientX) * 0.009;
-    pitch = Math.max(-1.15, Math.min(1.15, pitch + (e.clientY-last[1])*0.008));
-    last = [e.clientX,e.clientY];
-    renderViewer();
-  };
-  canvas.onlostpointercapture = () => { last = null; };
-  new ResizeObserver(renderViewer).observe(canvas);
+// The 3D hub owns the ship preview and uses A-Frame's existing renderer.
+function toggleYardSettings(open = !document.body.classList.contains('yard-menu')) {
+  document.body.classList.toggle('yard-menu', open);
+  byId('yard-controls').setAttribute('aria-expanded', String(open));
+  if (open) byId('close-yard-controls').focus();
+  else byId('yard-controls').focus();
 }
 
 function shopControls() {
@@ -114,7 +69,8 @@ function shopControls() {
   byId('play-ship').textContent = draftChanged ? 'Mini-planet rush (saved ship)' : 'Mini-planet rush';
   byId('yard-balance').textContent = progress.totalCoins + ' coins'+(progress.finalVictory?' · Final victory':'');
   byId('yard-inventory').textContent=Object.entries(progress.materials||{}).filter(([,n])=>n>0).map(([id,n])=>resourceTypes[id][0]+' '+n).join(', ') || 'No materials collected';
-  byId('use-ship').disabled = !shownShip || !!candidate || buying;
+  byId('use-ship').disabled = true;
+  byId('use-ship').textContent = 'Coming soon';
   byId('cancel-upgrade').disabled = !candidate || buying;
 }
 
@@ -124,7 +80,6 @@ async function showDraft() {
   yardRoom.display?.removeFromParent();yardRoom.part?.removeFromParent();
   releaseAssembly(shownShip);
   shownShip = null;
-  viewer?.clear();
   shopControls();
   byId('ship-title').textContent = draft.name;
   byId('ship-status').textContent = 'Fitting modules…';
@@ -148,9 +103,7 @@ async function showDraft() {
     if (request.signal.aborted) { releaseAssembly(model); return; }
     shownShip = model;
     model.userData.previewBounds = new THREE.Box3().setFromObject(model);
-    previewScene.add(model);
     dockShip();
-    renderViewer();
     byId('ship-title').textContent=usingFleet?special.displayName:draft.name;
     byId('ship-status').textContent = special ? (usingFleet?special.identity:'Fleet hull unavailable. Flying saved starter.') : catalog.paintPatterns[draft.paintPattern].label + ' · ' + draft.palette;
   } catch (error) {
@@ -238,7 +191,15 @@ async function openShipyard() {
   byId('survey-hud').hidden = true;
   releaseAssembly(flightModel);
   flightModel = null;
-  byId('shipyard').hidden = false;
+  byId('shipyard').hidden = false; // Only displayed when the Settings panel is opened.
+  document.body.classList.remove('yard-menu', 'hub-fallback');
+  setStartupState('Loading your 3D hub…');
+  byId('yard-controls').setAttribute('aria-expanded', 'false');
+  byId('yard-controls').onclick = () => toggleYardSettings();
+  byId('close-yard-controls').onclick = () => toggleYardSettings(false);
+  byId('shipyard').onkeydown = event => {
+    if (event.key === 'Escape' && yardRoom.active) toggleYardSettings(false);
+  };
   byId('distance').hidden = true;
   byId('game-over').hidden = true;
   byId('play-ship').disabled = true;
@@ -246,7 +207,6 @@ async function openShipyard() {
   byId('play-ship').onclick = () => playFromYard(false);
   try {
     if (!catalog) await readShipCatalog();
-    if (!viewer) setupViewer();
     savedStarter = getItem(STARTER_KEY) || atlasDesign();
     draft = structuredClone(savedStarter);
     previewUpgrade = null;
@@ -264,15 +224,7 @@ async function openShipyard() {
       previewUpgrade = null;
       showDraft();
     };
-    byId('use-ship').onclick = () => {
-      try { saveStarter(); shopControls(); byId('ship-status').textContent = 'Ship saved'; }
-      catch (error) { byId('ship-status').textContent = error.message; }
-    };
-    byId('camera-view').onclick = () => {
-      cockpitView = !cockpitView; yaw = cockpitView ? 0 : 0.62; pitch = cockpitView ? 0 : 0.27;
-      byId('camera-view').textContent = cockpitView ? 'Exterior view' : 'Cockpit view';
-      renderViewer();
-    };
+    byId('use-ship').onclick = () => notifySurvey('Coming soon');
     try { await setupFleet(); } catch(error) { console.warn("Fleet unavailable",error); }
     await showDraft();
     try {
@@ -291,12 +243,21 @@ async function openShipyard() {
       byId('yard-tour').onclick=tourYard;
       byId('yard-return').onclick=tourYard;
       byId('yard-equip').onclick=()=>chooseYard(yardIds[yardCard]);
-      byId('yard-controls').onclick=()=>{document.body.classList.toggle('yard-menu');renderViewer();};
       byId('cancel-launch').onclick=cancelRoomLaunch;
     }catch(error){console.warn('Asterline room unavailable',error);byId('ship-status').textContent='Hangar unavailable: '+error.message;}
   } catch (error) {
+    console.error('Opening the shipyard', error);
     byId('ship-status').textContent = 'Shipyard unavailable: ' + error.message + '. Basic flight is available.';
     byId('play-ship').disabled = false;
     byId('survey-ship').disabled = false;
   }
+  if (!yardRoom.active) {
+    document.body.classList.add('hub-fallback', 'yard-menu');
+    byId('close-yard-controls').hidden = true;
+    byId('yard-controls').hidden = true;
+  } else {
+    byId('close-yard-controls').hidden = false;
+    byId('yard-controls').hidden = false;
+  }
+  finishStartup();
 }

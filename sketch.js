@@ -34,6 +34,7 @@ let lastHudText;
 let lastVrHudText;
 let vrPanel;
 let vrCanvas;
+let gameReady = false;
 
 function setup() {
   noCanvas(); // A-Frame draws the scene. p5 runs the flight logic.
@@ -47,42 +48,61 @@ function setup() {
 }
 
 function startFlight() {
-  world = new AFrameP5.World('space');
-  world.enableWASD(false);
-  world.hideCursor();
-  world.setBackground(0, 0, 0);
-  // Read the rig's starting position after A-Frame applies its position attribute.
-  const rig = world.camera.holder;
-  if (rig.hasLoaded) prepareRun();
-  else rig.addEventListener('loaded', prepareRun, { once: true });
+  try {
+    world = new AFrameP5.World('space');
+    world.enableWASD(false);
+    world.hideCursor();
+    world.setBackground(0, 0, 0);
+    // Read the rig's starting position after A-Frame applies its position attribute.
+    const rig = world.camera.holder;
+    if (rig.hasLoaded) prepareRun();
+    else rig.addEventListener('loaded', prepareRun, { once: true });
+  } catch (error) {
+    console.error('Starting A-Frame', error);
+    setStartupState('Could not start the 3D scene: ' + error.message, true);
+  }
 }
 
-function prepareRun() {
-  launchPosition = world.camera.holder.object3D.position.clone();
-  distanceDisplay = select('#distance');
-  select('#restart').mousePressed(() => restartRun());
-  progress = loadProgress();
-  prepareCoins();
-  vrCanvas = createGraphics(768, 144);
-  const material = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(vrCanvas.canvas),
-    transparent: true, depthTest: false });
-  vrPanel = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.24), material);
-  vrPanel.position.set(0, -0.48, -1.6);
-  vrPanel.visible = false;
-  world.camera.cameraEl.object3D.add(vrPanel);
-  rushGame = new RushGame();
-  createStars();
-  prepareSurveyChart();
-  groundInputs();
-  byId('return-yard').onclick = openShipyard;
-  openShipyard();
+async function prepareRun() {
+  try {
+    setStartupState('Preparing your ship and 3D hub…');
+    launchPosition = world.camera.holder.object3D.position.clone();
+    distanceDisplay = select('#distance');
+    select('#restart').mousePressed(() => restartRun());
+    progress = loadProgress();
+    gameAudio = new GameAudio();
+    prepareCoins();
+    vrCanvas = createGraphics(768, 144);
+    const material = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(vrCanvas.canvas),
+      transparent: true, depthTest: false });
+    vrPanel = new THREE.Mesh(new THREE.PlaneGeometry(1.28, 0.24), material);
+    vrPanel.position.set(0, -0.48, -1.6);
+    vrPanel.visible = false;
+    world.camera.cameraEl.object3D.add(vrPanel);
+    rushGame = new RushGame();
+    feedback = new GameFeedback();
+    changeProgress(()=>true).catch(console.warn); // Migrate achievement status, without retroactive rewards.
+    createStars();
+    prepareSurveyChart();
+    groundInputs();
+    byId('return-yard').onclick = openShipyard;
+    gameReady = true;
+    await openShipyard();
+  } catch (error) {
+    gameReady = false;
+    console.error('Preparing the game', error);
+    setStartupState('Could not prepare the game: ' + error.message, true);
+  }
 }
 
 function draw() {
+  if (!gameReady) return; // setup may still be waiting for A-Frame or assets.
+  gameAudio?.tick();
+  feedback?.tick(Math.min(deltaTime/1000,.05));
   tickShipFlower(flightModel,Math.min(deltaTime/1000,.08));
   updateGroundCombat(Math.min(deltaTime/1000,.05));
   if(shipyardOpen) stopChaseNow(); // Jack: clean up the pirate chase
-  if(shipyardOpen){tickRoom(Math.min(deltaTime/1000,.08));return;}
+  if(shipyardOpen){if(!feedback?.dialog.open)tickRoom(Math.min(deltaTime/1000,.08));return;}
   if(!ship)return;
   vrPanel.visible = world.scene.is('vr-mode');
   if (ship.health === 0) { stopChaseNow(); return; } // Jack: clean up the pirate chase on game over
@@ -140,7 +160,9 @@ async function finishRun() {
     recordMessage = records.length ? 'New personal best in ' + records.join(' and ') + '!' : '';
     progress = { ...saved, totalCoins: saved.totalCoins + earned, highScore: Math.max(saved.highScore, score),
       bestDistance: Math.max(saved.bestDistance, meters) };
+    const unlocked=unlockAchievements(progress);
     storeItem(SAVE_KEY, progress);
+    showSavedFeedback([],unlocked);
   };
   select('#save-status').html('');
   try {

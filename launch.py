@@ -19,6 +19,13 @@ class PreviewServer(ThreadingHTTPServer):
         super().server_bind()
 
 
+class PreviewHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Local edits must not reuse an incompatible cached script.
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
+
 def main():
     os.chdir(Path(__file__).resolve().parent)
     try:
@@ -33,7 +40,7 @@ def main():
     for port in dict.fromkeys([preferred, *PORTS]):
         url = f"http://127.0.0.1:{port}/"
         try:
-            server = PreviewServer(("127.0.0.1", port), SimpleHTTPRequestHandler)
+            server = PreviewServer(("127.0.0.1", port), PreviewHandler)
         except OSError:
             try:
                 with opener.open(url + "index.html", timeout=1) as page:

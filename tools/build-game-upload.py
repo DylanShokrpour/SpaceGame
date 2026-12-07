@@ -12,7 +12,7 @@ out = root.parent / 'NYU-PlanetParade-Upload' / 'PlanetParade'
 packs = out / 'packs'
 packs.mkdir(parents=True, exist_ok=True)
 html = (root / 'index.html').read_text(encoding='utf-8')
-scripts = re.findall(r'<script src="\./([^"]+)"', html)
+scripts = [name.split('?', 1)[0] for name in re.findall(r'<script src="\./([^"]+)"', html)]
 scripts += ['survey-water-worker.js', 'planet-art/weather/weather-module.js',
             'wildlife/integration/modular-selection.js', 'wildlife/integration/regional-material-reference.js']
 for name in scripts + ['style.css']:
@@ -20,7 +20,7 @@ for name in scripts + ['style.css']:
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / name, dest)
 
-for audio in [root / 'Space.mp3', *(root / 'planet-art/original/public/music').glob('*.mp3')]:
+for audio in [root / 'Space.mp3', root / 'audio/victory.mp3', root / 'audio/achievement.mp3', root / 'audio/lobby.mp3', root / 'audio/click.mp3', root / 'audio/hit.wav', *(root / 'planet-art/original/public/music').glob('*.mp3')]:
     dest = out / audio.relative_to(root)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(audio, dest)

@@ -1,5 +1,5 @@
 const fs=require('fs'),os=require('os'),path=require('path'),{pathToFileURL}=require('url'),{spawn}=require('child_process');
-const c=spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--remote-debugging-pipe','--user-data-dir='+path.join(os.tmpdir(),'pp2-'+Date.now())],{stdio:['ignore','ignore','ignore','pipe','pipe']});
+const c=spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--autoplay-policy=no-user-gesture-required','--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--remote-debugging-pipe','--user-data-dir='+path.join(os.tmpdir(),'pp2-'+Date.now())],{stdio:['ignore','ignore','ignore','pipe','pipe']});
 let buffer='',next=0,pending=new Map();
 c.stdio[4].on('data',b=>{buffer+=b;let i;while((i=buffer.indexOf('\0'))>=0){let m=JSON.parse(buffer.slice(0,i));buffer=buffer.slice(i+1);if(pending.has(m.id)){pending.get(m.id)(m);pending.delete(m.id);}if(m.method==='Runtime.consoleAPICalled' && ['warning','error'].includes(m.params.type))console.log('CONSOLE',m.params.args.map(a=>a.value||a.description).join(' ').slice(0,600));if(m.method==='Runtime.exceptionThrown')console.log('EXCEPTION',m.params.exceptionDetails.exception?.description);}});
 function send(method,params={},sessionId){return new Promise(resolve=>{pending.set(++next,resolve);c.stdio[3].write(JSON.stringify({id:next,method,params,sessionId})+'\0');});}
@@ -60,6 +60,8 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
  async function checkFlight(){
    await playFromYard(false,true);
    noLoop();
+   await gameAudio.unlock();
+   if(!gameAudio.hitBuffer)throw Error('Impact sound unavailable');
    if(shipyardOpen || survey.active)throw Error('Expected rush');
    const model=PLANET_MODELS.find(p=>p.path.endsWith('/tollstone.glb'));
    const obstacle=new Planet(model,ship.position.x,ship.position.y,ship.position.z-65);
@@ -77,12 +79,18 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    obstacle.update(0);
    if(!obstacle.encounter.paid || ship.coinsCollected!==3)throw Error('Repeated toll');
    ship.position.set(obstacle.position.x,obstacle.position.y,obstacle.position.z);
-   const health=ship.health;
+   const health=ship.health,hitCount=gameAudio.hitCount || 0;
    updatePlanets(0);
    if(ship.health!==health-1 || !obstacle.damagedShip)throw Error('Rush damage');
+   if(gameAudio.hitCount!==hitCount+1)throw Error('Small planet collision did not play impact sound');
+   updatePlanets(0);
+   if(gameAudio.hitCount!==hitCount+1)throw Error('Small planet collision repeated impact sound');
+   if(gameAudio.music.volume>=gameAudio.volume || !Number.isFinite(gameAudio.hitGain))throw Error('Impact gain/music ducking');
+   gameAudio.duckUntil=0;gameAudio.tick();
+   if(gameAudio.music.volume!==gameAudio.volume)throw Error('Music did not restore after impact');
    restartRun();
    if(ship.coinsCollected || ship.fieldTime || obstacle.mesh || ship.health!==ship.maxHealth)throw Error('Restart');
-   return 'Rush launch, denied toll, single payment, damage and restart passed';
+   return 'Rush launch, denied toll, single payment, small-planet damage/audio and restart passed';
  }
  console.log(await ev('('+checkFlight.toString()+')()'));
  async function checkP5Simulation(){

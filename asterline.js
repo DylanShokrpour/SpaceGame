@@ -117,10 +117,10 @@ function dockShip(){
   }
 }
 function roomTheme(){return SurveyGeography.themes[yardRoom.mode==='survey'?yardRoom.choice:byId('survey-world').selectedIndex];}
-const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Use this ship','open-upgrades':'Upgrades','open-survey':'Destination','launch-survey':'Mini-planet rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
+const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Coming soon','open-upgrades':'Upgrades','open-survey':'Destination','launch-survey':'Mini-planet rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
 function roomLabel(spec){
   const {mesh}=spec,command=terminalCommand(spec),r=yardRoom,p=partsById.get(previewUpgrade?.partId),theme=roomTheme();
-  if(command==='use-ship' && Object.keys(progress.blueprintShips || {}).length)return 'Save / cycle fleet: '+(activeFleetShip()?.displayName || 'Starter');
+  if(command==='use-ship')return 'Coming soon';
   if(command==='planetary-motion')return gearDisplay?.planetary?.clip || 'Play animation';
   if(command==='planetary-prev')return '<';
   if(command==='planetary-next')return '>';
@@ -210,11 +210,8 @@ function roomAction(cmd,step){
   if(!r.active || buying || r.departing || yardBusy)return;
   if(cmd==='yard-tour'){tourYard();return;}
   if(tourHome)return;
-  if(cmd==='use-ship' && Object.keys(progress.blueprintShips || {}).length){
-    if(!activeFleetShip())saveStarter();
-    const control=byId('fleet-ship'), ids=Array.from(control.options).filter(o=>!o.disabled).map(o=>o.value);
-    control.value=ids[(ids.indexOf(control.value)+1)%ids.length];control.onchange();return;
-  }
+  playUIClick();
+  if(cmd==='use-ship'){notifySurvey('Coming soon');return;}
   if(cmd==='planetary-motion'){playPlanetaryMotion();return;}
   if(cmd.startsWith('planetary-')){
     browsePlanetary(cmd==='planetary-prev'?-1:cmd==='planetary-next'?1:0,cmd==='planetary-inspect');return;
@@ -274,7 +271,7 @@ function pressRoomRay(ray){
   const hit=ray.intersectObjects(rows.map(r=>r.mesh),true)[0];
   const atlasHit=!tourHome && ray.intersectObjects(yardRoom.atlas?.targets || [],false)[0];
   if(atlasHit && (!hit || atlasHit.distance<hit.distance)){
-    if(performance.now()-(yardRoom.lastPress || 0)>250){yardRoom.lastPress=performance.now();yardRoom.atlas.press(atlasHit);}
+    if(performance.now()-(yardRoom.lastPress || 0)>250){yardRoom.lastPress=performance.now();playUIClick();yardRoom.atlas.press(atlasHit);}
     return;
   }
   if(hit){

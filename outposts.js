@@ -236,6 +236,10 @@ class SurfaceOutpost {
   update(dt) {
     if(!this.site) return;
     this.distance=this.site.normal.distanceTo(this.flight.normal)*this.globe.radius;
+    if(this.distance<280 && !this.territoryAnnounced) {
+      this.territoryAnnounced=true;
+      recordTerritory(this);
+    }
     this.group.visible=this.distance<280;
     if(this.group.visible && !this.loading)this.loadScene().catch(e=>console.warn('Outpost unavailable',e));
     for(const guard of this.guards) {
