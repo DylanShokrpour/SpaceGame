@@ -6,6 +6,7 @@
   <title>Planet Parade</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./player-hud.css">
   <script src="./vendor/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.2.4/dist/aframe-physics-system.min.js"></script>
   <script src="./vendor/p5.min.js"></script>
@@ -21,7 +22,7 @@
   <script src="./survey-palette.js"></script>
   <script src="./survey-geography.js"></script>
   <script src="./survey-water.js"></script>
-<script src="./survey-terrain.js"></script>
+  <script src="./survey-terrain.js"></script>
   <script src="./survey-dressing.js"></script>
   <script src="./survey-lighting.js"></script>
   <script src="./exploration.js"></script>
@@ -35,7 +36,9 @@
   <script src="./wildlife-activity.js"></script>
   <script src="./rush-game.js"></script>
   <script src="./sketch.js"></script>
+  <script src="./player-hud.js"></script>
   <script src="./coin.js"></script>
+  <script src="./coin-combo.js"></script>
   <script src="./ship-assembly.js"></script>
   <script src="./ground-combat.js"></script>
   <script src="./ground-equipment.js"></script>
@@ -47,8 +50,29 @@
   <script src="./space-chase.js"></script>
 </head>
 <body>
-  <a-scene id="space" background="color: black" webxr="referenceSpaceType: local-floor"></a-scene>
+  <a-scene id="space" background="color: black" webxr="referenceSpaceType: local-floor" keyboard-shortcuts="enterVR: false"></a-scene>
   <nav id="hangar-tools"><button id="yard-controls">Ship controls</button> <button id="yard-return" hidden>Return to my shipyard</button> <button id="cancel-launch" hidden>Cancel launch</button><span>WASD to walk · Drag to look · Click a panel</span></nav>
+  
+  <details id="room-panel-guide">
+    <summary>Shipyard guide</summary>
+    <p>WASD to walk. Drag to look around. Click a panel to use it.</p>
+    <ul>
+      <li><strong>Ship panel:</strong> Generate a new ship or try a different paint job.
+        Choose Use this ship to save the design.</li>
+      <li><strong>Mini-planet rush:</strong> Start flying, dodge planets, and collect coins.
+        You can start with your current ship.</li>
+      <li><strong>Destination:</strong> Browse worlds and choose Set course.
+        To go straight to a planet, open Ship controls and choose Explore selected planet.</li>
+      <li><strong>Upgrades:</strong> Preview ship parts and check the coins and materials
+        needed to craft them.</li>
+      <li><strong>Galactic Discovery Atlas:</strong> Look for the blue terminal screen.
+        Choose Wildlife to see animals you've discovered, or Resource to see materials
+        you've collected.</li>
+      <li><strong>Ship controls:</strong> Open the full menu for ship setup,
+        destinations, ground equipment, and shipyard environments.</li>
+    </ul>
+  </details>
+  
   <main id="shipyard">
     <details><summary>Shipyard environments</summary><button id="yard-back" aria-label="Previous environment">Previous</button>
       <strong id="yard-name">Asterline</strong> <button id="yard-forward" aria-label="Next environment">Next</button>
@@ -62,6 +86,28 @@
       <button id="gear-prev">Previous item</button> <button id="gear-show">Inspect in hangar</button> <button id="gear-next">Next item</button>
       <button id="gear-craft" disabled>Craft / equip</button> <button id="meteor-inspect">Inspect Meteor Bloom</button> <span id="gear-status" role="status"></span></details>
     <div class="yard-heading"><h1>Shipyard</h1><span id="yard-balance">0 coins</span><span id="yard-inventory"></span></div>
+    
+    <details id="yard-guide">
+      <summary>Start Here</summary>
+      <p>Welcome to Planet Parade! This is the Shipyard. Your starter ship is ready to fly.</p>
+      <ul>
+        <li><strong>Want to fly?</strong> Choose Mini-planet rush. Steer with WASD, dodge planets, and collect coins.</li>
+        <li><strong>Want to explore?</strong> Pick a Destination and choose Explore selected planet. Land with E, then press F to get out and look for materials and wildlife.</li>
+      </ul>
+      <details>
+        <summary>What do the Shipyard buttons do?</summary>
+        <ul>
+          <li><strong>Generate another ship:</strong> Preview a new ship design.</li>
+          <li><strong>Reroll paint:</strong> Try a different paint job.</li>
+          <li><strong>Use this ship:</strong> Save the design you are previewing for your next flight.</li>
+          <li><strong>Active ship:</strong> Choose a ship from your fleet.</li>
+          <li><strong>Upgrades:</strong> Preview equipment and see which coins and materials it costs.</li>
+          <li><strong>Destination:</strong> Choose the type of planet to explore. You can leave Faction signal and World seed at their defaults for your first visit.</li>
+        </ul>
+      </details>
+      <button id="yard-guide-dismiss" type="button">Got it</button>
+    </details>
+
     <div class="yard-layout">
       <section class="ship-bay">
         <header><h2 id="ship-title">Atlas Courier</h2><button id="camera-view">Cockpit view</button></header>
@@ -84,12 +130,25 @@
         <div class="yard-actions"><button id="preview-upgrade">Preview</button><button id="cancel-upgrade" disabled>Cancel preview</button></div>
         <p id="upgrade-note"></p><button id="buy-upgrade" hidden>Buy &amp; equip</button>
         <button id="play-ship" disabled>Mini-planet rush</button>
+        <details>
+          <summary>How to Play</summary>
+          <p>Welcome to Planet Parade! Pilot your ship, collect coins, and explore worlds.</p>
+          <ul>
+            <li><strong>Mini-planet rush:</strong> Your ship flies forward automatically. Use W/S to move up or down and A/D to steer left or right. Dodge planets and collect coins.</li>
+            <li><strong>Ship health:</strong> The starter ship has 3 health. Collisions can drain it. At zero health, the run ends.</li>
+            <li><strong>Explore a planet:</strong> Pick a destination in the Shipyard, or press E when a survey world comes into range. Land to gather crafting materials and discover wildlife.</li>
+          </ul>
+        </details>
       </section>
     </div>
   </main>
   <aside id="survey-hud" hidden aria-label="Planet survey">
     <strong id="survey-title"></strong>
     <p id="survey-readout"></p>
+    <details id="survey-guide">
+      <summary>Controls &amp; exploration guide</summary>
+      <p id="survey-guide-text"></p>
+    </details>
     <div id="survey-buttons">
       <button id="survey-action" type="button"></button>
       <button id="survey-foot" type="button">Explore on foot · F</button>
@@ -108,5 +167,26 @@
     <button id="restart" type="button">Restart</button>
     <button id="return-yard" type="button">Shipyard</button>
   </section>
+
+  <script>
+    const yardGuide = document.getElementById('yard-guide');
+    const yardGuideKey = 'planet-parade-yard-guide-seen';
+
+    try {
+      yardGuide.open = localStorage.getItem(yardGuideKey) !== 'yes';
+    } catch {
+      yardGuide.open = true;
+    }
+
+    document.getElementById('yard-guide-dismiss').addEventListener('click', () => {
+      yardGuide.open = false;
+      try {
+        localStorage.setItem(yardGuideKey, 'yes');
+      } catch {
+        // The guide can still be closed if browser storage is unavailable.
+      }
+    });
+  </script>
+
 </body>
 </html>

@@ -136,7 +136,10 @@ class Spaceship {
   }
 
   get score() {
-    return this.encounterScore + Math.floor(this.distance) + this.coinsCollected * COIN_SCORE_BONUS;
+    return this.encounterScore
+      + Math.floor(this.distance)
+      + this.coinsCollected * COIN_SCORE_BONUS
+      + (this.comboBonus || 0);
   }
 
   readInput() {

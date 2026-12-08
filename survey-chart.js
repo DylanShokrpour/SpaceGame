@@ -78,6 +78,19 @@ function advanceSurvey(seconds) {
   surveyReadout();
 }
 
+const surveyIntroductions = {
+  LushForest: 'A green world with dense forests. Look for Living Vines.',
+  TropicalCoast: 'A world of islands and beaches. Look for Reef Pearls near shore.',
+  BioluminescentForest: 'A forest lit by glowing life. Look for Lumen Spores.',
+  VolcanicBadlands: 'A volcanic world with rocky terrain. Look for Ember Cores.',
+  RomanticHaven: 'A world of flowering landscapes. Look for Petal Resin.',
+  AlienWilderness: 'A world of strange terrain and life. Look for Ancient Minerals and Prism Crystals.',
+  StorybookSweetlands: 'A colorful world with unusual plants. Look for Star Sap.',
+  Stormlands: 'A stormy world. Look for Stormglass and check high ridges for Glacial Shards.',
+  GardenAfterRain: 'A rain-soaked garden world. Look for Rainbloom Nectar.',
+  DrownedKingdom: 'A submerged world with aquatic wildlife. Look for Tidal Glass.'
+};
+
 function surveyReadout() {
   const panel=byId('survey-hud'), visible=survey && !shipyardOpen && ship.health && (survey.active || survey.available);
   panel.hidden=!visible;
@@ -85,7 +98,16 @@ function surveyReadout() {
   const mode=survey.mode, g=survey.globe;
   const heading={preparing:'Mapping rivers and lakes',orbit:'Survey world in range',entry:'Atmospheric approach',flight:'Surface flight',landing:'Landing',
     parked:'Landed',walk:'On foot',liftoff:'Taking off',departure:'Leaving atmosphere'}[mode];
-  let readout=heading;
+    let readout = heading;
+    let guide = '';
+
+    if (mode === 'orbit') {
+      readout += `\nWorld type: ${g.theme.name}`;
+      readout += '\nPress E to explore, or keep flying.';
+    } else if (mode === 'parked' || mode === 'walk') {
+      guide = surveyIntroductions[g.theme.id] || '';
+    }
+
   if(['flight','landing','parked','walk','liftoff'].includes(mode)) {
     const site=g.landmarks[0].normal;
     const distance=Math.round(survey.normal.angleTo(site)*g.radius);
@@ -93,11 +115,70 @@ function surveyReadout() {
     const bearing=Math.atan2(site.dot(north.clone().cross(survey.normal)),site.dot(north));
     const direction=['N','NE','E','SE','S','SW','W','NW'][(Math.round(bearing*4/Math.PI)+8)%8];
     readout+=' · '+Math.round(survey.altitude)+' m above ground\n'+SurveyGeography.coordinates(survey.normal)+' · Landmark '+direction+' '+distance+' m';
-    if(mode==='walk') {
-      const range=Math.round(survey.normal.angleTo(survey.parkNormal)*g.radius);
-      readout+=' · Ship '+range+' m\nWASD move · ← → turn · Shift run';
-    } else if(mode==='flight') readout+='\nWASD fly · ← → turn · Space / C climb / descend · Shift boost';
+    if (mode === 'walk') {
+      const range = Math.round(survey.normal.angleTo(survey.parkNormal) * g.radius);
+      const gatherRange = 4 + equipmentTier('cockpit-tech');
+      readout += ` · Ship ${range} m`;
+      readout += '\nTo board: return within about 13 m of your ship.';
+      readout += '\nPress E when Board ship appears.';
+      guide += '\n\nOn foot';
+      guide += '\nW / S — Walk forward / backward';
+      guide += '\nA / D — Step left / right';
+      guide += '\n← / → — Turn left / right';
+      guide += '\nShift — Run';
+      guide += '\n\nGather materials';
+      guide += `\nGet within about ${gatherRange} m of a resource.`;
+      guide += '\nWhen Gather appears, press E to collect it.';
+      guide += '\nUse materials to craft ship upgrades and gear at the Shipyard.';
+      guide += '\n\nDiscover wildlife';
+      guide += '\nGet within 25 m, with less than 20 m of height difference.';
+      guide += '\nNearby wildlife is recorded automatically in the Discovery Atlas.';
+    } else if (mode === 'flight') {
+      const landingTips = {
+        TropicalCoast: 'Land near a beach to look for Reef Pearls.',
+        VolcanicBadlands: 'Land on solid rock to look for Ember Cores.',
+        Stormlands: 'Check high ridges for Glacial Shards.',
+        AlienWilderness: 'Look for rocky outcrops to find Prism Crystals.'
+      };
+
+      readout += '\n' + (landingTips[g.theme.id]
+        || 'Choose a landing spot. Different terrain can yield different materials.');
+
+      guide += '\n\nSurface flight';
+      guide += '\nW / S — Fly forward / backward';
+      guide += '\nA / D — Fly sideways';
+      guide += '\n← / → — Turn left / right';
+      guide += '\nSpace — Climb';
+      guide += '\nC — Descend';
+      guide += '\nShift — Boost';
+      guide += '\nE — Land to gather materials and discover wildlife on foot';
+    } else if (mode === 'parked') {
+      guide += '\n\nF — Get out to gather materials and discover wildlife';
+      guide += '\nE — Take off';
+    }
   }
+
+  if (mode === 'walk') {
+    let closestPredator = null;
+    let closestDistance = 25;
+
+    for (const animal of survey.wildlife.animals.values()) {
+      if (!animal.model || !/predator/.test(animal.rig.ecologicalRole)
+          || !animal.rig.animations.includes('Attack')) continue;
+
+      const distance = animal.normal.distanceTo(survey.normal) * g.radius;
+      if (distance < closestDistance) {
+        closestPredator = animal;
+        closestDistance = distance;
+      }
+    }
+
+    if (closestPredator) {
+      readout += `\nWarning: ${closestPredator.rig.displayName} nearby.`;
+      readout += '\nIt can attack. Keep your distance; the Atlas records it automatically.';
+    }
+  }
+
   const harvest=mode==='walk' && survey.resources.nearest;
   const post=survey.outpost;
   let outpostContact = '';
@@ -121,10 +202,13 @@ function surveyReadout() {
   lastSurveyReadout=key;
   byId('survey-title').textContent=g.theme.name+' · '+g.code;
   byId('survey-readout').textContent=readout;
+  byId('survey-guide-text').textContent = guide.trim();
+  byId('survey-guide').hidden = !guide.trim();
   const action=byId('survey-action'), exit=byId('survey-exit');
   action.hidden=!label;
   if(label) action.textContent=label+' · E';
   action.disabled=boardTooFar;
+  action.classList.toggle('gather-ready', Boolean(harvest) && !post.near);
   byId('survey-foot').hidden=mode!=='parked';
   exit.hidden=!survey.active || mode==='departure';
   exit.textContent=(surveyDirect?'Return to Shipyard':'Return to course')+' · Q';
