@@ -133,6 +133,12 @@ function resourceMesh(id){
     new THREE.IcosahedronGeometry(.26,1):new THREE.OctahedronGeometry(.36);
   const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:.32,flatShading:true}));
   if(shape==='stone')mesh.scale.set(.8,1.7,.85);
+  const gatherMarker = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.18),
+    new THREE.MeshBasicMaterial({ color: 0xffdc65 })
+  );
+  gatherMarker.position.y = 1.1 / mesh.scale.y;
+  mesh.add(gatherMarker);
   return mesh;
 }
 class SurveyResources {

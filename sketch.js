@@ -99,6 +99,16 @@ function keyPressed(event) {
     if (key.toLowerCase() === 'r') restartRun();
     return;
   }
+
+  if (!world.scene.is('vr-mode') && ['+', '=', '-'].includes(event?.key)
+      && !event.metaKey && !event.ctrlKey) {
+    const camera = world.camera.cameraEl;
+    const currentFov = camera.getAttribute('camera').fov;
+    const step = event.key === '-' ? 5 : -5;
+    camera.setAttribute('camera', 'fov', Math.max(45, Math.min(100, currentFov + step)));
+    return false;
+  }
+
   if (key.toLowerCase() === 'v')useFleetAbility();
   if (key.toLowerCase() === 'e') survey?.action();
   if (key.toLowerCase() === 'f') survey?.disembark();
@@ -161,8 +171,9 @@ async function finishRun() {
 }
 
 function updateHud() {
-  let message = 'Health ' + ship.health + '/' + ship.maxHealth + '   ·   ' + floor(ship.distance) + ' m';
-  message += '   ·   Score ' + ship.score + '   ·   Coins ' + ship.coinsCollected;
+  const flightStats = 'Health ' + ship.health + '/' + ship.maxHealth + '   ·   ' + floor(ship.distance) + ' m' 
+  + '   ·   Score ' + ship.score + '   ·   Coins ' + ship.coinsCollected;
+  let message = flightStats;
   if (ship.health === 0) {
     message = 'Game over · ' + floor(ship.distance) + ' m · Score ' + ship.score + ' · Coins ' + ship.coinsCollected;
     message += '\nBalance ' + progress.totalCoins + ' · Best ' + progress.bestDistance + ' m · High score ' + progress.highScore;
@@ -183,9 +194,22 @@ function updateHud() {
   }
   if (ship.health && !survey?.active && ship.distance < ship.encounterMessageUntil) message += '\n' + ship.encounterMessage;
   if(performance.now()<noticeUntil)message+='\n'+surveyNotice;
-  if (message !== lastHudText) {
-    lastHudText = message;
-    distanceDisplay.html(ship.health ? message : '');
+  let desktopNotice = ship.health
+    ? message.slice(flightStats.length).replace(/^[\s·]+/, '')
+    : '';
+
+  if (ship.health > 0 && chaseActive) {
+    const chaseHint = 'Survive until the timer ends.<br>'
+      + 'WASD to dodge · Tap Space to shoot the red-ringed rock.<br>'
+      + 'Big rocks take several hits · +2 coins per pirate down.';
+    desktopNotice = desktopNotice ? chaseHint + ' · ' + desktopNotice : chaseHint;
+  }
+
+  byId('distance').classList.toggle('chase-hint', chaseActive && ship.health > 0);
+
+  if (desktopNotice !== lastHudText) {
+    lastHudText = desktopNotice;
+    distanceDisplay.html(desktopNotice);
   }
   if (!vrPanel.visible || message === lastVrHudText) return;
   lastVrHudText = message;

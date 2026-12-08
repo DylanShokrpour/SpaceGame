@@ -51,7 +51,7 @@ class Coin {
     this.mesh = coinTemplate.clone(); // Mesh clones share the template's geometry and materials.
     this.position = createVector(x, y, z);
     this.mesh.position.set(x, y, z);
-    this.radius = PICKUP_RADIUS + .35*equipmentTier('cockpit-tech');
+    this.radius = PICKUP_RADIUS + 0.6 + 0.35 * equipmentTier('cockpit-tech');
     this.collected = false;
     world.scene.object3D.add(this.mesh);
   }
@@ -68,6 +68,7 @@ class Coin {
     if (this.collected) return;
     this.collected = true;
     ship.coinsCollected++;
+    registerCoinCombo();
     playPickup();
     this.remove();
   }

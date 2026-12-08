@@ -46,14 +46,29 @@ function recordSurvey(flight,status){
     return true;
   }).catch(error=>console.warn('Planet record unavailable',error));
 }
-function recordAnimal(animal,g){
-  if(animal.recorded)return;
-  animal.recorded=true;
-  const {species,rig}=animal;
-  atlasRecord('wildlife',species.seed,{name:discoveryName(species.seed,'')+' '+rig.displayName,
-    family:rig.family,habitat:animal.habitat,behavior:rig.ecologicalRole,appearance:species,
-    size:rig.generation?.sizeCategory || (animal.clearance>3?'large':animal.clearance<.6?'small':'medium'),
-    planet:g.theme.id+'/'+g.code});
+
+
+function recordAnimal(animal, g) {
+  if (animal.recorded) return;
+  animal.recorded = true;
+
+  const { species, rig } = animal;
+  const name = discoveryName(species.seed, '') + ' ' + rig.displayName;
+
+  atlasRecord('wildlife', species.seed, {
+    name,
+    family: rig.family,
+    habitat: animal.habitat,
+    behavior: rig.ecologicalRole,
+    appearance: species,
+    size: rig.generation?.sizeCategory
+      || (animal.clearance > 3 ? 'large' : animal.clearance < 0.6 ? 'small' : 'medium'),
+    planet: g.theme.id + '/' + g.code
+  }).then(added => {
+    if (added === true) {
+      notifySurvey(`New wildlife discovered: ${name} Â· Added to Discovery Atlas`);
+    }
+  });
 }
 
 // Encounter producers call these only after a real sighting or puzzle interaction.
@@ -136,10 +151,10 @@ class DiscoveryDesk{
     line(row?.name || 'Undiscovered',245,51,'white');
     if(row){
       const family=SurveyGeography.themes.find(t=>t.id===row.theme)?.name;
-      const details=row.theme?[family+' · '+row.climate+' · '+row.ocean+'% ocean   ·   '+row.status,
-        row.seed+'   ·   '+row.palette.name+'   ·   '+row.biomes.join(', '),[...row.resources.map(id=>resourceTypes[id]?.[0] || id),row.landmarks.length+' landmarks'].join(' · ')]:
-        this.category==='ancient'?[row.type+' · '+(row.solved?'Solved':'Explored'),row.planet+' · '+row.site,
-          [...row.fragments,...row.artifacts].join(', ')]:this.category==='wildlife'?[row.family+' · '+row.size+' · '+row.habitat,
+      const details=row.theme?[family+' ï¿½ '+row.climate+' ï¿½ '+row.ocean+'% ocean   ï¿½   '+row.status,
+        row.seed+'   ï¿½   '+row.palette.name+'   ï¿½   '+row.biomes.join(', '),[...row.resources.map(id=>resourceTypes[id]?.[0] || id),row.landmarks.length+' landmarks'].join(' ï¿½ ')]:
+        this.category==='ancient'?[row.type+' ï¿½ '+(row.solved?'Solved':'Explored'),row.planet+' ï¿½ '+row.site,
+          [...row.fragments,...row.artifacts].join(', ')]:this.category==='wildlife'?[row.family+' ï¿½ '+row.size+' ï¿½ '+row.habitat,
           row.planet,row.behavior]:[row.type,row.planet,row.note];
       details.forEach((t,i)=>{if(t)line(t,287+i*33,26,'#c1dde6');});
       if(this.category==='planet'){
@@ -155,7 +170,7 @@ class DiscoveryDesk{
         console.warn('Atlas preview',error);
       });
     }
-    line('‹ Previous record                                      Next record ›',420,30,'#90e5ed');
+    line('ï¿½ Previous record                                      Next record ï¿½',420,30,'#90e5ed');
     this.texture.needsUpdate=true;
   }
   async previewSpecies(row,version){
