@@ -55,6 +55,14 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    await changeProgress(s=>{s.materials[resource]=50});
    await chooseYard(e.id);if(yardRoom.environment?.id!==e.id)throw Error('Switch '+e.id+' '+byId('yard-message').textContent);
    if(loadProgress().materials[resource]!==0 || !yardRoom.display || !Number.isFinite(yardRoom.scale))throw Error('Dock or debit '+e.id);
+   const buttons=yardRoom.screens.filter(row=>row.owner.visible && row.spec.mesh.startsWith('SCREEN_ACTION_'));
+   for(const row of buttons){
+     const cap=row.button?.group,blue=row.mesh.material.color.clone();
+     if(!cap || cap.children.filter(p=>p.userData.buttonPart).length<2 || row.label?.parent!==cap)throw Error('Incomplete physical button '+e.id+'/'+row.spec.mesh);
+     pressRoomButton(row);tickRoomButtonPresses(.1);
+     if(!row.mesh.material.color.equals(blue) || !row.mesh.material.depthTest)throw Error('Physical face became an overlay '+e.id);
+   }
+   tickRoomButtonPresses(.6);
    const [x,y,z]=e.anchors.player_spawn.position;if(roomFloor(x,z,y)==null)throw Error('Spawn blocked '+e.id);
    startRoomLaunch(false);if(!yardRoom.launching || yardRoom.direct)throw Error('Rush routing');cancelRoomLaunch();
    if(e===d.environments[0]){

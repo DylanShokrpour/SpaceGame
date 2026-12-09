@@ -124,7 +124,7 @@ function selectUpgrade() {
   const previous = progress.ownedUpgrades?.[tierKey]?.designs?.[part.id];
   previewUpgrade = { path: part.upgradePath, tier: part.tier, partId: part.id, seed: previous?.seed ?? freshSeed(),
     palette: draft.palette, paintPattern: draft.paintPattern };
-  showDraft();
+  return showDraft();
 }
 
 async function buyUpgrade() {
@@ -197,6 +197,7 @@ async function openShipyard() {
   byId('yard-controls').setAttribute('aria-expanded', 'false');
   byId('yard-controls').onclick = () => toggleYardSettings();
   byId('close-yard-controls').onclick = () => toggleYardSettings(false);
+  byId('settings-upgrades').onclick = () => upgradeManifest.open();
   byId('shipyard').onkeydown = event => {
     if (event.key === 'Escape' && yardRoom.active) toggleYardSettings(false);
   };

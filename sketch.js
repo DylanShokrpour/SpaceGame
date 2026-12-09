@@ -81,6 +81,7 @@ async function prepareRun() {
     world.camera.cameraEl.object3D.add(vrPanel);
     rushGame = new RushGame();
     feedback = new GameFeedback();
+    upgradeManifest = new UpgradeManifest();
     changeProgress(()=>true).catch(console.warn); // Migrate achievement status, without retroactive rewards.
     createStars();
     prepareSurveyChart();
@@ -98,6 +99,8 @@ async function prepareRun() {
 function draw() {
   if (!gameReady) return; // setup may still be waiting for A-Frame or assets.
   gameAudio?.tick();
+  tickButtonPresses(Math.min(deltaTime/1000,.05));
+  upgradeManifest?.tick(Math.min(deltaTime/1000,.05));
   feedback?.tick(Math.min(deltaTime/1000,.05));
   tickShipFlower(flightModel,Math.min(deltaTime/1000,.08));
   updateGroundCombat(Math.min(deltaTime/1000,.05));

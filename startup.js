@@ -25,4 +25,12 @@ window.addEventListener('error', event => {
 window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('startup-retry').onclick = () => location.reload();
   if (startupFailure) setStartupState(startupFailure, true);
+  // Includes dynamic DOM buttons and keyboard clicks, alongside 3D press feedback.
+  document.addEventListener('click', event => {
+    const button = event.target.closest?.('button');
+    if (!button || button.disabled) return;
+    button.classList.add('ui-pressed');
+    clearTimeout(button.pressTimer);
+    button.pressTimer = setTimeout(() => button.classList.remove('ui-pressed'), 700);
+  }, true);
 });

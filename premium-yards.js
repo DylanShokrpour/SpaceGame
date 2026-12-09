@@ -19,7 +19,7 @@ function yardOffer(){
   const e=yardCatalog?.environments.find(e=>e.id===yardIds[yardCard]),s=loadProgress();
   if(!e)return {name:'Asterline',action:'Use Asterline',available:true};
   const id=yardResource(e),balance=s.materials[id] || 0,owned=s.ownedYards?.[e.id]===true;
-  return {name:e.name,image:e.preview.image,action:owned?'Use shipyard':'Unlock · '+e.unlock.quantity+' '+e.unlock.resourceName,
+  return {name:e.name,image:e.preview.image,action:owned?'Use shipyard':'Unlock - '+e.unlock.quantity+' '+e.unlock.resourceName,
     status:owned?'Owned':balance+' / '+e.unlock.quantity+' '+e.unlock.resourceName,available:owned || (!!id && balance>=e.unlock.quantity)};
 }
 function browseYard(step){
@@ -122,6 +122,7 @@ async function chooseYard(id,restore=false){
 
 function disposePremiumRoom(r){
   r.root.removeFromParent();
+  disposeRoomButtons(r);
   for(const row of r.screens)if(row.label){row.label.geometry.dispose();row.label.material.map.dispose();row.label.material.dispose();}
   for(const obj of r.shopMeshes || []){obj.geometry.dispose();obj.material.map?.dispose();obj.material.dispose();}
   for(const path of r.files)releaseWildlife(path);
@@ -137,12 +138,7 @@ function addYardSelector(room){
   room.gearPanel=new THREE.Group();
   room.gearPanel.position.set(p[0]-1.1,p[1]+1.14,p[2]-1.5);room.gearPanel.rotation.y=.45;
   room.root.add(room.gearPanel);
-  ['gear-prev','gear-craft','gear-next','planetary-prev','planetary-inspect','planetary-next','planetary-motion'].forEach((command,i)=>{
-    const w=i%3===1 || i===6?1.04:.19,h=.24;
-    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,.02),new THREE.MeshStandardMaterial({color:0x172e48}));
-    mesh.position.set(i===6?0:(i%3-1)*.64,-Math.floor(i/3)*.27,0);room.gearPanel.add(mesh);room.shopMeshes.push(mesh);
-    room.screens.push({owner:room.gearPanel,mesh,anchor:mesh,spec:{mesh:command,command,sizeMeters:[w,h],runtimeLayerOffsetMeters:.011}});
-  });
+  // Empty mount retained for existing model loaders; previews move into the manifest.
   ['yard-prev','yard-use','yard-next','yard-tour'].forEach((command,i)=>{
     const w=i===1 || i===3?1.04:.19,h=.24;
     const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,.02),new THREE.MeshStandardMaterial({color:0x172e48}));

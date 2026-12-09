@@ -1,6 +1,94 @@
 /* AI-assisted Asterline room. Layout coordinates are already in glTF metres. */
 let yardRoom={root:new THREE.Group(),nodes:new Map(),motion:new Map(),screens:[],off:[],active:false};
 const kitURL=new URL('./asterline/',document.baseURI);
+const roomButtonPresses=new Set();
+
+// Authored terminals bake their bevels and icons into a shared carrier mesh.
+// Separate only the triangles inside each button's anchor bounds, once at load.
+// This keeps the original artwork while letting the entire cap move as one piece.
+function buttonGeometryPart(source,indices){
+  const geometry=new THREE.BufferGeometry(),vertices=[...new Set(indices)],remap=new Map(vertices.map((v,i)=>[v,i]));
+  for(const [name,attribute] of Object.entries(source.attributes)){
+    const array=attribute.isInterleavedBufferAttribute?attribute.data.array:attribute.array;
+    const values=new array.constructor(vertices.length*attribute.itemSize);
+    const stride=attribute.isInterleavedBufferAttribute?attribute.data.stride:attribute.itemSize;
+    const offset=attribute.isInterleavedBufferAttribute?attribute.offset:0;
+    vertices.forEach((v,i)=>{for(let c=0;c<attribute.itemSize;c++)values[i*attribute.itemSize+c]=array[v*stride+offset+c];});
+    geometry.setAttribute(name,new THREE.BufferAttribute(values,attribute.itemSize,attribute.normalized));
+  }
+  geometry.setIndex(indices.map(i=>remap.get(i)));geometry.computeBoundingBox();geometry.computeBoundingSphere();
+  return geometry;
+}
+function prepareRoomButton(row){
+  if(row.button || !row.spec.command)return row.button;
+  // The small yard-selector boxes already have their own complete geometry.
+  if(row.anchor===row.mesh){row.button={group:row.mesh,rest:row.mesh.position.clone(),trim:[],age:0};return row.button;}
+  if(!row.spec.mesh.startsWith('SCREEN_ACTION_'))return null;
+  const cap=new THREE.Group();cap.name='Button cap '+row.spec.mesh;cap.userData.physicalButton=true;
+  row.anchor.add(cap);row.owner.updateWorldMatrix(true,true);
+  const inverse=new THREE.Matrix4().copy(row.anchor.matrixWorld).invert(),parts=[];
+  const [w,h]=row.spec.sizeMeters,point=new THREE.Vector3();
+  row.owner.traverse(mesh=>{
+    if(!mesh.isMesh || mesh.isSkinnedMesh || mesh.userData.buttonPart || mesh.name.startsWith('SCREEN_') || mesh.userData.uiLabel || Array.isArray(mesh.material))return;
+    const geometry=mesh.geometry,position=geometry.attributes.position;
+    if(!position || Object.keys(geometry.morphAttributes).length)return;
+    const matrix=new THREE.Matrix4().multiplyMatrices(inverse,mesh.matrixWorld),inside=[];
+    for(let i=0;i<position.count;i++){
+      point.fromBufferAttribute(position,i).applyMatrix4(matrix);
+      inside.push(Math.abs(point.x)<=w/2+.018 && Math.abs(point.y)<=h/2+.018 && point.z>=-.02 && point.z<=.018);
+    }
+    const selected=[],remaining=[],count=geometry.index?.count ?? position.count;
+    for(let i=0;i<count;i+=3){
+      const triangle=[0,1,2].map(k=>geometry.index?geometry.index.getX(i+k):i+k);
+      (triangle.every(v=>inside[v])?selected:remaining).push(...triangle);
+    }
+    if(selected.length)parts.push({mesh,geometry,matrix,selected,remaining});
+  });
+  const button={group:cap,trim:[],age:0};
+  for(const {mesh,geometry,matrix,selected,remaining} of parts){
+    const part=new THREE.Mesh(buttonGeometryPart(geometry,selected),mesh.material);
+    part.name=mesh.name+' button';part.userData.buttonPart=true;part.userData.buttonGeometry=true;
+    part.applyMatrix4(matrix);cap.add(part);
+    // Only the existing neon trim/icon changes color. The blue face stays blue.
+    if(/PHOSPHOR|TRACE|EMISSIVE/i.test(mesh.material.name)){
+      part.material=mesh.material.clone();part.userData.buttonMaterial=true;
+      button.trim.push({material:part.material,color:part.material.color.clone(),emissive:part.material.emissive?.clone()});
+    }
+    if(remaining.length){
+      mesh.geometry=buttonGeometryPart(geometry,remaining);
+      if(mesh.userData.buttonGeometry)geometry.dispose();
+      mesh.userData.buttonGeometry=true;
+    }else mesh.visible=false;
+  }
+  cap.attach(row.mesh);if(row.label)cap.attach(row.label);
+  // Start a little proud of the housing; the pressed face never sinks below it.
+  cap.position.z=.018;button.rest=cap.position.clone();row.button=button;
+  return button;
+}
+function pressRoomButton(row){
+  const button=prepareRoomButton(row);if(!button)return;
+  button.age=0;roomButtonPresses.add(button);
+}
+function tickRoomButtonPresses(dt){
+  for(const button of roomButtonPresses){
+    button.age+=dt;
+    const release=THREE.MathUtils.clamp((button.age-.18)/.32,0,1);
+    const amount=button.age<.07?button.age/.07:1-release*release*(3-2*release);
+    button.group.position.copy(button.rest);button.group.position.z-=.016*amount;
+    for(const trim of button.trim){
+      trim.material.color.copy(trim.color).lerp(UI_PRESS_RED,amount);
+      if(trim.emissive)trim.material.emissive.copy(trim.emissive).lerp(UI_PRESS_RED,amount);
+    }
+    if(button.age>=.5)roomButtonPresses.delete(button);
+  }
+}
+function disposeRoomButtons(room){
+  for(const row of room.screens)if(row.button)roomButtonPresses.delete(row.button);
+  room.root.traverse(mesh=>{
+    if(mesh.userData.buttonGeometry)mesh.geometry.dispose();
+    if(mesh.userData.buttonMaterial)mesh.material.dispose();
+  });
+}
 async function kitJSON(name){
   const r=await fetch(new URL(name,kitURL));if(!r.ok)throw Error(name+' '+r.status);return r.json();
 }
@@ -173,6 +261,7 @@ function renderRoomPanels(){
   }
   for(const row of r.screens){
     if(!row.owner.visible)continue;
+    prepareRoomButton(row);
     const text=roomLabel(row.spec);if(row.text===text)continue;row.text=text;
     if(!text){if(row.label)row.label.visible=false;continue;}
     const [w,h]=row.spec.sizeMeters;
@@ -180,7 +269,9 @@ function renderRoomPanels(){
       const c=document.createElement('canvas');c.width=512;c.height=Math.max(40,Math.round(512*h/w));
       row.ctx=c.getContext('2d');const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;
       row.label=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:texture,transparent:true,depthWrite:false,toneMapped:false}));
-      row.label.position.z=row.spec.runtimeLayerOffsetMeters+.0007;row.label.renderOrder=5;row.anchor.add(row.label);
+      row.label.position.z=row.spec.runtimeLayerOffsetMeters+.0007;row.label.renderOrder=5;
+      (row.button?.group || row.anchor).add(row.label);
+      row.label.userData.uiLabel=true;
     }
     row.label.visible=true;
     const ctx=row.ctx,{width,height}=ctx.canvas,[l,t,rr,b]=row.spec.labelSafeNormalized || [.04,.05,.96,.95],lines=text.split('\n');
@@ -192,6 +283,7 @@ function renderRoomPanels(){
   }
 }
 function roomMode(mode){
+  if(mode==='upgrade'){upgradeManifest?.open();return;}
   yardRoom.mode=mode;
   if(!yardRoom.environment)yardRoom.nodes.get('near-upgrade-panel').visible=mode!=='desk';
   if(mode==='survey')yardRoom.choice=byId('survey-world').selectedIndex;
@@ -211,12 +303,15 @@ function roomAction(cmd,step){
   if(cmd==='yard-tour'){tourYard();return;}
   if(tourHome)return;
   playUIClick();
+  if(cmd==='open-upgrades' || cmd.startsWith('inspect-') || cmd.startsWith('path-') || cmd.startsWith('variant-') || cmd==='confirm-selected-upgrade' && r.mode!=='survey'){
+    upgradeManifest?.open('ship',cmd.startsWith('inspect-')?cmd.slice(8):undefined);return;
+  }
   if(cmd==='use-ship'){notifySurvey('Coming soon');return;}
   if(cmd==='planetary-motion'){playPlanetaryMotion();return;}
   if(cmd.startsWith('planetary-')){
-    browsePlanetary(cmd==='planetary-prev'?-1:cmd==='planetary-next'?1:0,cmd==='planetary-inspect');return;
+    upgradeManifest?.open('ship');return;
   }
-  if(cmd.startsWith('gear-')){equipmentCommand(cmd);return;}
+  if(cmd.startsWith('gear-')){upgradeManifest?.open('ground');return;}
   if(cmd==='yard-prev'||cmd==='yard-next'){browseYard(cmd==='yard-prev'?-1:1);return;}
   if(cmd==='yard-use'){chooseYard(yardIds[yardCard]);return;}
   if(cmd==='return-terminal'){roomMode('desk');return;}
@@ -267,17 +362,19 @@ function moveInRoom(x,z,level){
 }
 function pressRoomRay(ray){
   if(!yardRoom.active)return;
-  const rows=yardRoom.screens.filter(r=>r.owner.visible&&(r.spec.command||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_DETAILS'||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_TITLE'&&yardRoom.mode==='upgrade'))));
+  if(upgradeManifest?.press(ray))return;
+  const rows=yardRoom.screens.filter(r=>visibleUIObject(r.owner)&&(r.spec.command||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_DETAILS'||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_TITLE'&&yardRoom.mode==='upgrade'))));
   const hit=ray.intersectObjects(rows.map(r=>r.mesh),true)[0];
   const atlasHit=!tourHome && ray.intersectObjects(yardRoom.atlas?.targets || [],false)[0];
   if(atlasHit && (!hit || atlasHit.distance<hit.distance)){
-    if(performance.now()-(yardRoom.lastPress || 0)>250){yardRoom.lastPress=performance.now();playUIClick();yardRoom.atlas.press(atlasHit);}
+    if(performance.now()-(yardRoom.lastPress || 0)>250){yardRoom.lastPress=performance.now();pressUIButton(atlasHit.object);playUIClick();yardRoom.atlas.press(atlasHit);}
     return;
   }
   if(hit){
     const row=rows.find(r=>r.mesh.getObjectById(hit.object.id));
     if(performance.now()-(yardRoom.lastPress || 0)<300)return;
     yardRoom.lastPress=performance.now();
+    pressRoomButton(row);
     roomAction(terminalCommand(row.spec) || (row.spec.mesh.endsWith('_TITLE')?'near-path':'near-choice'),row.anchor.worldToLocal(hit.point.clone()).x<0?-1:1);return;
   }
   if(!world.scene.is('vr-mode')||yardRoom.launching||ray.ray.direction.y>=-.1)return;
@@ -306,6 +403,9 @@ function enterRoom(){
   if(r.environment){const spawn=r.environment.anchors.player_spawn;
     rig.rotation.y=spawn.viewForwardGLTF?Math.atan2(-spawn.viewForwardGLTF[0],-spawn.viewForwardGLTF[2]):THREE.MathUtils.degToRad(spawn.yawDegrees||0);}
   r.atlas=new DiscoveryDesk(r);
+  // Retire duplicate upgrade displays; every entrance opens the same manifest.
+  if(r.nodes.has('upgrade-hologram'))r.nodes.get('upgrade-hologram').visible=false;
+  for(const row of r.screens)if(['upgrade_terminal','crafting_terminal'].includes(row.spec.station))row.owner.visible=false;
   if(r.environment){
     const anchor=r.nodes.get('architecture').getObjectByName('atlas_terminal');
     anchor.add(r.atlas.root);r.atlas.root.position.set(0,0,0);
@@ -314,9 +414,13 @@ function enterRoom(){
   rig.position.fromArray(r.layout.playerSpawn.position);yardHeight();
   function listen(el,event,fn){el.addEventListener(event,fn);r.off.push(()=>el.removeEventListener(event,fn));}
   listen(world.scene,'enter-vr',yardHeight);listen(world.scene,'exit-vr',yardHeight);
-  for(const hand of [world.camera.leftHand,world.camera.rightHand])listen(hand,'triggerdown',()=>{
-    const ray=hand.components.raycaster?.raycaster;if(ray)pressRoomRay(ray);
-  });
+  for(const hand of [world.camera.leftHand,world.camera.rightHand]){
+    listen(hand,'triggerdown',()=>{const ray=hand.components.raycaster?.raycaster;if(ray)pressRoomRay(ray);});
+    listen(hand,'gripdown',()=>upgradeManifest?.grab(hand));
+    listen(hand,'gripup',()=>upgradeManifest?.release(hand));
+    listen(hand,'controllerdisconnected',()=>upgradeManifest?.release(hand));
+  }
+  listen(world.scene,'exit-vr',()=>upgradeManifest?.release());
   const canvas=world.scene.canvas;let down;
   listen(canvas,'pointerdown',e=>{down=[e.clientX,e.clientY];});
   listen(canvas,'pointerup',e=>{
@@ -331,6 +435,7 @@ function enterRoom(){
   vrPanel.visible=false;document.body.classList.add('in-hangar');dockShip();renderRoomPanels();
 }
 function leaveRoom(keepRoom=false){
+  upgradeManifest?.close();
   clearGearDisplay();
   const r=yardRoom;if(!r.active)return;
   for(const fn of r.off.splice(0))fn();for(const m of r.motion.values())m.mixer.stopAllAction();
@@ -343,6 +448,7 @@ function leaveRoom(keepRoom=false){
 }
 function startRoomLaunch(direct){
   const r=yardRoom;if(tourHome||yardBusy||r.launching||buying||byId(direct?'survey-ship':'play-ship').disabled)return;
+  upgradeManifest?.close();
   const p=r.layout.launchPolicy;r.direct=direct;r.launching=true;byId('shipyard').inert=true;roomMode('desk');
   if(r.environment){r.remaining=premiumClip(r,true);byId('cancel-launch').hidden=false;return;}
   r.motion.get(p.doorAssetInstance).mixer.stopAllAction();

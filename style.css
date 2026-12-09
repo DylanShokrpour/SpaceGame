@@ -4,6 +4,8 @@ body {
   color: white;
   font-family: system-ui, sans-serif;
 }
+button { transition:transform .1s,background-color .1s,border-color .1s,box-shadow .1s; }
+button:active:not(:disabled),button.ui-pressed { transform:translateY(4px) scale(.97);background-color:#592134 !important;border-color:#ff4667 !important;color:#f3fcff !important;box-shadow:inset 0 4px 8px #0007,0 0 10px #ff466788; }
 
 /* One passive feedback layer; it never captures flight or VR input. */
 #feedback-layer { position:fixed;inset:0;z-index:9;pointer-events:none;font-family:system-ui,sans-serif; }
@@ -101,6 +103,7 @@ body {
 .in-hangar #hangar-tools{position:fixed;top:12px;left:12px;z-index:8;display:flex;gap:.6rem;align-items:center;font:14px system-ui}
 #hangar-tools button,#hangar-tools span{background:#122438;color:#edf9ff;border:1px solid #548fa7;border-radius:6px;padding:.5rem .8rem}
 #shipyard[hidden],body:not(.yard-menu) #shipyard{display:none}
+#shipyard [hidden]{display:none !important}
 .yard-menu #shipyard{inset:64px 16px 16px auto;width:min(760px,calc(100vw - 32px));padding:24px;border:1px solid #548fa7;border-radius:14px;background:#0a1629f5;box-shadow:0 12px 48px #0009}
 .yard-menu .yard-layout{grid-template-columns:1fr}
 .yard-menu .yard-heading{margin-top:20px}
