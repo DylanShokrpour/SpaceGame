@@ -137,7 +137,10 @@ class Spaceship {
   }
 
   get score() {
-    return this.encounterScore + Math.floor(this.distance) + this.coinsCollected * COIN_SCORE_BONUS;
+    return this.encounterScore
+      + Math.floor(this.distance)
+      + this.coinsCollected * COIN_SCORE_BONUS
+      + (this.comboBonus || 0);
   }
 
   readInput() {
@@ -165,6 +168,12 @@ class Spaceship {
       this.fieldX = this.fieldY = 0;
       this.fieldSpeed = 1;
     }
+    // Jack: soft edges. Pushing outward fades out over the last 1.5 m, so the edge feels like resistance, not a wall.
+    const soft = (room) => Math.max(0, Math.min(1, room / 1.5));
+    if (direction.x > 0) direction.x *= soft(FLIGHT_HALF_WIDTH - this.x);
+    if (direction.x < 0) direction.x *= soft(this.x + FLIGHT_HALF_WIDTH);
+    if (direction.y > 0) direction.y *= soft(FLIGHT_HALF_HEIGHT - this.y);
+    if (direction.y < 0) direction.y *= soft(this.y + FLIGHT_HALF_HEIGHT);
     const pull=spaceEvent?.pull();
     const nextX = constrain(this.x + ((pull?.x || 0) + this.fieldX)*seconds + direction.x * step, -FLIGHT_HALF_WIDTH, FLIGHT_HALF_WIDTH);
     const nextY = constrain(this.y + ((pull?.y || 0) + this.fieldY)*seconds + direction.y * step, -FLIGHT_HALF_HEIGHT, FLIGHT_HALF_HEIGHT);

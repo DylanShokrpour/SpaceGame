@@ -117,7 +117,7 @@ class GameAudio {
       this.stopLobby();this.music.pause();this.current=key;
       if(key!=='lobby')this.music.src=key==='space'?'Space.mp3':`planet-art/original/public/music/${key}.mp3`;
     }
-    if(!this.enabled || document.hidden) {this.stopLobby();this.music.pause();return;}
+    if(!this.enabled || document.hidden || window.gamePaused) {this.stopLobby();this.music.pause();return;}
     if(key==='lobby') {this.music.pause();this.startLobby();}
     else if(this.music.paused && !this.playing) {
       this.playing=this.music.play().catch(()=>{}).finally(()=>{this.playing=null;});
