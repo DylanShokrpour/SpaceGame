@@ -148,6 +148,10 @@ function startWarp() {
 }
 
 function updateWarp(seconds) {
+  // after the jump, wait quietly for the shipyard to load (don't touch the camera again)
+  if (warp.done) {
+    return;
+  }
   warp.time += seconds;
   let t = warp.time;
   let total = WARP_CHARGE + WARP_JUMP + WARP_FLASH;
@@ -193,6 +197,7 @@ async function arriveAtBase() {
   stopChaseNow();
   await finishRun();          // same saving as game over: coins, materials, score, records
   await openShipyard();       // also hides the game over screen
+  world.camera.cameraEl.setAttribute('camera', 'fov', w.fov);   // and once more, in case anything changed it meanwhile
   warp = null;
   w.flash.style('transition', 'opacity 0.8s');
   w.flash.style('opacity', '0');
