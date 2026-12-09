@@ -228,11 +228,12 @@ function playWhoosh() {
 
 
 // =====================================================
-// red glow at the side of the screen when the ship is near the edge of the flight area
+// red glow at the side of the screen when the ship is near the edge of the flight area, during a chase
 // =====================================================
 function updateEdgeGlow() {
   makePauseElements();
-  let show = !shipyardOpen && ship && ship.health > 0 && !survey?.active && !world.scene.is('vr-mode');
+  // only during a pirate chase (the flight edges matter most while dodging)
+  let show = chaseActive && !shipyardOpen && ship && ship.health > 0 && !survey?.active && !world.scene.is('vr-mode');
   // 0 = far from the edge, 1 = touching it
   let near = edge => show ? constrain(1 - edge / EDGE_WARNING, 0, 1) : 0;
   edgeGlow.left.style('opacity', String(near(ship ? ship.x + FLIGHT_HALF_WIDTH : 99)));
