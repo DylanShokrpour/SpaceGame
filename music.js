@@ -32,7 +32,7 @@
     const track=tracks[theme];
     const src=track?'planet-art/original/public/music/'+track+'.mp3':'Space.mp3';
     if(src!==current){current=src;audio.src=src;}
-    if(!enabled || document.hidden){audio.pause();return;}
+    if(!enabled || document.hidden || window.gamePaused){audio.pause();return;} // Jack: also quiet while paused
     if(audio.paused)audio.play().catch(()=>{});
   }
   function unlock(){enabled=true;tick();}
@@ -40,4 +40,5 @@
   window.addEventListener('keydown',unlock);
   document.addEventListener('visibilitychange',tick);
   settings();setInterval(tick,1000);
+  window.refreshMusic=tick; // Jack: lets the pause menu stop and restart the music at once
 })();

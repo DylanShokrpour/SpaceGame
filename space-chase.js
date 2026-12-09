@@ -283,10 +283,11 @@ function checkForChase() {
 
 function updateBanner() {
   if (chaseTimer < WARNING_TIME) {
-    chaseBanner.html('WARNING: PIRATES INCOMING!');
+    chaseBanner.html('WARNING: PIRATES INCOMING!<br><span style="font-size:18px">Press SPACE to shoot</span>');
   } else {
     let timeLeft = Math.ceil(CHASE_LENGTH - chaseTimer);
-    chaseBanner.html('PIRATES: ' + pirates.length + '   |   escape in ' + timeLeft + 's');
+    chaseBanner.html('PIRATES: ' + pirates.length + '   |   escape in ' + timeLeft + 's' +
+                     '<br><span style="font-size:16px; opacity:0.8">SPACE: fire</span>');
   }
 }
 

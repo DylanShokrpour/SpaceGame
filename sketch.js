@@ -79,6 +79,7 @@ function prepareRun() {
 }
 
 function draw() {
+  if (updatePauseAndWarp()) return; // Jack: pause menu and the jump back to base freeze the game
   tickShipFlower(flightModel,Math.min(deltaTime/1000,.08));
   updateGroundCombat(Math.min(deltaTime/1000,.05));
   if(shipyardOpen) stopChaseNow(); // Jack: clean up the pirate chase
@@ -88,11 +89,13 @@ function draw() {
   if (ship.health === 0) { stopChaseNow(); return; } // Jack: clean up the pirate chase on game over
   const seconds = min(deltaTime / 1000, 0.05);
   rushGame.update(seconds);
+  updateEdgeGlow(); // Jack: red glow near the edge of the flight area
   if (!shipyardOpen) updateHud();
 }
 
 function keyPressed(event) {
   if (shipyardOpen || !ship || event?.repeat) return;
+  if (gamePaused || warp) return; // Jack: no game keys while paused or jumping (Esc: see pause-warp.js)
   if (chaseActive) return; // Jack: no landing in the middle of a pirate chase
   if (key.toLowerCase() === 'p') testChase(); // Jack: P = start a pirate chase (testing)
   if (ship.health === 0) {
