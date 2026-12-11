@@ -14,3 +14,5 @@ CODEX-INTEGRATION.md
 .cursor/
 .github/copilot-instructions.md
 /ai-docs/
+/document
+.DS_Store
