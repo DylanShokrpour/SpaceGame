@@ -54,6 +54,13 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    post.raiseAlarm();await post.backup;
    if(!post.alerted || post.guards.length<=count)throw Error('No backup');
    post.near=terminal;await post.interact();
+   const door=post.doors.find(d=>d.item.role==='secured vault doorway');
+   const leaf=door.model.scene.getObjectByName('DOOR_LEFT'),closed=leaf.position.clone();
+   if(!post.vaultOpening || door.open)throw Error('Vault door skipped its animation');
+   post.updateModelAnimations(.75);
+   if(leaf.position.distanceTo(closed)<.001 || door.open)throw Error('Vault door did not move during opening');
+   post.updateModelAnimations(3);
+   if(!door.open || post.vaultOpening)throw Error('Vault door stayed locked after opening');
    const firstCombat=new GroundCombat(flight);
    for(const guard of [...post.guards]){
      firstCombat.hit(guard,99);firstCombat.hit(guard,99);
@@ -63,6 +70,8 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    }
    firstCombat.close();
    post.near=vault;await post.interact();await post.interact();
+   if(!post.cacheOpening)throw Error('Salvage lid skipped its animation');
+   post.updateModelAnimations(3);
    const id=loadProgress().outpostClaims[post.key];
    if(!id || id==='celestial-sovereign' || Object.keys(loadProgress().blueprintShips).length!==1)throw Error('Invalid reward');
    await setupFleet();byId('fleet-ship').value=id;await byId('fleet-ship').onchange();
@@ -118,6 +127,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    fort.securityTick(combat,target,.1);await fort.backup;
    if(!combat.incoming.length)throw Error('Sentinel did not fire');
    fort.near=fort.interactions.find(i=>i.item.role==='terminal');await fort.interact();
+   fort.updateModelAnimations(3);
    const fired=combat.incoming.length;combat.time+=6;fort.securityTick(combat,target,.1);
    if(combat.incoming.length!==fired)throw Error('Disabled turret fired');
    fort.near=fort.interactions.find(i=>i.item.role==='vault-objective');

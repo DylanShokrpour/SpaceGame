@@ -71,6 +71,7 @@ class SurfaceOutpost {
     this.blockers = [];
     this.decks = [];
     this.doors = [];
+    this.modelAnimations = new Map();
     this.devices=[];
     this.nextScan=0;
     this.alerted=false;
@@ -176,10 +177,21 @@ class SurfaceOutpost {
         this.devices.push(device);
         if(item.assetId==='security-shield-generator'){this.field=device;this.playDevice(device,'Hold');}
       }
-      if(item.role==='door')this.openModel(model);
-      if (item.role?.includes('door')) this.doors.push({item,model});
+      if(item.role?.includes('door')){
+        const open=item.role==='door';
+        const door={item,model,open};
+        if(open)this.poseOpen(model);
+        else for(const name of ['DOOR_LEFT','DOOR_RIGHT']){
+          const panel=mesh.getObjectByName(name);
+          if(panel)this.blockers.push(panel);
+        }
+        this.doors.push(door);
+      }
       if(item.role==='projector')this.projector=model;
-      if (item.approachNode && ['terminal','inner terminal','resource-chest','vault-objective'].includes(item.role)) this.interactions.push({item,model});
+      if (item.approachNode && ['terminal','inner terminal','resource-chest','vault-objective'].includes(item.role)){
+        if(['resource-chest','vault-objective'].includes(item.role) && progress.outpostClaims?.[this.key] && !this.victoryRun)this.poseOpen(model);
+        this.interactions.push({item,model});
+      }
     }
     for (const anchor of this.layout.spawnAnchors.filter(a=>a.role==='patrol').slice(0,2)) {
       if (this.flight.closed) return;
@@ -266,6 +278,7 @@ class SurfaceOutpost {
   }
   update(dt) {
     if(!this.site) return;
+    this.updateModelAnimations(dt);
     for(const actor of this.fallenGuards){
       actor.mixer.update(dt);
       actor.actionTime-=dt;
@@ -402,7 +415,7 @@ class SurfaceOutpost {
   blocksStep(from,to){
     if(!this.ready || this.distance>this.site.radius+4)return false;
     const p=this.localPoint(from),q=this.localPoint(to);
-    if(!this.unlocked && this.doors.some(({item})=>item.role==='secured vault doorway' &&
+    if(this.doors.some(({item,open})=>item.role==='secured vault doorway' && !open &&
       Math.hypot(q.x-item.positionM[0],q.z-item.positionM[2])<1.25))return true;
     const y=this.flight.floor(from)-this.site.height+.65;
     p.y=y;q.y=y;
@@ -426,17 +439,58 @@ class SurfaceOutpost {
   }
   get label() {
     if(!this.near)return '';
+    if(this.vaultOpening)return 'Vault door opening';
+    if(this.cacheOpening)return 'Opening salvage cache';
     if(this.near.item.role.includes('terminal'))return this.unlocked?'Security disabled':'Disable vault security';
     if(this.victoryRun && !progress.finalVictory)return 'Secure final fortress';
     if(progress.outpostClaims?.[this.key])return 'Salvage already recovered';
     return this.near.item.role==='resource-chest'?'Open resource case':'Search secured vault';
   }
-  openModel(model) {
-    const clip=model.animations.find(c=>/open|unlock|activate/i.test(c.name));
+  get vaultOpening() {
+    return this.unlocked && this.doors.some(door=>door.item.role==='secured vault doorway' && !door.open);
+  }
+  poseOpen(model) {
+    const clip=THREE.AnimationClip.findByName(model.animations,'Open');
     if(!clip)return;
     const mixer=new THREE.AnimationMixer(model.scene);
-    const action=mixer.clipAction(clip);
-    action.setLoop(THREE.LoopOnce,1);action.clampWhenFinished=true;action.play();mixer.update(clip.duration);
+    this.playModelClip(mixer,clip);
+    mixer.update(clip.duration);
+  }
+  playModelClip(mixer,clip) {
+    const action=mixer.clipAction(clip).reset().setLoop(THREE.LoopOnce,1);
+    action.clampWhenFinished=true;
+    action.play();
+    return action;
+  }
+  animateModel(model,names,done) {
+    if(this.modelAnimations.has(model))return;
+    const clips=names.map(name=>THREE.AnimationClip.findByName(model.animations,name)).filter(Boolean);
+    if(!clips.length){done?.();return;}
+    const mixer=new THREE.AnimationMixer(model.scene);
+    const action=this.playModelClip(mixer,clips[0]);
+    this.modelAnimations.set(model,{mixer,action,clips,index:0,left:clips[0].duration,done});
+  }
+  updateModelAnimations(dt) {
+    for(const [model,animation] of this.modelAnimations){
+      let remaining=dt;
+      while(remaining>=0){
+        const step=Math.min(animation.left,remaining);
+        animation.mixer.update(step);
+        animation.left-=step;
+        remaining-=step;
+        if(animation.left>1e-7)break;
+        const next=animation.clips[++animation.index];
+        if(!next){
+          this.modelAnimations.delete(model);
+          animation.done?.();
+          break;
+        }
+        animation.action.stop();
+        animation.action=this.playModelClip(animation.mixer,next);
+        animation.left=next.duration;
+      }
+      model.scene.updateWorldMatrix(true,true);
+    }
   }
   async reveal(shipId,container){
     const blueprint=this.loot.blueprints.find(b=>b.shipId===shipId);
@@ -447,23 +501,32 @@ class SurfaceOutpost {
       await authoredModel(postBase,item.glb);
     if(this.flight.closed){releaseAssembly(model.scene);return;}
     if(this.projector){
-      this.openModel(this.projector);
+      this.animateModel(this.projector,['Activate']);
       this.projector.scene.getObjectByName(blueprint.fit.mount).add(model.scene);
       model.scene.scale.setScalar(blueprint.fit.uniformScale);
       model.scene.position.fromArray(blueprint.fit.offsetAfterScalingM);
     }else container.scene.getObjectByName(item.mount)?.add(model.scene);
   }
   async interact() {
-    if(!this.near || this.busy)return;
+    if(!this.near || this.busy || this.cacheOpening)return;
     const {item,model}=this.near;
     if(item.role.includes('terminal')){
-      this.notice='Vault security disabled';
+      if(this.unlocked)return;
       this.unlocked=true;this.alerted=false;
       for(const device of this.devices)this.playDevice(device,'Disable');
-      for(const door of this.doors)this.openModel(door.model);
-      this.openModel(model);return;
+      this.notice=this.vaultOpening?'Vault door opening…':'Vault security disabled';
+      for(const door of this.doors){
+        if(door.open)continue;
+        this.animateModel(door.model,['Unlock','Open'],()=>{
+          door.open=true;
+          if(!this.vaultOpening)this.notice='Vault entrance open';
+        });
+      }
+      this.animateModel(model,['Unlock']);
+      return;
     }
     if(item.role==='vault-objective' && !this.unlocked){this.notice='Use the security terminal first';return;}
+    if(item.role==='vault-objective' && this.vaultOpening){this.notice='Wait for the vault door to open';return;}
     if(this.guards.length || this.backup){this.notice='Defeat the guards to access the container';return;}
     this.busy=true;
     try {
@@ -506,11 +569,15 @@ class SurfaceOutpost {
       if(this.flight.closed)return;
       const title=victory?'Celestial Sovereign unlocked':count?'+'+count+' '+resourceTypes[reward][0]
         :'Blueprint: '+(fleetList.find(hull=>hull.id===reward)?.displayName || reward);
-      this.openModel(model);
-      this.notice=title+(coins?' · +'+coins+' coins':'');
-      notifySurvey(this.notice);
-      playPickup();
-      if(reward && !count)await this.reveal(reward,model);
+      this.cacheOpening=true;
+      this.notice='Opening salvage cache…';
+      this.animateModel(model,['Unlock','Open'],()=>{
+        this.cacheOpening=false;
+        this.notice=title+(coins?' · +'+coins+' coins':'');
+        notifySurvey(this.notice);
+        playPickup();
+        if(reward && !count)this.reveal(reward,model).catch(error=>console.warn('Salvage preview unavailable',error));
+      });
     }catch(error){
       if(!this.recovered)this.notice='Salvage could not be saved. Try again.';
       console.warn('Outpost salvage unavailable',error);
@@ -518,6 +585,8 @@ class SurfaceOutpost {
   }
   clear(){
     for(const guard of [...this.guards,...this.fallenGuards])this.removeGuard(guard);
+    for(const animation of this.modelAnimations.values())animation.mixer.stopAllAction();
+    this.modelAnimations.clear();
     releaseAssembly(this.group);
   }
 }

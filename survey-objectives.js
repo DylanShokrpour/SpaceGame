@@ -41,6 +41,7 @@ function fieldDirection(flight, target, label) {
 
 function outpostObjective(flight) {
   const post=flight.outpost;
+  if(post.cacheOpening)return 'Opening salvage cache…';
   if(post.recovered || progress.outpostClaims?.[post.key] && !post.finalObjectiveAvailable) {
     return 'Outpost secured. Return to your ship.';
   }
@@ -53,6 +54,7 @@ function outpostObjective(flight) {
   if(terminal && !post.unlocked) {
     return fieldDirection(flight,post.approachNormal(terminal.item),'Disable security');
   }
+  if(post.vaultOpening)return 'Vault door opening…';
   if(post.guards.length) {
     const closest=post.guards.reduce((a,b)=>a.normal.distanceToSquared(flight.normal)<=b.normal.distanceToSquared(flight.normal)?a:b);
     return fieldDirection(flight,closest.normal,`Clear guards (${post.guards.length} left)`);
