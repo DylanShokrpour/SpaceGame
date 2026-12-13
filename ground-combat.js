@@ -401,5 +401,14 @@ function groundInputs(){
     notifySurvey(item.name);
   }
   right.addEventListener('gripdown',()=>cycle('right'));left.addEventListener('gripdown',()=>cycle('left'));
-  window.addEventListener('keydown',e=>{if(!e.repeat && (e.code==='Digit1'||e.code==='Digit2'))cycle(e.code==='Digit1'?'right':'left');});
+  window.addEventListener('keydown',e=>{
+    if(e.code==='Space'){
+      const combat=active();
+      if(!combat || world.scene.is('vr-mode') || e.target?.closest?.('button,input,select,textarea,summary,[contenteditable]'))return;
+      e.preventDefault();
+      if(!e.repeat && combat.charge==null){combat.trigger(true);combat.trigger(false);}
+      return;
+    }
+    if(!e.repeat && (e.code==='Digit1'||e.code==='Digit2'))cycle(e.code==='Digit1'?'right':'left');
+  });
 }

@@ -116,7 +116,7 @@ function paintSurveyGuide(mode, introduction, material) {
   if(mode==='walk')content.push(
     ['Movement',['W / S to walk forward or back','A / D or arrow keys to turn','Z / X to sidestep','Shift to run',
       'VR: Left stick to move, right stick to snap-turn']],
-    ['Defense',['Left-click to attack. Hold right-click to block with an equipped shield.',
+    ['Defense',['Click or tap Space to attack. Hold right-click to block with an equipped shield.',
       'VR: Right trigger to fire, swing equipped blades, and left trigger to block.',
       'Board your ship to restore suit health.']],
     ['Gather materials',[`Get within about ${gatherRange} m of a deposit.`,'Press E or VR A when Gather appears.',
@@ -196,7 +196,7 @@ function surveyReadout() {
       metrics.push(['Outpost',post.layout.name+' · '+point.direction+' '+Math.round(point.distance)+' m']);
     } else metrics.push(['Outpost','No signal near this approach']);
   }
-  const hint=onFoot && !survey.combatUsed ? 'Left-click to attack. Use the reticle with a carbine.'
+  const hint=onFoot && !survey.combatUsed ? 'Click or tap Space to attack. Use the reticle with a carbine.'
     : mode==='flight' ? surveyLandingTips[g.theme.id] || 'Choose a landing spot. Terrain affects which materials you can find.' : '';
   let warning=onFoot && post.near && !post.recovered ? post.notice || '' : '';
   if(onFoot && !warning){
