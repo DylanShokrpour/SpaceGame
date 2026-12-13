@@ -80,6 +80,7 @@ async function prepareRun() {
     vrPanel.visible = false;
     world.camera.cameraEl.object3D.add(vrPanel);
     rushGame = new RushGame();
+    world.scene.addEventListener('enter-vr', () => rushGame.restoreBank());
     feedback = new GameFeedback();
     upgradeManifest = new UpgradeManifest();
     changeProgress(()=>true).catch(console.warn); // Migrate achievement status, without retroactive rewards.
@@ -113,7 +114,11 @@ function draw() {
   }
   if(!ship)return;
   vrPanel.visible = world.scene.is('vr-mode');
-  if (ship.health === 0) { stopChaseNow(); return; } // Jack: clean up the pirate chase on game over
+  if (ship.health === 0) {
+    stopChaseNow();
+    rushGame.restoreBank();
+    return;
+  }
   const seconds = min(deltaTime / 1000, 0.05);
   rushGame.update(seconds);
   updateEdgeGlow(); // Jack: red glow near the edge of the flight area
