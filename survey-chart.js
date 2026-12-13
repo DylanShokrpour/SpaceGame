@@ -123,8 +123,9 @@ function surveyReadout() {
       readout += '\nPress E when Board ship appears.';
       guide += '\n\nOn foot';
       guide += '\nW / S — Walk forward / backward';
-      guide += '\nA / D — Step left / right';
-      guide += '\n← / → — Turn left / right';
+      guide += '\nA / D or ← / → — Turn left / right';
+      guide += '\nZ / X — Step left / right';
+      guide += '\nVR — Left stick to move, right stick to snap turn';
       guide += '\nShift — Run';
       guide += '\n\nGather materials';
       guide += `\nGet within about ${gatherRange} m of a resource.`;
@@ -146,8 +147,9 @@ function surveyReadout() {
 
       guide += '\n\nSurface flight';
       guide += '\nW / S — Fly forward / backward';
-      guide += '\nA / D — Fly sideways';
-      guide += '\n← / → — Turn left / right';
+      guide += '\nA / D or ← / → — Turn left / right';
+      guide += '\nZ / X — Fly sideways';
+      guide += '\nVR — Left stick to move, right stick to turn or change altitude';
       guide += '\nSpace — Climb';
       guide += '\nC — Descend';
       guide += '\nShift — Boost';

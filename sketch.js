@@ -106,7 +106,11 @@ function draw() {
   tickShipFlower(flightModel,Math.min(deltaTime/1000,.08));
   updateGroundCombat(Math.min(deltaTime/1000,.05));
   if(shipyardOpen) stopChaseNow(); // Jack: clean up the pirate chase
-  if(shipyardOpen){if(!feedback?.dialog.open)tickRoom(Math.min(deltaTime/1000,.08));return;}
+  if(shipyardOpen){
+    if(feedback?.dialog.open)yardRoom.walk?.reset();
+    else tickRoom(Math.min(deltaTime/1000,.08));
+    return;
+  }
   if(!ship)return;
   vrPanel.visible = world.scene.is('vr-mode');
   if (ship.health === 0) { stopChaseNow(); return; } // Jack: clean up the pirate chase on game over

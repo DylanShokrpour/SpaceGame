@@ -31,14 +31,15 @@
   <script src="./modular-wildlife.js?v=20261209-physical-buttons"></script>
   <script src="./survey-wildlife.js?v=20261209-physical-buttons"></script>
   <script src="./survey-orbital-art.js?v=20261209-physical-buttons"></script>
-  <script src="./survey-flight.js?v=20261209-physical-buttons"></script>
-  <script src="./survey-chart.js?v=20261209-physical-buttons"></script>
+  <script src="./movement-controls.js?v=shared-walking"></script>
+  <script src="./survey-flight.js?v=shared-walking"></script>
+  <script src="./survey-chart.js?v=shared-walking"></script>
   <script src="./space-events.js?v=20261209-physical-buttons"></script>
   <script src="./feedback.js?v=20261209-physical-buttons"></script>
   <script src="./discovery-atlas.js?v=20261209-physical-buttons"></script>
   <script src="./wildlife-activity.js?v=20261209-physical-buttons"></script>
   <script src="./rush-game.js?v=20261209-physical-buttons"></script>
-  <script src="./sketch.js?v=20261209-physical-buttons"></script>
+  <script src="./sketch.js?v=shared-walking"></script>
   <script src="./player-hud.js?v=20261209-physical-buttons"></script>
   <script src="./coin.js?v=20261209-physical-buttons"></script>
   <script src="./coin-combo.js?v=20261209-physical-buttons"></script>
@@ -47,7 +48,7 @@
   <script src="./ground-equipment.js?v=20261209-physical-buttons"></script>
   <script src="./planetary-upgrades.js?v=20261209-physical-buttons"></script>
   <script src="./premium-yards.js?v=20261209-physical-buttons"></script>
-  <script src="./asterline.js?v=hangar-survey"></script>
+  <script src="./asterline.js?v=hangar-pace"></script>
   <script src="./outposts.js?v=ship-and-gear"></script>
   <script src="./shipyard.js?v=ship-and-gear"></script>
   <script src="./upgrade-manifest.js?v=ship-and-gear"></script>
@@ -65,10 +66,11 @@
     </div>
   </section>
   <a-scene id="space" background="color: black" webxr="referenceSpaceType: local-floor" keyboard-shortcuts="enterVR: false"></a-scene>
-  <nav id="hangar-tools"><button id="yard-controls">Settings</button> <button id="yard-return" hidden>Return to my shipyard</button> <button id="cancel-launch" hidden>Cancel launch</button><span>WASD to walk · Drag to look · Click a panel</span></nav>
+  <nav id="hangar-tools"><button id="yard-controls">Settings</button> <button id="yard-return" hidden>Return to my shipyard</button> <button id="cancel-launch" hidden>Cancel launch</button><span>W/S to walk · A/D to turn · Click a panel</span></nav>
   <details id="room-panel-guide">
     <summary>Shipyard guide</summary>
-    <p>WASD to walk. Drag to look around. Click a panel to use it.</p>
+    <p>Use W/S to walk forward and back, A/D or the arrow keys to turn, Z/X to step sideways, and Shift to move faster. Drag to look around and click a panel to use it.</p>
+    <p>In VR, move with the left stick and snap-turn with the right stick. Point and pull the trigger to use panels or teleport to the floor.</p>
     <ul>
       <li><strong>Ship panel.</strong> Preview a new ship design or try a different paint job.
         The save control currently reads Coming soon.</li>

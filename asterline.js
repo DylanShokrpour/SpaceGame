@@ -2,6 +2,7 @@
 let yardRoom={root:new THREE.Group(),nodes:new Map(),motion:new Map(),screens:[],off:[],active:false};
 const kitURL=new URL('./asterline/',document.baseURI);
 const roomButtonPresses=new Set();
+const HANGAR_MOVEMENT = {...WALK_MOVEMENT, speed:2.4, boost:4.2};
 
 // Authored terminals bake their bevels and icons into a shared carrier mesh.
 // Separate only the triangles inside each button's anchor bounds, once at load.
@@ -365,11 +366,41 @@ function roomFloor(x,z,level){
   }
   return floor;
 }
-function yardHeight(){world.camera.holder.object3D.position.y=yardRoom.floor+(world.scene.is('vr-mode')?0:yardRoom.layout.playerSpawn.standingEyeHeight-yardRoom.eyeOffset);}
+function yardHeight(){world.camera.holder.object3D.position.y=yardRoom.viewFloor+(world.scene.is('vr-mode')?0:yardRoom.layout.playerSpawn.standingEyeHeight-yardRoom.eyeOffset);}
 function moveInRoom(x,z,level){
-  const floor=roomFloor(x,z,level);if(floor===null)return;
+  const floor=roomFloor(x,z,level);if(floor===null)return false;
   const rig=world.camera.holder.object3D,eye=world.scene.camera.getWorldPosition(new THREE.Vector3());
-  rig.position.x+=x-eye.x;rig.position.z+=z-eye.z;yardRoom.floor=floor;yardHeight();
+  rig.position.x+=x-eye.x;rig.position.z+=z-eye.z;yardRoom.floor=floor;
+  return true;
+}
+function resetRoomWalk(){
+  yardRoom.walk.reset();
+  yardRoom.viewFloor=yardRoom.floor;
+  yardHeight();
+}
+function teleportInRoom(x,z,level){
+  if(moveInRoom(x,z,level))resetRoomWalk();
+}
+function walkInRoom(seconds){
+  const r=yardRoom,rig=world.camera.holder.object3D,camera=world.scene.camera;
+  const {yaw}=r.walk.update(seconds,HANGAR_MOVEMENT,world.scene.is('vr-mode'));
+  const eye=camera.getWorldPosition(new THREE.Vector3());
+  if(yaw){
+    // A room-scale headset may be offset from the rig's origin. Turn around the player.
+    rig.rotateY(yaw);
+    const turnedEye=camera.getWorldPosition(new THREE.Vector3());
+    rig.position.x+=eye.x-turnedEye.x;rig.position.z+=eye.z-turnedEye.z;
+  }
+  const forward=camera.getWorldDirection(new THREE.Vector3());
+  forward.y=0;
+  if(forward.lengthSq()<.001)forward.set(0,0,-1).applyQuaternion(rig.quaternion);
+  forward.normalize();
+  const right=new THREE.Vector3(-forward.z,0,forward.x);
+  r.walk.step(seconds,(ahead,side)=>moveInRoom(
+    eye.x+forward.x*ahead+right.x*side,eye.z+forward.z*ahead+right.z*side,r.floor
+  ));
+  r.viewFloor=easeWalkingHeight(r.viewFloor,r.floor,seconds);
+  yardHeight();
 }
 function pressRoomRay(ray){
   if(!yardRoom.active)return;
@@ -395,7 +426,7 @@ function pressRoomRay(ray){
     for(let distance=.15;distance<=12;distance+=.1){
       ray.ray.at(distance,point);
       const floor=roomFloor(point.x,point.z,point.y);
-      if(floor!==null && Math.abs(point.y-floor)<.11){moveInRoom(point.x,point.z,floor);return;}
+      if(floor!==null && Math.abs(point.y-floor)<.11){teleportInRoom(point.x,point.z,floor);return;}
     }
     return;
   }
@@ -403,7 +434,7 @@ function pressRoomRay(ray){
     const point=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-level),new THREE.Vector3());
     if(!point || point.distanceTo(ray.ray.origin)>12)continue;
     const floor=roomFloor(point.x,point.z,level);
-    if(floor!==null&&Math.abs(floor-level)<.36){moveInRoom(point.x,point.z,level);return;}
+    if(floor!==null&&Math.abs(floor-level)<.36){teleportInRoom(point.x,point.z,level);return;}
   }
 }
 function enterRoom(){
@@ -422,9 +453,10 @@ function enterRoom(){
     anchor.add(r.atlas.root);r.atlas.root.position.set(0,0,0);
     for(const a of r.environment.animations.filter(a=>a.loop))for(const [id,m] of r.motion)if(m.file===a.asset)runYardClip(id,a.clip,true);
   }
-  rig.position.fromArray(r.layout.playerSpawn.position);yardHeight();
+  r.walk=new MovementControls();
+  rig.position.fromArray(r.layout.playerSpawn.position);resetRoomWalk();
   function listen(el,event,fn){el.addEventListener(event,fn);r.off.push(()=>el.removeEventListener(event,fn));}
-  listen(world.scene,'enter-vr',yardHeight);listen(world.scene,'exit-vr',yardHeight);
+  listen(world.scene,'enter-vr',resetRoomWalk);listen(world.scene,'exit-vr',resetRoomWalk);
   for(const hand of [world.camera.leftHand,world.camera.rightHand]){
     listen(hand,'triggerdown',()=>{const ray=hand.components.raycaster?.raycaster;if(ray)pressRoomRay(ray);});
     listen(hand,'gripdown',()=>upgradeManifest?.grab(hand));
@@ -460,6 +492,7 @@ function leaveRoom(keepRoom=false){
 function startRoomLaunch(direct){
   const r=yardRoom;if(tourHome||yardBusy||r.launching||buying||byId(direct?'survey-ship':'play-ship').disabled)return;
   upgradeManifest?.close();
+  r.walk.reset();
   const p=r.layout.launchPolicy;r.direct=direct;r.launching=true;byId('shipyard').inert=true;roomMode('desk');
   if(r.environment){r.remaining=premiumClip(r,true);byId('cancel-launch').hidden=false;return;}
   r.motion.get(p.doorAssetInstance).mixer.stopAllAction();
@@ -488,14 +521,11 @@ function tickRoom(dt){
     }
     return;
   }
-  if(!world.scene.is('vr-mode')&&!document.body.classList.contains('yard-menu')){
-    const dx=Number(keyIsDown('KeyD'))-Number(keyIsDown('KeyA'));
-    const dz=Number(keyIsDown('KeyW'))-Number(keyIsDown('KeyS'));
-    if(dx||dz){
-      const eye=world.scene.camera.getWorldPosition(new THREE.Vector3()),f=world.scene.camera.getWorldDirection(new THREE.Vector3());f.y=0;f.normalize();
-      const right=f.clone().cross(new THREE.Vector3(0,1,0));f.multiplyScalar(dz).addScaledVector(right,dx).normalize().multiplyScalar(3*dt);
-      moveInRoom(eye.x+f.x,eye.z+f.z,r.floor);
-    }
+  if(document.body.classList.contains('yard-menu'))r.walk.reset();
+  else {
+    // Limit movement per step on slow frames when checking the floor and blockers.
+    const steps=Math.ceil(dt/.04);
+    for(let i=0;i<steps;i++)walkInRoom(dt/steps);
   }
   if(r.part)r.part.rotation.y+=dt*.55;
   r.refresh=(r.refresh||0)-dt;if(r.refresh<=0){renderRoomPanels();r.refresh=.25;}
