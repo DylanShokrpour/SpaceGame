@@ -50,9 +50,14 @@ class GroundCombat {
     actor.groundHP=(actor.groundHP??(3+Math.ceil(actor.clearance)))-damage;
     if(actor.groundHP<=0){
       actor.defeated=true;recordEnemyDefeat();
-      if(actor.soldier){this.flight.outpost.removeGuard(actor);return;}
+      if(actor.soldier){
+        this.flight.outpost.removeGuard(actor);
+        notifySurvey('Guard defeated · '+this.flight.outpost.guards.length+' remaining');
+        return;
+      }
       this.flight.wildlife.defeated??=new Set();this.flight.wildlife.defeated.add(actor.key);
       this.flight.wildlife.remove(actor);
+      notifySurvey((actor.rig.displayName || 'Hostile wildlife')+' defeated');
     }
   }
   push(actor,direction,meters){
@@ -76,6 +81,7 @@ class GroundCombat {
     }catch(error){console.warn('Ground effect unavailable',id,error);}
   }
   strike(h,actor,charged,point){
+    this.flight.combatUsed=true;
     const id=h.id;
     if(id==='thornweaver-blade' && charged){
       if(actor.rig.generation?.encounter!=='landmark')actor.slowUntil=this.flight.wildlife.time+3/(1+actor.clearance*.3);
@@ -148,9 +154,13 @@ class GroundCombat {
     const charged=this.time-this.charge>.48;this.charge=null;
     if(h.item.category==='sword'){if(!h.vr)this.startSwing(h,charged);return;}
     if(this.time<this.nextAttack)return;
-    const muzzle=this.node(h,'muzzle'),pos=this.point(muzzle),dir=this.aim(muzzle);
+    const muzzle=this.node(h,'muzzle'),pos=this.point(muzzle);
+    const camera=world.scene.camera;
+    const dir=h.vr ? this.aim(muzzle) : this.root.worldToLocal(camera.getWorldPosition(new THREE.Vector3())
+      .addScaledVector(camera.getWorldDirection(new THREE.Vector3()),12)).sub(pos).normalize();
     const kind=h.id.split('-')[0].replace('sporelight','spore').replace('tideburst','tide');
     const shot={pos,dir,kind,charged,life:1.8};this.shots.push(shot);
+    this.flight.combatUsed=true;
     this.effect('fx-'+kind+'-bolt',pos,shot.life,shot);
     if(kind!=='tide')this.effect(kind==='xeno'?'fx-xeno-fold':'fx-spore-muzzle',pos,.3);
     this.nextAttack=this.time+(kind==='tide'?.75:.36);gearClip(h.model,'Fire');
@@ -166,11 +176,14 @@ class GroundCombat {
         if(t<best && line.at(t,new THREE.Vector3()).distanceTo(a.group.position)<Math.max(.35,a.clearance)){best=t;target=a;}
       }
       if(target)line.at(best,pos);
+      if(this.flight.outpost.wallBetween(from,pos)){shot.life=0;continue;}
       if(!target && pos.length()>this.flight.globe.radius+this.flight.floor(pos.clone().normalize()))continue;
       this.effect('fx-'+kind+'-impact',pos);shot.life=0;
       if(kind==='tide'){
         if(charged)this.effect('fx-tide-wide-splash',pos,1);
-        for(const a of this.targets())if(a.group.position.distanceTo(pos)<(charged?4:2)){this.push(a,dir,2);this.hit(a,2);}
+        for(const a of this.targets())if(a.group.position.distanceTo(pos)<(charged?4:2) && !this.flight.outpost.wallBetween(pos,a.group.position)){
+          this.push(a,dir,2);this.hit(a,2);
+        }
       }else if(target){
         if(kind==='xeno'){this.effect('fx-xeno-afterimage',pos);this.push(target,dir,charged?5:3);}
         else {this.effect('fx-spore-mark',pos,2,target.group);target.slowUntil=this.flight.wildlife.time+.6;}
@@ -248,10 +261,13 @@ class GroundCombat {
     this.takeHit();
   }
   takeHit(){
-    if(!ship.health || this.hurtUntil>this.time)return;
+    if(this.flight.mode!=='walk' || !ship.health || this.hurtUntil>this.time)return;
     this.hurtUntil=this.time+1.25;
-    ship.health--;
-    if(!ship.health)finishRun();
+    this.flight.playerHealth--;
+    if(this.flight.playerHealth<=0){
+      this.flight.board(true);
+      notifySurvey('Suit health depleted. Recovered aboard your ship.');
+    }
   }
   shieldHit(from,to){
     const h=this.hands.left;if(!this.block || !h?.model)return false;
@@ -301,7 +317,9 @@ class GroundCombat {
         for(const a of this.targets())if(a.group.position.distanceTo(center)<3)this.push(a,a.group.position.clone().sub(center).normalize(),3);
       }
     }
-    this.guardianBolts(dt);this.projectiles(dt);
+    this.guardianBolts(dt);
+    if(this.flight.mode!=='walk')return;
+    this.projectiles(dt);
     for(const e of this.effects){
       e.life-=dt;
       if(e.follow?.life<=0 || e.follow?.isObject3D && !e.follow.parent)e.life=0;
@@ -330,29 +348,40 @@ let groundCombat;
 function updateGroundCombat(dt){
   const walking=!shipyardOpen && ship?.health>0 && survey?.mode==='walk';
   if(groundCombat && (!walking || survey!==groundCombat.flight)){groundCombat.close();groundCombat=null;}
-  if(walking){groundCombat??=new GroundCombat(survey);groundCombat.tick(dt);}
+  if(walking){
+    groundCombat??=new GroundCombat(survey);
+    groundCombat.tick(dt);
+    if(survey.mode!=='walk'){groundCombat.close();groundCombat=null;}
+  }
 }
 function groundInputs(){
   const right=world.camera.rightHand,left=world.camera.leftHand;
-  right.addEventListener('triggerdown',()=>groundCombat?.trigger(true));
-  right.addEventListener('triggerup',()=>groundCombat?.trigger(false));
-  left.addEventListener('triggerdown',()=>groundCombat?.guard(true));
+  const active=()=>groundCombat?.flight===survey && survey?.mode==='walk' && !gamePaused && !warp && !shipyardOpen ? groundCombat : null;
+  const releaseAttack=()=>{
+    const combat=active();
+    if(combat)combat.trigger(false);
+    else if(groundCombat)groundCombat.charge=null;
+  };
+  right.addEventListener('triggerdown',()=>active()?.trigger(true));
+  right.addEventListener('triggerup',releaseAttack);
+  left.addEventListener('triggerdown',()=>active()?.guard(true));
   left.addEventListener('triggerup',()=>groundCombat?.guard(false));
   world.scene.canvas.addEventListener('pointerdown',e=>{
-    if(!groundCombat || world.scene.is('vr-mode'))return;
-    if(e.button===0)groundCombat.trigger(true);
-    if(e.button===2)groundCombat.guard(true);
+    if(world.scene.is('vr-mode'))return;
+    if(e.button===0)active()?.trigger(true);
+    if(e.button===2)active()?.guard(true);
   });
   window.addEventListener('pointerup',e=>{
-    if(e.button===0)groundCombat?.trigger(false);
+    if(e.button===0)releaseAttack();
     if(e.button===2)groundCombat?.guard(false);
   });
   window.addEventListener('blur',()=>{if(groundCombat){groundCombat.charge=null;groundCombat.guard(false);}});
   world.scene.canvas.addEventListener('contextmenu',e=>{if(groundCombat)e.preventDefault();});
   async function cycle(side){
-    if(!groundCombat)return;
+    const combat=active();
+    if(!combat)return;
     const data=await loadGear(),owned=data.items.filter(i=>gearSlot(i)===side && progress.groundOwned?.[i.id]);
-    if(!groundCombat || !owned.length)return;
+    if(active()!==combat || !owned.length)return;
     const index=owned.findIndex(i=>i.id===progress.groundSlots?.[side]);
     const item=owned[(index+1)%owned.length];
     await changeProgress(s=>{if(!s.groundOwned?.[item.id])return false;s.groundSlots??={};s.groundSlots[side]=item.id;});

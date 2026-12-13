@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 
     <div class="hud-health-row">
-      <span>SHIP HEALTH</span>
+      <span id="hud-health-label">SHIP HEALTH</span>
       <span id="hud-health-text">3 / 3</span>
     </div>
     <div class="hud-health-bar">
@@ -34,7 +34,10 @@ document.addEventListener("DOMContentLoaded", () => {
   document.body.appendChild(hud);
 
   const el = (id) => document.getElementById(id);
+  const flightStats=hud.querySelector('.hud-stats');
+  const reticle=el('ground-reticle');
   let previousHealth = null;
+  let previousMode = null;
 
   function updatePlayerHud() {
     const inShipyard =
@@ -47,15 +50,27 @@ document.addEventListener("DOMContentLoaded", () => {
     // Only show the HUD during gameplay
     if (inShipyard || noShip || gameOver) {
       hud.hidden = true;
+      reticle.hidden = true;
       previousHealth = null;
+      previousMode = null;
       requestAnimationFrame(updatePlayerHud);
       return;
     }
 
     hud.hidden = false;
-
-    const hp = ship.health;
-    const maxHp = ship.maxHealth;
+    const onFoot=survey?.mode==='walk';
+    const mode=onFoot?'surface':'flight';
+    const hp=onFoot?survey.playerHealth:ship.health;
+    const maxHp=onFoot?SURVEY_SUIT_HEALTH:ship.maxHealth;
+    if(previousMode!==mode){
+      hud.dataset.mode=mode;
+      el('hud-health-label').textContent=onFoot?'SUIT HEALTH':'SHIP HEALTH';
+      flightStats.hidden=onFoot;
+      hud.classList.remove('hud-hit');
+      previousHealth=null;
+    }
+    reticle.hidden=!onFoot || gamePaused || !!warp || world.scene.is('vr-mode')
+      || groundCombat?.hands.right?.item?.category!=='energy-emitter';
     const distance = Math.floor(ship.distance);
     const score = ship.score;
     const coins = ship.coinsCollected;
@@ -72,8 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
       el("hud-best").textContent =
         Math.max(progress.highScore, score).toLocaleString();
     }
-      el("hud-shield").textContent =
-      ship.shieldCharges > 0 ? "SHIELD: " + ship.shieldCharges : "";
+    el("hud-shield").textContent = !onFoot && ship.shieldCharges > 0 ? "SHIELD: " + ship.shieldCharges : "";
 
     // Red flash when the ship takes damage
     if (previousHealth !== null && hp < previousHealth) {
@@ -83,9 +97,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     previousHealth = hp;
+    previousMode = mode;
 
     el("hud-status").textContent =
-      hp <= 1 ? "CRITICAL HEALTH" : "FLIGHT ACTIVE";
+      hp <= 1 ? "CRITICAL HEALTH" : onFoot ? "ON FOOT" : "FLIGHT ACTIVE";
 
     requestAnimationFrame(updatePlayerHud);
   }

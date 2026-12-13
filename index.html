@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Planet Parade</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./style.css?v=20261209-physical-buttons">
-  <link rel="stylesheet" href="./player-hud.css?v=20261209-physical-buttons">
+  <link rel="stylesheet" href="./style.css?v=field-survey">
+  <link rel="stylesheet" href="./player-hud.css?v=field-survey">
   <link rel="stylesheet" href="./pause-warp.css?v=20261209-physical-buttons">
   <script src="./startup.js?v=20261209-physical-buttons"></script>
   <script src="./vendor/aframe.min.js?v=20261209-physical-buttons"></script>
@@ -32,25 +32,26 @@
   <script src="./survey-wildlife.js?v=20261209-physical-buttons"></script>
   <script src="./survey-orbital-art.js?v=20261209-physical-buttons"></script>
   <script src="./movement-controls.js?v=shared-walking"></script>
-  <script src="./survey-flight.js?v=shared-walking"></script>
-  <script src="./survey-chart.js?v=shared-walking"></script>
+  <script src="./survey-objectives.js?v=field-survey"></script>
+  <script src="./survey-flight.js?v=field-survey"></script>
+  <script src="./survey-chart.js?v=field-survey"></script>
   <script src="./space-events.js?v=asteroid-crossing"></script>
-  <script src="./feedback.js?v=20261209-physical-buttons"></script>
-  <script src="./discovery-atlas.js?v=20261209-physical-buttons"></script>
+  <script src="./feedback.js?v=field-survey"></script>
+  <script src="./discovery-atlas.js?v=field-survey"></script>
   <script src="./wildlife-activity.js?v=20261209-physical-buttons"></script>
   <script src="./rush-crossing.js?v=asteroid-crossing"></script>
   <script src="./rush-game.js?v=asteroid-crossing"></script>
-  <script src="./sketch.js?v=rush-steering"></script>
-  <script src="./player-hud.js?v=20261209-physical-buttons"></script>
+  <script src="./sketch.js?v=field-survey"></script>
+  <script src="./player-hud.js?v=field-survey"></script>
   <script src="./coin.js?v=20261209-physical-buttons"></script>
   <script src="./coin-combo.js?v=20261209-physical-buttons"></script>
   <script src="./ship-assembly.js?v=20261209-physical-buttons"></script>
-  <script src="./ground-combat.js?v=20261209-physical-buttons"></script>
+  <script src="./ground-combat.js?v=field-survey"></script>
   <script src="./ground-equipment.js?v=20261209-physical-buttons"></script>
   <script src="./planetary-upgrades.js?v=20261209-physical-buttons"></script>
   <script src="./premium-yards.js?v=20261209-physical-buttons"></script>
   <script src="./asterline.js?v=hangar-pace"></script>
-  <script src="./outposts.js?v=ship-and-gear"></script>
+  <script src="./outposts.js?v=field-survey"></script>
   <script src="./shipyard.js?v=asteroid-crossing"></script>
   <script src="./upgrade-manifest.js?v=ship-and-gear"></script>
   <script src="./space-chase.js?v=asteroid-crossing"></script>
@@ -156,25 +157,35 @@
           <ul>
             <li><strong>Mini-planet rush:</strong> Your ship flies forward automatically. Use W/S to move up or down and A/D to steer left or right. Dodge planets and collect coins. At an asteroid crossing, collect the whole curved trail without touching a rock for bonus points, or steer around the crossing.</li>
             <li><strong>Ship health:</strong> The starter ship has 3 health. Collisions can drain it. At zero health, the run ends.</li>
-            <li><strong>Explore a planet:</strong> Pick a destination in the Shipyard, or press E when a survey world comes into range. Land to gather crafting materials and discover wildlife.</li>
+            <li><strong>Explore a planet:</strong> Pick a destination in the Shipyard, or press E when a survey world comes into range. After landing, follow the field scan or outpost objective. Collect crafting materials and discover wildlife along the way.</li>
           </ul>
         </details>
       </section>
     </div>
   </main>
   <aside id="survey-hud" hidden aria-label="Planet survey">
-    <strong id="survey-title"></strong>
-    <p id="survey-readout"></p>
-    <details id="survey-guide">
-      <summary>Controls &amp; exploration guide</summary>
-      <p id="survey-guide-text"></p>
-    </details>
+    <header>
+      <h2 id="survey-title"></h2>
+      <span id="survey-phase" hidden></span>
+    </header>
+    <p id="survey-objective" hidden></p>
+    <p id="survey-warning" hidden></p>
     <div id="survey-buttons">
-      <button id="survey-action" type="button"></button>
-      <button id="survey-foot" type="button">Explore on foot · F</button>
-      <button id="survey-exit" type="button"></button>
+      <button id="survey-action" type="button" aria-keyshortcuts="E" data-shortcut="E"></button>
+      <button id="survey-foot" type="button" aria-keyshortcuts="F" data-shortcut="F">Explore on foot</button>
+      <button id="survey-exit" type="button" aria-keyshortcuts="Q" data-shortcut="Q"></button>
     </div>
+    <p id="survey-hint" hidden></p>
+    <details id="survey-details" class="survey-disclosure" hidden>
+      <summary>Location &amp; readings</summary>
+      <dl id="survey-readout"></dl>
+    </details>
+    <details id="survey-guide" class="survey-disclosure" hidden>
+      <summary>Controls &amp; exploration</summary>
+      <div id="survey-guide-text"></div>
+    </details>
   </aside>
+  <span id="ground-reticle" hidden aria-hidden="true"></span>
   <p id="distance" hidden>Health 3/3 · 0 m</p>
   <section id="game-over" hidden aria-labelledby="end-title">
     <h1 id="end-title">Game over</h1>

@@ -80,7 +80,11 @@ function recordTerritory(post) {
 // position, rather than a guessed landing coordinate or a screen-space offset.
 function shipWaypoint(flight) {
   if(flight?.mode!=='walk' || !flight.parked)return null;
-  const target=flight.parked.position.clone().normalize(), normal=flight.normal;
+  return surfaceWaypoint(flight,flight.parked.position.clone().normalize(),'Ship');
+}
+
+function surfaceWaypoint(flight,target,label) {
+  const normal=flight.normal;
   const distance=normal.angleTo(target)*flight.globe.radius;
   const north=SurveyGeography.northAt(normal), east=north.clone().cross(normal);
   const bearing=Math.atan2(target.dot(east),target.dot(north));
@@ -92,7 +96,7 @@ function shipWaypoint(flight) {
   forward.multiplyScalar(-look.z).addScaledVector(right,look.x).normalize();
   const heading=Math.atan2(forward.dot(east),forward.dot(north));
   const turn=Math.atan2(Math.sin(bearing-heading),Math.cos(bearing-heading));
-  return {distance,direction,turn,label:`Ship · ${direction} · ${Math.round(distance)} m`};
+  return {distance,direction,turn,label:`${label} · ${direction} · ${Math.round(distance)} m`};
 }
 
 // Public entry point for future features: announce({type,title,name,detail}).

@@ -4,6 +4,7 @@ const SURVEY_MOVEMENT = {
   flight: {speed:70, boost:240, acceleration:4.5, braking:9, turnRate:1.45},
   climbSpeed:45
 };
+const SURVEY_SUIT_HEALTH = 5;
 
 class SurveyFlight {
   constructor(theme,code,encounterDistance) {
@@ -26,6 +27,7 @@ class SurveyFlight {
       .premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(1.24,-.22,.03)));
     this.mode='orbit';
     this.altitude=42;
+    this.playerHealth=SURVEY_SUIT_HEALTH;
     this.motion=new MovementControls();
     this.resetMotion();
     this.lighting=surveyLighting(this.globe);
@@ -272,6 +274,7 @@ class SurveyFlight {
   }
   resumeCourse() {
     this.mode='orbit';
+    this.fieldPlan=null;
     this.orbitalPose();
     this.sky.visible=false;
     this.shell.visible=true;
@@ -315,13 +318,16 @@ class SurveyFlight {
   action() {
     if(!this.active) {if(this.available) this.begin();}
     else if(this.mode==='flight') this.mode='landing';
-    else if(this.mode==='parked') this.mode='liftoff';
+    else if(this.mode==='parked') {this.fieldPlan=null;this.mode='liftoff';}
     else if(this.mode==='walk' && this.outpost.near)this.outpost.interact().catch(console.warn);
+    else if(this.mode==='walk' && this.fieldScanBusy)return;
+    else if(fieldScanReady(this))completeFieldScan(this);
     else if(this.mode==='walk' && this.resources.nearest)this.resources.harvest();
     else if(this.mode==='walk') this.board(false);
   }
   disembark() {
     if(this.mode!=='parked') return;
+    this.fieldPlan??=planFieldSurvey(this);
     this.parkNormal=this.normal.clone();
     this.parkForward=this.forward.clone();
     this.parked=new THREE.Group();
@@ -343,6 +349,7 @@ class SurveyFlight {
     this.normal.copy(this.parkNormal);
     this.forward.copy(this.parkForward);
     this.altitude=1.85;
+    this.playerHealth=SURVEY_SUIT_HEALTH;
     this.mode='parked';
   }
   move(tangent,meters) {
@@ -425,6 +432,8 @@ class SurveyFlight {
     }
     this.wildlife.update(dt);
     this.outpost.update(dt);
+    if(this.mode==='walk' && this.fieldPlan?.kind==='outpost' && this.outpost.unavailable)
+      this.fieldPlan=planFieldSurvey(this);
     this.resources.update(dt);
     if(this.mode==='walk' && this.normal.distanceTo(this.parkNormal)*this.globe.radius>=3)this.landedVisit=true;
     if(this.mode==='landing') {

@@ -7,9 +7,11 @@ const STARFIELD_DEPTH = 90;
 const SHIP_RADIUS = 0.35;
 const MAX_HEALTH = 3;
 const COIN_SCORE_BONUS = 25;
+const STARTER_SURVEY_WEAPON = 'sporelight-carbine';
 const universeDev=new URLSearchParams(location.search).has('universeDev');
 const SAVE_KEY = 'planet-parade-progress-v1'+(universeDev?'-dev':'');
-let progress = { totalCoins: 0, highScore: 0, bestDistance: 0 };
+let progress = { totalCoins: 0, highScore: 0, bestDistance: 0,
+  groundOwned: {[STARTER_SURVEY_WEAPON]:true}, groundSlots: {right:STARTER_SURVEY_WEAPON} };
 let savingRun = false;
 let recordMessage = '';
 const FIRST_PLANET_DISTANCE = 55;
@@ -99,7 +101,11 @@ async function prepareRun() {
 
 function draw() {
   if (!gameReady) return; // setup may still be waiting for A-Frame or assets.
-  if (updatePauseAndWarp()) return; // Freeze game updates while paused or warping.
+  if (updatePauseAndWarp()) {
+    byId('survey-hud').hidden = true;
+    vrPanel.visible = false;
+    return;
+  }
   gameAudio?.tick();
   tickButtonPresses(Math.min(deltaTime/1000,.05));
   upgradeManifest?.tick(Math.min(deltaTime/1000,.05));
@@ -164,6 +170,8 @@ function loadProgress() {
     clean.flowerSteps = Number(data.flowerSteps) || 0;
     clean.ownedUpgrades = data.ownedUpgrades || {};
     clean.equippedUpgrades = data.equippedUpgrades || {};
+    clean.groundOwned = {...data.groundOwned,[STARTER_SURVEY_WEAPON]:true};
+    clean.groundSlots = {...data.groundSlots,right:data.groundSlots?.right || STARTER_SURVEY_WEAPON};
     return {...data,...clean};
   } catch {
     return { ...progress };
@@ -208,19 +216,18 @@ async function finishRun() {
 }
 
 function updateHud() {
-  const flightStats = 'Health ' + ship.health + '/' + ship.maxHealth + '   ·   ' + floor(ship.distance) + ' m' 
-  + '   ·   Score ' + ship.score + '   ·   Coins ' + ship.coinsCollected;
-  let message = flightStats;
+  const onFoot=survey?.mode==='walk';
+  const status=onFoot ? 'Suit health '+survey.playerHealth+'/'+SURVEY_SUIT_HEALTH
+    : 'Ship health '+ship.health+'/'+ship.maxHealth+'   ·   '+floor(ship.distance)+' m'
+      +'   ·   Score '+ship.score+'   ·   Coins '+ship.coinsCollected;
+  let message = status;
   if (ship.health === 0) {
     message = 'Game over · ' + floor(ship.distance) + ' m · Score ' + ship.score + ' · Coins ' + ship.coinsCollected;
     message += '\nBalance ' + progress.totalCoins + ' · Best ' + progress.bestDistance + ' m · High score ' + progress.highScore;
     message += '\n' + (recordMessage ? recordMessage + ' · ' : '') + 'R to restart';
-  } else if (ship.cooldown > 0) message += '   ·   Hit';
-  if (world.scene.is('vr-mode') && ship.health > 0 && survey && (survey.active || survey.available)) {
-    message += '\n' + surveyReadout();
-    if (survey.active) message += ' · B: depart';
-    if (survey.mode === 'parked') message += ' · X: walk';
-  }
+  } else if (!onFoot && ship.cooldown > 0) message += '   ·   Hit';
+  const statusLength=message.length;
+  const surveyMessage=surveyReadout();
   if(flightModel?.userData.fleetId && !survey?.active && ship.health){
     message+='\n'+(ship.ability?.name || ('Ship ability · V / Y'+(ship.abilityCooldown>0?' · recharging':'')));
     if(flightModel.userData.fleetId==='rift-lance' && !ship.ability && !ship.slipstreamCharge)message+=' · Fly a near miss to charge';
@@ -232,7 +239,7 @@ function updateHud() {
   if (ship.health && !survey?.active && ship.distance < ship.encounterMessageUntil) message += '\n' + ship.encounterMessage;
   if(performance.now()<noticeUntil)message+='\n'+surveyNotice;
   let desktopNotice = ship.health
-    ? message.slice(flightStats.length).replace(/^[\s·]+/, '')
+    ? message.slice(status.length).replace(/^[\s·]+/, '')
     : '';
 
   if (ship.health > 0 && chaseActive) {
@@ -248,13 +255,42 @@ function updateHud() {
     lastHudText = desktopNotice;
     distanceDisplay.html(desktopNotice);
   }
-  if (!vrPanel.visible || message === lastVrHudText) return;
-  lastVrHudText = message;
+  const hudKey=surveyMessage+'\n'+message;
+  if (!vrPanel.visible || hudKey === lastVrHudText) return;
+  lastVrHudText = hudKey;
   vrCanvas.clear();
-  vrCanvas.fill(255);
-  vrCanvas.textSize(24);
   vrCanvas.textAlign(CENTER, CENTER);
-  vrCanvas.text(message, 384, 72);
+  if(surveyMessage){
+    const lines=surveyMessage.split('\n');
+    const notice=message.slice(statusLength).trim().replaceAll('\n',' · ');
+    vrCanvas.noStroke();
+    vrCanvas.fill(9,27,43,234);
+    vrCanvas.rect(10,4,748,136,16);
+    const line=(text,y,size,color)=>{
+      if(!text)return;
+      vrCanvas.fill(color);
+      vrCanvas.textSize(size);
+      const width=vrCanvas.textWidth(text);
+      if(width>710)vrCanvas.textSize(size*710/width);
+      vrCanvas.text(text,384,y);
+    };
+    line(message.slice(0,statusLength),22,19,'#d2e6f2');
+    line(lines[0],46,25,'#bfffea');
+    line(lines[1],69,20,'#f2f8fb');
+    line(lines[2],104,19,'#d2e6f2');
+    line(notice,129,16,'#ffdb9d');
+  }else{
+    vrCanvas.fill(255);
+    vrCanvas.textSize(24);
+    vrCanvas.text(message,384,72);
+  }
+  if(onFoot){
+    vrCanvas.noStroke();
+    vrCanvas.fill('#344454');
+    vrCanvas.rect(264,8,240,4);
+    vrCanvas.fill('#ffcd83');
+    vrCanvas.rect(264,8,240*survey.playerHealth/SURVEY_SUIT_HEALTH,4);
+  }
   vrPanel.material.map.needsUpdate = true;
 }
 

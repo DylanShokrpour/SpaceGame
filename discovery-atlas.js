@@ -16,7 +16,7 @@ function discoveryName(seed,theme){
   const a=wildlifePick(first,seed,'name-first'),b=wildlifePick(last,seed,'name-last');
   return wildlifeDraw(seed,'pattern')<.2?'The '+a+' '+b:a+' '+b;
 }
-function recordSurvey(flight,status){
+function recordSurvey(flight,status,scanCoordinates){
   const g=flight.globe,id=g.theme.id+'/'+g.code;
   const s=g.sample(flight.normal);
   const habitat=s.water>s.ground?(s.water-s.ground>10?'deep ocean':'shallow water'):
@@ -39,10 +39,15 @@ function recordSurvey(flight,status){
     }
     const site=g.landmarks.find(l=>l.normal.distanceTo(flight.normal)*g.radius<120);
     const newSite=site && !record.landmarks.includes(site.seed);
-    if(record.biomes.includes(habitat) && !newSite && (record.status===status || record.status==='Landed'))return false;
+    if(scanCoordinates && record.fieldScan)return false;
+    if(!scanCoordinates && record.biomes.includes(habitat) && !newSite && (record.status===status || record.status==='Landed'))return false;
     if(!record.biomes.includes(habitat))record.biomes.push(habitat);
     if(newSite)record.landmarks.push(site.seed);
     if(record.status!=='Landed')record.status=status;
+    if(scanCoordinates){
+      record.fieldScan={coordinates:scanCoordinates,habitat};
+      save.totalCoins+=FIELD_SURVEY.scanReward;
+    }
     return true;
   }).catch(error=>console.warn('Planet record unavailable',error));
 }
@@ -152,7 +157,8 @@ class DiscoveryDesk{
     if(row){
       const family=SurveyGeography.themes.find(t=>t.id===row.theme)?.name;
       const details=row.theme?[family+' � '+row.climate+' � '+row.ocean+'% ocean   �   '+row.status,
-        row.seed+'   �   '+row.palette.name+'   �   '+row.biomes.join(', '),[...row.resources.map(id=>resourceTypes[id]?.[0] || id),row.landmarks.length+' landmarks'].join(' � ')]:
+        row.seed+'   �   '+row.palette.name+'   �   '+row.biomes.join(', '),[row.fieldScan && 'Field scan: '+row.fieldScan.coordinates,
+          ...row.resources.map(id=>resourceTypes[id]?.[0] || id),row.landmarks.length+' landmarks'].filter(Boolean).join(' � ')]:
         this.category==='ancient'?[row.type+' � '+(row.solved?'Solved':'Explored'),row.planet+' � '+row.site,
           [...row.fragments,...row.artifacts].join(', ')]:this.category==='wildlife'?[row.family+' � '+row.size+' � '+row.habitat,
           row.planet,row.behavior]:[row.type,row.planet,row.note];

@@ -138,9 +138,17 @@ class SurfaceOutpost {
     return normal.clone().multiplyScalar(this.globe.radius+this.site.height)
       .sub(this.group.position).applyQuaternion(this.inverse);
   }
+  approachNormal(item) {
+    return new THREE.Vector3().fromArray(item.approachNode).applyQuaternion(this.group.quaternion)
+      .add(this.group.position).normalize();
+  }
+  get finalObjectiveAvailable() {
+    return this.layout?.size==='fortress' && !progress.finalVictory
+      && this.loot.blueprints.every(b=>progress.blueprintShips?.[b.shipId]);
+  }
   async loadScene() {
     this.loading = true;
-    this.victoryRun=this.layout.size==='fortress' && this.loot.blueprints.every(b=>progress.blueprintShips?.[b.shipId]) && !progress.finalVictory;
+    this.victoryRun=this.finalObjectiveAvailable;
     const list = [...this.art.models, ...this.loot.assets];
     for (const item of [...this.layout.instances, ...this.layout.securityPlacements]) {
       if (this.flight.closed) return;
@@ -251,10 +259,14 @@ class SurfaceOutpost {
       recordTerritory(this);
     }
     this.group.visible=this.distance<280;
-    if(this.group.visible && !this.loading)this.loadScene().catch(e=>console.warn('Outpost unavailable',e));
+    if(this.group.visible && !this.loading)this.loadScene().catch(e=>{
+      this.unavailable=true;
+      console.warn('Outpost unavailable',e);
+    });
     for(const guard of this.guards) {
       guard.group.visible=this.group.visible;
       if(this.distance>=85)continue;
+      guard.hitRecovery=Math.max(0,(guard.hitRecovery || 0)-dt);
       if(guard.actionTime>0){guard.actionTime-=dt;guard.mixer.update(dt);continue;}
       const patrol=guard.waypoints && (!this.alerted || guard.normal.distanceTo(this.flight.normal)*this.globe.radius>12);
       if(patrol){
@@ -293,7 +305,14 @@ class SurfaceOutpost {
     this.near=null;
     if(!this.ready || this.distance>this.site.radius+5 || this.flight.mode!=='walk')return;
     const point=this.localPoint(this.flight.normal);
-    this.near=this.interactions.find(({item})=>Math.hypot(point.x-item.approachNode[0],point.z-item.approachNode[2])<2.6);
+    let reach=2.6;
+    for(const interaction of this.interactions) {
+      const [x,,z]=interaction.item.approachNode;
+      const distance=Math.hypot(point.x-x,point.z-z);
+      if(distance>=reach)continue;
+      this.near=interaction;
+      reach=distance;
+    }
   }
   playGuard(guard,name){
     const clip=guard.combatClips.find(c=>c.name===name);
@@ -387,7 +406,7 @@ class SurfaceOutpost {
   }
   get label() {
     if(!this.near)return '';
-    if(this.near.item.role.includes('terminal'))return 'Disable vault security';
+    if(this.near.item.role.includes('terminal'))return this.unlocked?'Security disabled':'Disable vault security';
     if(this.victoryRun && !progress.finalVictory)return 'Secure final fortress';
     if(progress.outpostClaims?.[this.key])return 'Container empty';
     return this.near.item.role==='resource-chest'?'Open resource case':'Search secured vault';
@@ -455,10 +474,18 @@ class SurfaceOutpost {
         return true;
       });
       if(this.victoryRun && progress.finalVictory){
+        this.recovered=true;
         this.notice='Final victory! Celestial Sovereign is ready in the shipyard.';
         this.victoryRun=false;this.openModel(model);return;
       }
-      if(progress.outpostClaims?.[this.key]){this.openModel(model);this.notice='Recovered '+progress.outpostClaims[this.key];await this.reveal(progress.outpostClaims[this.key],model);}
+      const reward=progress.outpostClaims?.[this.key];
+      if(reward){
+        this.recovered=true;
+        this.openModel(model);
+        this.notice='Recovered '+(resourceTypes[reward]?.[0] || fleetList.find(hull=>hull.id===reward)?.displayName || reward);
+        notifySurvey(this.notice);
+        await this.reveal(reward,model);
+      }
     }finally{this.busy=false;}
   }
   clear(){
