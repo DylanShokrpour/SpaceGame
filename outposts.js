@@ -1,6 +1,12 @@
 // The same hull file is used in the hangar and under the tracked flight rig.
 const fleetBase = new URL('specialized-ships/', document.baseURI);
 const postBase = new URL('outposts/', document.baseURI);
+const OUTPOST_SALVAGE = {
+  small: {coins:12, materials:2},
+  medium: {coins:18, materials:3},
+  large: {coins:25, materials:4},
+  fortress: {coins:35, materials:5}
+};
 async function artTable(base, name) {
   const response = await fetch(new URL(name + '.json', base));
   if (!response.ok) throw Error(name + ' HTTP ' + response.status);
@@ -266,7 +272,6 @@ class SurfaceOutpost {
     for(const guard of this.guards) {
       guard.group.visible=this.group.visible;
       if(this.distance>=85)continue;
-      guard.hitRecovery=Math.max(0,(guard.hitRecovery || 0)-dt);
       if(guard.actionTime>0){guard.actionTime-=dt;guard.mixer.update(dt);continue;}
       const patrol=guard.waypoints && (!this.alerted || guard.normal.distanceTo(this.flight.normal)*this.globe.radius>12);
       if(patrol){
@@ -408,7 +413,7 @@ class SurfaceOutpost {
     if(!this.near)return '';
     if(this.near.item.role.includes('terminal'))return this.unlocked?'Security disabled':'Disable vault security';
     if(this.victoryRun && !progress.finalVictory)return 'Secure final fortress';
-    if(progress.outpostClaims?.[this.key])return 'Container empty';
+    if(progress.outpostClaims?.[this.key])return 'Salvage already recovered';
     return this.near.item.role==='resource-chest'?'Open resource case':'Search secured vault';
   }
   openModel(model) {
@@ -447,45 +452,53 @@ class SurfaceOutpost {
     if(this.guards.length || this.backup){this.notice='Defeat the guards to access the container';return;}
     this.busy=true;
     try {
-      await changeProgress(save=>{
+      const payout=OUTPOST_SALVAGE[this.layout.size];
+      const salvage=await changeProgress(save=>{
+        save.outpostClaims??={};
         // Eligibility is captured before the fight. Looting the fifth hull here cannot also win.
         if(this.victoryRun && item.role==='vault-objective' && !save.finalVictory &&
             this.loot.blueprints.every(b=>save.blueprintShips?.[b.shipId])){
           save.finalVictory={planet:this.key,fortress:this.layout.id};
+          save.blueprintShips??={};
           save.blueprintShips['celestial-sovereign']=true;
-          save.outpostClaims??={};save.outpostClaims[this.key]??='fortress cleared';
-          return true;
+          const coins=save.outpostClaims[this.key]?0:payout.coins;
+          save.outpostClaims[this.key]??='fortress cleared';
+          save.totalCoins+=coins;
+          return {victory:true,coins};
         }
-        save.outpostClaims??={};
         if(save.outpostClaims[this.key])return false;
+        let reward, count=0;
         if(item.role==='resource-chest' || !this.hasBlueprint() || this.loot.blueprints.every(b=>save.blueprintShips?.[b.shipId])){
-          const id=Object.keys(resourceTypes).find(k=>resourceTypes[k][1].includes(this.globe.theme.name.replace(/^The /,''))) || 'ancientMineral';
-          if(!id)return false;
-          save.materials[id]=(save.materials[id]||0)+1;
-          save.outpostClaims[this.key]=id;
+          reward=Object.keys(resourceTypes).find(k=>resourceTypes[k][1].includes(this.globe.theme.name.replace(/^The /,''))) || 'ancientMineral';
+          count=payout.materials;
+          save.materials[reward]=(save.materials[reward]||0)+count;
         }else{
           save.blueprintShips??={};
           const pool=this.loot.blueprints.filter(b=>b.shipId!=='celestial-sovereign' && !save.blueprintShips[b.shipId]);
-          const reward=pool.find(b=>b.suggestedFactions.includes(this.faction.soldierFactionId)) || pool[this.globe.seed%pool.length];
-          if(!reward){this.notice='Fleet blueprint collection complete';return false;}
-          save.blueprintShips[reward.shipId]=true;
-          save.outpostClaims[this.key]=reward.shipId;
+          const blueprint=pool.find(b=>b.suggestedFactions.includes(this.faction.soldierFactionId)) || pool[this.globe.seed%pool.length];
+          if(!blueprint)return false;
+          reward=blueprint.shipId;
+          save.blueprintShips[reward]=true;
         }
-        return true;
+        save.outpostClaims[this.key]=reward;
+        save.totalCoins+=payout.coins;
+        return {reward,count,coins:payout.coins};
       });
-      if(this.victoryRun && progress.finalVictory){
-        this.recovered=true;
-        this.notice='Final victory! Celestial Sovereign is ready in the shipyard.';
-        this.victoryRun=false;this.openModel(model);return;
-      }
-      const reward=progress.outpostClaims?.[this.key];
-      if(reward){
-        this.recovered=true;
-        this.openModel(model);
-        this.notice='Recovered '+(resourceTypes[reward]?.[0] || fleetList.find(hull=>hull.id===reward)?.displayName || reward);
-        notifySurvey(this.notice);
-        await this.reveal(reward,model);
-      }
+      if(!salvage){this.notice='Salvage already recovered';return;}
+      const {reward,count,coins,victory}=salvage;
+      this.recovered=true;
+      if(victory)this.victoryRun=false;
+      if(this.flight.closed)return;
+      const title=victory?'Celestial Sovereign unlocked':count?'+'+count+' '+resourceTypes[reward][0]
+        :'Blueprint: '+(fleetList.find(hull=>hull.id===reward)?.displayName || reward);
+      this.openModel(model);
+      this.notice=title+(coins?' · +'+coins+' coins':'');
+      notifySurvey(this.notice);
+      playPickup();
+      if(reward && !count)await this.reveal(reward,model);
+    }catch(error){
+      if(!this.recovered)this.notice='Salvage could not be saved. Try again.';
+      console.warn('Outpost salvage unavailable',error);
     }finally{this.busy=false;}
   }
   clear(){

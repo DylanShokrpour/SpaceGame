@@ -129,8 +129,14 @@ class DiscoveryDesk{
     this.show();
   }
   press(hit){
-    if(hit.object===this.screen)this.page+=this.screen.worldToLocal(hit.point.clone()).x<0?-1:1;
-    else{this.category=hit.object.userData.category;this.page=0;}
+    if(hit.object===this.screen){
+      const point=this.screen.worldToLocal(hit.point.clone());
+      const {width,height}=this.screen.geometry.parameters;
+      if(point.x>width*.235 && point.y>height*.328){
+        this.category=this.category==='achievements'?'planet':'achievements';
+        this.page=0;
+      }else this.page+=point.x<0?-1:1;
+    }else{this.category=hit.object.userData.category;this.page=0;}
     this.show();
   }
   clearPreview(){
@@ -140,6 +146,26 @@ class DiscoveryDesk{
   show(){
     const version=++this.version;this.clearPreview();
     const save=loadProgress(),rows=Object.values(save.atlas[this.category] || {});
+    const ctx=this.canvas.getContext('2d');
+    ctx.fillStyle='#0c1d30';ctx.fillRect(0,0,1024,448);
+    const line=(text,y,size,color,x=32,width=960)=>{ctx.font=size+'px sans-serif';ctx.fillStyle=color;ctx.fillText(text,x,y,width);};
+    const locker=this.category==='achievements';
+    ctx.fillStyle='#32566c';ctx.fillRect(753,12,255,65);
+    line(locker?'Back to Atlas':'Achievements',55,30,'#e1faff',774,214);
+    if(locker){
+      const count=achievementList.length;
+      this.page=(this.page%count+count)%count;
+      const item=achievementList[this.page],unlocked=!!save.achievements?.[item.id];
+      const total=achievementList.filter(row=>save.achievements?.[row.id]).length;
+      line('ACHIEVEMENTS',60,42,'#a3edff');
+      line(`${total} / ${count} unlocked · Record ${this.page+1} / ${count}`,134,32,'#ffcf86');
+      line(item.name,228,51,'white');
+      line(achievementDescription(item),289,26,'#c1dde6');
+      line(unlocked?'Unlocked':`${Math.min(item.goal,item.value(save))} / ${item.goal} complete`,348,33,'#a3edff');
+      line('← Previous achievement                         Next achievement →',420,30,'#90e5ed');
+      this.texture.needsUpdate=true;
+      return;
+    }
     if(this.category==='resource'){
       for(const [id,count] of Object.entries(save.materials)){
         if(count>0 && resourceTypes[id] && !rows.some(r=>r.id===id))
@@ -147,10 +173,8 @@ class DiscoveryDesk{
       }
     }
     this.page=rows.length?(this.page%rows.length+rows.length)%rows.length:0;
-    const row=rows[this.page],ctx=this.canvas.getContext('2d');
-    ctx.fillStyle='#0c1d30';ctx.fillRect(0,0,1024,448);
-    const line=(text,y,size,color)=>{ctx.font=size+'px sans-serif';ctx.fillStyle=color;ctx.fillText(text,32,y,960);};
-    line('GALACTIC DISCOVERY ATLAS',60,42,'#a3edff');
+    const row=rows[this.page];
+    line('GALACTIC DISCOVERY ATLAS',60,42,'#a3edff',32,690);
     line('Planet    Wildlife    Ancient    Resource    Cosmic    Special',111,30,'#bfd2dd');
     line(this.category.toUpperCase()+'   '+(rows.length?(this.page+1)+' / '+rows.length:'0'),174,32,'#ffcf86');
     line(row?.name || 'Undiscovered',245,51,'white');

@@ -198,7 +198,7 @@ function surveyReadout() {
   }
   const hint=onFoot && !survey.combatUsed ? 'Left-click to attack. Use the reticle with a carbine.'
     : mode==='flight' ? surveyLandingTips[g.theme.id] || 'Choose a landing spot. Terrain affects which materials you can find.' : '';
-  let warning=onFoot && post.near ? post.notice || '' : '';
+  let warning=onFoot && post.near && !post.recovered ? post.notice || '' : '';
   if(onFoot && !warning){
     let closest=25;
     for(const animal of survey.wildlife.animals.values()){

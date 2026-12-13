@@ -6,9 +6,15 @@ const achievementList = [
   {id:'world-types', name:'Across the Spectrum', description:'Discover three different world types.', goal:3, value:s=>new Set(Object.values(s.atlas?.planet || {}).map(p=>p.theme)).size},
   {id:'distance-1000', name:'Finding Your Wings', description:'Travel 1,000 m in one flight.', goal:1000, value:s=>Math.max(s.bestDistance || 0,s.feedbackStats?.distance || 0)},
   {id:'distance-5000', name:'Long Haul', description:'Travel 5,000 m in one flight.', goal:5000, value:s=>Math.max(s.bestDistance || 0,s.feedbackStats?.distance || 0)},
+  {id:'field-researcher', name:'Field Researcher', description:'Complete field scans on 3 distinct planets.', goal:3, coins:20,
+    value:s=>Object.values(s.atlas?.planet || {}).filter(p=>p.fieldScan).length},
   {id:'coins', name:'A Healthy Reserve', description:'Build a banked balance of 100 coins.', goal:100, value:s=>s.totalCoins || 0},
   {id:'enemy', name:'Standing Your Ground', description:'Defeat a hostile creature, guard, or pirate.', goal:1, value:s=>s.feedbackStats?.defeated || 0},
-  {id:'territory', name:'Beyond the Border', description:'Locate a faction outpost on a planet.', goal:1, value:s=>Object.keys(s.territories || {}).length}
+  {id:'territory', name:'Beyond the Border', description:'Locate a faction outpost on a planet.', goal:1, value:s=>Object.keys(s.territories || {}).length},
+  {id:'first-salvage', name:'First Salvage', description:'Recover a crate or vault cache at an outpost.', goal:1,
+    value:s=>Object.keys(s.outpostClaims || {}).length},
+  {id:'salvage-specialist', name:'Salvage Specialist', description:'Recover salvage at 5 distinct outposts.', goal:5,
+    value:s=>Object.keys(s.outpostClaims || {}).length}
 ];
 
 // Snapshot before an edit, then reward only genuinely new entries in that edit.
@@ -37,10 +43,14 @@ function unlockAchievements(save) {
   for(const item of achievementList) {
     if(!save.achievements[item.id] && item.value(save)>=item.goal) {
       save.achievements[item.id]={unlockedAt:new Date().toISOString()};
+      if(item.coins)save.totalCoins+=item.coins;
       unlocked.push(item);
     }
   }
   return unlocked;
+}
+function achievementDescription(item){
+  return item.description+(item.coins?' Reward: '+item.coins+' coins.':'');
 }
 function showSavedFeedback(discoveries, achievements) {
   for(const row of discoveries) {
@@ -51,8 +61,8 @@ function showSavedFeedback(discoveries, achievements) {
     feedback?.float(`+${row.amount} Coins`);
   }
   for(const item of achievements) {
-    announce({type:'achievement',title:'Achievement unlocked',name:item.name,detail:item.description});
-    feedback?.float('Achievement Unlocked!');
+    announce({type:'achievement',title:'Achievement unlocked',name:item.name,detail:achievementDescription(item)});
+    feedback?.float(item.coins?'+'+item.coins+' Coins':'Achievement Unlocked!');
   }
   feedback?.renderAchievements();
 }
@@ -189,7 +199,7 @@ class GameFeedback {
       const unlocked=!!progress.achievements?.[item.id];if(unlocked)count++;
       const row=document.createElement('article');row.className=unlocked?'achievement unlocked':'achievement';
       const title=document.createElement('h3');title.textContent=(unlocked?'✦ ':'◇ ')+item.name;
-      const description=document.createElement('p');description.textContent=item.description;
+      const description=document.createElement('p');description.textContent=achievementDescription(item);
       const status=document.createElement('small');
       status.textContent=unlocked?'Unlocked':`Locked · ${Math.min(item.goal,item.value(progress))} / ${item.goal}`;
       const meter=document.createElement('progress');meter.max=item.goal;meter.value=unlocked?item.goal:item.value(progress);meter.setAttribute('aria-label',item.name);
