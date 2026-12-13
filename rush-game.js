@@ -4,6 +4,18 @@
 // Shared ship/planets/coins bindings remain available to the survey and shipyard.
 const RUSH_STEERING = {acceleration:15, braking:28, softEdge:1.5, bankAngle:8*Math.PI/180, bankResponse:11};
 const RUSH_BANK_AXIS = new THREE.Vector3(0,0,1);
+const DISTANCE_MILESTONE = 500;
+const RUSH_PACE = {speedBonusLimit:.30, remainingBonusPerMilestone:.86};
+
+function rushCruiseSpeed(distance) {
+  const completed=Math.floor(Math.max(0,distance) / DISTANCE_MILESTONE);
+  const bonus=RUSH_PACE.speedBonusLimit * (1 - RUSH_PACE.remainingBonusPerMilestone ** completed);
+  return FORWARD_SPEED * (1 + bonus);
+}
+
+function rushWarningDistance(distance) {
+  return MIN_WARNING_DISTANCE * rushCruiseSpeed(distance) / FORWARD_SPEED;
+}
 
 function steerRushAxis(position,velocity,input,drift,maxSpeed,limit,seconds) {
   const direction = Math.sign(input);
@@ -146,7 +158,7 @@ class RushGame {
   updatePlanets(seconds) {
     while (nextPlanetDistance <= ship.distance + LOOK_AHEAD) {
       if (!this.crossing && !spaceEvent && nextPlanetDistance >= this.nextCrossingDistance
-          && nextPlanetDistance >= ship.distance + MIN_WARNING_DISTANCE + RUSH_CROSSING.spacing / 4) {
+          && nextPlanetDistance >= ship.distance + rushWarningDistance(Math.max(ship.peakDistance,ship.distance)) + RUSH_CROSSING.spacing / 4) {
         this.crossing = new RushCrossing(nextPlanetDistance, this.crossingSide);
         this.crossingSide *= -1;
         nextPlanetDistance = this.crossing.lastDistance;
@@ -209,6 +221,7 @@ function damageRushShip() { rushGame.damageShip(); }
 class Spaceship {
   constructor() {
     this.distance = 0;
+    this.peakDistance = 0;
     this.coinsCollected = 0;
     this.encounterScore = 0;
     this.fieldTime = 0;
@@ -235,6 +248,11 @@ class Spaceship {
       + Math.floor(this.distance)
       + this.coinsCollected * COIN_SCORE_BONUS
       + (this.comboBonus || 0);
+  }
+
+  forwardSpeed(distance=this.distance) {
+    const boost=fleetPhase(this,'slipstream-surge',['Surge','Sustain'])?1.5:1;
+    return rushCruiseSpeed(Math.max(distance,this.peakDistance)) * this.fieldSpeed * boost * (1+.12*equipmentTier('engine'));
   }
 
   readInput() {
@@ -266,7 +284,13 @@ class Spaceship {
     const x = steerRushAxis(this.x,this.steeringVelocity.x,direction.x,(pull?.x || 0)+this.fieldX,steeringSpeed,FLIGHT_HALF_WIDTH,seconds);
     const y = steerRushAxis(this.y,this.steeringVelocity.y,direction.y,(pull?.y || 0)+this.fieldY,steeringSpeed,FLIGHT_HALF_HEIGHT,seconds);
     this.steeringVelocity.set(x.velocity,y.velocity);
-    const forwardStep = this.fieldSpeed * (fleetPhase(this,"slipstream-surge",["Surge","Sustain"])?1.5:1) * FORWARD_SPEED * seconds * (1+.12*equipmentTier('engine'));
+    const speed=this.forwardSpeed();
+    const paceDistance=Math.max(this.distance,this.peakDistance);
+    const nextMilestone=(Math.floor(paceDistance / DISTANCE_MILESTONE)+1)*DISTANCE_MILESTONE;
+    const toMilestone=nextMilestone-this.distance;
+    const timeToMilestone=toMilestone/speed;
+    const forwardStep=seconds<=timeToMilestone ? speed*seconds
+      : toMilestone+this.forwardSpeed(nextMilestone)*(seconds-timeToMilestone);
     this.frameStep.set(x.position - this.x, y.position - this.y, -forwardStep);
     this.velocity.set(seconds ? this.frameStep.x / seconds : 0,
       seconds ? this.frameStep.y / seconds : 0, seconds ? -forwardStep / seconds : 0);
@@ -275,6 +299,7 @@ class Spaceship {
     this.x = x.position;
     this.y = y.position;
     this.distance += forwardStep;
+    this.peakDistance=Math.max(this.distance,this.peakDistance);
 
     this.cooldown = Math.max(0, this.cooldown - seconds);
   }

@@ -101,7 +101,9 @@ function spawnCoinRoutes(planet) {
 }
 
 function canReachTrail(x, y, firstZ) {
-  const secondsAhead = (ship.position.z - firstZ) / FORWARD_SPEED;
+  const distanceAhead=ship.position.z-firstZ;
+  if(distanceAhead<=0)return false;
+  const secondsAhead=distanceAhead/ship.forwardSpeed(ship.distance+distanceAhead);
   const steeringDistance = Math.hypot(x - ship.position.x, y - ship.position.y);
   return steeringDistance <= secondsAhead * STEERING_SPEED;
 }

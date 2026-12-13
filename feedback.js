@@ -1,5 +1,4 @@
 // Shared discovery feedback. p5 draw() advances the queue and HUD; no second loop.
-const DISTANCE_MILESTONE = 500;
 const discoveryCoins = {planet:20, wildlife:5, ancient:10, resource:10, cosmic:10, special:10};
 const achievementList = [
   {id:'first-planet', name:'First Contact', description:'Discover your first planet.', goal:1, value:s=>Object.keys(s.atlas?.planet || {}).length},
@@ -247,15 +246,20 @@ class GameFeedback {
     this.flightProgress=flying;
     if(flying) {
       if(this.milestoneRun!==ship){this.milestoneRun=ship;this.maxDistance=0;}
-      const reached=Math.floor(ship.distance/DISTANCE_MILESTONE);
+      const reached=Math.floor(Math.max(ship.distance,ship.peakDistance)/DISTANCE_MILESTONE);
       if(reached>this.maxDistance) {
-        for(let i=this.maxDistance+1;i<=reached;i++)announce({type:'milestone',title:'Distance milestone',name:`${(i*DISTANCE_MILESTONE).toLocaleString()} metres`,detail:'Keep exploring. Your next milestone awaits.'});
+        for(let i=this.maxDistance+1;i<=reached;i++){
+          const distance=i*DISTANCE_MILESTONE;
+          announce({type:'milestone',title:'Distance milestone',name:`${distance.toLocaleString()} metres`,
+            detail:`Rush cruise speed increased · ${rushCruiseSpeed(distance).toFixed(2)} m/s`});
+        }
         this.maxDistance=reached;
         const distance=ship.distance;
         changeProgress(save=>{save.feedbackStats ??= {};save.feedbackStats.distance=Math.max(save.feedbackStats.distance || 0,distance);return true;}).catch(console.warn);
       }
       this.target=(reached+1)*DISTANCE_MILESTONE;
-      this.distance=Math.floor(ship.distance);this.fraction=(ship.distance%DISTANCE_MILESTONE)/DISTANCE_MILESTONE;
+      this.distance=Math.floor(ship.distance);
+      this.fraction=Math.max(0,1-(this.target-ship.distance)/DISTANCE_MILESTONE);
       byId('flight-meters').textContent=`${this.distance.toLocaleString()} m`;
       byId('flight-target').textContent=`Next: ${this.target.toLocaleString()} m`;
       byId('flight-progress-bar').value=this.fraction*DISTANCE_MILESTONE;

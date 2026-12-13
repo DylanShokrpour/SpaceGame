@@ -11,7 +11,9 @@ const RUSH_CROSSING = {
 
 class RushCrossing {
   constructor(startDistance, side) {
-    const {rockCount, spacing, radius, trailWidth} = RUSH_CROSSING;
+    const {rockCount, spacing:baseSpacing, radius, trailWidth} = RUSH_CROSSING;
+    const endAtBasePace=startDistance+(rockCount-1)*baseSpacing;
+    const spacing=baseSpacing*rushCruiseSpeed(endAtBasePace)/FORWARD_SPEED;
     this.lastDistance = startDistance + (rockCount - 1) * spacing;
     this.root = new THREE.Group();
     this.geometry = makeRockGeometry(2);

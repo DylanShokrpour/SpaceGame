@@ -303,12 +303,13 @@ function speedBoost(seconds) {
   let extra = CHASE_BOOST * chaseStrength() * seconds;
   world.camera.nudgePosition(0, 0, -extra);
   ship.distance += extra;
+  ship.peakDistance=Math.max(ship.peakDistance,ship.distance);
   ship.position.z -= extra;
 }
 
 // current forward speed (used to aim pirate shots)
 function shipSpeed() {
-  return FORWARD_SPEED + CHASE_BOOST * chaseStrength();
+  return ship.forwardSpeed() + CHASE_BOOST * chaseStrength();
 }
 
 
