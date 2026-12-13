@@ -153,7 +153,7 @@ function saveStarter() {
 }
 
 async function playFromYard(directSurvey = false, doorsReady = false) {
-  if(tourHome || yardBusy)return;
+  if(tourHome || yardBusy || byId('fleet-ship').disabled)return;
   if(yardRoom.active && !doorsReady){startRoomLaunch(directSurvey);return;}
   if (!world || !launchPosition || buying) return;
   byId('shipyard').inert = true;

@@ -17,17 +17,27 @@ async function setupFleet() {
       option.textContent += option.value === 'celestial-sovereign' ? ' (recover five ships, then clear a fortress)' : ' (requires blueprint)';
     }
   }
-  select.value = progress.blueprintShips?.[progress.selectedFleetShip] ? progress.selectedFleetShip : '';
-  select.onchange = async () => {
-    const id = select.value;
-    await changeProgress(save => {
+  select.value = activeFleetShip()?.id || '';
+  select.onchange = () => selectFleetShip(select.value);
+}
+async function selectFleetShip(id) {
+  const select = byId('fleet-ship');
+  if (select.disabled) return false;
+  select.disabled = true;
+  try {
+    const selected = await changeProgress(save => {
       if (id && !save.blueprintShips?.[id]) return false;
       save.selectedFleetShip = id;
       return true;
     });
+    if (!selected) return false;
     previewUpgrade = null;
     await showDraft();
-  };
+    return true;
+  } finally {
+    select.value = activeFleetShip()?.id || '';
+    select.disabled = false;
+  }
 }
 function activeFleetShip() {
   return fleetList.find(s => s.id === progress.selectedFleetShip && progress.blueprintShips?.[s.id]);
