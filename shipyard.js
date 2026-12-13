@@ -66,7 +66,8 @@ function shopControls() {
     if(problem || draftChanged)note+='\n'+(draftChanged?'Save this ship first':problem);
   }
   byId('upgrade-note').textContent=note;
-  byId('play-ship').textContent = draftChanged ? 'Mini-planet rush (saved ship)' : 'Mini-planet rush';
+  const launchLabel = yardCommands['launch-survey'];
+  byId('play-ship').textContent = draftChanged ? launchLabel + ' (saved ship)' : launchLabel;
   byId('yard-balance').textContent = progress.totalCoins + ' coins'+(progress.finalVictory?' · Final victory':'');
   byId('yard-inventory').textContent=Object.entries(progress.materials||{}).filter(([,n])=>n>0).map(([id,n])=>resourceTypes[id][0]+' '+n).join(', ') || 'No materials collected';
   byId('use-ship').disabled = true;

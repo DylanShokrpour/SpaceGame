@@ -165,7 +165,8 @@ async function loadYardRoom(room){
   }
   batchRoomScenery(layout,room);
   for(const spec of layout.interaction){
-    room.screens.push({spec,mesh:yardNode(spec.id,room),anchor:yardNode(spec.anchor,room),owner:room.nodes.get(spec.assetInstance)});
+    const screen = spec.assetInstance === 'main-terminal' ? {...spec, station: 'ship_terminal'} : spec;
+    room.screens.push({spec:screen,mesh:yardNode(spec.id,room),anchor:yardNode(spec.anchor,room),owner:room.nodes.get(spec.assetInstance)});
   }
   for(const path of ['survey-hologram/PIVOT_DESTINATION_FALLBACK','upgrade-hologram/PIVOT_UPGRADE_FALLBACK'])yardNode(path,room).visible=false;
   room.root.add(new THREE.HemisphereLight(0xdceaff,layout.lighting.ambient.color,1.65));
@@ -205,9 +206,9 @@ function dockShip(){
   }
 }
 function roomTheme(){return SurveyGeography.themes[yardRoom.mode==='survey'?yardRoom.choice:byId('survey-world').selectedIndex];}
-const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Coming soon','open-upgrades':'Upgrades','open-survey':'Destination','launch-survey':'Mini-planet rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
-function roomLabel(spec){
-  const {mesh}=spec,command=terminalCommand(spec),r=yardRoom,p=partsById.get(previewUpgrade?.partId),theme=roomTheme();
+const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Coming soon','open-upgrades':'Ship & Gear','open-survey':'Survey a Planet','launch-survey':'Launch Rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
+function roomLabel(spec,command=terminalCommand(spec)){
+  const {mesh}=spec,r=yardRoom,p=partsById.get(previewUpgrade?.partId),theme=roomTheme();
   if(command==='use-ship')return 'Coming soon';
   if(command==='planetary-motion')return gearDisplay?.planetary?.clip || 'Play animation';
   if(command==='planetary-prev')return '<';
@@ -222,11 +223,12 @@ function roomLabel(spec){
   if(command==='yard-prev')return '<';
   if(command==='yard-next')return '>';
   if(command==='yard-use'){const o=yardOffer();return o.name+'\n'+(yardBusy?'Loading...':o.action)+(o.status?' · '+o.status:'');}
+  if(command==='return-terminal')return 'Back';
+  if(command==='survey-now')return 'Launch Survey';
+  if(r.mode==='survey' && spec.station==='ship_terminal' && mesh.endsWith('_HEADER'))return theme.name;
   if(r.environment){
     if(command==='path-prev'||command==='path-next')return (command.endsWith('prev')?'< ':'> ')+pathLabels[byId('upgrade-path').value];
     if(command==='variant-prev'||command==='variant-next')return (command.endsWith('prev')?'< ':'> ')+(byId('upgrade-variant').selectedOptions[0]?.textContent || 'Assembly');
-    if(command==='return-terminal')return 'Back';
-    if(command==='survey-now')return 'Launch survey';
     if(!command && /HEADER|TITLE/.test(mesh) && ['upgrade_terminal','crafting_terminal'].includes(spec.station))
       return pathLabels[byId('upgrade-path').value]+'  '+byId('upgrade-note').textContent;
     if(!command && /HEADER|TITLE/.test(mesh))return spec.station==='inventory_terminal'?byId('yard-inventory').textContent:spec.station==='ship_terminal'?draft.name:roomTheme().name;
@@ -262,7 +264,10 @@ function renderRoomPanels(){
   for(const row of r.screens){
     if(!row.owner.visible)continue;
     prepareRoomButton(row);
-    const text=roomLabel(row.spec);if(row.text===text)continue;row.text=text;
+    const command=terminalCommand(row.spec),text=roomLabel(row.spec,command);
+    const isLaunch=!tourHome && !r.launching && command===(r.mode==='survey'?'survey-now':'launch-survey');
+    if(row.text===text && row.isLaunch===isLaunch)continue;
+    row.text=text;row.isLaunch=isLaunch;
     if(!text){if(row.label)row.label.visible=false;continue;}
     const [w,h]=row.spec.sizeMeters;
     if(!row.label){
@@ -277,17 +282,18 @@ function renderRoomPanels(){
     const ctx=row.ctx,{width,height}=ctx.canvas,[l,t,rr,b]=row.spec.labelSafeNormalized || [.04,.05,.96,.95],lines=text.split('\n');
     ctx.clearRect(0,0,width,height);let px=Math.min(120,height*(b-t)*.74/lines.length);
     ctx.font='bold '+px+'px sans-serif';px*=Math.min(1,width*(rr-l)/Math.max(...lines.map(v=>ctx.measureText(v).width)));
-    ctx.font='bold '+px+'px sans-serif';ctx.fillStyle='#efffff';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='bold '+px+'px sans-serif';ctx.fillStyle=isLaunch ? '#ffe09a' : '#efffff';ctx.textAlign='center';ctx.textBaseline='middle';
     lines.forEach((s,i)=>ctx.fillText(s,width*(l+rr)/2,height*.5+(i-(lines.length-1)/2)*px*1.1));
     row.label.material.map.needsUpdate=true;
   }
 }
-function roomMode(mode){
+function roomMode(mode, showNearPanel = true){
   if(mode==='upgrade'){upgradeManifest?.open();return;}
   yardRoom.mode=mode;
-  if(!yardRoom.environment)yardRoom.nodes.get('near-upgrade-panel').visible=mode!=='desk';
+  const nearPanel=yardRoom.nodes.get('near-upgrade-panel');
+  if(nearPanel)nearPanel.visible=mode!=='desk' && showNearPanel;
   if(mode==='survey')yardRoom.choice=byId('survey-world').selectedIndex;
-  if(mode!=='desk')runYardClip('near-upgrade-panel','Upgrade_Details_Appear');
+  if(nearPanel?.visible)runYardClip('near-upgrade-panel','Upgrade_Details_Appear');
 }
 function cycleRoomChoice(step){
   if(yardRoom.mode==='survey'){
@@ -314,15 +320,20 @@ function roomAction(cmd,step){
   if(cmd.startsWith('gear-')){upgradeManifest?.open('ground');return;}
   if(cmd==='yard-prev'||cmd==='yard-next'){browseYard(cmd==='yard-prev'?-1:1);return;}
   if(cmd==='yard-use'){chooseYard(yardIds[yardCard]);return;}
-  if(cmd==='return-terminal'){roomMode('desk');return;}
-  if(cmd==='survey-now'){byId('survey-ship').click();return;}
+  if(cmd==='return-terminal'){roomMode('desk');renderRoomPanels();return;}
+  if(cmd==='survey-now'){
+    const launch=byId('survey-ship');
+    if(r.launching || launch.disabled)return;
+    if(r.mode==='survey')byId('survey-world').selectedIndex=r.choice;
+    launch.click();return;
+  }
   if(cmd.startsWith('path-')||cmd.startsWith('variant-')){roomMode('upgrade');roomAction(cmd.startsWith('path-')?'near-path':'near-choice',cmd.endsWith('prev')?-1:1);return;}
   if(r.launching){if(cmd==='launch-survey')cancelRoomLaunch();return;}
   const buttons={'generate-ship':'reroll','reroll-paint':'paint','use-ship':'use-ship','launch-survey':'play-ship'};
   runYardClip('main-terminal','Terminal_Confirm');
   if(buttons[cmd])byId(buttons[cmd]).click();
   else if(cmd==='open-upgrades'){roomMode('upgrade');selectUpgrade();}
-  else if(cmd==='open-survey')roomMode('survey');
+  else if(cmd==='open-survey')roomMode('survey',false);
   else if(cmd.startsWith('inspect-')){byId('upgrade-path').value=cmd.slice(8);listVariants();roomMode('upgrade');selectUpgrade();}
   else if(cmd==='near-path'){
     const select=byId('upgrade-path');select.selectedIndex=(select.selectedIndex+select.length+step)%select.length;

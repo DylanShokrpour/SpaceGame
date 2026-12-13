@@ -47,9 +47,9 @@
   <script src="./ground-equipment.js?v=20261209-physical-buttons"></script>
   <script src="./planetary-upgrades.js?v=20261209-physical-buttons"></script>
   <script src="./premium-yards.js?v=20261209-physical-buttons"></script>
-  <script src="./asterline.js?v=20261209-physical-buttons"></script>
+  <script src="./asterline.js?v=hangar-survey"></script>
   <script src="./outposts.js?v=20261209-physical-buttons"></script>
-  <script src="./shipyard.js?v=20261209-physical-buttons"></script>
+  <script src="./shipyard.js?v=hangar-survey"></script>
   <script src="./upgrade-manifest.js?v=20261209-physical-buttons"></script>
   <script src="./space-chase.js?v=20261209-physical-buttons"></script>
   <script src="./pause-warp.js?v=20261209-physical-buttons"></script>
@@ -70,18 +70,19 @@
     <summary>Shipyard guide</summary>
     <p>WASD to walk. Drag to look around. Click a panel to use it.</p>
     <ul>
-      <li><strong>Ship panel:</strong> Generate a new ship or try a different paint job.
-        Choose Use this ship to save the design.</li>
-      <li><strong>Mini-planet rush:</strong> Start flying, dodge planets, and collect coins.
+      <li><strong>Ship panel.</strong> Preview a new ship design or try a different paint job.
+        The save control currently reads Coming soon.</li>
+      <li><strong>Launch Rush.</strong> Start flying, dodge planets, and collect coins.
         You can start with your current ship.</li>
-      <li><strong>Destination:</strong> Browse worlds and choose Set course.
-        To go straight to a planet, open Ship controls and choose Explore selected planet.</li>
-      <li><strong>Upgrades:</strong> Preview ship parts and check the coins and materials
-        needed to craft them.</li>
-      <li><strong>Galactic Discovery Atlas:</strong> Look for the blue terminal screen.
+      <li><strong>Survey a Planet.</strong> At the ship terminal, use Previous or Next to choose a world.
+        Choose Launch Survey to visit it, Set course to make it the first survey stop in the Rush,
+        or Back to return to the terminal menu. Use Settings for faction signals and world seeds.</li>
+      <li><strong>Ship &amp; Gear.</strong> Choose your active ship, preview ship parts or character gear,
+        and check the coins and materials needed to craft them.</li>
+      <li><strong>Galactic Discovery Atlas.</strong> Look for the blue terminal screen.
         Choose Wildlife to see animals you've discovered, or Resource to see materials
         you've collected.</li>
-      <li><strong>Ship controls:</strong> Open the full menu for ship setup,
+      <li><strong>Settings.</strong> Open the full menu for ship setup,
         destinations, ground equipment, and shipyard environments.</li>
     </ul>
   </details>
@@ -91,7 +92,7 @@
       <strong id="yard-name">Asterline</strong> <button id="yard-forward" aria-label="Next environment">Next</button>
       <img id="yard-preview" hidden width="248" alt="Selected shipyard preview"><span id="yard-price"></span>
       <button id="yard-tour" disabled>Preview shipyard</button> <button id="yard-equip">Use Asterline</button> <span id="yard-message" role="status"></span></details>
-    <button id="settings-upgrades" type="button">Open upgrades &amp; equipment</button>
+    <button id="settings-upgrades" type="button">Open Ship &amp; Gear</button>
     <!-- Existing action bindings are shared with the manifest; they are not additional menus. -->
     <div hidden aria-hidden="true">
     <details><summary>Planetary upgrades</summary>
@@ -108,17 +109,17 @@
       <summary>Start Here</summary>
       <p>Welcome to Planet Parade! This is the Shipyard. Your starter ship is ready to fly.</p>
       <ul>
-        <li><strong>Want to fly?</strong> Choose Mini-planet rush. Steer with WASD, dodge planets, and collect coins.</li>
-        <li><strong>Want to explore?</strong> Pick a Destination and choose Explore selected planet. Land with E, then press F to get out and look for materials and wildlife.</li>
+        <li><strong>Want to fly?</strong> Choose Launch Rush at the ship terminal. Steer with WASD, dodge planets, and collect coins.</li>
+        <li><strong>Want to explore?</strong> Use Survey a Planet at the terminal, or pick a Destination here and choose Explore selected planet. Land with E, then press F to get out and look for materials and wildlife.</li>
       </ul>
       <details>
         <summary>What do the Shipyard buttons do?</summary>
         <ul>
           <li><strong>Generate another ship:</strong> Preview a new ship design.</li>
           <li><strong>Reroll paint:</strong> Try a different paint job.</li>
-          <li><strong>Use this ship:</strong> Save the design you are previewing for your next flight.</li>
+          <li><strong>Coming soon.</strong> This is the save-design control.</li>
           <li><strong>Active ship:</strong> Choose a ship from your fleet.</li>
-          <li><strong>Upgrades:</strong> Preview equipment and see which coins and materials it costs.</li>
+          <li><strong>Ship &amp; Gear.</strong> Choose an active ship or preview equipment and its cost.</li>
           <li><strong>Destination:</strong> Choose the type of planet to explore. You can leave Faction signal and World seed at their defaults for your first visit.</li>
         </ul>
       </details>
@@ -145,7 +146,7 @@
         <label>Assembly<select id="upgrade-variant"></select></label>
         <div class="yard-actions"><button id="preview-upgrade">Preview</button><button id="cancel-upgrade" disabled>Cancel preview</button></div>
         <p id="upgrade-note"></p><button id="buy-upgrade" hidden>Buy &amp; equip</button>
-        <button id="play-ship" disabled>Mini-planet rush</button>
+        <button id="play-ship" disabled>Launch Rush</button>
         <details>
           <summary>How to Play</summary>
           <p>Welcome to Planet Parade! Pilot your ship, collect coins, and explore worlds.</p>
