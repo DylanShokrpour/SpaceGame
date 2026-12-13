@@ -92,6 +92,18 @@ button:active:not(:disabled),button.ui-pressed { transform:translateY(4px) scale
 .survey-selection legend { padding: 0 .6rem 0 0; font-weight: 650; color: #cce6e0; }
 .survey-selection label { display: grid; gap: .3rem; font-size: .82rem; color: #c8d4e1; }
 .survey-selection input { box-sizing: border-box; width: 9rem; padding: 9px 10px; border: 1px solid #52687f; border-radius: 7px; color: white; background: #1c2b3c; font: inherit; }
+.survey-stock {
+  margin-top: .65rem;
+  padding: .55rem .7rem;
+  border: 1px solid #65889d50;
+  border-radius: .45rem;
+  background: #102835;
+}
+.survey-stock h3 { margin: 0 0 .3rem; color: #bce8dd; font-size: .75rem; }
+.survey-stock ul { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.survey-stock li { display: flex; justify-content: space-between; gap: .8rem; color: #eefafa; }
+.survey-stock li span + span { color: #b0cadc; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.survey-selection .survey-stock { flex: 1 1 100%; font-size: .83rem; }
 #survey-hud {
   position: fixed;
   inset: 1rem auto auto 1rem;

@@ -277,7 +277,8 @@ function updateHud() {
     line(message.slice(0,statusLength),22,19,'#d2e6f2');
     line(lines[0],46,25,'#bfffea');
     line(lines[1],69,20,'#f2f8fb');
-    line(lines[2],104,19,'#d2e6f2');
+    line(lines[2],91,18,'#b3e9dd');
+    line(lines[3],110,17,'#d2e6f2');
     line(notice,129,16,'#ffdb9d');
   }else{
     vrCanvas.fill(255);

@@ -37,6 +37,7 @@ function listVariants() {
 
 // The 3D hub owns the ship preview and uses A-Frame's existing renderer.
 function toggleYardSettings(open = !document.body.classList.contains('yard-menu')) {
+  if(open)updateDestinationMaterials();
   document.body.classList.toggle('yard-menu', open);
   byId('yard-controls').setAttribute('aria-expanded', String(open));
   if (open) byId('close-yard-controls').focus();
@@ -44,6 +45,7 @@ function toggleYardSettings(open = !document.body.classList.contains('yard-menu'
 }
 
 function shopControls() {
+  updateDestinationMaterials();
   for(const id of ['reroll','paint','preview-upgrade','upgrade-path','upgrade-variant'])byId(id).disabled=!!activeFleetShip();
   const candidate = previewUpgrade;
   const owned=candidate && progress.ownedUpgrades[candidate.path+'/'+candidate.tier];

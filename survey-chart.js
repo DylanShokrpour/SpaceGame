@@ -22,6 +22,7 @@ function prepareSurveyChart() {
       const theme=plan && SurveyGeography.themes.find(t=>plan.terrain.preferredBiomes.includes(t.name));
       if(theme)control.value=theme.id;
       if(yardRoom?.mode==='survey')yardRoom.choice=control.selectedIndex;
+      updateDestinationMaterials();
     };
   }).catch(console.warn);
   try {
@@ -32,6 +33,8 @@ function prepareSurveyChart() {
       if(!saved.version) storeItem('survey-original-terrain',saved.code);
     }
   } catch {}
+  control.addEventListener('change',updateDestinationMaterials);
+  updateDestinationMaterials();
   byId('survey-ship').onclick=()=>playFromYard(true);
   const act=()=>{if(surveyControlsAvailable()) survey.action();};
   const walk=()=>{if(surveyControlsAvailable()) survey.disembark();};
@@ -97,6 +100,27 @@ const surveyIntroductions = {
   DrownedKingdom: ['tidalGlass', 'A submerged world with aquatic wildlife. Look for Tidal Glass.']
 };
 
+function surveyMaterials(theme) {
+  return (materialsByPlanet[theme] || []).map(id=>[resourceTypes[id][0],progress.materials?.[id] || 0]);
+}
+
+function paintSurveyMaterials(list, materials) {
+  const key=JSON.stringify(materials);
+  if(list.dataset.key===key)return;
+  list.dataset.key=key;
+  list.replaceChildren(...materials.map(([name,count])=>{
+    const row=document.createElement('li'),label=document.createElement('span'),stock=document.createElement('span');
+    label.textContent=name;
+    stock.textContent=count+' owned';
+    row.append(label,stock);
+    return row;
+  }));
+}
+
+function updateDestinationMaterials() {
+  paintSurveyMaterials(byId('survey-destination-materials'),surveyMaterials(byId('survey-world').value));
+}
+
 const surveyLandingTips = {
   TropicalCoast: 'Land near a beach to look for Reef Pearls.',
   VolcanicBadlands: 'Land on solid rock to look for Ember Cores.',
@@ -160,7 +184,9 @@ function surveyReadout() {
   panel.hidden=!visible || vr;
   if(!visible)return '';
   const mode=survey.mode,g=survey.globe;
-  if(vr && mode==='orbit')return 'Press A to survey '+g.theme.name;
+  const materials=surveyMaterials(g.theme.id);
+  const materialsText=materials.map(([name,count])=>name+'  '+count+' owned').join('   ·   ');
+  if(vr && mode==='orbit')return ['Press A to survey '+g.theme.name,'',materialsText].join('\n');
   const heading={preparing:'Mapping rivers and lakes',entry:'Atmospheric approach',flight:'Surface flight',landing:'Landing',
     parked:'Landed',walk:'On foot',liftoff:'Taking off',departure:'Leaving atmosphere'}[mode] || '';
   const [material,introduction='']=surveyIntroductions[g.theme.id] || [];
@@ -217,8 +243,9 @@ function surveyReadout() {
     const actions=[parked?'X: Exit ship':'',label && !boardTooFar && !savingScan?'A: '+label:'',
       showExit?'B: '+exitLabel:''].filter(Boolean).join(' · ');
     const extra=warning || (onFoot && !survey.combatUsed?'Right trigger: Fire · Swing equipped blades':'') || (objective?'':outpostContact);
-    return [stage,actions,extra].filter(Boolean).join('\n');
+    return [stage,actions,materialsText,extra].join('\n');
   }
+  paintSurveyMaterials(byId('survey-materials'),materials);
   paintSurveyGuide(mode,parked || onFoot ? introduction : '',material);
   const key=JSON.stringify([g.theme.name,heading,objective,hint,warning,metrics,label,showExit,exitLabel,boardTooFar,savingScan]);
   if(lastSurveyReadout===key)return '';

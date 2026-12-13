@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Planet Parade</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./style.css?v=field-survey">
+  <link rel="stylesheet" href="./style.css?v=survey-inventory">
   <link rel="stylesheet" href="./player-hud.css?v=field-survey">
   <link rel="stylesheet" href="./pause-warp.css?v=20261209-physical-buttons">
   <script src="./startup.js?v=20261209-physical-buttons"></script>
@@ -27,21 +27,21 @@
   <script src="./survey-terrain.js?v=20261209-physical-buttons"></script>
   <script src="./survey-dressing.js?v=20261209-physical-buttons"></script>
   <script src="./survey-lighting.js?v=20261209-physical-buttons"></script>
-  <script src="./exploration.js?v=20261209-physical-buttons"></script>
+  <script src="./exploration.js?v=outpost-feedback"></script>
   <script src="./modular-wildlife.js?v=20261209-physical-buttons"></script>
   <script src="./survey-wildlife.js?v=20261209-physical-buttons"></script>
   <script src="./survey-orbital-art.js?v=20261209-physical-buttons"></script>
   <script src="./movement-controls.js?v=shared-walking"></script>
   <script src="./survey-objectives.js?v=outpost-feedback"></script>
   <script src="./survey-flight.js?v=field-survey"></script>
-  <script src="./survey-chart.js?v=salvage-and-survey"></script>
+  <script src="./survey-chart.js?v=outpost-feedback"></script>
   <script src="./space-events.js?v=asteroid-crossing"></script>
   <script src="./feedback.js?v=salvage-and-survey"></script>
   <script src="./discovery-atlas.js?v=salvage-and-survey"></script>
   <script src="./wildlife-activity.js?v=20261209-physical-buttons"></script>
   <script src="./rush-crossing.js?v=asteroid-crossing"></script>
   <script src="./rush-game.js?v=asteroid-crossing"></script>
-  <script src="./sketch.js?v=field-survey"></script>
+  <script src="./sketch.js?v=survey-inventory"></script>
   <script src="./player-hud.js?v=field-survey"></script>
   <script src="./coin.js?v=20261209-physical-buttons"></script>
   <script src="./coin-combo.js?v=20261209-physical-buttons"></script>
@@ -53,7 +53,7 @@
   <script src="./premium-yards.js?v=20261209-physical-buttons"></script>
   <script src="./asterline.js?v=hangar-pace"></script>
   <script src="./outposts.js?v=outpost-feedback"></script>
-  <script src="./shipyard.js?v=asteroid-crossing"></script>
+  <script src="./shipyard.js?v=survey-inventory"></script>
   <script src="./upgrade-manifest.js?v=ship-and-gear"></script>
   <script src="./space-chase.js?v=asteroid-crossing"></script>
   <script src="./pause-warp.js?v=20261209-physical-buttons"></script>
@@ -140,6 +140,10 @@
         <fieldset class="survey-selection">
           <legend>Planet survey</legend>
           <label>Destination<select id="survey-world"></select></label>
+          <div class="survey-stock">
+            <h3>Materials at destination</h3>
+            <ul id="survey-destination-materials"></ul>
+          </div>
           <label>Faction signal<select id="survey-faction"><option value="">Natural encounters</option></select></label>
           <p>Select a faction signal to set course for its territory. Enter the atmosphere and follow the outpost bearing.</p>
           <label>World seed or landscape words<input id="survey-seed" title="Optional landscape words: islands, mountains, plains, terraces, wetlands, dry, groves, clearings, misty, windy, calm, night, day, teeming, quiet" value="Parade-01" maxlength="32" spellcheck="false"></label>
@@ -177,6 +181,10 @@
       <button id="survey-exit" type="button" aria-keyshortcuts="Q" data-shortcut="Q"></button>
     </div>
     <p id="survey-hint" hidden></p>
+    <div class="survey-stock">
+      <h3>Materials here</h3>
+      <ul id="survey-materials"></ul>
+    </div>
     <details id="survey-details" class="survey-disclosure" hidden>
       <summary>Location &amp; readings</summary>
       <dl id="survey-readout"></dl>

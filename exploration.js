@@ -13,6 +13,18 @@ const resourceTypes = {
   starSap:['Star Sap','Storybook Sweetlands',0xffdd50,'pearl'],
   tidalGlass:['Tidal Glass','Drowned Kingdom',0x43eac5,'stone']
 };
+const materialsByPlanet = {
+  LushForest:['livingVine'],
+  TropicalCoast:['reefPearl'],
+  BioluminescentForest:['lumenSpore'],
+  VolcanicBadlands:['emberCore'],
+  RomanticHaven:['petalResin'],
+  AlienWilderness:['ancientMineral','prismCrystal'],
+  StorybookSweetlands:['starSap'],
+  Stormlands:['stormglass','glacialShard'],
+  GardenAfterRain:['rainNectar'],
+  DrownedKingdom:['tidalGlass']
+};
 const craftPaths = {
   engine:[20,{emberCore:1,ancientMineral:1}],
   stability:[15,{livingVine:1,ancientMineral:1}],
@@ -103,17 +115,17 @@ async function completeFlowerVisit(planet,vessel){
 }
 function resourceForSite(globe,n,s,draw){
   const h=s.ground-s.water,theme=globe.theme.id;
+  const [primary,secondary]=materialsByPlanet[theme] || [];
   if(h < -1 && theme!=='DrownedKingdom') return null;
-  if(theme==='VolcanicBadlands') return h>1?'emberCore':null;
-  if(theme==='Stormlands' && h>180) return 'glacialShard';
+  if(theme==='VolcanicBadlands') return h>1?primary:null;
+  if(theme==='Stormlands' && h>180) return secondary;
   if(theme==='AlienWilderness') {
     const outcrop=SurveyGeography.noise(globe.seed+29,n.x*100,n.y*100,n.z*100);
-    return h>40 || outcrop>.15 ? (draw<.5?'prismCrystal':'ancientMineral') : 'ancientMineral';
+    return (h>40 || outcrop>.15) && draw<.5 ? secondary : primary;
   }
-  if(theme==='TropicalCoast') return h<24 || s.bank<18?'reefPearl':null;
+  if(theme==='TropicalCoast') return h<24 || s.bank<18?primary:null;
   if(h>180 || (theme==='DrownedKingdom' && h>16)) return null;
-  return {LushForest:'livingVine',BioluminescentForest:'lumenSpore',Stormlands:'stormglass',
-    RomanticHaven:'petalResin',StorybookSweetlands:'starSap',GardenAfterRain:'rainNectar',DrownedKingdom:'tidalGlass'}[theme];
+  return primary;
 }
 const resourceArtwork={
   livingVine:'planet-art/nocturne/DreamscapeAssets/GLB/Nature/hanging_veil_vines.glb',
