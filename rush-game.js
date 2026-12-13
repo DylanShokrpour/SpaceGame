@@ -34,10 +34,11 @@ function moveRushCamera(step) {
 
 class RushGame {
   update(seconds) {
-    updatePhenomena(seconds);
+    updatePhenomena(seconds, !this.crossing);
     if (!ship.health) return;
     if (survey?.active) {
       this.restoreBank();
+      this.setCrossingVisible(false);
       advanceSurvey(seconds);
       return;
     }
@@ -48,22 +49,35 @@ class RushGame {
     if (!ship.health) {
       stopChaseNow();
       this.restoreBank();
+      this.clearCrossing();
       byId('survey-hud').hidden = true;
       return;
     }
     this.updateBank(seconds);
     // Chases keep flight and the HUD moving, but pause normal pickups,
     // planet mechanics/spawning and approach-to-surface advancement.
-    if (chaseActive) return;
+    if (chaseActive) {
+      this.clearCrossing();
+      return;
+    }
     updateCoins(seconds); // Bank a last-frame pickup before fatal contact.
     this.updatePlanets(seconds);
+    if (ship.health > 0 && this.crossing) {
+      this.setCrossingVisible(true);
+      this.crossing.update(seconds);
+      if (ship.distance > this.crossing.lastDistance + 10) this.clearCrossing();
+    }
     if (ship.health > 0) advanceSurvey(seconds);
-    else byId('survey-hud').hidden = true;
+    else {
+      this.clearCrossing();
+      byId('survey-hud').hidden = true;
+    }
   }
 
   reset(directSurvey = false) {
     if (savingRun) return;
     this.restoreBank();
+    this.clearCrossing();
     stopChaseNow(); // Clear the old chase before replacing its ship and survey.
     stopFleetAbility(ship);
     resetPhenomena();
@@ -77,6 +91,8 @@ class RushGame {
     planets = [];
     recentModels = [];
     nextPlanetDistance = FIRST_PLANET_DISTANCE;
+    this.nextCrossingDistance = RUSH_CROSSING.firstDistance;
+    this.crossingSide = random([-1, 1]);
     ship = new Spaceship();
     startSurveyChart(directSurvey);
     recordMessage = '';
@@ -116,17 +132,27 @@ class RushGame {
     this.bankModel = null;
   }
 
+  setCrossingVisible(visible) {
+    if (!this.crossing || this.crossing.root.visible === visible) return;
+    this.crossing.root.visible = visible;
+    for (const coin of this.crossing.trail) coin.mesh.visible = visible;
+  }
+
+  clearCrossing() {
+    this.crossing?.remove();
+    this.crossing = null;
+  }
+
   updatePlanets(seconds) {
     while (nextPlanetDistance <= ship.distance + LOOK_AHEAD) {
-      let choices = PLANET_MODELS.filter(model => !unavailableModels.has(model) && !recentModels.includes(model));
-      if (!choices.length) choices = PLANET_MODELS.filter(model => !unavailableModels.has(model));
-      if (choices.length) {
-        const model = random(choices);
-        recentModels.push(model);
-        if (recentModels.length > 8) recentModels.shift();
-        // Centers stay within four meters of the middle. Either outer edge stays clear.
-        planets.push(new Planet(model, launchPosition.x + random(-4, 4),
-          launchPosition.y + random(-2.8, 2.8), launchPosition.z - nextPlanetDistance));
+      if (!this.crossing && !spaceEvent && nextPlanetDistance >= this.nextCrossingDistance
+          && nextPlanetDistance >= ship.distance + MIN_WARNING_DISTANCE + RUSH_CROSSING.spacing / 4) {
+        this.crossing = new RushCrossing(nextPlanetDistance, this.crossingSide);
+        this.crossingSide *= -1;
+        nextPlanetDistance = this.crossing.lastDistance;
+        this.nextCrossingDistance = nextPlanetDistance + RUSH_CROSSING.repeatGap;
+      } else {
+        this.spawnPlanet(nextPlanetDistance);
       }
       const difficulty = constrain(ship.distance / FULL_DIFFICULTY_DISTANCE, 0, 1);
       nextPlanetDistance += lerp(START_GAP, MIN_GAP, difficulty);
@@ -148,6 +174,18 @@ class RushGame {
         if(!ship.health)break;
       }
     }
+  }
+
+  spawnPlanet(distance) {
+    let choices = PLANET_MODELS.filter(model => !unavailableModels.has(model) && !recentModels.includes(model));
+    if (!choices.length) choices = PLANET_MODELS.filter(model => !unavailableModels.has(model));
+    if (!choices.length) return;
+    const model = random(choices);
+    recentModels.push(model);
+    if (recentModels.length > 8) recentModels.shift();
+    // Centers stay within four meters of the middle. Either outer edge stays clear.
+    planets.push(new Planet(model, launchPosition.x + random(-4, 4),
+      launchPosition.y + random(-2.8, 2.8), launchPosition.z - distance));
   }
 
   damageShip(){

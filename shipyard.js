@@ -191,6 +191,7 @@ async function openShipyard() {
   shipyardOpen = true;
   byId('survey-hud').hidden = true;
   rushGame?.restoreBank();
+  rushGame?.clearCrossing();
   releaseAssembly(flightModel);
   flightModel = null;
   byId('shipyard').hidden = false; // Only displayed when the Settings panel is opened.

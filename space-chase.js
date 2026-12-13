@@ -564,8 +564,8 @@ function makeRockGeometry(detail) {
 function makeRockMaterial(red, green, blue) {
   return new THREE.MeshStandardMaterial({
     color: new THREE.Color(red / 255, green / 255, blue / 255),
-    map: rockMap,
-    normalMap: rockNormalMap,
+    map: rockMap ?? null,
+    normalMap: rockNormalMap ?? null,
     roughness: 1,
     metalness: 0,
     flatShading: true
