@@ -54,7 +54,14 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    post.raiseAlarm();await post.backup;
    if(!post.alerted || post.guards.length<=count)throw Error('No backup');
    post.near=terminal;await post.interact();
-   for(const guard of [...post.guards])GroundCombat.prototype.hit.call({flight},guard,99);
+   const firstCombat=new GroundCombat(flight);
+   for(const guard of [...post.guards]){
+     firstCombat.hit(guard,99);firstCombat.hit(guard,99);
+     if(guard.defeated || guard.groundHP!==1)throw Error('Guard fell before the third hit');
+     firstCombat.hit(guard,99);
+     if(!guard.defeated || post.guards.includes(guard))throw Error('Guard survived the third hit');
+   }
+   firstCombat.close();
    post.near=vault;await post.interact();await post.interact();
    const id=loadProgress().outpostClaims[post.key];
    if(!id || id==='celestial-sovereign' || Object.keys(loadProgress().blueprintShips).length!==1)throw Error('Invalid reward');
@@ -115,10 +122,10 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    if(combat.incoming.length!==fired)throw Error('Disabled turret fired');
    fort.near=fort.interactions.find(i=>i.item.role==='vault-objective');
    await fort.interact();if(loadProgress().finalVictory)throw Error('Premature victory');
-   for(const guard of [...fort.guards])for(let hit=0;hit<2 && fort.guards.includes(guard);hit++)combat.hit(guard,99);
+   for(const guard of [...fort.guards])for(let hit=0;hit<3;hit++)combat.hit(guard,99);
    await fort.interact();await fort.interact();
    if(!loadProgress().finalVictory || !loadProgress().blueprintShips['celestial-sovereign'])throw Error('Victory reward missing');
-   fortressFlight.dispose();await openShipyard();
+   combat.close();fortressFlight.dispose();await openShipyard();
    byId('fleet-ship').value='celestial-sovereign';await byId('fleet-ship').onchange();
    await playFromYard(false,true);await useFleetAbility();
    if(ship.ability?.name!=='celestial-nova')throw Error('Victory ship failed to fly');

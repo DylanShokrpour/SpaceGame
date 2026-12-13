@@ -66,6 +66,7 @@ class SurfaceOutpost {
     this.globe = flight.globe;
     this.group = new THREE.Group();
     this.guards = [];
+    this.fallenGuards = [];
     this.interactions = [];
     this.blockers = [];
     this.decks = [];
@@ -249,16 +250,27 @@ class SurfaceOutpost {
     const waypoints=route?.points.map(p=>new THREE.Vector3().fromArray(p).applyQuaternion(this.group.quaternion).add(this.group.position));
     const idle=held || body.animations.find(c=>c.name==='Idle');
     if(idle)mixer.clipAction(idle).play();
-    this.guards.push({soldier:true,role:recipe.role,combatClips:clips.animations,attackClip:prop?.actionClips.find(n=>/Fire|Sweep|Block/.test(n)),groundHP:recipe.role==='elite_commander'?9:recipe.role==='heavy_guard'?7:4,muzzle,weapon:prop?.id,group,model:body.scene,mixer,walk,idle,waypoints,waypoint:0,step:1,normal,home:normal.clone(),clearance:.8,
+    this.guards.push({soldier:true,role:recipe.role,combatClips:clips.animations,attackClip:prop?.actionClips.find(n=>/Fire|Sweep|Block/.test(n)),groundHP:GUARD_HITS,muzzle,weapon:prop?.id,group,model:body.scene,mixer,walk,idle,waypoints,waypoint:0,step:1,normal,home:normal.clone(),clearance:.8,
       key:this.key+'/'+anchor.instanceId,rig:{ecologicalRole:'hostile guardian'}});
   }
   removeGuard(actor) {
     actor.mixer.stopAllAction();
     releaseAssembly(actor.group);
     this.guards=this.guards.filter(a=>a!==actor);
+    this.fallenGuards=this.fallenGuards.filter(a=>a!==actor);
+  }
+  defeatGuard(actor) {
+    if(!this.playGuard(actor,'Defeat')){this.removeGuard(actor);return;}
+    this.guards=this.guards.filter(a=>a!==actor);
+    this.fallenGuards.push(actor);
   }
   update(dt) {
     if(!this.site) return;
+    for(const actor of this.fallenGuards){
+      actor.mixer.update(dt);
+      actor.actionTime-=dt;
+      if(actor.actionTime<=0)this.removeGuard(actor);
+    }
     this.distance=this.site.normal.distanceTo(this.flight.normal)*this.globe.radius;
     if(this.distance<280 && !this.territoryAnnounced) {
       this.territoryAnnounced=true;
@@ -272,6 +284,7 @@ class SurfaceOutpost {
     for(const guard of this.guards) {
       guard.group.visible=this.group.visible;
       if(this.distance>=85)continue;
+      guard.hitRecovery=Math.max(0,(guard.hitRecovery || 0)-dt);
       if(guard.actionTime>0){guard.actionTime-=dt;guard.mixer.update(dt);continue;}
       const patrol=guard.waypoints && (!this.alerted || guard.normal.distanceTo(this.flight.normal)*this.globe.radius>12);
       if(patrol){
@@ -325,6 +338,8 @@ class SurfaceOutpost {
     guard.mixer.stopAllAction();guard.clip=null;
     guard.mixer.clipAction(clip).reset().setLoop(THREE.LoopOnce,1).play();
     guard.actionTime=clip.duration;
+    if(name==='HitReaction')guard.hitRecovery=Math.min(.35,clip.duration);
+    return clip.duration;
   }
   playDevice(device,name){
     const clip=device.model.animations.find(c=>c.name===name);
@@ -502,7 +517,7 @@ class SurfaceOutpost {
     }finally{this.busy=false;}
   }
   clear(){
-    for(const guard of [...this.guards])this.removeGuard(guard);
+    for(const guard of [...this.guards,...this.fallenGuards])this.removeGuard(guard);
     releaseAssembly(this.group);
   }
 }

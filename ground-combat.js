@@ -3,6 +3,7 @@ class GroundCombat {
   constructor(flight){
     this.flight=flight;this.root=flight.root;this.time=0;this.nextAttack=0;
     this.incoming=[];this.hands={};this.effects=[];this.shots=[];this.active=true;this.energy=1;this.spark=0;
+    this.guardFeedback=new GuardFeedback(this.root);
   }
   point(node){return this.root.worldToLocal(node.getWorldPosition(new THREE.Vector3()));}
   aim(node){
@@ -35,26 +36,31 @@ class GroundCombat {
   releaseHand(h){h.mount.removeFromParent();removeWildlifeModel(h.model);}
   node(h,name){return h.model.scene.getObjectByName(name);}
   targets(){return [...this.flight.outpost.guards,...this.flight.wildlife.animals.values()].filter(a=>a.model && /predator|hostile|guardian|mechanical protector/i.test(a.rig.ecologicalRole) && !/peaceful/i.test(a.rig.ecologicalRole));}
-  hit(actor,damage){
+  hit(actor,damage,point=actor.group.position){
     if(actor.defeated)return;
     if(actor.soldier){
       const post=this.flight.outpost;
       post.raiseAlarm();
-      if(post.fieldBlocks(actor))return;
+      if(post.fieldBlocks(actor)){this.guardFeedback.hit(actor,point,true);return;}
       if(actor.role==='shield_guard' && post.alerted && actor.shieldReady!==false){
-        post.playGuard(actor,'ShieldBlock');actor.shieldReady=false;return;
+        post.playGuard(actor,'ShieldBlock');
+        this.guardFeedback.hit(actor,point,true);
+        actor.shieldReady=false;
+        return;
       }
-      post.playGuard(actor,'HitReaction');
+      actor.groundHP=Math.max(0,(actor.groundHP ?? GUARD_HITS)-1);
+      this.guardFeedback.hit(actor,point);
+      if(actor.groundHP>0){post.playGuard(actor,'HitReaction');return;}
+      actor.defeated=true;
+      recordEnemyDefeat();
+      post.defeatGuard(actor);
+      notifySurvey('Guard defeated · '+post.guards.length+' remaining');
+      return;
     }
     actor.hitUntil=this.flight.wildlife.time+.32;
     actor.groundHP=(actor.groundHP??(3+Math.ceil(actor.clearance)))-damage;
     if(actor.groundHP<=0){
       actor.defeated=true;recordEnemyDefeat();
-      if(actor.soldier){
-        this.flight.outpost.removeGuard(actor);
-        notifySurvey('Guard defeated · '+this.flight.outpost.guards.length+' remaining');
-        return;
-      }
       this.flight.wildlife.defeated??=new Set();this.flight.wildlife.defeated.add(actor.key);
       this.flight.wildlife.remove(actor);
       notifySurvey((actor.rig.displayName || 'Hostile wildlife')+' defeated');
@@ -90,15 +96,16 @@ class GroundCombat {
     }
     if(id==='stormglass-saber' && ++this.spark>=3){
       this.spark=0;gearClip(h.model,'Discharge');
-      const other=this.targets().find(a=>a!==actor && a.group.position.distanceTo(point)<6);
+      const other=this.targets().find(a=>a!==actor && (!a.soldier || !this.swing?.hits.has(a.key)) && a.group.position.distanceTo(point)<6);
       if(other){
         if(!(other.staticReady>this.flight.wildlife.time)){
           other.slowUntil=this.flight.wildlife.time+.45;other.staticReady=this.flight.wildlife.time+3;
         }
+        if(other.soldier)this.swing?.hits.add(other.key);
         this.effect('fx-storm-chain-span',point,.35,null,other.group);this.effect('fx-storm-static-crown',other.group.position,.6,other.group);this.hit(other,2);}
     }
     this.effect('fx-'+({'cinder-cleaver':'cinder','thornweaver-blade':'thorn','stormglass-saber':'storm'}[id])+'-contact',point);
-    this.hit(actor,id==='cinder-cleaver'?3:2);
+    this.hit(actor,id==='cinder-cleaver'?3:2,point);
   }
   startSwing(h,charged){
     if(this.time<this.nextAttack)return;
@@ -140,7 +147,11 @@ class GroundCombat {
         if(descending && b.length()-radius<(h.vr?1:2.6)){
           ground.multiplyScalar(radius);swing.charged=false;
           this.effect('fx-cinder-molten-impact',ground,1);gearClip(h.model,'MoltenImpact');
-          for(const actor of this.targets())if(actor.group.position.distanceTo(ground)<3)this.hit(actor,2);
+          for(const actor of this.targets()){
+            if(actor.group.position.distanceTo(ground)>=3 || actor.soldier && swing.hits.has(actor.key))continue;
+            if(actor.soldier)swing.hits.add(actor.key);
+            this.hit(actor,2);
+          }
         }
       }
       if(this.time>=swing.end)this.swing=null;
@@ -187,7 +198,7 @@ class GroundCombat {
       }else if(target){
         if(kind==='xeno'){this.effect('fx-xeno-afterimage',pos);this.push(target,dir,charged?5:3);}
         else {this.effect('fx-spore-mark',pos,2,target.group);target.slowUntil=this.flight.wildlife.time+.6;}
-        this.hit(target,charged?3:2);
+        this.hit(target,charged?3:2,pos);
       }
     }
     this.shots=this.shots.filter(s=>s.life>0);
@@ -209,7 +220,7 @@ class GroundCombat {
     const post=this.flight.outpost;
     post.securityTick(this,eye,dt);
     for(const actor of this.targets()){
-      if(!/guardian|mechanical protector/i.test(actor.rig.ecologicalRole) || actor.fireAt>this.time)continue;
+      if(!/guardian|mechanical protector/i.test(actor.rig.ecologicalRole) || actor.fireAt>this.time || actor.soldier && actor.hitRecovery>0)continue;
       const pos=actor.muzzle?this.point(actor.muzzle):actor.group.position.clone().addScaledVector(actor.normal,Math.min(actor.clearance,1.5));
       const delta=eye.clone().sub(pos),range=delta.length();
       if(actor.soldier){
@@ -320,6 +331,7 @@ class GroundCombat {
     this.guardianBolts(dt);
     if(this.flight.mode!=='walk')return;
     this.projectiles(dt);
+    this.guardFeedback.update(dt);
     for(const e of this.effects){
       e.life-=dt;
       if(e.follow?.life<=0 || e.follow?.isObject3D && !e.follow.parent)e.life=0;
@@ -339,6 +351,7 @@ class GroundCombat {
   }
   close(){
     this.active=false;
+    this.guardFeedback.close();
     for(const h of Object.values(this.hands))if(h.model)this.releaseHand(h);
     for(const e of this.effects)if(e.model)removeWildlifeModel(e.model);
     this.effects=[];
