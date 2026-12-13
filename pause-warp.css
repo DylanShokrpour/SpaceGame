@@ -2,7 +2,25 @@
 .pp-button { border: 1px solid #6e898f; border-radius: .35rem; background: #20363e; color: #effdfa;
   padding: .4rem .65rem; font: inherit; font-size: .86rem; cursor: pointer; }
 .pp-button:hover { background: #2b4952; }
-#pause-button { position: fixed; bottom: 1rem; left: 1rem; z-index: 1000; }
+#pause-button {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 1000;
+  border-color: #80aebf;
+  border-radius: .55rem;
+  background: #143142;
+  padding: .43rem .62rem;
+}
+#pause-button::after {
+  content: 'Esc';
+  margin-left: .5rem;
+  padding: .08rem .27rem;
+  border-radius: .23rem;
+  background: #071925;
+  color: #c7dee9;
+  font: .72rem ui-monospace, monospace;
+}
 #pause-menu { position: fixed; inset: 0; z-index: 1500; display: none; align-items: center; justify-content: center;
   background: rgba(0, 0, 0, .35); }
 #pause-menu.open { display: flex; }

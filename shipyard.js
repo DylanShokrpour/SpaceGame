@@ -181,7 +181,6 @@ async function playFromYard(directSurvey = false, doorsReady = false) {
     assemblyRequest?.abort();
     shipyardOpen = false;
     byId('shipyard').hidden = true;
-    byId('distance').hidden = false;
     restartRun(directSurvey);
   } catch (error) { byId('ship-status').textContent = error.message; }
   finally { byId('shipyard').inert = false; }
@@ -206,7 +205,7 @@ async function openShipyard() {
   byId('shipyard').onkeydown = event => {
     if (event.key === 'Escape' && yardRoom.active) toggleYardSettings(false);
   };
-  byId('distance').hidden = true;
+  byId('flight-notices').hidden = true;
   byId('game-over').hidden = true;
   byId('play-ship').disabled = true;
   byId('survey-ship').disabled = true;

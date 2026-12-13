@@ -26,7 +26,6 @@ let ship;
 let rushGame;
 let starField;
 const starMatrix=new THREE.Matrix4();
-let distanceDisplay;
 let planets = [];
 let recentModels = [];
 const unavailableModels = new Set();
@@ -69,7 +68,6 @@ async function prepareRun() {
   try {
     setStartupState('Preparing your ship and 3D hub…');
     launchPosition = world.camera.holder.object3D.position.clone();
-    distanceDisplay = select('#distance');
     select('#restart').mousePressed(() => restartRun());
     progress = loadProgress();
     gameAudio = new GameAudio();
@@ -103,6 +101,7 @@ function draw() {
   if (!gameReady) return; // setup may still be waiting for A-Frame or assets.
   if (updatePauseAndWarp()) {
     byId('survey-hud').hidden = true;
+    byId('flight-notices').hidden = true;
     vrPanel.visible = false;
     return;
   }
@@ -238,22 +237,18 @@ function updateHud() {
   }
   if (ship.health && !survey?.active && ship.distance < ship.encounterMessageUntil) message += '\n' + ship.encounterMessage;
   if(performance.now()<noticeUntil)message+='\n'+surveyNotice;
-  let desktopNotice = ship.health
-    ? message.slice(status.length).replace(/^[\s·]+/, '')
-    : '';
-
-  if (ship.health > 0 && chaseActive) {
-    const chaseHint = 'Survive until the timer ends.<br>'
-      + 'WASD to dodge · Tap Space to shoot the red-ringed rock.<br>'
-      + 'Big rocks take several hits · +2 coins per pirate down.';
-    desktopNotice = desktopNotice ? chaseHint + ' · ' + desktopNotice : chaseHint;
-  }
-
-  byId('distance').classList.toggle('chase-hint', chaseActive && ship.health > 0);
-
-  if (desktopNotice !== lastHudText) {
-    lastHudText = desktopNotice;
-    distanceDisplay.html(desktopNotice);
+  const desktopNotes=message.slice(status.length).split('\n').map(line=>line.replace(/^[\s·]+/,'')).filter(Boolean);
+  const showChase=chaseActive && ship.health>0;
+  const noticePanel=byId('flight-notices');
+  noticePanel.hidden=world.scene.is('vr-mode') || !ship.health || !showChase && !desktopNotes.length;
+  byId('flight-chase-help').hidden=!showChase;
+  if(!noticePanel.hidden && desktopNotes.join('\n')!==lastHudText){
+    lastHudText=desktopNotes.join('\n');
+    byId('flight-notice-list').replaceChildren(...desktopNotes.map(note=>{
+      const row=document.createElement('li');
+      row.textContent=note;
+      return row;
+    }));
   }
   const hudKey=surveyMessage+'\n'+message;
   if (!vrPanel.visible || hudKey === lastVrHudText) return;
