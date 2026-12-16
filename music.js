@@ -22,7 +22,15 @@ class GameAudio {
     bar.innerHTML='<button type="button">Mute music</button> <label>Music <input aria-label="Music volume" type="range" min="0" max="100"></label>';
     bar.style.cssText='position:fixed;bottom:12px;right:12px;z-index:1000;background:#142138;color:white;padding:8px;border-radius:8px;font:14px sans-serif';
     this.button=bar.querySelector('button');this.slider=bar.querySelector('input');
-    this.button.onclick=()=>{this.muted=!this.muted;this.settings();this.tick();};
+    this.button.onclick = (event) => {
+      this.muted = !this.muted;
+      this.settings();
+      this.tick();
+      // Release focus after a mouse click
+      if (event.detail > 0) {
+        this.button.blur();
+      }
+    };
     this.slider.oninput=()=>{this.volume=Number(this.slider.value)/100;this.settings();};
     this.settings();
     const unlock=()=>{this.unlock().catch(error=>console.warn('Game audio unavailable',error));};
@@ -97,19 +105,100 @@ class GameAudio {
       this.clickCount=(this.clickCount || 0)+1;
     } catch(error){console.warn('UI click unavailable',error);}
   }
+
+  // Generate a short sci-fi shooting sound
+  shoot() {
+
+    if (
+      !this.context ||
+      this.context.state !== "running" ||
+      document.hidden
+    ) {
+      return;
+    }
+
+    const now = this.context.currentTime;
+
+    // Create the sound
+    const tone = this.context.createOscillator();
+    const gain = this.context.createGain();
+
+    tone.type = "triangle";
+
+    // Quickly lower the pitch
+    tone.frequency.setValueAtTime(950, now);
+
+    tone.frequency.exponentialRampToValueAtTime(
+      180,
+      now + 0.12
+    );
+
+    // Fade in and out
+    gain.gain.setValueAtTime(0.001, now);
+
+    gain.gain.linearRampToValueAtTime(
+      0.045,
+      now + 0.008
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      now + 0.14
+    );
+
+    // Play independently from the background music
+    tone.connect(gain);
+    gain.connect(this.context.destination);
+
+    tone.start(now);
+    tone.stop(now + 0.15);
+
+    tone.onended = () => {
+      tone.disconnect();
+      gain.disconnect();
+    };
+
+  }
   // Called only when the shared ship-damage handler accepts an impact.
+  // Play impact sound over the background music
   hit() {
-    if(!this.hitBuffer || this.context.state!=='running' || document.hidden)return;
-    const source=this.context.createBufferSource(),gain=this.context.createGain();
-    source.buffer=this.hitBuffer;gain.gain.value=this.hitGain;
-    this.duckUntil=performance.now()+300;
-    this.music.volume=Math.min(this.volume*.3,.1); // Let the brief impact cut through the music.
-    source.connect(gain).connect(this.context.destination);source.start();
-    source.onended=()=>{source.disconnect();gain.disconnect();};
-    this.hitCount=(this.hitCount || 0)+1;
+
+    if (
+      !this.hitBuffer ||
+      this.context.state !== "running" ||
+      document.hidden
+    ) {
+      return;
+    }
+
+    const source = this.context.createBufferSource();
+    const gain = this.context.createGain();
+
+    source.buffer = this.hitBuffer;
+
+    // Softer impact sound
+    gain.gain.value = this.hitGain * 0.5;
+
+    // Keep music steady during pirate chases
+    if (!chaseActive) {
+      this.duckUntil = performance.now() + 200;
+      this.music.volume = this.volume * 0.85;
+    }
+
+    source.connect(gain);
+    gain.connect(this.context.destination);
+
+    source.start();
+
+    source.onended = () => {
+      source.disconnect();
+      gain.disconnect();
+    };
+
+    this.hitCount = (this.hitCount || 0) + 1;
   }
   tick() {
-    const level=performance.now()<(this.duckUntil || 0)?Math.min(this.volume*.3,.1):this.volume;
+    const level = !chaseActive && performance.now() < (this.duckUntil || 0) ? this.volume * 0.85 : this.volume;
     if(this.music.volume!==level)this.music.volume=level;
     const theme=typeof survey!=='undefined' && survey?.active ? survey.globe.theme.id : '';
     const key=shipyardOpen?'lobby':worldMusic[theme] || 'space';

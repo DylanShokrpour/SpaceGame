@@ -109,6 +109,7 @@ function canReachTrail(x, y, firstZ) {
 }
 
 function updateCoins(seconds) {
+  updateCoinCombo(seconds);
   for (let i = coins.length - 1; i >= 0; i--) {
     const coin = coins[i];
     coin.update(seconds);
