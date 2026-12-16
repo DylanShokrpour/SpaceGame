@@ -177,7 +177,8 @@ class GameFeedback {
     const source=this.audio.createBufferSource(),gain=this.audio.createGain();
     this.activeSound=source;source.buffer=sound.buffer;
     const seconds=Math.min(5,sound.buffer.duration),now=this.audio.currentTime;
-    const level=sound.gain*Number(this.volume.value)/100;
+    // Reduce announcement volume
+    const level = sound.gain * Number(this.volume.value) / 100 * 0.5;
     gain.gain.setValueAtTime(level,now);
     gain.gain.setValueAtTime(level,now+Math.max(0,seconds-.25));
     gain.gain.linearRampToValueAtTime(0,now+seconds);

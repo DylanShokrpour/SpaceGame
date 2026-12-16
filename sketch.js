@@ -205,13 +205,128 @@ async function finishRun() {
     select('#save-status').html('Browser storage is unavailable. This result could not be saved.');
   }
   savingRun = false;
-  select('#final-distance').html(meters + ' m');
-  select('#final-score').html('Score ' + score);
-  select('#final-coins').html('Coins earned ' + earned + ' · Balance ' + progress.totalCoins);
-  select('#records').html('Best distance ' + progress.bestDistance + ' m · High score ' + progress.highScore);
-  select('#record-message').html(recordMessage);
-  document.getElementById('game-over').hidden = false;
+
+  // Get the player's flight statistics
+  const completedCombos = ship.completedCombos || 0;
+  const comboPoints = ship.comboBonus || 0;
+  const encounterPoints = ship.encounterScore || 0;
+  const coinPoints = earned * COIN_SCORE_BONUS;
+
+
+  // Display flight statistics
+  byId("final-distance").textContent =
+    meters.toLocaleString() + " m";
+
+  byId("final-coins").textContent =
+    earned.toLocaleString();
+
+  byId("final-combos").textContent =
+    completedCombos;
+
+
+  // Display the score breakdown
+  byId("distance-points").textContent =
+    "+" + meters.toLocaleString();
+
+  byId("coin-points").textContent =
+    "+" + coinPoints.toLocaleString();
+
+  byId("combo-points").textContent =
+    "+" + comboPoints.toLocaleString();
+
+  byId("encounter-points").textContent =
+    "+" + encounterPoints.toLocaleString();
+
+
+  // Display personal records
+  byId("report-best-distance").textContent =
+    "Best Distance: " +
+    progress.bestDistance.toLocaleString() + " m";
+
+  byId("report-best-score").textContent =
+    "High Score: " +
+    progress.highScore.toLocaleString();
+
+  byId("report-balance").textContent =
+    "Coin Balance: " +
+    progress.totalCoins.toLocaleString();
+
+
+  // Show a message when a record is broken
+  byId("record-message").textContent = recordMessage;
+
+
+  // Show the game over screen
+  byId("game-over").hidden = false;
+  byId("game-over").scrollTop = 0;
+
+  animateFinalScore(score);
+
   updateHud();
+}
+
+// Animate the final score
+let scoreAnimationId = null;
+
+function animateFinalScore(finalScore) {
+
+  const scoreDisplay = byId("final-score");
+
+  const duration = 1200;
+  const startTime = performance.now();
+
+  // Stop the previous animation
+  cancelAnimationFrame(scoreAnimationId);
+
+  // Respect reduced motion settings
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+    scoreDisplay.textContent = finalScore.toLocaleString();
+
+    return;
+  }
+
+  scoreDisplay.textContent = "0";
+
+
+  function updateScore(currentTime) {
+
+    // Stop if the player has restarted
+    if (byId("game-over").hidden) {
+      return;
+    }
+
+    const elapsed = currentTime - startTime;
+
+    const progress = Math.max(
+      0,
+      Math.min(elapsed / duration, 1)
+    );
+
+    // Slow down as the score approaches the final value
+    const easedProgress = 1 - Math.pow(1 - progress, 3);
+
+    const currentScore = Math.floor(
+      finalScore * easedProgress
+    );
+
+    scoreDisplay.textContent = currentScore.toLocaleString();
+
+
+    if (progress < 1) {
+
+      scoreAnimationId = requestAnimationFrame(updateScore);
+
+    } else {
+
+      scoreDisplay.textContent = finalScore.toLocaleString();
+
+    }
+
+  }
+
+  scoreAnimationId = requestAnimationFrame(updateScore);
+
 }
 
 function updateHud() {

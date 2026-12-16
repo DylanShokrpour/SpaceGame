@@ -57,6 +57,8 @@
   <script src="./upgrade-manifest.js?v=ship-and-gear"></script>
   <script src="./space-chase.js?v=rush-pace"></script>
   <script src="./pause-warp.js?v=outpost-feedback"></script>
+  <link rel="stylesheet" href="./pilot-guide.css">
+  <script src="./pilot-guide.js" defer></script>
 </head>
 <body>
   <section id="startup" aria-labelledby="startup-title" data-failed="false">
@@ -69,28 +71,246 @@
     </div>
   </section>
   <a-scene id="space" background="color: black" webxr="referenceSpaceType: local-floor" keyboard-shortcuts="enterVR: false"></a-scene>
-  <nav id="hangar-tools"><button id="yard-controls">Settings</button> <button id="yard-return" hidden>Return to my shipyard</button> <button id="cancel-launch" hidden>Cancel launch</button><span>W/S to walk · A/D to turn · Click a panel</span></nav>
-  <details id="room-panel-guide">
-    <summary>Shipyard guide</summary>
-    <p>Use W/S to walk forward and back, A/D or the arrow keys to turn, Z/X to step sideways, and Shift to move faster. Drag to look around and click a panel to use it.</p>
-    <p>In VR, move with the left stick and snap-turn with the right stick. Point and pull the trigger to use panels or teleport to the floor.</p>
-    <ul>
-      <li><strong>Ship panel.</strong> Preview a new ship design or try a different paint job.
-        The save control currently reads Coming soon.</li>
-      <li><strong>Launch Rush.</strong> Start flying, dodge planets, and collect coins.
-        You can start with your current ship.</li>
-      <li><strong>Survey a Planet.</strong> At the ship terminal, use Previous or Next to choose a world.
-        Choose Launch Survey to visit it, Set course to make it the first survey stop in the Rush,
-        or Back to return to the terminal menu. Use Settings for faction signals and world seeds.</li>
-      <li><strong>Ship &amp; Gear.</strong> Choose your active ship, preview ship parts or character gear,
-        and check the coins and materials needed to craft them.</li>
-      <li><strong>Galactic Discovery Atlas.</strong> Look for the blue terminal screen.
-        Choose Wildlife to see animals you've discovered, or Resource to see materials
-        you've collected.</li>
-      <li><strong>Settings.</strong> Open the full menu for ship setup,
-        destinations, ground equipment, and shipyard environments.</li>
-    </ul>
-  </details>
+  
+  <!-- Hangar menu -->
+  <nav id="hangar-tools">
+    <button id="yard-controls">⚙ Settings</button>
+
+    <button id="yard-return" hidden>
+      Return to my shipyard
+    </button>
+
+    <button id="cancel-launch" hidden>
+      Cancel launch
+    </button>
+  </nav>
+
+  <!-- Pilot's Guide -->
+  <aside id="pilot-guide">
+
+    <button id="guide-toggle" aria-expanded="false"
+            aria-controls="guide-panel">
+      <span class="guide-icon">?</span>
+      PILOT'S GUIDE
+    </button>
+
+    <section id="guide-panel" hidden>
+
+      <div class="guide-header">
+        <h2>Pilot's Guide</h2>
+        <button id="guide-close" aria-label="Close guide">×</button>
+      </div>
+
+      <div class="guide-tabs">
+        <button class="guide-tab active"
+                data-page="controls" aria-pressed="true">
+          Controls
+        </button>
+
+        <button class="guide-tab"
+                data-page="flight" aria-pressed="false">
+          Flight
+        </button>
+
+        <button class="guide-tab"
+                data-page="exploration" aria-pressed="false">
+          Exploration
+        </button>
+
+        <button class="guide-tab"
+                data-page="shipyard" aria-pressed="false">
+          Shipyard
+        </button>
+      </div>
+
+      <!-- Controls -->
+      <div class="guide-page" id="guide-controls">
+
+        <h3>Moving around the shipyard</h3>
+
+        <div class="control-row">
+          <div>
+            <kbd data-key="KeyW">W</kbd>
+            <kbd data-key="KeyS">S</kbd>
+          </div>
+          <span>Walk forward / backward</span>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <kbd data-key="KeyA">A</kbd>
+            <kbd data-key="KeyD">D</kbd>
+          </div>
+          <span>Turn left / right</span>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <kbd data-key="KeyZ">Z</kbd>
+            <kbd data-key="KeyX">X</kbd>
+          </div>
+          <span>Step sideways</span>
+        </div>
+
+        <div class="control-row">
+          <kbd data-key="Shift">SHIFT</kbd>
+          <span>Move faster</span>
+        </div>
+
+        <div class="control-row">
+          <kbd>DRAG</kbd>
+          <span>Look around</span>
+        </div>
+
+        <div class="control-row">
+          <kbd>CLICK</kbd>
+          <span>Use a terminal</span>
+        </div>
+
+        <p class="guide-tip">
+          Try pressing the keys to see how they work.
+        </p>
+
+        <h3>VR controls</h3>
+
+        <p>
+          Move with the left stick and turn with the right stick.
+          Point and pull the trigger to use a terminal or teleport
+          to the floor.
+        </p>
+
+      </div>
+
+      <!-- Flight -->
+      <div class="guide-page" id="guide-flight" hidden>
+
+        <h3>Mini-planet Rush</h3>
+
+        <p>
+          Your ship flies forward automatically.
+          Use W and S to move up and down,
+          and A and D to steer left and right.
+        </p>
+
+        <h3>Ship health</h3>
+
+        <p>
+          Avoid collisions to protect your ship.
+          Your flight ends when your health reaches zero.
+        </p>
+
+        <h3>Coins & combos</h3>
+
+        <p>
+          Each coin earns you 25 points.
+          Collect five in a row, with no more than five seconds
+          between pickups, for a 40-point bonus.
+        </p>
+
+        <h3>Flight speed</h3>
+
+        <p>
+          Your ship picks up speed every 500 meters.
+          Keep an eye on the obstacles ahead.
+        </p>
+
+        <h3>Pirate chase</h3>
+
+        <p>
+          Dodge obstacles and press Space to shoot.
+          Survive until the timer runs out.
+        </p>
+
+        <p class="guide-tip">
+          Press ESC during flight to pause the game.
+        </p>
+
+      </div>
+
+      <!-- Exploration -->
+      <div class="guide-page" id="guide-exploration" hidden>
+
+        <h3>Choose a destination</h3>
+
+        <p>
+          Select Survey a Planet at the Ship Terminal.
+          Browse the available worlds and choose Launch Survey
+          to begin your journey.
+        </p>
+
+        <h3>Landing</h3>
+
+        <p>
+          Follow the landing instructions on your screen.
+          Once you have landed, press F to explore on foot.
+        </p>
+
+        <h3>Discover the planet</h3>
+
+        <p>
+          Look for wildlife, gather materials and follow
+          the objectives shown on your screen.
+        </p>
+
+        <h3>Return to your ship</h3>
+
+        <p>
+          Walk back to your ship and press E to board.
+        </p>
+
+        <p class="guide-tip">
+          Keep an eye on your suit health while exploring.
+        </p>
+
+      </div>
+
+      <!-- Shipyard -->
+      <div class="guide-page" id="guide-shipyard" hidden>
+
+        <button id="replay-tour" type="button">
+          ↻ Replay Shipyard Tour
+        </button>
+
+        <h3>Ship Terminal</h3>
+
+        <p>
+          Start a Rush flight, choose a planet to explore,
+          or preview a different ship design.
+        </p>
+
+        <h3>Ship & Gear</h3>
+
+        <p>
+          Choose your active ship, preview upgrades and check
+          what materials you need to craft new equipment.
+        </p>
+
+        <h3>Discovery Atlas</h3>
+
+        <p>
+          Visit the blue terminal to review the wildlife
+          and resources you have discovered.
+        </p>
+
+        <h3>Achievements</h3>
+
+        <p>
+          Check your progress and see which achievements
+          you have unlocked.
+        </p>
+
+        <h3>Settings</h3>
+
+        <p>
+          Customize your shipyard, adjust your destination
+          and manage your equipment.
+        </p>
+
+      </div>
+
+    </section>
+  </aside>
+
   <main id="shipyard" hidden aria-labelledby="settings-title">
     <button id="close-yard-controls" type="button">Back to 3D hub</button>
     <details><summary>Shipyard environments</summary><button id="yard-back" aria-label="Previous environment">Previous</button>
@@ -206,37 +426,433 @@
     </section>
     <ul id="flight-notice-list" role="status"></ul>
   </aside>
+  
+  <!-- Game Over / Flight Report -->
   <section id="game-over" hidden aria-labelledby="end-title">
-    <h1 id="end-title">Game over</h1>
-    <p>Distance flown <strong id="final-distance"></strong></p>
-    <p id="final-score"></p>
-    <p id="final-coins"></p>
-    <p id="records"></p>
+
+    <div class="report-header">
+      <h1 id="end-title">GAME OVER</h1>
+      <p class="report-subtitle">FLIGHT REPORT</p>
+    </div>
+
+    <!-- Main flight statistics -->
+    <div class="report-stats">
+
+      <div class="report-stat">
+        <span>Distance Flown</span>
+        <strong id="final-distance">0 m</strong>
+      </div>
+
+      <div class="report-stat">
+        <span>Coins Earned</span>
+        <strong id="final-coins">0</strong>
+      </div>
+
+      <div class="report-stat">
+        <span>Combos Completed</span>
+        <strong id="final-combos">0</strong>
+      </div>
+
+    </div>
+
+
+    <!-- Score breakdown -->
+    <div class="report-breakdown">
+
+      <div class="report-row">
+        <span>Distance Points</span>
+        <span id="distance-points">0</span>
+      </div>
+
+      <div class="report-row">
+        <span>Coin Points</span>
+        <span id="coin-points">0</span>
+      </div>
+
+      <div class="report-row">
+        <span>Combo Bonus</span>
+        <span id="combo-points">0</span>
+      </div>
+
+      <div class="report-row">
+        <span>Encounter Bonus</span>
+        <span id="encounter-points">0</span>
+      </div>
+
+    </div>
+
+
+    <!-- Total score -->
+    <div class="report-total">
+      <span>TOTAL SCORE</span>
+      <strong id="final-score">0</strong>
+    </div>
+
+
+    <!-- Personal records -->
     <strong id="record-message"></strong>
+
+    <div id="records">
+      <span id="report-best-distance"></span>
+      <span id="report-best-score"></span>
+    </div>
+
+    <p id="report-balance"></p>
+
     <p id="save-status" role="status"></p>
-    <button id="restart" type="button">Restart</button>
-    <button id="return-yard" type="button">Shipyard</button>
+
+
+    <!-- Action buttons -->
+    <div class="report-buttons">
+
+      <button id="restart" type="button">
+        Restart
+      </button>
+
+      <button id="return-yard" type="button">
+        Return to Shipyard
+      </button>
+
+    </div>
+
   </section>
 
   <script>
-    const yardGuide = document.getElementById('yard-guide');
-    const yardGuideKey = 'planet-parade-yard-guide-seen';
+    const yardGuide = document.getElementById("yard-guide");
 
-    try {
-      yardGuide.open = localStorage.getItem(yardGuideKey) !== 'yes';
-    } catch {
-      yardGuide.open = true;
+    yardGuide.open = false;
+
+    document.getElementById("yard-guide-dismiss")
+      .addEventListener("click", function() {
+
+        yardGuide.open = false;
+
+      });
+  </script>
+
+  <style>
+    .flight-briefing {
+      width: min(430px, calc(100% - 40px));
+      box-sizing: border-box;
+      padding: 24px;
+      border: 1px solid #6196ab;
+      border-radius: 8px;
+      background: #0a1723;
+      color: #eaf8ff;
+      box-shadow: 0 0 32px #69d6ff33;
+      font: 16px/1.5 system-ui, sans-serif;
     }
 
-    document.getElementById('yard-guide-dismiss').addEventListener('click', () => {
-      yardGuide.open = false;
-      try {
-        localStorage.setItem(yardGuideKey, 'yes');
-      } catch {
-        // The guide can still be closed if browser storage is unavailable.
+    .flight-briefing::backdrop {
+      background: #030912b3;
+    }
+
+    .flight-briefing h2 {
+      margin: 0 0 12px;
+      color: #8ce0ff;
+    }
+
+    .flight-briefing button {
+      padding: 8px 16px;
+      border: 1px solid #6196ab;
+      border-radius: 4px;
+      background: #153345;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* Interactive shipyard tutorial */
+
+    #ship-terminal-hint {
+      position: fixed;
+
+      bottom: 55px;
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      z-index: 22;
+
+      width: min(530px, 90vw);
+      box-sizing: border-box;
+
+      padding: 20px 25px;
+
+      background: linear-gradient(
+        135deg,
+        rgba(13, 39, 61, 0.95),
+        rgba(5, 18, 32, 0.92)
+      );
+
+      border: 1px solid rgba(120, 210, 255, 0.5);
+      border-top: 2px solid #8adfff;
+      border-radius: 8px;
+
+      backdrop-filter: blur(16px);
+
+      box-shadow:
+        0 0 25px rgba(80, 180, 255, 0.2);
+
+      color: #e5f6ff;
+
+      font-family: system-ui, sans-serif;
+    }
+
+    #ship-terminal-hint[hidden] {
+      display: none;
+    }
+
+    #tour-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    #tour-progress {
+      color: #80cbec;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    #tour-title {
+      margin: 0;
+
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+
+      color: #a3eaff;
+    }
+
+    #tour-description {
+      margin: 12px 0 16px;
+
+      font-size: 14px;
+      line-height: 1.6;
+
+      color: #d2e5f1;
+    }
+
+    #tour-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #tour-buttons button,
+    #replay-tour {
+      padding: 8px 16px;
+
+      border: 1px solid #5587a4;
+      border-radius: 5px;
+
+      background: rgba(25, 65, 90, 0.8);
+      color: #d6f3ff;
+
+      font-size: 13px;
+      cursor: pointer;
+
+      transition: 0.2s;
+    }
+
+    #tour-buttons button:hover,
+    #replay-tour:hover {
+      border-color: #8ceaff;
+      background: #245b78;
+
+      box-shadow: 0 0 10px rgba(100, 210, 255, 0.3);
+    }
+
+    #tour-buttons #tour-next {
+      background: #8adfff;
+      color: #071b2c;
+      font-weight: 600;
+    }
+
+    #tour-buttons #tour-skip {
+      margin-left: auto;
+
+      background: transparent;
+      border: none;
+
+      color: #a2bdcd;
+    }
+
+    #tour-buttons button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .tour-step-animation {
+      animation: tourStepAppear 0.3s ease-out;
+    }
+
+    @keyframes tourStepAppear {
+
+      from {
+        opacity: 0;
+        transform: translateY(7px);
       }
-    });
-  </script>
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+    }
+
+    .tour-highlight {
+      outline: 2px solid #a4efff;
+      outline-offset: 4px;
+      box-shadow: 0 0 20px #50cfff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tour-step-animation {
+        animation: none;
+      }
+    }
+
+    #ship-terminal-arrow {
+      position: fixed;
+      z-index: 21;
+
+      pointer-events: none;
+
+      transform: translate(-50%, -50%);
+
+      color: #b5f5ff;
+
+      font: bold 68px/1 system-ui, sans-serif;
+
+      text-shadow:
+        0 0 5px white,
+        0 0 12px #65eaff,
+        0 0 25px #39bfff,
+        0 0 40px #2499ff;
+    }
+
+    #ship-terminal-arrow span {
+      display: block;
+
+      transform: rotate(var(--arrow-angle, 90deg));
+
+      animation: terminal-arrow-glow 1.2s ease-in-out infinite;
+    }
+
+    @keyframes terminal-arrow-glow {
+
+      0%, 100% {
+        opacity: 0.8;
+
+        transform:
+          rotate(var(--arrow-angle, 90deg))
+          translateX(-4px);
+      }
+
+      50% {
+        opacity: 1;
+
+        transform:
+          rotate(var(--arrow-angle, 90deg))
+          translateX(6px);
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #ship-terminal-arrow span {
+        animation: none;
+      }
+    }
+  </style>
+
+  <dialog id="welcome-briefing"
+          class="flight-briefing"
+          aria-labelledby="welcome-briefing-title">
+
+    <h2 id="welcome-briefing-title">
+      Welcome to Planet Parade
+    </h2>
+
+    <p>
+      Your journey begins here in the Shipyard.
+      From here, you can prepare your ship, explore distant
+      planets, and take on a flight through space.
+    </p>
+
+    <p>
+      Before your first flight, take a quick look around
+      the Shipyard and get familiar with its different stations.
+    </p>
+
+    <form method="dialog">
+
+      <button value="enter">
+        Start Tour
+      </button>
+
+      <button value="skip">
+        Skip Tour
+      </button>
+
+    </form>
+
+  </dialog>
+
+  <!-- Interactive Shipyard Tour -->
+  <section id="ship-terminal-hint" hidden>
+
+    <div id="tour-content" aria-live="polite">
+
+      <div id="tour-heading">
+        <span id="tour-progress">01 / 06</span>
+        <h3 id="tour-title">SHIP TERMINAL</h3>
+      </div>
+
+      <p id="tour-description"></p>
+
+    </div>
+
+    <div id="tour-buttons">
+
+      <button id="tour-back" type="button">
+        ← Back
+      </button>
+
+      <button id="tour-next" type="button">
+        Next →
+      </button>
+
+      <button id="tour-skip" type="button">
+        Skip Tour
+      </button>
+
+    </div>
+
+  </section>
+
+  <div id="ship-terminal-arrow" aria-hidden="true" hidden>
+    <span>➜</span>
+  </div>
+
+  <dialog id="rush-briefing" class="flight-briefing"
+          aria-labelledby="rush-briefing-title">
+    <h2 id="rush-briefing-title">Flight Briefing</h2>
+    <p>Your ship flies forward automatically.</p>
+    <ul>
+      <li><strong>W / S</strong> to move up and down.</li>
+      <li><strong>A / D</strong> to steer left and right.</li>
+      <li>Dodge planets to protect your ship. Collect coins to earn points.</li>
+    </ul>
+    <form method="dialog">
+      <button value="back" autofocus>Back</button>
+      <button value="launch">Start Flight</button>
+    </form>
+  </dialog>
+
+  <script src="./shipyard-tour.js"></script>
 
 </body>
 </html>

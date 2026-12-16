@@ -428,7 +428,7 @@ function updateShooting(seconds) {
       aimZ = currentTarget.getZ() + currentTarget.speed * travelTime;
     }
     bolts.push(new Bolt(x, y, z, aimX, aimY, aimZ));
-    // TODO: blaster sound
+    gameAudio?.shoot();
   }
   spaceWasDown = spaceDown;
 }
