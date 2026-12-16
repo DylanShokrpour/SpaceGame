@@ -7,9 +7,11 @@ const STARFIELD_DEPTH = 90;
 const SHIP_RADIUS = 0.35;
 const MAX_HEALTH = 3;
 const COIN_SCORE_BONUS = 25;
+const STARTER_SURVEY_WEAPON = 'sporelight-carbine';
 const universeDev=new URLSearchParams(location.search).has('universeDev');
 const SAVE_KEY = 'planet-parade-progress-v1'+(universeDev?'-dev':'');
-let progress = { totalCoins: 0, highScore: 0, bestDistance: 0 };
+let progress = { totalCoins: 0, highScore: 0, bestDistance: 0,
+  groundOwned: {[STARTER_SURVEY_WEAPON]:true}, groundSlots: {right:STARTER_SURVEY_WEAPON} };
 let savingRun = false;
 let recordMessage = '';
 const FIRST_PLANET_DISTANCE = 55;
@@ -24,7 +26,6 @@ let ship;
 let rushGame;
 let starField;
 const starMatrix=new THREE.Matrix4();
-let distanceDisplay;
 let planets = [];
 let recentModels = [];
 const unavailableModels = new Set();
@@ -67,7 +68,6 @@ async function prepareRun() {
   try {
     setStartupState('Preparing your ship and 3D hub…');
     launchPosition = world.camera.holder.object3D.position.clone();
-    distanceDisplay = select('#distance');
     select('#restart').mousePressed(() => restartRun());
     progress = loadProgress();
     gameAudio = new GameAudio();
@@ -80,6 +80,7 @@ async function prepareRun() {
     vrPanel.visible = false;
     world.camera.cameraEl.object3D.add(vrPanel);
     rushGame = new RushGame();
+    world.scene.addEventListener('enter-vr', () => rushGame.restoreBank());
     feedback = new GameFeedback();
     upgradeManifest = new UpgradeManifest();
     changeProgress(()=>true).catch(console.warn); // Migrate achievement status, without retroactive rewards.
@@ -98,7 +99,12 @@ async function prepareRun() {
 
 function draw() {
   if (!gameReady) return; // setup may still be waiting for A-Frame or assets.
-  if (updatePauseAndWarp()) return; // Freeze game updates while paused or warping.
+  if (updatePauseAndWarp()) {
+    byId('survey-hud').hidden = true;
+    byId('flight-notices').hidden = true;
+    vrPanel.visible = false;
+    return;
+  }
   gameAudio?.tick();
   tickButtonPresses(Math.min(deltaTime/1000,.05));
   upgradeManifest?.tick(Math.min(deltaTime/1000,.05));
@@ -106,10 +112,18 @@ function draw() {
   tickShipFlower(flightModel,Math.min(deltaTime/1000,.08));
   updateGroundCombat(Math.min(deltaTime/1000,.05));
   if(shipyardOpen) stopChaseNow(); // Jack: clean up the pirate chase
-  if(shipyardOpen){if(!feedback?.dialog.open)tickRoom(Math.min(deltaTime/1000,.08));return;}
+  if(shipyardOpen){
+    if(feedback?.dialog.open)yardRoom.walk?.reset();
+    else tickRoom(Math.min(deltaTime/1000,.08));
+    return;
+  }
   if(!ship)return;
   vrPanel.visible = world.scene.is('vr-mode');
-  if (ship.health === 0) { stopChaseNow(); return; } // Jack: clean up the pirate chase on game over
+  if (ship.health === 0) {
+    stopChaseNow();
+    rushGame.restoreBank();
+    return;
+  }
   const seconds = min(deltaTime / 1000, 0.05);
   rushGame.update(seconds);
   updateEdgeGlow(); // Jack: red glow near the edge of the flight area
@@ -155,6 +169,8 @@ function loadProgress() {
     clean.flowerSteps = Number(data.flowerSteps) || 0;
     clean.ownedUpgrades = data.ownedUpgrades || {};
     clean.equippedUpgrades = data.equippedUpgrades || {};
+    clean.groundOwned = {...data.groundOwned,[STARTER_SURVEY_WEAPON]:true};
+    clean.groundSlots = {...data.groundSlots,right:data.groundSlots?.right || STARTER_SURVEY_WEAPON};
     return {...data,...clean};
   } catch {
     return { ...progress };
@@ -199,19 +215,18 @@ async function finishRun() {
 }
 
 function updateHud() {
-  const flightStats = 'Health ' + ship.health + '/' + ship.maxHealth + '   ·   ' + floor(ship.distance) + ' m' 
-  + '   ·   Score ' + ship.score + '   ·   Coins ' + ship.coinsCollected;
-  let message = flightStats;
+  const onFoot=survey?.mode==='walk';
+  const status=onFoot ? 'Suit health '+survey.playerHealth+'/'+SURVEY_SUIT_HEALTH
+    : 'Ship health '+ship.health+'/'+ship.maxHealth+'   ·   '+floor(ship.distance)+' m'
+      +'   ·   Score '+ship.score+'   ·   Coins '+ship.coinsCollected;
+  let message = status;
   if (ship.health === 0) {
     message = 'Game over · ' + floor(ship.distance) + ' m · Score ' + ship.score + ' · Coins ' + ship.coinsCollected;
     message += '\nBalance ' + progress.totalCoins + ' · Best ' + progress.bestDistance + ' m · High score ' + progress.highScore;
     message += '\n' + (recordMessage ? recordMessage + ' · ' : '') + 'R to restart';
-  } else if (ship.cooldown > 0) message += '   ·   Hit';
-  if (world.scene.is('vr-mode') && ship.health > 0 && survey && (survey.active || survey.available)) {
-    message += '\n' + surveyReadout();
-    if (survey.active) message += ' · B: depart';
-    if (survey.mode === 'parked') message += ' · X: walk';
-  }
+  } else if (!onFoot && ship.cooldown > 0) message += '   ·   Hit';
+  const statusLength=message.length;
+  const surveyMessage=surveyReadout();
   if(flightModel?.userData.fleetId && !survey?.active && ship.health){
     message+='\n'+(ship.ability?.name || ('Ship ability · V / Y'+(ship.abilityCooldown>0?' · recharging':'')));
     if(flightModel.userData.fleetId==='rift-lance' && !ship.ability && !ship.slipstreamCharge)message+=' · Fly a near miss to charge';
@@ -222,30 +237,56 @@ function updateHud() {
   }
   if (ship.health && !survey?.active && ship.distance < ship.encounterMessageUntil) message += '\n' + ship.encounterMessage;
   if(performance.now()<noticeUntil)message+='\n'+surveyNotice;
-  let desktopNotice = ship.health
-    ? message.slice(flightStats.length).replace(/^[\s·]+/, '')
-    : '';
-
-  if (ship.health > 0 && chaseActive) {
-    const chaseHint = 'Survive until the timer ends.<br>'
-      + 'WASD to dodge · Tap Space to shoot the red-ringed rock.<br>'
-      + 'Big rocks take several hits · +2 coins per pirate down.';
-    desktopNotice = desktopNotice ? chaseHint + ' · ' + desktopNotice : chaseHint;
+  const desktopNotes=message.slice(status.length).split('\n').map(line=>line.replace(/^[\s·]+/,'')).filter(Boolean);
+  const showChase=chaseActive && ship.health>0;
+  const noticePanel=byId('flight-notices');
+  noticePanel.hidden=world.scene.is('vr-mode') || !ship.health || !showChase && !desktopNotes.length;
+  byId('flight-chase-help').hidden=!showChase;
+  if(!noticePanel.hidden && desktopNotes.join('\n')!==lastHudText){
+    lastHudText=desktopNotes.join('\n');
+    byId('flight-notice-list').replaceChildren(...desktopNotes.map(note=>{
+      const row=document.createElement('li');
+      row.textContent=note;
+      return row;
+    }));
   }
-
-  byId('distance').classList.toggle('chase-hint', chaseActive && ship.health > 0);
-
-  if (desktopNotice !== lastHudText) {
-    lastHudText = desktopNotice;
-    distanceDisplay.html(desktopNotice);
-  }
-  if (!vrPanel.visible || message === lastVrHudText) return;
-  lastVrHudText = message;
+  const hudKey=surveyMessage+'\n'+message;
+  if (!vrPanel.visible || hudKey === lastVrHudText) return;
+  lastVrHudText = hudKey;
   vrCanvas.clear();
-  vrCanvas.fill(255);
-  vrCanvas.textSize(24);
   vrCanvas.textAlign(CENTER, CENTER);
-  vrCanvas.text(message, 384, 72);
+  if(surveyMessage){
+    const lines=surveyMessage.split('\n');
+    const notice=message.slice(statusLength).trim().replaceAll('\n',' · ');
+    vrCanvas.noStroke();
+    vrCanvas.fill(9,27,43,234);
+    vrCanvas.rect(10,4,748,136,16);
+    const line=(text,y,size,color)=>{
+      if(!text)return;
+      vrCanvas.fill(color);
+      vrCanvas.textSize(size);
+      const width=vrCanvas.textWidth(text);
+      if(width>710)vrCanvas.textSize(size*710/width);
+      vrCanvas.text(text,384,y);
+    };
+    line(message.slice(0,statusLength),22,19,'#d2e6f2');
+    line(lines[0],46,25,'#bfffea');
+    line(lines[1],69,20,'#f2f8fb');
+    line(lines[2],91,18,'#b3e9dd');
+    line(lines[3],110,17,'#d2e6f2');
+    line(notice,129,16,'#ffdb9d');
+  }else{
+    vrCanvas.fill(255);
+    vrCanvas.textSize(24);
+    vrCanvas.text(message,384,72);
+  }
+  if(onFoot){
+    vrCanvas.noStroke();
+    vrCanvas.fill('#344454');
+    vrCanvas.rect(264,8,240,4);
+    vrCanvas.fill('#ffcd83');
+    vrCanvas.rect(264,8,240*survey.playerHealth/SURVEY_SUIT_HEALTH,4);
+  }
   vrPanel.material.map.needsUpdate = true;
 }
 

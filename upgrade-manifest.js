@@ -54,6 +54,8 @@ function visibleUIObject(object) {
   return true;
 }
 
+const manifestCategories = {fleet:'Active ship', ship:'Ship upgrades', ground:'Character gear'};
+
 class UpgradeManifest {
   constructor() {
     this.category = 'ship'; this.index = 0; this.page = 0; this.rows = [];
@@ -72,9 +74,8 @@ class UpgradeManifest {
     this.preview.add(new THREE.HemisphereLight(0xe8fbff, 0x657494, 2));
     this.buttons = [];
     this.addButton('close', 'Close', 1135, 26, 110, 48, () => this.close());
-    for (const [i, key] of ['ship', 'ground'].entries()) {
-      this.addButton(key, {ship:'Ship upgrades',ground:'Character gear'}[key],
-        28 + i * 608, 108, 592, 57, () => this.selectCategory(key));
+    for (const [i, [key, label]] of Object.entries(manifestCategories).entries()) {
+      this.addButton(key, label, 28 + i * 408, 108, 400, 57, () => this.selectCategory(key));
     }
     for (let i = 0; i < 5; i++) this.addButton('item'+i, '', 28, 195+i*102, 480, 88, () => this.selectItem(this.page*5+i));
     this.addButton('previous', '< Previous', 28, 725, 180, 50, () => this.turnPage(-1));
@@ -84,7 +85,7 @@ class UpgradeManifest {
     this.addButton('motion', 'Play animation', 776, 388, 212, 48, () => {playPlanetaryMotion(); this.render();});
     this.addButton('action', 'Select an item', 550, 720, 665, 62, () => this.purchase());
     this.addButton('handle', 'GRIP TO HOLD  /  RELEASE TO FOLLOW', 340, 831, 600, 42, () => {});
-    this.launcher = createButton('Upgrades & equipment').id('upgrade-manifest-open').elt;
+    this.launcher = createButton('Ship & Gear').id('upgrade-manifest-open').elt;
     byId('hangar-tools').insertBefore(this.launcher, byId('yard-controls'));
     this.launcher.onclick = () => this.open();
     window.addEventListener('keydown', event => {
@@ -139,18 +140,24 @@ class UpgradeManifest {
     const token = ++this.version;
     this.loading = true; this.rows = []; this.render();
     try {
-      const {art} = await readPlanetaryLibrary(); if (token !== this.version) return;
-      // Location supplies an item's theme; scope decides who equips it.
-      // Keep the existing asset index so previews and recipes use the same records.
-      const themed = art.equipment.map((item, i) => ({id:item.id,name:item.displayName,kind:'world',item,sourceIndex:i,
-        path:item.id.endsWith('hullflower')?'hullflower':null,tier:item.id==='flourishing-hullflower'?2:1}));
-      if (category === 'ship') {
-        const modular = Object.keys(craftPaths).filter(key => key !== 'hullflower').map(key => ({id:key,name:pathLabels[key],kind:'ship',path:key}));
-        this.rows = [...modular, ...themed.filter(row => row.item.scope === 'ship')];
-      } else if (category === 'ground') {
-        const data = await loadGear(); if (token !== this.version) return;
-        const ground = data.items.map((item, i) => ({id:item.id,name:item.name,kind:'ground',item,sourceIndex:i}));
-        this.rows = [...ground, ...themed.filter(row => row.item.scope === 'onFoot')];
+      if (category === 'fleet') {
+        this.rows = [{id:'',name:'Modular starter',kind:'fleet'},
+          ...fleetList.map(ship => ({id:ship.id,name:ship.displayName,kind:'fleet',item:ship}))];
+        this.index = this.rows.findIndex(row => row.id === (activeFleetShip()?.id || ''));
+      } else {
+        const {art} = await readPlanetaryLibrary(); if (token !== this.version) return;
+        // Location supplies an item's theme; scope decides who equips it.
+        // Keep the existing asset index so previews and recipes use the same records.
+        const themed = art.equipment.map((item, i) => ({id:item.id,name:item.displayName,kind:'world',item,sourceIndex:i,
+          path:item.id.endsWith('hullflower')?'hullflower':null,tier:item.id==='flourishing-hullflower'?2:1}));
+        if (category === 'ship') {
+          const modular = Object.keys(craftPaths).filter(key => key !== 'hullflower').map(key => ({id:key,name:pathLabels[key],kind:'ship',path:key}));
+          this.rows = [...modular, ...themed.filter(row => row.item.scope === 'ship')];
+        } else if (category === 'ground') {
+          const data = await loadGear(); if (token !== this.version) return;
+          const ground = data.items.map((item, i) => ({id:item.id,name:item.name,kind:'ground',item,sourceIndex:i}));
+          this.rows = [...ground, ...themed.filter(row => row.item.scope === 'onFoot')];
+        }
       }
       if (path) this.index = Math.max(0, this.rows.findIndex(row => row.path === path || row.id === path));
       this.page = Math.floor(this.index/5); this.loading = false;
@@ -178,7 +185,7 @@ class UpgradeManifest {
       }
       if (row.kind === 'ground') {gearIndex = row.sourceIndex; await browseGround();}
       else if (row.kind === 'world') {planetaryIndex = row.sourceIndex; await browsePlanetary();}
-      else this.previewShipPart();
+      else if (row.kind === 'ship') this.previewShipPart();
       if (token !== this.version || !this.opened) return;
       if (gearDisplay) {
         // Same preview object and lifetime as before; only its display location changes.
@@ -230,9 +237,22 @@ class UpgradeManifest {
   }
   offer(row = this.selected()) {
     if (!row) return {label:'Select an item',lines:[],enabled:false};
+    if (row.kind === 'fleet') {
+      const detail = row.item?.identity || 'Fits modular ship upgrades.';
+      if (row.id === (activeFleetShip()?.id || '')) {
+        return {label:'Active ship',lines:[detail,'Ready for your next flight.'],enabled:false};
+      }
+      if (row.id && !progress.blueprintShips?.[row.id]) {
+        const requirement = row.id === 'celestial-sovereign'
+          ? 'Recover five ships, then clear a fortress.'
+          : 'Recover this ship’s blueprint from a faction vault.';
+        return {label:'Blueprint required',lines:[detail,requirement],enabled:false};
+      }
+      return {label:'Make active',lines:[detail,'Select this ship for your next flight.'],enabled:true};
+    }
     if (row.path) {
       const candidate = previewUpgrade;
-      if (activeFleetShip()) return {label:'Modular starter required',lines:['These modules fit the modular starter ship.','Select it in Hub settings to install ship upgrades.'],enabled:false};
+      if (activeFleetShip()) return {label:'Modular starter required',lines:['These modules fit the modular starter ship.','Choose Modular starter under Active ship to install ship upgrades.'],enabled:false};
       const note = byId('upgrade-note').textContent;
       return {label:byId('buy-upgrade').textContent,lines:[...(row.kind==='ship'?[byId('upgrade-variant').selectedOptions[0]?.textContent || '']:[]),...note.split('\n')],
         enabled:!!candidate && !byId('buy-upgrade').disabled};
@@ -255,6 +275,10 @@ class UpgradeManifest {
     try {
       if (row.path) {await buyUpgrade(); this.notice = byId('ship-status').textContent;}
       else if (row.kind === 'ground') {await craftGround(); this.notice = gearNotice;}
+      else if (row.kind === 'fleet') {
+        const selected = await selectFleetShip(row.id);
+        if (!selected) this.notice = 'Ship selection unavailable.';
+      }
     } catch (error) {this.notice = error.message;}
     finally {
       this.busy = false;
@@ -310,11 +334,11 @@ class UpgradeManifest {
     ctx.strokeStyle='#61cfce'; ctx.lineWidth=3; ctx.strokeRect(3,3,1274,894);
     ctx.fillStyle='#112b40';ctx.fillRect(530,183,715,510);
     const text=(s,x,y,size=24,color='#e6f7ff')=>{ctx.fillStyle=color;ctx.font='600 '+size+'px sans-serif';ctx.textAlign='left';ctx.fillText(s,x,y);};
-    text('UPGRADES & EQUIPMENT',28,53,32);text(progress.totalCoins+' coins',28,87,21,'#f6d288');
+    text('SHIP & GEAR',28,53,32);text(progress.totalCoins+' coins',28,87,21,'#f6d288');
     const row=this.selected(),offer=this.offer(row);
     text(this.loading?'Loading item…':row?.name || 'Choose a category',550,220,27);
     text(this.selected()?.kind==='world'?(row.item.worlds || []).join(' / '):'',550,252,20,'#91c5cf');
-    let y=477;
+    let y=row?.kind==='fleet'?275:477;
     for(const line of offer.lines.filter(Boolean)) {
       const words=line.split(' '); let current='';
       ctx.font='500 23px sans-serif';
@@ -341,7 +365,7 @@ class UpgradeManifest {
       if(button.id.startsWith('variant-')){button.mesh.visible=row?.kind==='ship';button.enabled=!this.loading && !this.busy && !activeFleetShip();}
       if(button.id==='motion'){button.mesh.visible=row?.kind==='world';button.enabled=!!gearDisplay?.planetary && !this.loading && !this.busy;}
       if(button.id==='action'){button.label=this.busy?'Saving…':this.loading?'Loading…':offer.label;button.enabled=offer.enabled && !this.loading && !this.busy;}
-      if(['ship','ground'].includes(button.id))button.enabled=!this.busy && !this.loading;
+      if(Object.hasOwn(manifestCategories,button.id))button.enabled=!this.busy && !this.loading;
       button.selected=selected;
       this.paintButton(button,buttonPresses.has(button.mesh)?1:0);
     }

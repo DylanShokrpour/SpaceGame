@@ -45,15 +45,26 @@ button:active:not(:disabled),button.ui-pressed { transform:translateY(4px) scale
 #announcement-volume input { width:70px;accent-color:#87ddc6; }
 @media(max-width:650px) { #announcement { top:125px;right:5vw;padding:15px;gap:12px; } #flight-progress { top:7px;width:55vw; } .in-hangar #hangar-tools { flex-wrap:wrap; } #announcement-volume { display:none; } }
 
-#distance {
-  z-index: 2;
+#flight-notices {
+  z-index: 3;
   position: fixed;
-  bottom: 1rem;
-  left: 1.5rem;
-  margin: 0;
+  bottom: 3.85rem;
+  left: 1rem;
+  max-width: min(20rem, calc(100vw - 2rem));
+  box-sizing: border-box;
+  padding: .65rem .8rem;
+  border: 1px solid #80cdcf55;
+  border-radius: .65rem;
+  background: #091b2bf2;
+  color: #eaf6fa;
+  font-size: .82rem;
+  line-height: 1.45;
   pointer-events: none;
-  font-variant-numeric: tabular-nums;
 }
+#flight-notices h2 { margin: 0 0 .3rem; color: #ffdb9d; font-size: .9rem; }
+#flight-notices ul { margin: 0; padding: 0; list-style: none; }
+#flight-notices li + li { margin-top: .25rem; }
+#flight-notices section:not([hidden]) + ul:not(:empty) { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid #80cdcf40; }
 
 #game-over {
   position: fixed;
@@ -92,15 +103,88 @@ button:active:not(:disabled),button.ui-pressed { transform:translateY(4px) scale
 .survey-selection legend { padding: 0 .6rem 0 0; font-weight: 650; color: #cce6e0; }
 .survey-selection label { display: grid; gap: .3rem; font-size: .82rem; color: #c8d4e1; }
 .survey-selection input { box-sizing: border-box; width: 9rem; padding: 9px 10px; border: 1px solid #52687f; border-radius: 7px; color: white; background: #1c2b3c; font: inherit; }
-#survey-hud { position: fixed; top: 1rem; left: 1rem; z-index: 2; width: min(290px, calc(100vw - 2rem)); max-height: min(55vh, calc(100vh - 2rem)); 
-  overflow-y: auto; box-sizing: border-box; padding: 0.65rem 0.8rem; border-radius: 0.5rem; background: rgba(8, 20, 32, 0.58); color: #ebf5f7; border-left: 3px solid #a8dcd1; font-size: 0.86rem;}
-#survey-guide summary {cursor: pointer;}
-#survey-guide-text {white-space: pre-line;}
-#survey-title { font-size: 1rem; }
-#survey-readout { white-space: pre-line; line-height: 1.45; margin: .3rem 0 .5rem; font-variant-numeric: tabular-nums; color: #d8e3e9; }
-#survey-buttons { display: flex; flex-wrap: wrap; gap: .4rem; }
-#survey-buttons button { border: 1px solid #6e898f; border-radius: .35rem; background: #20363e; color: #effdfa; padding: .4rem .65rem; font: inherit; cursor: pointer; }
-#survey-buttons button:disabled { opacity: .55; }
+.survey-stock {
+  margin-top: .65rem;
+  padding: .55rem .7rem;
+  border: 1px solid #65889d50;
+  border-radius: .45rem;
+  background: #102835;
+}
+.survey-stock h3 { margin: 0 0 .3rem; color: #bce8dd; font-size: .75rem; }
+.survey-stock ul { display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+.survey-stock li { display: flex; justify-content: space-between; gap: .8rem; color: #eefafa; }
+.survey-stock li span + span { color: #b0cadc; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.survey-selection .survey-stock { flex: 1 1 100%; font-size: .83rem; }
+#survey-hud {
+  position: fixed;
+  inset: 1rem auto auto 1rem;
+  z-index: 2;
+  width: min(20rem, calc(100vw - 2rem));
+  max-height: min(65vh, calc(100vh - 2rem));
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: .9rem 1rem;
+  border: 1px solid #80cdcf55;
+  border-radius: .9rem;
+  background: #091b2bf2;
+  box-shadow: 0 .65rem 1.8rem #0006;
+  color: #eaf6fa;
+  font-size: .83rem;
+  line-height: 1.45;
+}
+#survey-hud [hidden] { display: none; }
+#survey-hud header { display: flex; flex-direction: column; gap: .12rem; }
+#survey-title { margin: 0; font-size: 1.12rem; line-height: 1.25; }
+#survey-phase { color: #b0c9db; font-size: .75rem; }
+#survey-objective {
+  margin: .75rem 0 0;
+  padding: .62rem .7rem;
+  border-left: 3px solid #81e0ca;
+  border-radius: .35rem;
+  background: #14303b;
+  color: #dcfff6;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+#survey-warning, #survey-hint { margin: .65rem 0 0; }
+#survey-warning { color: #ffdba1; }
+#survey-hint { color: #c1d6e4; }
+#survey-buttons { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+#survey-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border: 1px solid #68889a;
+  border-radius: .45rem;
+  background: #19384b;
+  color: #effdfa;
+  padding: .37rem .55rem;
+  font: inherit;
+  cursor: pointer;
+}
+#survey-buttons .survey-primary:not(.gather-ready), #survey-buttons #survey-foot { background: #27534d; border-color: #76b9aa; }
+#survey-buttons button[data-shortcut]:not([data-shortcut=""])::after {
+  content: attr(data-shortcut);
+  padding: 0 .29rem;
+  border-radius: .23rem;
+  background: #051c2daa;
+  color: #d7eeff;
+  font: .72rem/1.4 ui-monospace, monospace;
+}
+#survey-buttons button:disabled { opacity: .65; cursor: default; }
+#survey-hud :focus-visible { outline: 2px solid #a3e8dc; outline-offset: 3px; }
+.survey-disclosure { margin-top: .7rem; padding-top: .55rem; border-top: 1px solid #65889d50; }
+.survey-disclosure summary { color: #c3e1f0; cursor: pointer; }
+#survey-readout { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; margin: .55rem 0 0; font-variant-numeric: tabular-nums; }
+#survey-readout dt { color: #adc7d9; }
+#survey-readout dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+#survey-guide-text p, #survey-guide-text section { margin: .65rem 0 0; }
+#survey-guide-text h3 { margin: 0 0 .2rem; color: #d8f8f0; font-size: .85rem; }
+#survey-guide-text ul { margin: 0; padding-left: 1.1rem; color: #c9dce8; }
+#survey-guide-text li + li { margin-top: .25rem; }
+@media (max-width: 600px) {
+  #survey-hud { inset: .6rem auto auto .6rem; width: min(20rem, calc(100vw - 1.2rem)); max-height: 48vh; }
+}
 
 #hangar-tools{display:none}
 .in-hangar #hangar-tools{position:fixed;top:12px;left:12px;z-index:8;display:flex;gap:.6rem;align-items:center;font:14px system-ui}
@@ -125,16 +209,6 @@ button:active:not(:disabled),button.ui-pressed { transform:translateY(4px) scale
 #shipyard > details { max-width: 1320px; margin: 0 auto 1rem; }
 #shipyard > details summary { cursor: pointer; margin-bottom: .5rem; }
 #yard-preview:not([hidden]) { display: block; max-width: 100%; border-radius: 7px; margin: .65rem 0; }
-
-#distance.chase-hint {
-  top: 1rem;
-  bottom: auto;
-  left: 1rem;
-  max-width: min(18rem, calc(100vw - 2rem));
-  padding: 0.6rem 0.8rem;
-  border-radius: 0.5rem;
-  background: rgba(8, 20, 32, 0.86);
-}
 
 #survey-action.gather-ready {
   background: #ffe09a;

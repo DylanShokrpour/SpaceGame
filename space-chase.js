@@ -303,12 +303,13 @@ function speedBoost(seconds) {
   let extra = CHASE_BOOST * chaseStrength() * seconds;
   world.camera.nudgePosition(0, 0, -extra);
   ship.distance += extra;
+  ship.peakDistance=Math.max(ship.peakDistance,ship.distance);
   ship.position.z -= extra;
 }
 
 // current forward speed (used to aim pirate shots)
 function shipSpeed() {
-  return FORWARD_SPEED + CHASE_BOOST * chaseStrength();
+  return ship.forwardSpeed() + CHASE_BOOST * chaseStrength();
 }
 
 
@@ -564,8 +565,8 @@ function makeRockGeometry(detail) {
 function makeRockMaterial(red, green, blue) {
   return new THREE.MeshStandardMaterial({
     color: new THREE.Color(red / 255, green / 255, blue / 255),
-    map: rockMap,
-    normalMap: rockNormalMap,
+    map: rockMap ?? null,
+    normalMap: rockNormalMap ?? null,
     roughness: 1,
     metalness: 0,
     flatShading: true

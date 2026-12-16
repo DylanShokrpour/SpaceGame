@@ -1,14 +1,19 @@
 // Shared discovery feedback. p5 draw() advances the queue and HUD; no second loop.
-const DISTANCE_MILESTONE = 500;
 const discoveryCoins = {planet:20, wildlife:5, ancient:10, resource:10, cosmic:10, special:10};
 const achievementList = [
   {id:'first-planet', name:'First Contact', description:'Discover your first planet.', goal:1, value:s=>Object.keys(s.atlas?.planet || {}).length},
   {id:'world-types', name:'Across the Spectrum', description:'Discover three different world types.', goal:3, value:s=>new Set(Object.values(s.atlas?.planet || {}).map(p=>p.theme)).size},
   {id:'distance-1000', name:'Finding Your Wings', description:'Travel 1,000 m in one flight.', goal:1000, value:s=>Math.max(s.bestDistance || 0,s.feedbackStats?.distance || 0)},
   {id:'distance-5000', name:'Long Haul', description:'Travel 5,000 m in one flight.', goal:5000, value:s=>Math.max(s.bestDistance || 0,s.feedbackStats?.distance || 0)},
+  {id:'field-researcher', name:'Field Researcher', description:'Complete field scans on 3 distinct planets.', goal:3, coins:20,
+    value:s=>Object.values(s.atlas?.planet || {}).filter(p=>p.fieldScan).length},
   {id:'coins', name:'A Healthy Reserve', description:'Build a banked balance of 100 coins.', goal:100, value:s=>s.totalCoins || 0},
   {id:'enemy', name:'Standing Your Ground', description:'Defeat a hostile creature, guard, or pirate.', goal:1, value:s=>s.feedbackStats?.defeated || 0},
-  {id:'territory', name:'Beyond the Border', description:'Locate a faction outpost on a planet.', goal:1, value:s=>Object.keys(s.territories || {}).length}
+  {id:'territory', name:'Beyond the Border', description:'Locate a faction outpost on a planet.', goal:1, value:s=>Object.keys(s.territories || {}).length},
+  {id:'first-salvage', name:'First Salvage', description:'Recover a crate or vault cache at an outpost.', goal:1,
+    value:s=>Object.keys(s.outpostClaims || {}).length},
+  {id:'salvage-specialist', name:'Salvage Specialist', description:'Recover salvage at 5 distinct outposts.', goal:5,
+    value:s=>Object.keys(s.outpostClaims || {}).length}
 ];
 
 // Snapshot before an edit, then reward only genuinely new entries in that edit.
@@ -37,10 +42,14 @@ function unlockAchievements(save) {
   for(const item of achievementList) {
     if(!save.achievements[item.id] && item.value(save)>=item.goal) {
       save.achievements[item.id]={unlockedAt:new Date().toISOString()};
+      if(item.coins)save.totalCoins+=item.coins;
       unlocked.push(item);
     }
   }
   return unlocked;
+}
+function achievementDescription(item){
+  return item.description+(item.coins?' Reward: '+item.coins+' coins.':'');
 }
 function showSavedFeedback(discoveries, achievements) {
   for(const row of discoveries) {
@@ -51,8 +60,8 @@ function showSavedFeedback(discoveries, achievements) {
     feedback?.float(`+${row.amount} Coins`);
   }
   for(const item of achievements) {
-    announce({type:'achievement',title:'Achievement unlocked',name:item.name,detail:item.description});
-    feedback?.float('Achievement Unlocked!');
+    announce({type:'achievement',title:'Achievement unlocked',name:item.name,detail:achievementDescription(item)});
+    feedback?.float(item.coins?'+'+item.coins+' Coins':'Achievement Unlocked!');
   }
   feedback?.renderAchievements();
 }
@@ -80,7 +89,11 @@ function recordTerritory(post) {
 // position, rather than a guessed landing coordinate or a screen-space offset.
 function shipWaypoint(flight) {
   if(flight?.mode!=='walk' || !flight.parked)return null;
-  const target=flight.parked.position.clone().normalize(), normal=flight.normal;
+  return surfaceWaypoint(flight,flight.parked.position.clone().normalize(),'Ship');
+}
+
+function surfaceWaypoint(flight,target,label) {
+  const normal=flight.normal;
   const distance=normal.angleTo(target)*flight.globe.radius;
   const north=SurveyGeography.northAt(normal), east=north.clone().cross(normal);
   const bearing=Math.atan2(target.dot(east),target.dot(north));
@@ -92,7 +105,7 @@ function shipWaypoint(flight) {
   forward.multiplyScalar(-look.z).addScaledVector(right,look.x).normalize();
   const heading=Math.atan2(forward.dot(east),forward.dot(north));
   const turn=Math.atan2(Math.sin(bearing-heading),Math.cos(bearing-heading));
-  return {distance,direction,turn,label:`Ship · ${direction} · ${Math.round(distance)} m`};
+  return {distance,direction,turn,label:`${label} · ${direction} · ${Math.round(distance)} m`};
 }
 
 // Public entry point for future features: announce({type,title,name,detail}).
@@ -185,7 +198,7 @@ class GameFeedback {
       const unlocked=!!progress.achievements?.[item.id];if(unlocked)count++;
       const row=document.createElement('article');row.className=unlocked?'achievement unlocked':'achievement';
       const title=document.createElement('h3');title.textContent=(unlocked?'✦ ':'◇ ')+item.name;
-      const description=document.createElement('p');description.textContent=item.description;
+      const description=document.createElement('p');description.textContent=achievementDescription(item);
       const status=document.createElement('small');
       status.textContent=unlocked?'Unlocked':`Locked · ${Math.min(item.goal,item.value(progress))} / ${item.goal}`;
       const meter=document.createElement('progress');meter.max=item.goal;meter.value=unlocked?item.goal:item.value(progress);meter.setAttribute('aria-label',item.name);
@@ -233,15 +246,20 @@ class GameFeedback {
     this.flightProgress=flying;
     if(flying) {
       if(this.milestoneRun!==ship){this.milestoneRun=ship;this.maxDistance=0;}
-      const reached=Math.floor(ship.distance/DISTANCE_MILESTONE);
+      const reached=Math.floor(Math.max(ship.distance,ship.peakDistance)/DISTANCE_MILESTONE);
       if(reached>this.maxDistance) {
-        for(let i=this.maxDistance+1;i<=reached;i++)announce({type:'milestone',title:'Distance milestone',name:`${(i*DISTANCE_MILESTONE).toLocaleString()} metres`,detail:'Keep exploring. Your next milestone awaits.'});
+        for(let i=this.maxDistance+1;i<=reached;i++){
+          const distance=i*DISTANCE_MILESTONE;
+          announce({type:'milestone',title:'Distance milestone',name:`${distance.toLocaleString()} metres`,
+            detail:`Rush cruise speed increased · ${rushCruiseSpeed(distance).toFixed(2)} m/s`});
+        }
         this.maxDistance=reached;
         const distance=ship.distance;
         changeProgress(save=>{save.feedbackStats ??= {};save.feedbackStats.distance=Math.max(save.feedbackStats.distance || 0,distance);return true;}).catch(console.warn);
       }
       this.target=(reached+1)*DISTANCE_MILESTONE;
-      this.distance=Math.floor(ship.distance);this.fraction=(ship.distance%DISTANCE_MILESTONE)/DISTANCE_MILESTONE;
+      this.distance=Math.floor(ship.distance);
+      this.fraction=Math.max(0,1-(this.target-ship.distance)/DISTANCE_MILESTONE);
       byId('flight-meters').textContent=`${this.distance.toLocaleString()} m`;
       byId('flight-target').textContent=`Next: ${this.target.toLocaleString()} m`;
       byId('flight-progress-bar').value=this.fraction*DISTANCE_MILESTONE;

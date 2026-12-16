@@ -256,9 +256,10 @@ function makePauseElements() {
     return;
   }
   // looks like the planet panel on the left (styles in pause-warp.css)
-  pauseButton = createButton('Pause · Esc');
+  pauseButton = createButton('Pause');
   pauseButton.addClass('pp-button');
   pauseButton.id('pause-button');
+  pauseButton.elt.setAttribute('aria-keyshortcuts','Escape');
   pauseButton.mousePressed(togglePause);
 
   pauseMenu = createDiv('');

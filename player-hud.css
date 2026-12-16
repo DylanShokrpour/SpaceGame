@@ -65,6 +65,36 @@
   gap: 10px;
 }
 
+.hud-stats[hidden] {
+  display: none;
+}
+
+#player-hud[data-mode="surface"] #hud-health-fill {
+  background: #ffcd83;
+}
+
+#player-hud[data-mode="surface"] .hud-health-bar {
+  margin-bottom: 0;
+}
+
+#player-hud[data-mode="surface"] .hud-footer {
+  display: none;
+}
+
+#ground-reticle {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: .45rem;
+  height: .45rem;
+  border: 1px solid #f0f8ff;
+  border-radius: 50%;
+  box-shadow: 0 0 2px 1px #080f16;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
 .hud-stats div {
   padding: 12px;
   border-radius: 6px;

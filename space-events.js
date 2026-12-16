@@ -28,10 +28,10 @@ function startPhenomenon(kind){
   spaceEvent=new SpaceEvent(kind,++eventNumber);
   return true;
 }
-function updatePhenomena(dt){
+function updatePhenomena(dt,allowStart=true){
   if(spaceEvent && (survey?.active || !ship.health || shipyardOpen)){spaceEvent.close();spaceEvent=null;}
   if(survey?.active || !ship.health || shipyardOpen)return;
-  if(!spaceEvent && ship.distance>=nextPhenomenon){
+  if(allowStart && !spaceEvent && ship.distance>=nextPhenomenon){
     const roll=wildlifeDraw(encounterSeed+'/'+eventNumber,'encounter');
     startPhenomenon(Object.keys(eventTypes)[Math.floor(roll*6)]);
   }
