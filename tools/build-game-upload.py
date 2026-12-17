@@ -13,9 +13,10 @@ packs = out / 'packs'
 packs.mkdir(parents=True, exist_ok=True)
 html = (root / 'index.html').read_text(encoding='utf-8')
 scripts = [name.split('?', 1)[0] for name in re.findall(r'<script src="\./([^"]+)"', html)]
+styles = [name.split('?', 1)[0] for name in re.findall(r'<link rel="stylesheet" href="\./([^"]+)"', html)]
 scripts += ['survey-water-worker.js', 'planet-art/weather/weather-module.js',
             'wildlife/integration/modular-selection.js', 'wildlife/integration/regional-material-reference.js']
-for name in scripts + ['style.css']:
+for name in dict.fromkeys(scripts + styles):
     dest = out / name
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / name, dest)
@@ -66,8 +67,10 @@ for directory in ['specialized-ships','outposts/ships/abilities','outposts/model
         if directory == 'expanded-universe' and model.relative_to(root / directory).as_posix() not in universe_records:
             continue
         members.add(model)
-for pattern in ['wildlife/regions/masks/*.png','premium-yards/environments/*/shop-preview.webp']:
+for pattern in ['wildlife/regions/masks/*.png','premium-yards/environments/*/shop-preview.webp','textures/*']:
     for image in root.glob(pattern):
+        if not image.is_file():
+            continue
         dest = out / image.relative_to(root)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(image, dest)
@@ -130,15 +133,18 @@ for alias, canonical in duplicates.items():
     index[alias] = index[canonical]
 loader = (root / 'tools/pack-loader.js').read_text(encoding='utf-8-sig')
 (out / 'pack-loader.js').write_text(loader.replace('/* asset index */ {}', json.dumps(index, separators=(',', ':'))), encoding='utf-8')
-marker = '<script src="./vendor/aframe.min.js">'
-assert marker in html
+marker_match = re.search(r'<script src="\./vendor/aframe\.min\.js(?:\?[^\"]*)?">', html)
+assert marker_match, 'Missing A-Frame script in index.html'
+marker = marker_match.group(0)
 (out / 'index.html').write_text(html.replace(marker, '<script src="./pack-loader.js"></script>\n  ' + marker, 1), encoding='utf-8')
 print('Smaller decoded GLBs:', color_models, 'models,', color_bytes_saved, 'bytes saved')
 print('Verified', len(index), 'asset URLs;', len(set(v[0] for v in index.values())), 'packs')
+print('Upload folder:', out)
 
 
 # Remove superseded packs produced by this builder when rebuilding this export.
 active_packs = {entry[0] for entry in index.values()}
+assert packs.resolve().is_relative_to(out.resolve()), 'Pack cleanup must stay inside the upload folder'
 for old in packs.glob('*.bin'):
     if old.name not in active_packs and old.stem == hashlib.sha256(old.read_bytes()).hexdigest()[:20]:
         old.unlink()

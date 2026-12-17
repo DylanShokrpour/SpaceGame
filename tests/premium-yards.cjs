@@ -58,7 +58,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    const buttons=yardRoom.screens.filter(row=>row.owner.visible && row.spec.mesh.startsWith('SCREEN_ACTION_'));
    for(const row of buttons){
      const cap=row.button?.group,blue=row.mesh.material.color.clone();
-     if(!cap || cap.children.filter(p=>p.userData.buttonPart).length<2 || row.label?.parent!==cap)throw Error('Incomplete physical button '+e.id+'/'+row.spec.mesh);
+     if(!cap || row.mesh.parent!==cap || row.label?.parent!==cap)throw Error('Incomplete physical button '+e.id+'/'+row.spec.mesh);
      pressRoomButton(row);tickRoomButtonPresses(.1);
      if(!row.mesh.material.color.equals(blue) || !row.mesh.material.depthTest)throw Error('Physical face became an overlay '+e.id);
    }
