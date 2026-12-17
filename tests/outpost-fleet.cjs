@@ -54,8 +54,24 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    post.raiseAlarm();await post.backup;
    if(!post.alerted || post.guards.length<=count)throw Error('No backup');
    post.near=terminal;await post.interact();
-   for(const guard of [...post.guards])GroundCombat.prototype.hit.call({flight},guard,99);
+   const door=post.doors.find(d=>d.item.role==='secured vault doorway');
+   const leaf=door.model.scene.getObjectByName('DOOR_LEFT'),closed=leaf.position.clone();
+   if(!post.vaultOpening || door.open)throw Error('Vault door skipped its animation');
+   post.updateModelAnimations(.75);
+   if(leaf.position.distanceTo(closed)<.001 || door.open)throw Error('Vault door did not move during opening');
+   post.updateModelAnimations(3);
+   if(!door.open || post.vaultOpening)throw Error('Vault door stayed locked after opening');
+   const firstCombat=new GroundCombat(flight);
+   for(const guard of [...post.guards]){
+     firstCombat.hit(guard,99);firstCombat.hit(guard,99);
+     if(guard.defeated || guard.groundHP!==1)throw Error('Guard fell before the third hit');
+     firstCombat.hit(guard,99);
+     if(!guard.defeated || post.guards.includes(guard))throw Error('Guard survived the third hit');
+   }
+   firstCombat.close();
    post.near=vault;await post.interact();await post.interact();
+   if(!post.cacheOpening)throw Error('Salvage lid skipped its animation');
+   post.updateModelAnimations(3);
    const id=loadProgress().outpostClaims[post.key];
    if(!id || id==='celestial-sovereign' || Object.keys(loadProgress().blueprintShips).length!==1)throw Error('Invalid reward');
    await setupFleet();byId('fleet-ship').value=id;await byId('fleet-ship').onchange();
@@ -111,14 +127,15 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    fort.securityTick(combat,target,.1);await fort.backup;
    if(!combat.incoming.length)throw Error('Sentinel did not fire');
    fort.near=fort.interactions.find(i=>i.item.role==='terminal');await fort.interact();
+   fort.updateModelAnimations(3);
    const fired=combat.incoming.length;combat.time+=6;fort.securityTick(combat,target,.1);
    if(combat.incoming.length!==fired)throw Error('Disabled turret fired');
    fort.near=fort.interactions.find(i=>i.item.role==='vault-objective');
    await fort.interact();if(loadProgress().finalVictory)throw Error('Premature victory');
-   for(const guard of [...fort.guards])for(let hit=0;hit<2 && fort.guards.includes(guard);hit++)combat.hit(guard,99);
+   for(const guard of [...fort.guards])for(let hit=0;hit<3;hit++)combat.hit(guard,99);
    await fort.interact();await fort.interact();
    if(!loadProgress().finalVictory || !loadProgress().blueprintShips['celestial-sovereign'])throw Error('Victory reward missing');
-   fortressFlight.dispose();await openShipyard();
+   combat.close();fortressFlight.dispose();await openShipyard();
    byId('fleet-ship').value='celestial-sovereign';await byId('fleet-ship').onchange();
    await playFromYard(false,true);await useFleetAbility();
    if(ship.ability?.name!=='celestial-nova')throw Error('Victory ship failed to fly');

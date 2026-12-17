@@ -78,6 +78,8 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
  })()`));
  console.log('equipment',await ev(`(async()=>{
  const data=await loadGear(),balance=loadProgress().totalCoins;
+ if(loadProgress().groundSlots.right!==STARTER_SURVEY_WEAPON || !loadProgress().groundOwned[STARTER_SURVEY_WEAPON])
+   throw Error('Starter carbine unavailable');
  await browseGround(0);
  if(!gearDisplay || gearDisplay.model.scene.getObjectByName('blade_end')==null)throw Error('Missing actual equipment preview');
  await craftGround();if(loadProgress().groundOwned?.[data.items[0].id])throw Error('Free craft');
@@ -88,7 +90,9 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    await changeProgress(s=>{s.materials[recipe.resource]=8;s.totalCoins=recipe.price;});
    await craftGround();await craftGround();
    const saved=loadProgress();
-   if(saved.groundSlots[side]!==item.id || saved.totalCoins!==0 || saved.materials[recipe.resource]!==0)throw Error('Invalid craft '+item.id);
+   const starter=item.id===STARTER_SURVEY_WEAPON;
+   if(saved.groundSlots[side]!==item.id || saved.totalCoins!==(starter?recipe.price:0)
+      || saved.materials[recipe.resource]!==(starter?8:0))throw Error('Invalid craft '+item.id);
    await combat.mount(side,item.id,false);
    const hand=combat.hands[side],grip=hand.model.scene.getObjectByName('grip_'+side);
    if(combat.point(grip).distanceTo(combat.point(hand.mount))>.001)throw Error('Misaligned grip '+item.id);

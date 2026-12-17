@@ -1,5 +1,11 @@
 // The lane runner keeps its own camera coordinates and score. During a survey the
 // planet moves in a local eye frame, keeping headset tracking and cockpit scale intact.
+const SURVEY_MOVEMENT = {
+  flight: {speed:70, boost:240, acceleration:4.5, braking:9, turnRate:1.45},
+  climbSpeed:45
+};
+const SURVEY_SUIT_HEALTH = 5;
+
 class SurveyFlight {
   constructor(theme,code,encounterDistance) {
     this.globe=destinationGlobe(theme,code);
@@ -21,6 +27,9 @@ class SurveyFlight {
       .premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(1.24,-.22,.03)));
     this.mode='orbit';
     this.altitude=42;
+    this.playerHealth=SURVEY_SUIT_HEALTH;
+    this.motion=new MovementControls();
+    this.resetMotion();
     this.lighting=surveyLighting(this.globe);
     this.makeAtmosphere();
     this.orbitalPose();
@@ -157,6 +166,7 @@ class SurveyFlight {
   }
   enterSurface() {
     this.mode='entry';
+    this.resetMotion();
     recordSurvey(this,'Surveyed');
     this.orbitalArt.ready.then(()=>this.orbitalArt.saveSites());
     this.elapsed=0;
@@ -264,6 +274,7 @@ class SurveyFlight {
   }
   resumeCourse() {
     this.mode='orbit';
+    this.fieldPlan=null;
     this.orbitalPose();
     this.sky.visible=false;
     this.shell.visible=true;
@@ -307,13 +318,16 @@ class SurveyFlight {
   action() {
     if(!this.active) {if(this.available) this.begin();}
     else if(this.mode==='flight') this.mode='landing';
-    else if(this.mode==='parked') this.mode='liftoff';
+    else if(this.mode==='parked') {this.fieldPlan=null;this.mode='liftoff';}
     else if(this.mode==='walk' && this.outpost.near)this.outpost.interact().catch(console.warn);
+    else if(this.mode==='walk' && this.fieldScanBusy)return;
+    else if(fieldScanReady(this))completeFieldScan(this);
     else if(this.mode==='walk' && this.resources.nearest)this.resources.harvest();
     else if(this.mode==='walk') this.board(false);
   }
   disembark() {
     if(this.mode!=='parked') return;
+    this.fieldPlan??=planFieldSurvey(this);
     this.parkNormal=this.normal.clone();
     this.parkForward=this.forward.clone();
     this.parked=new THREE.Group();
@@ -335,38 +349,53 @@ class SurveyFlight {
     this.normal.copy(this.parkNormal);
     this.forward.copy(this.parkForward);
     this.altitude=1.85;
+    this.playerHealth=SURVEY_SUIT_HEALTH;
     this.mode='parked';
   }
   move(tangent,meters) {
-    if(!meters)return;
+    if(!meters)return true;
     const next=this.normal.clone().addScaledVector(tangent,meters/this.globe.radius).normalize();
-    if(this.mode==='walk' && (this.outpost.blocksStep(this.normal,next) || this.wildlife.blocksStep(this.normal,next,this.floor(next))))return;
+    if(this.mode==='walk' && (this.outpost.blocksStep(this.normal,next) || this.wildlife.blocksStep(this.normal,next,this.floor(next))))return false;
     this.normal.copy(next);
     this.forward.addScaledVector(this.normal,-this.normal.dot(this.forward)).normalize();
+    return true;
+  }
+  resetMotion() {
+    this.motionMode=this.mode;
+    this.motion.reset();
+    this.verticalSpeed=0;
+    this.walkHeight=null;
   }
   steer(dt) {
+    if(this.motionMode!==this.mode)this.resetMotion();
     const walking=this.mode==='walk';
     if(!walking && this.mode!=='flight') return;
-    const left=world.getControllerLeftThumbstickRawData() || {};
-    const rightStick=world.getControllerRightThumbstickRawData() || {};
-    const axis=v=>Math.abs(v || 0)>.15?v:0;
-    const turn=Number(keyIsDown('ArrowLeft'))-Number(keyIsDown('ArrowRight'))-axis(rightStick.x);
-    this.forward.applyAxisAngle(this.normal,turn*dt*1.45);
-    const ahead=Number(keyIsDown('KeyW'))-Number(keyIsDown('KeyS'))-axis(left.y);
-    const side=Number(keyIsDown('KeyD'))-Number(keyIsDown('KeyA'))+axis(left.x);
-    const right=this.forward.clone().cross(this.normal).normalize();
-    const camera=world.camera.cameraEl.object3D;
-    const look=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
-    const forward=this.forward.clone().multiplyScalar(-look.z).addScaledVector(right,look.x);
-    if(forward.lengthSq()<.001) forward.copy(this.forward);
-    forward.normalize();
-    const tangent=forward.clone().multiplyScalar(ahead).addScaledVector(forward.clone().cross(this.normal),side);
-    const fast=keyIsDown('ShiftLeft') || keyIsDown('ShiftRight');
-    const strength=Math.min(1,tangent.length());
-    this.move(tangent.normalize(),strength*dt*(walking ? (fast?12:6) : (fast?240:70)));
+    const tuning=walking ? WALK_MOVEMENT : SURVEY_MOVEMENT.flight;
+    const {yaw,tilt}=this.motion.update(dt,tuning,walking && world.scene.is('vr-mode'));
+    this.forward.applyAxisAngle(this.normal,yaw);
+
+    // Flight follows the ship heading. On foot, movement still follows the player's view.
+    const forward=this.forward.clone();
+    if(walking){
+      const look=new THREE.Vector3(0,0,-1).applyQuaternion(world.camera.cameraEl.object3D.quaternion);
+      if(Math.hypot(look.x,look.z)>.03){
+        forward.multiplyScalar(-look.z).addScaledVector(this.forward.clone().cross(this.normal),look.x).normalize();
+      }
+    }
+    const right=forward.clone().cross(this.normal);
+    this.motion.step(dt,(ahead,side)=>{
+      const offset=forward.clone().multiplyScalar(ahead).addScaledVector(right,side);
+      const distance=offset.length();
+      return this.move(offset.normalize(),distance);
+    });
     if(!walking) {
-      const climb=Number(keyIsDown('Space'))-Number(keyIsDown('KeyC'))-axis(rightStick.y);
-      this.altitude=SurveyGeography.clamp(this.altitude+climb*dt*45,3.5,1100);
+      const climb=Number(keyIsDown('Space'))-Number(keyIsDown('KeyC'))-tilt;
+      const vertical=SurveyGeography.clamp(climb,-1,1)*SURVEY_MOVEMENT.climbSpeed;
+      this.verticalSpeed=THREE.MathUtils.damp(this.verticalSpeed,vertical,12,dt);
+      if(Math.abs(this.verticalSpeed)<.01)this.verticalSpeed=0;
+      const nextAltitude=this.altitude+this.verticalSpeed*dt;
+      this.altitude=SurveyGeography.clamp(nextAltitude,3.5,1100);
+      if(this.altitude!==nextAltitude)this.verticalSpeed=0;
     }
   }
   update(dt) {
@@ -403,6 +432,8 @@ class SurveyFlight {
     }
     this.wildlife.update(dt);
     this.outpost.update(dt);
+    if(this.mode==='walk' && this.fieldPlan?.kind==='outpost' && this.outpost.unavailable)
+      this.fieldPlan=planFieldSurvey(this);
     this.resources.update(dt);
     if(this.mode==='walk' && this.normal.distanceTo(this.parkNormal)*this.globe.radius>=3)this.landedVisit=true;
     if(this.mode==='landing') {
@@ -413,7 +444,11 @@ class SurveyFlight {
       if(this.altitude>=30) this.mode='flight';
     }
     this.root.quaternion.copy(SurveyGeography.frame(this.normal,this.forward)).invert();
-    const seaAltitude=this.waterlineHeight();
+    let seaAltitude=this.waterlineHeight();
+    if(this.mode==='walk'){
+      this.walkHeight=easeWalkingHeight(this.walkHeight,seaAltitude,dt);
+      seaAltitude=this.walkHeight;
+    }
     this.setCenter(this.normal,this.globe.radius+seaAltitude,1);
     this.visuals(this.normal,seaAltitude,1,true);
     if(this.parked) this.parked.position.copy(this.parkNormal)

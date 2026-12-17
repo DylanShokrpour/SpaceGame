@@ -1,0 +1,384 @@
+/* =========================
+   Hangar menu
+========================= */
+
+.in-hangar #hangar-tools {
+  top: 20px;
+  left: 20px;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: calc(100vw - 220px);
+}
+
+#hangar-tools button,
+#guide-toggle {
+  background: rgba(8, 25, 43, 0.78);
+  border: 1px solid rgba(120, 210, 255, 0.5);
+  border-radius: 5px;
+
+  color: #d8f4ff;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+
+  padding: 11px 16px;
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    inset 0 0 15px rgba(70, 170, 255, 0.06),
+    0 0 12px rgba(70, 170, 255, 0.08);
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.15s;
+}
+
+#hangar-tools button:hover,
+#guide-toggle:hover {
+  background: rgba(30, 85, 120, 0.85);
+  border-color: #8ce8ff;
+
+  box-shadow:
+    0 0 15px rgba(80, 200, 255, 0.4),
+    inset 0 0 12px rgba(80, 200, 255, 0.15);
+
+  transform: translateY(-2px);
+}
+
+#hangar-tools button:active,
+#guide-toggle:active {
+  transform: scale(0.96);
+}
+
+
+/* =========================
+   Pilot's Guide button
+========================= */
+
+#pilot-guide {
+  display: none;
+}
+
+body.in-hangar:not(.yard-menu) #pilot-guide {
+  display: block;
+  position: fixed;
+
+  top: 20px;
+  right: 20px;
+
+  z-index: 25;
+
+  font-family: system-ui, sans-serif;
+  color: #e2f5ff;
+}
+
+#guide-toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.guide-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 18px;
+  height: 18px;
+
+  border: 1px solid #89dcff;
+  border-radius: 50%;
+  color: #89dcff;
+
+  font-size: 12px;
+  font-weight: bold;
+}
+
+#guide-toggle[aria-expanded="true"] {
+  border-color: #8ce8ff;
+  background: rgba(26, 72, 105, 0.9);
+}
+
+
+/* =========================
+   Holographic guide panel
+========================= */
+
+#guide-panel {
+  position: absolute;
+
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: min(390px, calc(100vw - 40px));
+  max-height: calc(100vh - 110px);
+  overflow-y: auto;
+  box-sizing: border-box;
+
+  padding: 22px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(15, 40, 64, 0.94),
+    rgba(5, 16, 30, 0.92)
+  );
+
+  backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(120, 210, 255, 0.45);
+  border-top: 2px solid #79daff;
+  border-radius: 8px;
+
+  box-shadow:
+    0 14px 45px rgba(0, 0, 0, 0.4),
+    0 0 24px rgba(75, 180, 255, 0.15),
+    inset 0 0 30px rgba(75, 180, 255, 0.05);
+
+  animation: guideSlideIn 0.28s ease-out;
+
+  scrollbar-width: thin;
+  scrollbar-color: #416b85 transparent;
+}
+
+#pilot-guide [hidden] {
+  display: none;
+}
+
+@keyframes guideSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+/* =========================
+   Header
+========================= */
+
+.guide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 18px;
+}
+
+.guide-header h2 {
+  margin: 0;
+
+  color: #e0f6ff;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#guide-close {
+  background: transparent;
+  border: none;
+
+  color: #a7d6ec;
+  font-size: 28px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+#guide-close:hover {
+  color: white;
+  text-shadow: 0 0 10px #8ce8ff;
+}
+
+
+/* =========================
+   Navigation tabs
+========================= */
+
+.guide-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  border-bottom: 1px solid rgba(140, 210, 255, 0.2);
+  margin-bottom: 18px;
+}
+
+.guide-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+
+  padding: 10px 3px;
+
+  color: #91afc4;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.guide-tab:hover {
+  color: white;
+  background: rgba(100, 200, 255, 0.08);
+}
+
+.guide-tab.active {
+  color: #8ce8ff;
+  border-bottom-color: #8ce8ff;
+
+  background: rgba(100, 200, 255, 0.08);
+  text-shadow: 0 0 10px rgba(100, 220, 255, 0.5);
+}
+
+
+/* =========================
+   Guide content
+========================= */
+
+.guide-page {
+  animation: guideFadeIn 0.2s ease-out;
+}
+
+@keyframes guideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.guide-page h3 {
+  margin: 20px 0 8px;
+
+  color: #8cdfff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.guide-page p {
+  color: #cadae8;
+  font-size: 14px;
+  line-height: 1.6;
+
+  margin: 6px 0 16px;
+}
+
+.guide-page .guide-tip {
+  padding: 12px 14px;
+  margin-top: 18px;
+
+  background: rgba(77, 200, 255, 0.08);
+  border-left: 2px solid #76daff;
+
+  color: #b5eaff;
+  font-size: 13px;
+}
+
+
+/* =========================
+   Interactive keyboard
+========================= */
+
+.control-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+  padding: 11px 0;
+
+  border-bottom: 1px solid rgba(150, 210, 255, 0.1);
+}
+
+.control-row span {
+  color: #d0e2ef;
+  font-size: 13px;
+  text-align: right;
+}
+
+.control-row kbd {
+  display: inline-block;
+
+  min-width: 20px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+
+  border: 1px solid #527991;
+  border-bottom: 3px solid #36566d;
+  border-radius: 5px;
+
+  background: rgba(28, 56, 80, 0.8);
+
+  color: #e0f5ff;
+  font-family: monospace;
+  font-size: 13px;
+  text-align: center;
+
+  transition: 0.12s;
+}
+
+.control-row kbd.pressed {
+  background: #84e4ff;
+  border-color: #b5f4ff;
+
+  color: #082438;
+
+  transform: translateY(2px);
+
+  box-shadow:
+    0 0 12px rgba(100, 225, 255, 0.8);
+}
+
+
+/* Small screens */
+
+@media (max-width: 650px) {
+  .in-hangar #hangar-tools {
+    top: 10px;
+    left: 10px;
+    gap: 5px;
+    max-width: calc(100vw - 160px);
+  }
+
+  #pilot-guide {
+    top: 10px;
+    right: 10px;
+  }
+
+  #hangar-tools button,
+  #guide-toggle {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  #guide-panel {
+    padding: 15px;
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 80px);
+  }
+
+  .guide-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #guide-panel,
+  .guide-page {
+    animation: none;
+  }
+}

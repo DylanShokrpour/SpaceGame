@@ -1,5 +1,6 @@
 // Survey wildlife uses its own deterministic draws, independent of the flight course.
 const wildlifeManifest = new URL('./wildlife/procedural-creatures.json', document.baseURI);
+const WILDLIFE_STEERING = {turnRate:3.4, leashStart:9, leashEnd:5};
 let wildlifeCatalog;
 function wildlifeDraw(seed, label) {
   return SurveyGeography.random(SurveyGeography.hash(seed + '/' + label), 1, 0);
@@ -291,13 +292,18 @@ class SurveyWildlife {
             .92+.16*wildlifeDraw(animal.key,'accent'));
       model.path=path;
       if(this.animals.get(animal.key)!==animal){removeWildlifeModel(model);return;}
-      if (old?.action && model.clips.some(c=>c.name===old.action.getClip().name)) {
-        const clip=THREE.AnimationClip.findByName(model.clips,old.action.getClip().name);
+      const previousClip=old?.action?.getClip();
+      const matchingClip=previousClip && THREE.AnimationClip.findByName(model.clips,previousClip.name);
+      if (matchingClip) {
+        const clip=matchingClip;
         model.action=model.mixer.clipAction(clip).setLoop(old.action.loop,old.action.repetitions).play();
         model.action.clampWhenFinished=old.action.clampWhenFinished;
-        model.action.time=old.action.time/old.action.getClip().duration*clip.duration;
-        model.mixer.update(0);
+        model.action.time=previousClip.duration>0?old.action.time/previousClip.duration*clip.duration:0;
+      } else {
+        const idle=THREE.AnimationClip.findByName(model.clips,animal.rig.animations[0]) || model.clips[0];
+        if(idle)model.action=model.mixer.clipAction(idle).play();
       }
+      model.mixer.update(0);
       animal.group.add(model.scene);
       animal.model=model;
       removeWildlifeModel(old);
@@ -318,6 +324,26 @@ class SurveyWildlife {
     }
     return false;
   }
+  pose(animal, direction, height, dt, turn) {
+    const {group,normal}=animal;
+    const first=animal.poseHeight===undefined;
+    animal.poseHeight=first ? height : THREE.MathUtils.damp(animal.poseHeight,height,14,dt);
+    group.position.copy(normal).multiplyScalar(this.globe.radius+animal.poseHeight);
+    if((first || turn) && direction.lengthSq()>.9){
+      const up=animal.up || normal, target=SurveyGeography.frame(up,direction);
+      if(first)group.quaternion.copy(target);
+      else group.quaternion.slerp(target,1-Math.exp(-9*dt));
+    }
+  }
+  steer(animal, desired, dt) {
+    const {normal}=animal;
+    const heading=animal.travelHeading ??=desired.clone();
+    heading.projectOnPlane(normal).normalize();
+    if(!heading.lengthSq())return heading.copy(desired);
+    const angle=Math.atan2(normal.dot(new THREE.Vector3().crossVectors(heading,desired)),heading.dot(desired));
+    const limit=WILDLIFE_STEERING.turnRate*dt;
+    return heading.applyAxisAngle(normal,THREE.MathUtils.clamp(angle,-limit,limit)).normalize();
+  }
   move(animal,dt,player) {
     const {normal,home,group,rig,model}=animal;
     const radius=this.globe.radius, distance=normal.distanceTo(player)*radius;
@@ -329,7 +355,8 @@ class SurveyWildlife {
     if (this.loadingModels<2 && !animal.pending && model?.path!==path && animal.failed!==path) this.detail(animal,path);
     if (!model) return;
     const north=SurveyGeography.northAt(normal), t=this.time+animal.phase;
-    let direction=north.clone().applyAxisAngle(normal,animal.heading+.32*Math.sin(t*.23));
+    let desired=north.clone().applyAxisAngle(normal,animal.heading+.32*Math.sin(t*.23));
+    let goal=null,arrival=0;
     // Grazers visit plant patches. Guardians patrol deposits inside their territory.
     if(this.time>=(animal.forageCheck || 0)){
       animal.forageCheck=this.time+1;
@@ -347,32 +374,52 @@ class SurveyWildlife {
            node.n.distanceTo(home)*radius<9){animal.patch=node;break;}
       }
     }
-    if(animal.patch?.mesh.parent && animal.patch.n.distanceTo(normal)*radius>1.8)
-      direction=animal.patch.n.clone().sub(normal);
+    if(animal.patch?.mesh.parent && animal.patch.n.distanceTo(normal)*radius>1.8){
+      goal=animal.patch.n;
+      arrival=1.8;
+    }
     chooseWildlifeActivity(animal,this);
     if(animal.target){
-      direction=animal.target.clone().sub(normal);
-      if(animal.activity==='flee')direction.negate();
+      if(animal.activity==='flee'){
+        goal=null;
+        desired=normal.clone().sub(animal.target);
+      }else{
+        goal=animal.target;
+        arrival={chase:animal.clearance+.35,graze:1.7,investigate:2.65}[animal.activity] || 0;
+      }
     }
     const verticalGap=Math.abs(group.position.length()-radius-this.eyeHeight);
-    const close=Math.hypot(distance,verticalGap)<7+animal.clearance && this.flight.altitude<8;
+    const close=Math.hypot(distance,verticalGap)<7+animal.clearance+(animal.reacting ? .9 : 0) && this.flight.altitude<8;
+    animal.reacting=close;
     const shy=/peaceful|herd|pollinator/.test(rig.ecologicalRole);
     const hunter=/predator/.test(rig.ecologicalRole);
     const wary=close && !shy && !hunter;
     const inTerritory=player.distanceTo(home)*radius<12;
-    if(close && hunter && inTerritory) direction=player.clone().sub(normal);
-    if (close && shy) direction=normal.clone().sub(player);
-    else if (normal.distanceTo(home)*radius>9) direction=home.clone().sub(normal);
-    direction.addScaledVector(normal,-direction.dot(normal)).normalize();
+    const homeRange=normal.distanceTo(home)*radius;
+    // Turn back toward the interior before resuming the patrol, so the boundary
+    // cannot send an animal in opposite directions on consecutive frames.
+    animal.returningHome=homeRange>(animal.returningHome?WILDLIFE_STEERING.leashEnd:WILDLIFE_STEERING.leashStart);
+    if(close && shy){
+      goal=null;
+      desired=normal.clone().sub(player);
+    }else if(animal.returningHome){
+      goal=home;
+      arrival=0;
+    }else if(close && hunter && inTerritory){
+      goal=player;
+      arrival=animal.clearance+.45;
+    }
+    if(goal)desired=goal.clone().sub(normal);
+    desired.projectOnPlane(normal).normalize();
     const idle=rig.animations[0];
     const hop=rig.motionProfile?.hop;
     const gait=hop && !rig.locomotionSpeedsMps.Hop ? 'Walk' : rig.generation?.primaryLocomotion || rig.animations.find(c=>rig.locomotionSpeedsMps[c]>0);
     if(distance<25 && Math.abs(group.position.length()-radius-this.eyeHeight)<20)recordAnimal(animal,this.globe);
     let clipName=wary || (!close && Math.sin(t*.35)<-.65) ? idle : gait;
     if (close && shy) clipName=['Flee','Run','Bound','Jet'].find(c=>rig.animations.includes(c)) || gait;
-    if(close && hunter && inTerritory && this.flight.mode==='walk' && Math.hypot(distance,verticalGap)<animal.clearance+1.9 &&
-       rig.animations.includes('Attack') && t>(animal.attackReady || 0)){
-      const attack=THREE.AnimationClip.findByName(model.clips,'Attack');
+    const attack=close && hunter && inTerritory && this.flight.mode==='walk'
+      && Math.hypot(distance,verticalGap)<animal.clearance+1.9 && THREE.AnimationClip.findByName(model.clips,'Attack');
+    if(attack && t>(animal.attackReady || 0)){
       animal.attackEnd=t+attack.duration;animal.attackReady=t+attack.duration+3;
       if(groundCombat?.flight===this.flight)groundCombat.receiveAttack(animal);
       notifySurvey('Territorial wildlife nearby');
@@ -388,8 +435,9 @@ class SurveyWildlife {
     if(t<animal.attackEnd)clipName='Attack';
     // Spring Kernel's baked lift provides the arc. Translate only during the airborne phase.
     let speed=(rig.locomotionSpeedsMps[clipName] || 0)*animal.scale;
-    if(hop?.airborneNormalized && !rig.locomotionSpeedsMps.Hop){
-      const duration=THREE.AnimationClip.findByName(model.clips,hop.clip).duration;
+    const hopClip=hop?.airborneNormalized && !rig.locomotionSpeedsMps.Hop && THREE.AnimationClip.findByName(model.clips,hop.clip);
+    if(hopClip?.duration>0){
+      const duration=hopClip.duration;
       if(close && shy && t>(animal.hopReady || 0)){
         animal.hopStart=t;animal.hopReady=t+duration+2;
       }
@@ -403,7 +451,12 @@ class SurveyWildlife {
     if(animal.slowUntil>this.time)speed*=.15;
     const berth=updateWildlifePerch(this,animal,eco,dt,close || far);
     if(berth){clipName=berth.clip;speed=0;}
-    const next=normal.clone().addScaledVector(direction,speed*dt/radius).normalize();
+    const remaining=goal ? Math.max(0,normal.distanceTo(goal)*radius-arrival) : Infinity;
+    const wantsMove=speed>0 && remaining>.01 && desired.lengthSq()>.9;
+    const direction=wantsMove ? this.steer(animal,desired,dt) : desired;
+    const alignment=wantsMove ? THREE.MathUtils.clamp(desired.dot(direction),0,1) : 0;
+    const meters=Math.min(speed*dt,remaining)*alignment;
+    const next=meters>0 ? normal.clone().addScaledVector(direction,meters/radius).normalize() : normal;
     const surface=this.globe.sample(next), ground=this.flight.terrain.ground(next);
     const wet=surface.water-ground, air=animal.habitat==='open sky', swim=rig.family==='aquatic';
     if(this.time>=(animal.checkAt || 0)){
@@ -416,23 +469,32 @@ class SurveyWildlife {
         const rise=axis=>this.flight.terrain.ground(normal.clone().addScaledVector(axis,run/radius).normalize())-this.flight.terrain.ground(normal);
         animal.up=normal.clone().addScaledVector(north,-rise(north)/run).addScaledVector(east,-rise(east)/run).normalize();
       }
-      if(animal.blocked)animal.heading+=1.8;
+      if(animal.blocked && wantsMove)animal.heading+=1.8;
     }
-    if (animal.blocked || (!air && (swim ? wet<Math.max(2*animal.clearance+1,rig.generation?.requiredWaterDepthMeters || 0) : wet>(rig.generation?.maxAllowedShallowsMeters || 0)))) {
-
+    const unsuitableWater=!air && (swim ? wet<Math.max(2*animal.clearance+1,rig.generation?.requiredWaterDepthMeters || 0)
+      : wet>(rig.generation?.maxAllowedShallowsMeters || 0));
+    const canMove=wantsMove && !animal.blocked && !unsuitableWater;
+    const moving=canMove && meters>0;
+    if(speed>0 && !canMove && clipName!==hopClip?.name){
       clipName=idle;
-    } else normal.copy(next);
-    const floor=normal.equals(next) ? ground : this.flight.terrain.ground(normal);
+    }
+    if(moving)normal.copy(next);
+    const floor=moving || next===normal ? ground : this.flight.terrain.ground(normal);
     let height=floor;
-    if (air) height=Math.max(floor,surface.water)+5+.45*Math.sin(t*.6);
-    if (swim) height=surface.water-Math.min((surface.water-floor)*.5,1.8+animal.clearance);
-    if(berth)height=floor+berth.height;
-    group.position.copy(normal).multiplyScalar(radius+height);
-    if (direction.lengthSq()>.9) group.quaternion.copy(SurveyGeography.frame(animal.up || normal,direction));
+    if(air || swim){
+      const water=moving || next===normal ? surface.water : this.globe.sample(normal).water;
+      height=air ? Math.max(floor,water)+5+.45*Math.sin(t*.6) : water-Math.min((water-floor)*.5,1.8+animal.clearance);
+    }
     if(berth){
+      animal.poseHeight=floor+berth.height;
       group.quaternion.copy(animal.perch.mesh.quaternion);
+      group.position.copy(normal).multiplyScalar(radius+animal.poseHeight);
       group.position.addScaledVector(new THREE.Vector3(0,0,1).applyQuaternion(group.quaternion),
         eco.perch.stagedActorTranslationGLTFMetersAtFixtureIdentity[2]*animal.scale);
+    }else {
+      const facePlayer=wary || t<animal.attackEnd;
+      const facing=facePlayer ? player.clone().sub(normal).projectOnPlane(normal).normalize() : direction;
+      this.pose(animal,facing,height,dt,canMove || facePlayer);
     }
     if(animal.hitUntil>this.time){
       const reaction=model.clips.find(c=>/^(hit|flinch|recoil|hurt)$/i.test(c.name));
@@ -441,19 +503,16 @@ class SurveyWildlife {
     if (model.action?.getClip().name!==clipName) {
       const clip=THREE.AnimationClip.findByName(model.clips,clipName);
       if (clip) {
-        model.action?.fadeOut(.22);
-        model.action=model.mixer.clipAction(clip).reset().fadeIn(.22).play();
+        const previous=model.action;
+        model.action=model.mixer.clipAction(clip).reset().play();
+        if(previous)model.action.crossFadeFrom(previous,.22,false);
         if(eco?.additionalClips.find(c=>c.name===clipName)?.loop===false || clipName==='Attack' || clipName==='Alert' || rig.clipPlayback?.oneShot?.includes(clipName)){
           model.action.setLoop(THREE.LoopOnce,1);model.action.clampWhenFinished=true;
-        }else model.action.time=animal.phase%clip.duration;
+        }else if(clip.duration>0)model.action.time=animal.phase%clip.duration;
       }
     }
-    // Accumulate elapsed time between far poses so distance models retain their gait.
-    animal.poseTime=(animal.poseTime || 0)+dt;
-    if (!far || animal.poseTime>=.10) {
-      model.mixer.update(animal.poseTime);
-      animal.poseTime=0;
-    }
+    // The cheaper distant mesh still needs a pose every frame, especially in VR.
+    model.mixer.update(dt);
   }
   update(dt) {
     this.time+=dt;

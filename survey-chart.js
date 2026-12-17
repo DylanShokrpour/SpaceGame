@@ -22,6 +22,7 @@ function prepareSurveyChart() {
       const theme=plan && SurveyGeography.themes.find(t=>plan.terrain.preferredBiomes.includes(t.name));
       if(theme)control.value=theme.id;
       if(yardRoom?.mode==='survey')yardRoom.choice=control.selectedIndex;
+      updateDestinationMaterials();
     };
   }).catch(console.warn);
   try {
@@ -32,14 +33,24 @@ function prepareSurveyChart() {
       if(!saved.version) storeItem('survey-original-terrain',saved.code);
     }
   } catch {}
+  control.addEventListener('change',updateDestinationMaterials);
+  updateDestinationMaterials();
   byId('survey-ship').onclick=()=>playFromYard(true);
-  byId('survey-action').onclick=()=>survey?.action();
-  byId('survey-foot').onclick=()=>survey?.disembark();
-  byId('survey-exit').onclick=()=>survey?.depart();
-  world.camera.rightHand.addEventListener('abuttondown',()=>survey?.action());
-  world.camera.rightHand.addEventListener('bbuttondown',()=>survey?.depart());
+  const act=()=>{if(surveyControlsAvailable()) survey.action();};
+  const walk=()=>{if(surveyControlsAvailable()) survey.disembark();};
+  const depart=()=>{if(surveyControlsAvailable()) survey.depart();};
+  byId('survey-action').onclick=act;
+  byId('survey-foot').onclick=walk;
+  byId('survey-exit').onclick=depart;
+  world.camera.rightHand.addEventListener('abuttondown',act);
+  world.camera.rightHand.addEventListener('bbuttondown',depart);
   world.camera.leftHand.addEventListener('ybuttondown',useFleetAbility);
-  world.camera.leftHand.addEventListener('xbuttondown',()=>survey?.disembark());
+  world.camera.leftHand.addEventListener('xbuttondown',walk);
+}
+
+function surveyControlsAvailable() {
+  return survey && !shipyardOpen && ship?.health > 0 && !chaseActive && !gamePaused && !warp
+    && (survey.active || survey.available);
 }
 
 function startSurveyChart(direct=false) {
@@ -52,7 +63,6 @@ function startSurveyChart(direct=false) {
   surveyDirect=direct;
   survey=new SurveyFlight(SurveyGeography.themes[chartTheme],chartCode,95);
   if(direct) survey.begin();
-  surveyReadout();
 }
 
 function advanceSurvey(seconds) {
@@ -75,142 +85,194 @@ function advanceSurvey(seconds) {
     const suffix=cycle?'-'+cycle:'';
     survey=new SurveyFlight(theme,chartCode.slice(0,32-suffix.length)+suffix,ship.distance+142);
   }
-  surveyReadout();
 }
 
 const surveyIntroductions = {
-  LushForest: 'A green world with dense forests. Look for Living Vines.',
-  TropicalCoast: 'A world of islands and beaches. Look for Reef Pearls near shore.',
-  BioluminescentForest: 'A forest lit by glowing life. Look for Lumen Spores.',
-  VolcanicBadlands: 'A volcanic world with rocky terrain. Look for Ember Cores.',
-  RomanticHaven: 'A world of flowering landscapes. Look for Petal Resin.',
-  AlienWilderness: 'A world of strange terrain and life. Look for Ancient Minerals and Prism Crystals.',
-  StorybookSweetlands: 'A colorful world with unusual plants. Look for Star Sap.',
-  Stormlands: 'A stormy world. Look for Stormglass and check high ridges for Glacial Shards.',
-  GardenAfterRain: 'A rain-soaked garden world. Look for Rainbloom Nectar.',
-  DrownedKingdom: 'A submerged world with aquatic wildlife. Look for Tidal Glass.'
+  LushForest: ['livingVine', 'A green world with dense forests. Look for Living Vines.'],
+  TropicalCoast: ['reefPearl', 'A world of islands and beaches. Look for Reef Pearls near shore.'],
+  BioluminescentForest: ['lumenSpore', 'A forest lit by glowing life. Look for Lumen Spores.'],
+  VolcanicBadlands: ['emberCore', 'A volcanic world with rocky terrain. Look for Ember Cores.'],
+  RomanticHaven: ['petalResin', 'A world of flowering landscapes. Look for Petal Resin.'],
+  AlienWilderness: ['ancientMineral', 'A world of strange terrain and life. Look for Ancient Minerals and Prism Crystals.'],
+  StorybookSweetlands: ['starSap', 'A colorful world with unusual plants. Look for Star Sap.'],
+  Stormlands: ['stormglass', 'A stormy world. Look for Stormglass and check high ridges for Glacial Shards.'],
+  GardenAfterRain: ['rainNectar', 'A rain-soaked garden world. Look for Rainbloom Nectar.'],
+  DrownedKingdom: ['tidalGlass', 'A submerged world with aquatic wildlife. Look for Tidal Glass.']
 };
 
+function surveyMaterials(theme) {
+  return (materialsByPlanet[theme] || []).map(id=>[resourceTypes[id][0],progress.materials?.[id] || 0]);
+}
+
+function paintSurveyMaterials(list, materials) {
+  const key=JSON.stringify(materials);
+  if(list.dataset.key===key)return;
+  list.dataset.key=key;
+  list.replaceChildren(...materials.map(([name,count])=>{
+    const row=document.createElement('li'),label=document.createElement('span'),stock=document.createElement('span');
+    label.textContent=name;
+    stock.textContent=count+' owned';
+    row.append(label,stock);
+    return row;
+  }));
+}
+
+function updateDestinationMaterials() {
+  paintSurveyMaterials(byId('survey-destination-materials'),surveyMaterials(byId('survey-world').value));
+}
+
+const surveyLandingTips = {
+  TropicalCoast: 'Land near a beach to look for Reef Pearls.',
+  VolcanicBadlands: 'Land on solid rock to look for Ember Cores.',
+  Stormlands: 'Check high ridges for Glacial Shards.',
+  AlienWilderness: 'Look for rocky outcrops to find Prism Crystals.'
+};
+
+function paintSurveyGuide(mode, introduction, material) {
+  const gatherRange=4+equipmentTier('cockpit-tech');
+  const key=[mode,introduction,material,gatherRange].join('|');
+  const guide=byId('survey-guide-text');
+  if(guide.dataset.key===key)return;
+  guide.dataset.key=key;
+
+  const content=[];
+  if(introduction)content.push([null,[introduction]]);
+  if(mode==='walk')content.push(
+    ['Movement',['W / S to walk forward or back','A / D or arrow keys to turn','Z / X to sidestep','Shift to run',
+      'VR: Left stick to move, right stick to snap-turn']],
+    ['Defense',['Click or tap Space to attack. Hold right-click to block with an equipped shield.',
+      'VR: Right trigger to fire, swing equipped blades, and left trigger to block.',
+      'Board your ship to restore suit health.']],
+    ['Gather materials',[`Get within about ${gatherRange} m of a deposit.`,'Press E or VR A when Gather appears.',
+      'Use materials for ship upgrades and gear in the Shipyard.']],
+    ['Discover wildlife',['Get within 25 m and within 20 m of the animal’s height.',
+      'New wildlife entries are recorded in the Discovery Atlas and earn coins.',
+      'You can fight hostile creatures or keep your distance.']],
+    ['Return to the ship',['Follow the ship waypoint. Within about 13 m, press E or VR A when Board ship appears.']]
+  );
+  if(mode==='flight')content.push(['Surface flight',['W / S for forward or reverse thrust','A / D or arrow keys to turn',
+    'Z / X to fly sideways','Space to climb, C to descend','Shift to boost',
+    'VR: Left stick to move, right stick to turn or change altitude','E or VR A to land']]);
+  if(mode==='parked')content.push(['After landing',[
+    'Look for '+(resourceTypes[material]?.[0] || 'crafting materials')+' as you explore.',
+    'F or VR X to explore on foot', 'E or VR A to take off'
+  ]]);
+
+  const sections=content.map(([title,lines])=>{
+    if(!title){
+      const paragraph=document.createElement('p');
+      paragraph.textContent=lines[0];
+      return paragraph;
+    }
+    const section=document.createElement('section');
+    const heading=document.createElement('h3'),list=document.createElement('ul');
+    heading.textContent=title;
+    for(const text of lines){
+      const entry=document.createElement('li');
+      entry.textContent=text;
+      list.append(entry);
+    }
+    section.append(heading,list);
+    return section;
+  });
+  guide.replaceChildren(...sections);
+  byId('survey-guide').hidden=!sections.length;
+}
+
 function surveyReadout() {
-  const panel=byId('survey-hud'), visible=survey && !shipyardOpen && ship.health && (survey.active || survey.available);
-  panel.hidden=!visible;
-  if(!visible) return '';
-  const mode=survey.mode, g=survey.globe;
-  const heading={preparing:'Mapping rivers and lakes',orbit:'Survey world in range',entry:'Atmospheric approach',flight:'Surface flight',landing:'Landing',
-    parked:'Landed',walk:'On foot',liftoff:'Taking off',departure:'Leaving atmosphere'}[mode];
-    let readout = heading;
-    let guide = '';
-
-    if (mode === 'orbit') {
-      readout += `\nWorld type: ${g.theme.name}`;
-      readout += '\nPress E to explore, or keep flying.';
-    } else if (mode === 'parked' || mode === 'walk') {
-      guide = surveyIntroductions[g.theme.id] || '';
-    }
-
-  if(['flight','landing','parked','walk','liftoff'].includes(mode)) {
-    const site=g.landmarks[0].normal;
-    const distance=Math.round(survey.normal.angleTo(site)*g.radius);
-    const north=SurveyGeography.northAt(survey.normal);
-    const bearing=Math.atan2(site.dot(north.clone().cross(survey.normal)),site.dot(north));
-    const direction=['N','NE','E','SE','S','SW','W','NW'][(Math.round(bearing*4/Math.PI)+8)%8];
-    readout+=' · '+Math.round(survey.altitude)+' m above ground\n'+SurveyGeography.coordinates(survey.normal)+' · Landmark '+direction+' '+distance+' m';
-    if (mode === 'walk') {
-      const range = Math.round(survey.normal.angleTo(survey.parkNormal) * g.radius);
-      const gatherRange = 4 + equipmentTier('cockpit-tech');
-      readout += ` · Ship ${range} m`;
-      readout += '\nTo board: return within about 13 m of your ship.';
-      readout += '\nPress E when Board ship appears.';
-      guide += '\n\nOn foot';
-      guide += '\nW / S — Walk forward / backward';
-      guide += '\nA / D — Step left / right';
-      guide += '\n← / → — Turn left / right';
-      guide += '\nShift — Run';
-      guide += '\n\nGather materials';
-      guide += `\nGet within about ${gatherRange} m of a resource.`;
-      guide += '\nWhen Gather appears, press E to collect it.';
-      guide += '\nUse materials to craft ship upgrades and gear at the Shipyard.';
-      guide += '\n\nDiscover wildlife';
-      guide += '\nGet within 25 m, with less than 20 m of height difference.';
-      guide += '\nNearby wildlife is recorded automatically in the Discovery Atlas.';
-    } else if (mode === 'flight') {
-      const landingTips = {
-        TropicalCoast: 'Land near a beach to look for Reef Pearls.',
-        VolcanicBadlands: 'Land on solid rock to look for Ember Cores.',
-        Stormlands: 'Check high ridges for Glacial Shards.',
-        AlienWilderness: 'Look for rocky outcrops to find Prism Crystals.'
-      };
-
-      readout += '\n' + (landingTips[g.theme.id]
-        || 'Choose a landing spot. Different terrain can yield different materials.');
-
-      guide += '\n\nSurface flight';
-      guide += '\nW / S — Fly forward / backward';
-      guide += '\nA / D — Fly sideways';
-      guide += '\n← / → — Turn left / right';
-      guide += '\nSpace — Climb';
-      guide += '\nC — Descend';
-      guide += '\nShift — Boost';
-      guide += '\nE — Land to gather materials and discover wildlife on foot';
-    } else if (mode === 'parked') {
-      guide += '\n\nF — Get out to gather materials and discover wildlife';
-      guide += '\nE — Take off';
-    }
+  const panel=byId('survey-hud'),visible=surveyControlsAvailable(),vr=world.scene.is('vr-mode');
+  panel.hidden=!visible || vr;
+  if(!visible)return '';
+  const mode=survey.mode,g=survey.globe;
+  const materials=surveyMaterials(g.theme.id);
+  const materialsText=materials.map(([name,count])=>name+'  '+count+' owned').join('   ·   ');
+  if(vr && mode==='orbit')return ['Press A to survey '+g.theme.name,'',materialsText].join('\n');
+  const heading={preparing:'Mapping rivers and lakes',entry:'Atmospheric approach',flight:'Surface flight',landing:'Landing',
+    parked:'Landed',walk:'On foot',liftoff:'Taking off',departure:'Leaving atmosphere'}[mode] || '';
+  const [material,introduction='']=surveyIntroductions[g.theme.id] || [];
+  const onFoot=mode==='walk',parked=mode==='parked',objective=onFoot || parked ? fieldObjective(survey) : '';
+  const post=survey.outpost,scan=fieldScanReady(survey),harvest=onFoot && survey.resources.nearest;
+  const savingScan=onFoot && survey.fieldScanBusy && !post.near;
+  const boardTooFar=onFoot && !post.near && !scan && !harvest && survey.normal.distanceTo(survey.parkNormal)*g.radius>13;
+  const exitLabel=surveyDirect?'Return to Shipyard':'Return to course';
+  const showExit=survey.active && mode!=='departure';
+  let label={orbit:'Survey planet',flight:'Land',parked:'Take off',walk:'Board ship'}[mode];
+  if(onFoot){
+    if(post.near)label=post.label;
+    else if(savingScan)label='Saving scan';
+    else if(scan)label='Scan site';
+    else if(harvest)label='Gather '+resourceTypes[harvest.id][0];
   }
 
-  if (mode === 'walk') {
-    let closestPredator = null;
-    let closestDistance = 25;
-
-    for (const animal of survey.wildlife.animals.values()) {
-      if (!animal.model || !/predator/.test(animal.rig.ecologicalRole)
-          || !animal.rig.animations.includes('Attack')) continue;
-
-      const distance = animal.normal.distanceTo(survey.normal) * g.radius;
-      if (distance < closestDistance) {
-        closestPredator = animal;
-        closestDistance = distance;
+  const metrics=[];
+  if(['flight','landing','parked','walk','liftoff'].includes(mode)){
+    metrics.push(['Coordinates',SurveyGeography.coordinates(survey.normal)],['World seed',g.code]);
+    if(g.landmarks[0]){
+      const landmark=surfaceWaypoint(survey,g.landmarks[0].normal,'Landmark');
+      metrics.push(['Landmark',landmark.direction+' '+Math.round(landmark.distance)+' m']);
+    }
+    if(onFoot)metrics.push(['Ship distance',Math.round(survey.normal.angleTo(survey.parkNormal)*g.radius)+' m']);
+    else metrics.unshift(['Altitude',Math.round(survey.altitude)+' m above ground']);
+  }
+  let outpostContact='';
+  if(['flight','walk','parked'].includes(mode)){
+    if(post.site && post.distance!=null){
+      const point=surfaceWaypoint(survey,post.site.normal,'Outpost');
+      outpostContact=point.label;
+      metrics.push(['Outpost',post.layout.name+' · '+point.direction+' '+Math.round(point.distance)+' m']);
+    } else metrics.push(['Outpost','No signal near this approach']);
+  }
+  const hint=onFoot && !survey.combatUsed ? 'Click or tap Space to attack. Use the reticle with a carbine.'
+    : mode==='flight' ? surveyLandingTips[g.theme.id] || 'Choose a landing spot. Terrain affects which materials you can find.' : '';
+  let warning=onFoot && post.near && !post.recovered ? post.notice || '' : '';
+  if(onFoot && !warning){
+    let closest=25;
+    for(const animal of survey.wildlife.animals.values()){
+      if(!animal.model || !/predator/.test(animal.rig.ecologicalRole) || !animal.rig.animations.includes('Attack'))continue;
+      const distance=animal.normal.distanceTo(survey.normal)*g.radius;
+      if(distance<closest){
+        closest=distance;
+        warning=animal.rig.displayName+' nearby. Keep your distance or defend yourself.';
       }
     }
-
-    if (closestPredator) {
-      readout += `\nWarning: ${closestPredator.rig.displayName} nearby.`;
-      readout += '\nIt can attack. Keep your distance; the Atlas records it automatically.';
-    }
+    if(!warning && post.alerted)warning='Outpost security alert';
   }
 
-  const harvest=mode==='walk' && survey.resources.nearest;
-  const post=survey.outpost;
-  let outpostContact = '';
-  if (['flight','walk','parked'].includes(mode)) {
-    outpostContact = 'No outpost detected near this approach';
+  if(vr){
+    const stage=objective || g.theme.name+' · '+heading;
+    const actions=[parked?'X: Exit ship':'',label && !boardTooFar && !savingScan?'A: '+label:'',
+      showExit?'B: '+exitLabel:''].filter(Boolean).join(' · ');
+    const extra=warning || (onFoot && !survey.combatUsed?'Right trigger: Fire · Swing equipped blades':'') || (objective?'':outpostContact);
+    return [stage,actions,materialsText,extra].join('\n');
   }
-  if (outpostContact && post.distance != null) {
-    const delta=post.site.normal,north=SurveyGeography.northAt(survey.normal);
-    const bearing=Math.atan2(delta.dot(north.clone().cross(survey.normal)),delta.dot(north));
-    const dir=['N','NE','E','SE','S','SW','W','NW'][(Math.round(bearing*4/Math.PI)+8)%8];
-    outpostContact = 'Outpost ' + dir + ' ' + Math.round(post.distance) + ' m';
-    readout+='\n'+post.layout.name+' '+dir+' '+Math.round(post.distance)+' m';
-    if(post.alerted)readout+=" · Security alert";
-    if(post.near && post.notice)readout+=' · '+post.notice;
-  } else if (outpostContact) readout += '\n' + outpostContact;
-  const label=post.near && mode==='walk'?post.label:harvest?'Gather '+resourceTypes[harvest.id][0]:{orbit:'Enter atmosphere',flight:'Land',parked:'Take off',walk:'Board ship'}[mode];
-  const spoken=g.theme.name+' · '+heading+(label?' · A: '+label:'')+(outpostContact ? '\n' + outpostContact : '');
-  const boardTooFar=!post.near && !harvest && mode==='walk' && survey.normal.distanceTo(survey.parkNormal)*g.radius>13;
-  const key=[g.seed,mode,readout,label,surveyDirect,boardTooFar].join('|');
-  if(lastSurveyReadout===key) return spoken;
+  paintSurveyMaterials(byId('survey-materials'),materials);
+  paintSurveyGuide(mode,parked || onFoot ? introduction : '',material);
+  const key=JSON.stringify([g.theme.name,heading,objective,hint,warning,metrics,label,showExit,exitLabel,boardTooFar,savingScan]);
+  if(lastSurveyReadout===key)return '';
   lastSurveyReadout=key;
-  byId('survey-title').textContent=g.theme.name+' · '+g.code;
-  byId('survey-readout').textContent=readout;
-  byId('survey-guide-text').textContent = guide.trim();
-  byId('survey-guide').hidden = !guide.trim();
-  const action=byId('survey-action'), exit=byId('survey-exit');
-  action.hidden=!label;
-  if(label) action.textContent=label+' · E';
-  action.disabled=boardTooFar;
-  action.classList.toggle('gather-ready', Boolean(harvest) && !post.near);
-  byId('survey-foot').hidden=mode!=='parked';
-  exit.hidden=!survey.active || mode==='departure';
-  exit.textContent=(surveyDirect?'Return to Shipyard':'Return to course')+' · Q';
-  return spoken;
+  byId('survey-title').textContent=g.theme.name;
+  const phase=byId('survey-phase'),objectiveLine=byId('survey-objective'),hintLine=byId('survey-hint'),warningLine=byId('survey-warning');
+  phase.textContent=heading;phase.hidden=!heading;
+  objectiveLine.textContent=objective;objectiveLine.hidden=!objective;
+  hintLine.textContent=hint;hintLine.hidden=!hint;
+  warningLine.textContent=warning;warningLine.hidden=!warning;
+  byId('survey-details').hidden=!metrics.length;
+  byId('survey-readout').replaceChildren(...metrics.flatMap(([name,value])=>{
+    const term=document.createElement('dt'),description=document.createElement('dd');
+    term.textContent=name;description.textContent=value;
+    return [term,description];
+  }));
+  const action=byId('survey-action'),foot=byId('survey-foot'),exit=byId('survey-exit');
+  const ready=!boardTooFar && !savingScan;
+  action.hidden=!label || boardTooFar;
+  action.textContent=label || '';
+  action.dataset.shortcut=ready?'E':'';
+  action.disabled=!ready;
+  action.classList.toggle('survey-primary',!parked);
+  action.classList.toggle('gather-ready',Boolean(harvest) && !post.near && !scan && !savingScan);
+  foot.hidden=!parked;
+  exit.hidden=!showExit;
+  exit.textContent=exitLabel;
+  byId('survey-buttons').hidden=action.hidden && foot.hidden && exit.hidden;
+  return '';
 }

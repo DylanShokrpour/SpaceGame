@@ -1,211 +1,488 @@
+/* =========================
+   Holographic Flight HUD
+========================= */
 
 #player-hud {
   position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 290px;
-  z-index: 4;
-  padding: 18px;
+
+  bottom: 32px;
+  right: 32px;
+
+  width: 270px;
   box-sizing: border-box;
-  border: 1px solid #41647f;
-  border-radius: 12px;
-  background: rgba(7, 19, 34, 0.9);
-  color: #eef8ff;
-  font-family: Arial, sans-serif;
+  padding: 20px 24px;
+
+  z-index: 4;
   pointer-events: none;
+
+  color: #e4f8ff;
+
+  font-family: system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+
+  /* Slight cockpit perspective */
+  transform: perspective(850px) rotateY(-12deg) rotateX(4deg);
+  transform-origin: right center;
+
+  filter: drop-shadow(0 0 12px rgba(70, 190, 255, 0.18));
 }
 
-#player-hud[hidden] {
+
+/* Glass background */
+
+#player-hud::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    135deg,
+    rgba(12, 45, 68, 0.85),
+    rgba(4, 18, 32, 0.68)
+  );
+
+  border-top: 2px solid rgba(115, 220, 255, 0.8);
+  border-bottom: 1px solid rgba(115, 220, 255, 0.4);
+  border-right: 2px solid rgba(115, 220, 255, 0.65);
+
+  backdrop-filter: blur(8px);
+
+  clip-path: polygon(
+    18px 0,
+    100% 0,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    0 100%,
+    0 18px
+  );
+}
+
+#player-hud[hidden],
+#player-hud [hidden] {
   display: none;
 }
 
-.hud-header,
-.hud-health-row,
-.hud-footer {
+
+/* =========================
+   Health information
+========================= */
+
+.hud-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+
+  margin-bottom: 10px;
 }
 
-.hud-header {
-  color: #8ad7ff;
-  margin-bottom: 18px;
-  font-size: 13px;
+#hud-health-label {
+  color: #b5eaff;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+#hud-health-text {
+  color: #ffffff;
+
+  font-family: monospace;
+  font-size: 18px;
+  font-weight: bold;
+
+  text-shadow: 0 0 8px rgba(120, 220, 255, 0.5);
+}
+
+
+/* Segmented health bar */
+
+#hud-health-bar {
+  display: flex;
+  gap: 5px;
+
+  height: 13px;
+
+  transform: skewX(-16deg);
+}
+
+.health-segment {
+  flex: 1;
+
+  background: rgba(100, 150, 180, 0.18);
+
+  border: 1px solid rgba(120, 200, 230, 0.2);
+
+  transition:
+    background 0.25s,
+    box-shadow 0.25s;
+}
+
+.health-segment.filled {
+  background: #64eac8;
+
+  border-color: #94ffe1;
+
+  box-shadow:
+    0 0 9px rgba(80, 255, 200, 0.45),
+    inset 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+
+/* =========================
+   Flight status
+========================= */
+
+.hud-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 11px;
+
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
 }
 
 #hud-status {
-  color: #72e4ac;
-  font-size: 10px;
+  color: #76e8cc;
 }
 
-.hud-health-row {
-  font-size: 12px;
-  margin-bottom: 8px;
+#hud-status::before {
+  content: "";
+
+  display: inline-block;
+
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+
+  border-radius: 50%;
+
+  background: currentColor;
+  box-shadow: 0 0 7px currentColor;
+
+  vertical-align: middle;
 }
 
-.hud-health-bar {
-  height: 10px;
-  background: #344454;
-  border-radius: 5px;
-  overflow: hidden;
-  margin-bottom: 18px;
+#hud-shield {
+  color: #8adfff;
+
+  text-shadow: 0 0 7px rgba(80, 200, 255, 0.5);
 }
 
-#hud-health-fill {
-  width: 100%;
-  height: 100%;
-  background: #72e4ac;
-  transition: width 0.2s;
-}
+
+/* =========================
+   Score and coins
+========================= */
 
 .hud-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
 
-.hud-stats div {
-  padding: 12px;
-  border-radius: 6px;
-  background: #172d44;
+  gap: 14px 10px;
+
+  margin-top: 15px;
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(135, 220, 255, 0.23);
 }
 
 .hud-stats small {
   display: block;
-  color: #91b5cd;
-  font-size: 10px;
+
   margin-bottom: 5px;
+
+  color: #91bfd6;
+  font-size: 10px;
+  letter-spacing: 1.5px;
 }
 
 .hud-stats b {
-  font-size: 19px;
+  display: inline-block;
+
+  font-family: monospace;
+  font-size: 25px;
+  font-weight: bold;
 }
 
-.hud-footer {
-  margin-top: 16px;
+#hud-score {
+  color: #e5f8ff;
+
+  text-shadow: 0 0 10px rgba(120, 220, 255, 0.4);
+}
+
+.hud-coin-section {
+  text-align: right;
+}
+
+#hud-coins {
+  color: #ffda79;
+
+  text-shadow: 0 0 10px rgba(255, 200, 70, 0.45);
+}
+
+#hud-coins::before {
+  content: "";
+
+  display: inline-block;
+
+  width: 12px;
+  height: 12px;
+
+  margin-right: 8px;
+
+  border: 2px solid #ffd56b;
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 7px rgba(255, 200, 60, 0.5),
+    inset 0 0 5px rgba(255, 200, 60, 0.4);
+
+  vertical-align: 1px;
+}
+
+.hud-record {
+  grid-column: 1 / -1;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: #99bfd2;
   font-size: 11px;
-  color: #8ad7ff;
+  letter-spacing: 1px;
+}
+
+#hud-best,
+#hud-distance {
+  color: #d6f0ff;
+  font-family: monospace;
+  font-size: 13px;
 }
 
 
-#player-hud.hud-hit {
-  animation: hudDamage 1s ease-out;
+/* =========================
+   Suit health
+========================= */
+
+#player-hud[data-mode="surface"] .health-segment.filled {
+  background: #ffcd83;
+  border-color: #ffe2a8;
+
+  box-shadow: 0 0 9px rgba(255, 190, 100, 0.5);
+}
+
+#player-hud[data-mode="surface"] #hud-status {
+  color: #ffcd83;
+}
+
+
+/* Existing ground reticle */
+
+#ground-reticle {
+  position: fixed;
+
+  top: 50%;
+  left: 50%;
+
+  z-index: 2;
+
+  width: 0.45rem;
+  height: 0.45rem;
+
+  border: 1px solid #f0f8ff;
+  border-radius: 50%;
+
+  box-shadow: 0 0 2px 1px #080f16;
+
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+
+/* =========================
+   Critical health warning
+========================= */
+
+#player-hud.critical #hud-status,
+#player-hud.critical #hud-health-text {
+  color: #ff7474;
+  text-shadow: 0 0 8px rgba(255, 70, 70, 0.6);
+}
+
+#player-hud.critical .health-segment.filled {
+  background: #ff5757;
+  border-color: #ff9999;
+
+  animation: criticalPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes criticalPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 12px rgba(255, 60, 60, 0.8);
+  }
+
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 4px rgba(255, 60, 60, 0.35);
+  }
+}
+
+
+/* =========================
+   Damage feedback
+========================= */
+
+#player-hud.hud-hit::before {
+  animation: hudDamage 0.65s ease-out;
 }
 
 @keyframes hudDamage {
   0% {
-    background: rgba(180, 20, 30, 0.95);
-    border-color: #ff3333;
-    box-shadow: 0 0 30px 10px rgba(255, 0, 0, 0.7);
-  }
-
-  50% {
-    background: rgba(100, 20, 30, 0.9);
-    border-color: #ff6666;
-    box-shadow: 0 0 20px 5px rgba(255, 0, 0, 0.4);
+    background-color: #ff3434;
+    border-color: #ff8585;
+    box-shadow: inset 0 0 40px rgba(255, 40, 40, 0.8);
   }
 
   100% {
-    background: rgba(7, 19, 34, 0.9);
-    border-color: #41647f;
+    background-color: transparent;
     box-shadow: none;
   }
 }
 
 
-@media (max-width: 600px) {
-  #player-hud {
-    top: 10px;
-    right: 10px;
-    width: 220px;
-    padding: 12px;
+/* Shield feedback */
+
+#player-hud.shield-hit::before {
+  animation: shieldFlash 0.65s ease-out;
+}
+
+@keyframes shieldFlash {
+  0% {
+    background-color: #267aff;
+    border-color: #9deaff;
+    box-shadow: inset 0 0 40px rgba(30, 150, 255, 0.8);
+  }
+
+  100% {
+    background-color: transparent;
+    box-shadow: none;
   }
 }
 
 
-/* Game Over Screen */
+/* Coin pickup animation */
+
+.coin-pulse {
+  animation: coinPulse 0.4s ease-out;
+}
+
+@keyframes coinPulse {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.3);
+    color: #fff5cc;
+    text-shadow: 0 0 18px #ffcf47;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* Small screens */
+
+@media (max-width: 700px) {
+  #player-hud {
+    right: 12px;
+    bottom: 16px;
+    width: 205px;
+    padding: 14px 16px;
+
+    transform: none;
+  }
+
+  .hud-stats b {
+    font-size: 19px;
+  }
+
+  .hud-status-row {
+    font-size: 9px;
+  }
+
+  #hud-health-label {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #player-hud *,
+  #player-hud::before {
+    animation: none !important;
+  }
+}
+
+
+/* =========================
+   Game Over / Flight Report
+========================= */
 
 #game-over {
-  width: min(420px, 85vw);
+  position: fixed;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: min(540px, 92vw);
+  max-height: 92vh;
+
+  overflow-y: auto;
+
   box-sizing: border-box;
-  padding: 32px;
-  background: rgba(7, 19, 34, 0.96);
-  border: 2px solid #517d9c;
-  border-radius: 16px;
-  box-shadow: 0 0 45px rgba(60, 155, 220, 0.25);
-  color: #eef8ff;
-}
+  padding: 30px 36px;
 
-#game-over h1 {
-  color: #ff7777;
-  font-size: 36px;
-  letter-spacing: 3px;
-  margin-bottom: 24px;
-  text-transform: uppercase;
-}
+  z-index: 1200;
 
-#game-over p {
-  margin: 12px 0;
-  line-height: 1.6;
-  color: #c5dbea;
-}
+  background: linear-gradient(
+    145deg,
+    rgba(15, 40, 65, 0.96),
+    rgba(5, 15, 28, 0.96)
+  );
 
-#final-distance {
-  color: #ffffff;
-  font-size: 22px;
-}
+  backdrop-filter: blur(20px);
 
-#final-score {
-  color: #8ad7ff !important;
-  font-size: 24px;
-  font-weight: bold;
-}
+  border: 1px solid rgba(120, 210, 255, 0.5);
+  border-top: 2px solid #8adfff;
+  border-bottom: 2px solid #548eac;
 
-#final-coins {
-  color: #ffda83 !important;
-  font-size: 17px;
-}
+  border-radius: 10px;
 
-#records {
-  background: #172d44;
-  padding: 12px;
-  border-radius: 8px;
-  font-size: 14px;
-}
+  box-shadow:
+    0 0 45px rgba(70, 175, 255, 0.22),
+    inset 0 0 35px rgba(70, 175, 255, 0.06),
+    0 0 0 100vmax rgba(0, 5, 15, 0.55);
 
-#record-message {
-  display: block;
-  margin: 12px 0;
-  color: #72e4ac;
-  font-size: 17px;
-}
+  color: #e6f7ff;
 
-#game-over button {
-  margin: 12px 5px 0;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
-}
+  font-family: system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
 
-#restart {
-  background: #8ad7ff;
-  color: #071322;
-  border: none;
-}
+  text-align: center;
 
-#return-yard {
-  background: #25394d;
-  color: white;
-  border: 1px solid #517d9c;
-}
+  animation: reportAppear 0.5s ease-out;
 
-#game-over button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.15);
+  scrollbar-width: thin;
+  scrollbar-color: #416b85 transparent;
 }
 
 #game-over[hidden] {
@@ -213,68 +490,347 @@
 }
 
 
-/* Larger Game Over Screen */
+/* Entrance animation */
 
-#game-over {
-  width: min(600px, 90vw);
-  max-height: 85vh;
-  overflow-y: auto;
-  padding: 45px 55px;
-  box-sizing: border-box;
+@keyframes reportAppear {
+
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
 }
+
+
+/* =========================
+   Report header
+========================= */
 
 #game-over h1 {
-  font-size: 48px;
-  margin-bottom: 30px;
+  margin: 0;
+
+  color: #ff8585;
+
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: 5px;
+
+  text-shadow: 0 0 20px rgba(255, 80, 80, 0.35);
 }
 
-#game-over p {
-  font-size: 18px;
-  margin: 18px 0;
+#game-over .report-subtitle {
+  margin: 6px 0 24px;
+
+  color: #8fdcff;
+
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 5px;
 }
 
-#final-distance {
-  font-size: 28px;
+
+/* =========================
+   Main statistics
+========================= */
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 8px;
+
+  margin-bottom: 22px;
 }
 
-#final-score {
-  font-size: 30px;
+.report-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 14px 5px;
+
+  background: rgba(70, 160, 210, 0.08);
+
+  border: 1px solid rgba(100, 200, 255, 0.2);
+  border-radius: 5px;
 }
 
-#final-coins {
+.report-stat span {
+  color: #a3c6d9;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.report-stat strong {
+  font-family: monospace;
   font-size: 22px;
 }
 
-#game-over button {
-  font-size: 18px;
-  padding: 15px 28px;
-  margin-top: 20px;
+#final-distance {
+  color: #a4e5ff;
+}
+
+#final-coins {
+  color: #ffda79;
+
+  text-shadow: 0 0 8px rgba(255, 200, 70, 0.4);
+}
+
+#final-combos {
+  color: #76e8cc;
 }
 
 
-/* New High Score Celebration */
+/* =========================
+   Score breakdown
+========================= */
+
+.report-breakdown {
+  padding: 15px 0;
+
+  border-top: 1px solid rgba(120, 200, 255, 0.2);
+  border-bottom: 1px solid rgba(120, 200, 255, 0.2);
+}
+
+.report-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 6px 4px;
+
+  font-size: 14px;
+  color: #bdd5e5;
+}
+
+.report-row span:last-child {
+  color: #e0f5ff;
+
+  font-family: monospace;
+  font-size: 16px;
+}
+
+#coin-points {
+  color: #ffda79;
+}
+
+#combo-points {
+  color: #76e8cc;
+}
+
+
+/* =========================
+   Final score
+========================= */
+
+.report-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 10px;
+
+  margin: 18px 0;
+
+  padding: 14px 18px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(70, 180, 255, 0.17),
+    rgba(70, 180, 255, 0.04)
+  );
+
+  border-left: 3px solid #87dcff;
+}
+
+.report-total span {
+  color: #b7eaff;
+
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+#final-score {
+  color: #a4ebff;
+
+  font-family: monospace;
+  font-size: 34px;
+  font-weight: bold;
+
+  text-shadow: 0 0 15px rgba(100, 220, 255, 0.5);
+}
+
+
+/* =========================
+   Personal records
+========================= */
+
+#records {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 8px 24px;
+
+  color: #adc7d9;
+
+  font-size: 13px;
+}
+
+#report-balance {
+  margin: 8px 0 0;
+
+  color: #ffda83;
+  font-size: 13px;
+}
+
+#record-message:empty,
+#save-status:empty {
+  display: none;
+}
 
 #record-message:not(:empty) {
   display: block;
-  margin: 20px auto;
-  padding: 15px 20px;
-  border-radius: 10px;
-  background: rgba(255, 210, 80, 0.12);
-  border: 1px solid #ffd166;
-  color: #ffd166;
-  font-size: 20px;
-  font-weight: bold;
-  text-align: center;
+
+  margin: 15px 0;
+  padding: 10px;
+
+  border: 1px solid rgba(255, 209, 102, 0.6);
+  border-radius: 5px;
+
+  background: rgba(255, 200, 50, 0.09);
+
+  color: #ffe08b;
+
+  font-size: 15px;
+  font-weight: 600;
+
   animation: recordGlow 1.5s ease-in-out infinite alternate;
 }
 
 @keyframes recordGlow {
+
   from {
-    box-shadow: 0 0 5px rgba(255, 209, 102, 0.2);
+    box-shadow: 0 0 5px rgba(255, 209, 102, 0.1);
   }
+
   to {
-    box-shadow: 0 0 20px rgba(255, 209, 102, 0.6);
+    box-shadow: 0 0 20px rgba(255, 209, 102, 0.4);
   }
+
+}
+
+#save-status {
+  color: #ffadad;
+  font-size: 13px;
+}
+
+
+/* =========================
+   Action buttons
+========================= */
+
+.report-buttons {
+  display: flex;
+  justify-content: center;
+
+  gap: 14px;
+  margin-top: 24px;
+}
+
+#game-over button {
+  flex: 1;
+
+  padding: 13px 12px;
+
+  border-radius: 5px;
+
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+
+#game-over #restart {
+  background: #8adfff;
+  color: #071b2c;
+
+  border: 1px solid #a4ecff;
+}
+
+#game-over #return-yard {
+  background: rgba(30, 65, 95, 0.6);
+  color: #d4efff;
+
+  border: 1px solid #5989a6;
+}
+
+#game-over button:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 0 18px rgba(100, 210, 255, 0.35);
+
+  filter: brightness(1.15);
+}
+
+#game-over button:active {
+  transform: scale(0.96);
+}
+
+
+/* Small screens */
+
+@media (max-width: 600px) {
+
+  #game-over {
+    padding: 20px;
+  }
+
+  #game-over h1 {
+    font-size: 30px;
+  }
+
+  .report-stat strong {
+    font-size: 17px;
+  }
+
+  .report-stat span {
+    font-size: 10px;
+  }
+
+  #final-score {
+    font-size: 26px;
+  }
+
+  #game-over button {
+    font-size: 12px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #game-over,
+  #record-message:not(:empty) {
+    animation: none;
+  }
+
 }
 
 
@@ -336,45 +892,310 @@
 }
 
 
+/* =========================
+   Coin Combo System
+========================= */
+
 #coin-combo-display {
   position: absolute;
-  top: calc(100% + 10px);
+
+  bottom: calc(100% + 16px);
   right: 0;
-  width: 60%;
-  padding: 6px 8px;
-  z-index: 5;
+
+  width: 100%;
+  padding: 15px 20px;
   box-sizing: border-box;
-  border: 2px solid #ffd166;
-  border-radius: 12px;
-  background: rgba(7, 19, 34, 0.94);
-  color: #ffd166;
-  text-align: center;
-  font-family: Arial, sans-serif;
+
+  background: linear-gradient(
+    135deg,
+    rgba(42, 35, 20, 0.9),
+    rgba(15, 23, 34, 0.88)
+  );
+
+  border-top: 2px solid #ffd166;
+  border-bottom: 1px solid rgba(255, 209, 102, 0.4);
+  border-right: 2px solid rgba(255, 209, 102, 0.6);
+
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+
+  backdrop-filter: blur(8px);
+
+  color: #ffdc83;
+  font-family: system-ui, sans-serif;
+
   pointer-events: none;
-  box-shadow: 0 0 20px rgba(255, 209, 102, 0.3);
+
+  animation: comboAppear 0.25s ease-out;
 }
 
 #coin-combo-display[hidden] {
   display: none;
 }
 
-#combo-count {
-  font-size: 16px;
-  font-weight: bold;
-  margin-bottom: 6px;
+
+/* Panel entrance animation */
+
+@keyframes comboAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-#combo-bonus {
-  font-size: 13px;
-  color: #ffffff;
-  margin-bottom: 12px;
+
+/* =========================
+   Combo header
+========================= */
+
+.combo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 14px;
+}
+
+#combo-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+#combo-count {
+  color: #fff2c8;
+
+  font-family: monospace;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+
+/* =========================
+   Five coin indicators
+========================= */
+
+#combo-dots {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 5px;
+  margin-bottom: 14px;
+}
+
+.combo-dot {
+  position: relative;
+
+  width: 21px;
+  height: 21px;
+
+  box-sizing: border-box;
+
+  border: 2px solid rgba(255, 209, 102, 0.3);
+  border-radius: 50%;
+
+  background: rgba(255, 209, 102, 0.05);
+
+  transition: background 0.2s;
+}
+
+
+/* Collected coin */
+
+.combo-dot.collected {
+  background: radial-gradient(
+    circle at 35% 30%,
+    #fff5b8,
+    #ffcf54,
+    #df940e
+  );
+
+  border-color: #ffe59c;
+
+  box-shadow:
+    0 0 10px rgba(255, 202, 60, 0.7),
+    inset 0 0 5px rgba(255, 255, 255, 0.5);
+
+  animation: comboCoinPop 0.35s ease-out;
+}
+
+
+/* Inner ring */
+
+.combo-dot.collected::after {
+  content: "";
+
+  position: absolute;
+  inset: 3px;
+
+  border: 1px solid rgba(165, 100, 0, 0.5);
+  border-radius: 50%;
+}
+
+
+/* Coin collection animation */
+
+@keyframes comboCoinPop {
+  0% {
+    transform: scale(0.65);
+  }
+
+  55% {
+    transform: scale(1.4);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* =========================
+   Countdown timer
+========================= */
+
+#combo-timer-track {
+  width: 100%;
+  height: 4px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  border-radius: 4px;
+  overflow: hidden;
 }
 
 #combo-timer {
-  height: 6px;
   width: 100%;
+  height: 100%;
+
   border-radius: 4px;
+
   background: #ffd166;
-  transition: width 0.1s linear;
+
+  box-shadow: 0 0 7px rgba(255, 209, 102, 0.8);
+
+  transition: background 0.2s;
 }
 
+
+/* Warning when time is running out */
+
+#combo-timer.urgent {
+  background: #ff805e;
+
+  box-shadow: 0 0 8px rgba(255, 90, 50, 0.8);
+
+  animation: comboWarning 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes comboWarning {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.55;
+  }
+}
+
+
+/* =========================
+   Combo completion
+========================= */
+
+#coin-combo-display.complete {
+  animation: comboSuccess 1.2s ease-out;
+
+  border-color: #ffe794;
+}
+
+#coin-combo-display.complete #combo-title {
+  color: #fff1ae;
+
+  text-shadow: 0 0 10px rgba(255, 220, 100, 0.9);
+}
+
+#combo-bonus {
+  color: #ffe89d;
+
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  text-align: center;
+
+  text-shadow: 0 0 10px rgba(255, 200, 60, 0.9);
+
+  animation: bonusAppear 0.35s ease-out;
+}
+
+@keyframes comboSuccess {
+  0% {
+    transform: scale(1);
+  }
+
+  20% {
+    transform: scale(1.07);
+
+    box-shadow:
+      inset 0 0 40px rgba(255, 204, 60, 0.65);
+  }
+
+  100% {
+    transform: scale(1);
+
+    box-shadow:
+      inset 0 0 10px rgba(255, 204, 60, 0.1);
+  }
+}
+
+@keyframes bonusAppear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* Small screens */
+
+@media (max-width: 700px) {
+  #coin-combo-display {
+    padding: 12px 15px;
+  }
+
+  .combo-dot {
+    width: 17px;
+    height: 17px;
+  }
+
+  #combo-title {
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  #combo-count {
+    font-size: 13px;
+  }
+
+  #combo-bonus {
+    font-size: 12px;
+  }
+}

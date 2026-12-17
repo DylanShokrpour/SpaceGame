@@ -3,6 +3,7 @@ class GroundCombat {
   constructor(flight){
     this.flight=flight;this.root=flight.root;this.time=0;this.nextAttack=0;
     this.incoming=[];this.hands={};this.effects=[];this.shots=[];this.active=true;this.energy=1;this.spark=0;
+    this.guardFeedback=new GuardFeedback(this.root);
   }
   point(node){return this.root.worldToLocal(node.getWorldPosition(new THREE.Vector3()));}
   aim(node){
@@ -35,24 +36,34 @@ class GroundCombat {
   releaseHand(h){h.mount.removeFromParent();removeWildlifeModel(h.model);}
   node(h,name){return h.model.scene.getObjectByName(name);}
   targets(){return [...this.flight.outpost.guards,...this.flight.wildlife.animals.values()].filter(a=>a.model && /predator|hostile|guardian|mechanical protector/i.test(a.rig.ecologicalRole) && !/peaceful/i.test(a.rig.ecologicalRole));}
-  hit(actor,damage){
+  hit(actor,damage,point=actor.group.position){
     if(actor.defeated)return;
     if(actor.soldier){
       const post=this.flight.outpost;
       post.raiseAlarm();
-      if(post.fieldBlocks(actor))return;
+      if(post.fieldBlocks(actor)){this.guardFeedback.hit(actor,point,true);return;}
       if(actor.role==='shield_guard' && post.alerted && actor.shieldReady!==false){
-        post.playGuard(actor,'ShieldBlock');actor.shieldReady=false;return;
+        post.playGuard(actor,'ShieldBlock');
+        this.guardFeedback.hit(actor,point,true);
+        actor.shieldReady=false;
+        return;
       }
-      post.playGuard(actor,'HitReaction');
+      actor.groundHP=Math.max(0,(actor.groundHP ?? GUARD_HITS)-1);
+      this.guardFeedback.hit(actor,point);
+      if(actor.groundHP>0){post.playGuard(actor,'HitReaction');return;}
+      actor.defeated=true;
+      recordEnemyDefeat();
+      post.defeatGuard(actor);
+      notifySurvey('Guard defeated · '+post.guards.length+' remaining');
+      return;
     }
     actor.hitUntil=this.flight.wildlife.time+.32;
     actor.groundHP=(actor.groundHP??(3+Math.ceil(actor.clearance)))-damage;
     if(actor.groundHP<=0){
       actor.defeated=true;recordEnemyDefeat();
-      if(actor.soldier){this.flight.outpost.removeGuard(actor);return;}
       this.flight.wildlife.defeated??=new Set();this.flight.wildlife.defeated.add(actor.key);
       this.flight.wildlife.remove(actor);
+      notifySurvey((actor.rig.displayName || 'Hostile wildlife')+' defeated');
     }
   }
   push(actor,direction,meters){
@@ -76,6 +87,7 @@ class GroundCombat {
     }catch(error){console.warn('Ground effect unavailable',id,error);}
   }
   strike(h,actor,charged,point){
+    this.flight.combatUsed=true;
     const id=h.id;
     if(id==='thornweaver-blade' && charged){
       if(actor.rig.generation?.encounter!=='landmark')actor.slowUntil=this.flight.wildlife.time+3/(1+actor.clearance*.3);
@@ -84,15 +96,16 @@ class GroundCombat {
     }
     if(id==='stormglass-saber' && ++this.spark>=3){
       this.spark=0;gearClip(h.model,'Discharge');
-      const other=this.targets().find(a=>a!==actor && a.group.position.distanceTo(point)<6);
+      const other=this.targets().find(a=>a!==actor && (!a.soldier || !this.swing?.hits.has(a.key)) && a.group.position.distanceTo(point)<6);
       if(other){
         if(!(other.staticReady>this.flight.wildlife.time)){
           other.slowUntil=this.flight.wildlife.time+.45;other.staticReady=this.flight.wildlife.time+3;
         }
+        if(other.soldier)this.swing?.hits.add(other.key);
         this.effect('fx-storm-chain-span',point,.35,null,other.group);this.effect('fx-storm-static-crown',other.group.position,.6,other.group);this.hit(other,2);}
     }
     this.effect('fx-'+({'cinder-cleaver':'cinder','thornweaver-blade':'thorn','stormglass-saber':'storm'}[id])+'-contact',point);
-    this.hit(actor,id==='cinder-cleaver'?3:2);
+    this.hit(actor,id==='cinder-cleaver'?3:2,point);
   }
   startSwing(h,charged){
     if(this.time<this.nextAttack)return;
@@ -134,7 +147,11 @@ class GroundCombat {
         if(descending && b.length()-radius<(h.vr?1:2.6)){
           ground.multiplyScalar(radius);swing.charged=false;
           this.effect('fx-cinder-molten-impact',ground,1);gearClip(h.model,'MoltenImpact');
-          for(const actor of this.targets())if(actor.group.position.distanceTo(ground)<3)this.hit(actor,2);
+          for(const actor of this.targets()){
+            if(actor.group.position.distanceTo(ground)>=3 || actor.soldier && swing.hits.has(actor.key))continue;
+            if(actor.soldier)swing.hits.add(actor.key);
+            this.hit(actor,2);
+          }
         }
       }
       if(this.time>=swing.end)this.swing=null;
@@ -148,9 +165,13 @@ class GroundCombat {
     const charged=this.time-this.charge>.48;this.charge=null;
     if(h.item.category==='sword'){if(!h.vr)this.startSwing(h,charged);return;}
     if(this.time<this.nextAttack)return;
-    const muzzle=this.node(h,'muzzle'),pos=this.point(muzzle),dir=this.aim(muzzle);
+    const muzzle=this.node(h,'muzzle'),pos=this.point(muzzle);
+    const camera=world.scene.camera;
+    const dir=h.vr ? this.aim(muzzle) : this.root.worldToLocal(camera.getWorldPosition(new THREE.Vector3())
+      .addScaledVector(camera.getWorldDirection(new THREE.Vector3()),12)).sub(pos).normalize();
     const kind=h.id.split('-')[0].replace('sporelight','spore').replace('tideburst','tide');
     const shot={pos,dir,kind,charged,life:1.8};this.shots.push(shot);
+    this.flight.combatUsed=true;
     this.effect('fx-'+kind+'-bolt',pos,shot.life,shot);
     if(kind!=='tide')this.effect(kind==='xeno'?'fx-xeno-fold':'fx-spore-muzzle',pos,.3);
     this.nextAttack=this.time+(kind==='tide'?.75:.36);gearClip(h.model,'Fire');
@@ -166,15 +187,18 @@ class GroundCombat {
         if(t<best && line.at(t,new THREE.Vector3()).distanceTo(a.group.position)<Math.max(.35,a.clearance)){best=t;target=a;}
       }
       if(target)line.at(best,pos);
+      if(this.flight.outpost.wallBetween(from,pos)){shot.life=0;continue;}
       if(!target && pos.length()>this.flight.globe.radius+this.flight.floor(pos.clone().normalize()))continue;
       this.effect('fx-'+kind+'-impact',pos);shot.life=0;
       if(kind==='tide'){
         if(charged)this.effect('fx-tide-wide-splash',pos,1);
-        for(const a of this.targets())if(a.group.position.distanceTo(pos)<(charged?4:2)){this.push(a,dir,2);this.hit(a,2);}
+        for(const a of this.targets())if(a.group.position.distanceTo(pos)<(charged?4:2) && !this.flight.outpost.wallBetween(pos,a.group.position)){
+          this.push(a,dir,2);this.hit(a,2);
+        }
       }else if(target){
         if(kind==='xeno'){this.effect('fx-xeno-afterimage',pos);this.push(target,dir,charged?5:3);}
         else {this.effect('fx-spore-mark',pos,2,target.group);target.slowUntil=this.flight.wildlife.time+.6;}
-        this.hit(target,charged?3:2);
+        this.hit(target,charged?3:2,pos);
       }
     }
     this.shots=this.shots.filter(s=>s.life>0);
@@ -196,7 +220,7 @@ class GroundCombat {
     const post=this.flight.outpost;
     post.securityTick(this,eye,dt);
     for(const actor of this.targets()){
-      if(!/guardian|mechanical protector/i.test(actor.rig.ecologicalRole) || actor.fireAt>this.time)continue;
+      if(!/guardian|mechanical protector/i.test(actor.rig.ecologicalRole) || actor.fireAt>this.time || actor.soldier && actor.hitRecovery>0)continue;
       const pos=actor.muzzle?this.point(actor.muzzle):actor.group.position.clone().addScaledVector(actor.normal,Math.min(actor.clearance,1.5));
       const delta=eye.clone().sub(pos),range=delta.length();
       if(actor.soldier){
@@ -248,10 +272,13 @@ class GroundCombat {
     this.takeHit();
   }
   takeHit(){
-    if(!ship.health || this.hurtUntil>this.time)return;
+    if(this.flight.mode!=='walk' || !ship.health || this.hurtUntil>this.time)return;
     this.hurtUntil=this.time+1.25;
-    ship.health--;
-    if(!ship.health)finishRun();
+    this.flight.playerHealth--;
+    if(this.flight.playerHealth<=0){
+      this.flight.board(true);
+      notifySurvey('Suit health depleted. Recovered aboard your ship.');
+    }
   }
   shieldHit(from,to){
     const h=this.hands.left;if(!this.block || !h?.model)return false;
@@ -301,7 +328,10 @@ class GroundCombat {
         for(const a of this.targets())if(a.group.position.distanceTo(center)<3)this.push(a,a.group.position.clone().sub(center).normalize(),3);
       }
     }
-    this.guardianBolts(dt);this.projectiles(dt);
+    this.guardianBolts(dt);
+    if(this.flight.mode!=='walk')return;
+    this.projectiles(dt);
+    this.guardFeedback.update(dt);
     for(const e of this.effects){
       e.life-=dt;
       if(e.follow?.life<=0 || e.follow?.isObject3D && !e.follow.parent)e.life=0;
@@ -321,6 +351,7 @@ class GroundCombat {
   }
   close(){
     this.active=false;
+    this.guardFeedback.close();
     for(const h of Object.values(this.hands))if(h.model)this.releaseHand(h);
     for(const e of this.effects)if(e.model)removeWildlifeModel(e.model);
     this.effects=[];
@@ -330,34 +361,54 @@ let groundCombat;
 function updateGroundCombat(dt){
   const walking=!shipyardOpen && ship?.health>0 && survey?.mode==='walk';
   if(groundCombat && (!walking || survey!==groundCombat.flight)){groundCombat.close();groundCombat=null;}
-  if(walking){groundCombat??=new GroundCombat(survey);groundCombat.tick(dt);}
+  if(walking){
+    groundCombat??=new GroundCombat(survey);
+    groundCombat.tick(dt);
+    if(survey.mode!=='walk'){groundCombat.close();groundCombat=null;}
+  }
 }
 function groundInputs(){
   const right=world.camera.rightHand,left=world.camera.leftHand;
-  right.addEventListener('triggerdown',()=>groundCombat?.trigger(true));
-  right.addEventListener('triggerup',()=>groundCombat?.trigger(false));
-  left.addEventListener('triggerdown',()=>groundCombat?.guard(true));
+  const active=()=>groundCombat?.flight===survey && survey?.mode==='walk' && !gamePaused && !warp && !shipyardOpen ? groundCombat : null;
+  const releaseAttack=()=>{
+    const combat=active();
+    if(combat)combat.trigger(false);
+    else if(groundCombat)groundCombat.charge=null;
+  };
+  right.addEventListener('triggerdown',()=>active()?.trigger(true));
+  right.addEventListener('triggerup',releaseAttack);
+  left.addEventListener('triggerdown',()=>active()?.guard(true));
   left.addEventListener('triggerup',()=>groundCombat?.guard(false));
   world.scene.canvas.addEventListener('pointerdown',e=>{
-    if(!groundCombat || world.scene.is('vr-mode'))return;
-    if(e.button===0)groundCombat.trigger(true);
-    if(e.button===2)groundCombat.guard(true);
+    if(world.scene.is('vr-mode'))return;
+    if(e.button===0)active()?.trigger(true);
+    if(e.button===2)active()?.guard(true);
   });
   window.addEventListener('pointerup',e=>{
-    if(e.button===0)groundCombat?.trigger(false);
+    if(e.button===0)releaseAttack();
     if(e.button===2)groundCombat?.guard(false);
   });
   window.addEventListener('blur',()=>{if(groundCombat){groundCombat.charge=null;groundCombat.guard(false);}});
   world.scene.canvas.addEventListener('contextmenu',e=>{if(groundCombat)e.preventDefault();});
   async function cycle(side){
-    if(!groundCombat)return;
+    const combat=active();
+    if(!combat)return;
     const data=await loadGear(),owned=data.items.filter(i=>gearSlot(i)===side && progress.groundOwned?.[i.id]);
-    if(!groundCombat || !owned.length)return;
+    if(active()!==combat || !owned.length)return;
     const index=owned.findIndex(i=>i.id===progress.groundSlots?.[side]);
     const item=owned[(index+1)%owned.length];
     await changeProgress(s=>{if(!s.groundOwned?.[item.id])return false;s.groundSlots??={};s.groundSlots[side]=item.id;});
     notifySurvey(item.name);
   }
   right.addEventListener('gripdown',()=>cycle('right'));left.addEventListener('gripdown',()=>cycle('left'));
-  window.addEventListener('keydown',e=>{if(!e.repeat && (e.code==='Digit1'||e.code==='Digit2'))cycle(e.code==='Digit1'?'right':'left');});
+  window.addEventListener('keydown',e=>{
+    if(e.code==='Space'){
+      const combat=active();
+      if(!combat || world.scene.is('vr-mode') || e.target?.closest?.('button,input,select,textarea,summary,[contenteditable]'))return;
+      e.preventDefault();
+      if(!e.repeat && combat.charge==null){combat.trigger(true);combat.trigger(false);}
+      return;
+    }
+    if(!e.repeat && (e.code==='Digit1'||e.code==='Digit2'))cycle(e.code==='Digit1'?'right':'left');
+  });
 }

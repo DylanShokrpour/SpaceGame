@@ -37,6 +37,7 @@ function listVariants() {
 
 // The 3D hub owns the ship preview and uses A-Frame's existing renderer.
 function toggleYardSettings(open = !document.body.classList.contains('yard-menu')) {
+  if(open)updateDestinationMaterials();
   document.body.classList.toggle('yard-menu', open);
   byId('yard-controls').setAttribute('aria-expanded', String(open));
   if (open) byId('close-yard-controls').focus();
@@ -44,6 +45,7 @@ function toggleYardSettings(open = !document.body.classList.contains('yard-menu'
 }
 
 function shopControls() {
+  updateDestinationMaterials();
   for(const id of ['reroll','paint','preview-upgrade','upgrade-path','upgrade-variant'])byId(id).disabled=!!activeFleetShip();
   const candidate = previewUpgrade;
   const owned=candidate && progress.ownedUpgrades[candidate.path+'/'+candidate.tier];
@@ -66,7 +68,8 @@ function shopControls() {
     if(problem || draftChanged)note+='\n'+(draftChanged?'Save this ship first':problem);
   }
   byId('upgrade-note').textContent=note;
-  byId('play-ship').textContent = draftChanged ? 'Mini-planet rush (saved ship)' : 'Mini-planet rush';
+  const launchLabel = yardCommands['launch-survey'];
+  byId('play-ship').textContent = draftChanged ? launchLabel + ' (saved ship)' : launchLabel;
   byId('yard-balance').textContent = progress.totalCoins + ' coins'+(progress.finalVictory?' · Final victory':'');
   byId('yard-inventory').textContent=Object.entries(progress.materials||{}).filter(([,n])=>n>0).map(([id,n])=>resourceTypes[id][0]+' '+n).join(', ') || 'No materials collected';
   byId('use-ship').disabled = true;
@@ -152,7 +155,7 @@ function saveStarter() {
 }
 
 async function playFromYard(directSurvey = false, doorsReady = false) {
-  if(tourHome || yardBusy)return;
+  if(tourHome || yardBusy || byId('fleet-ship').disabled)return;
   if(yardRoom.active && !doorsReady){startRoomLaunch(directSurvey);return;}
   if (!world || !launchPosition || buying) return;
   byId('shipyard').inert = true;
@@ -178,7 +181,6 @@ async function playFromYard(directSurvey = false, doorsReady = false) {
     assemblyRequest?.abort();
     shipyardOpen = false;
     byId('shipyard').hidden = true;
-    byId('distance').hidden = false;
     restartRun(directSurvey);
   } catch (error) { byId('ship-status').textContent = error.message; }
   finally { byId('shipyard').inert = false; }
@@ -189,6 +191,8 @@ async function openShipyard() {
   resetPhenomena();
   shipyardOpen = true;
   byId('survey-hud').hidden = true;
+  rushGame?.restoreBank();
+  rushGame?.clearCrossing();
   releaseAssembly(flightModel);
   flightModel = null;
   byId('shipyard').hidden = false; // Only displayed when the Settings panel is opened.
@@ -201,7 +205,7 @@ async function openShipyard() {
   byId('shipyard').onkeydown = event => {
     if (event.key === 'Escape' && yardRoom.active) toggleYardSettings(false);
   };
-  byId('distance').hidden = true;
+  byId('flight-notices').hidden = true;
   byId('game-over').hidden = true;
   byId('play-ship').disabled = true;
   byId('survey-ship').disabled = true;

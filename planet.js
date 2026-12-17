@@ -23,7 +23,7 @@ class Planet {
       const gltf = await planetLoader.parseAsync(await response.arrayBuffer(), '');
       this.mesh = gltf.scene;
       // A delayed download should never drop an obstacle right in front of the pilot.
-      if (this.request.signal.aborted || ship.position.z - this.position.z < MIN_WARNING_DISTANCE) {
+      if (this.request.signal.aborted || ship.position.z - this.position.z < rushWarningDistance(Math.max(ship.distance,ship.peakDistance))) {
         this.remove();
         return;
       }

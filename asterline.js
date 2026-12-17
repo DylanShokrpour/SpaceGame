@@ -2,6 +2,7 @@
 let yardRoom={root:new THREE.Group(),nodes:new Map(),motion:new Map(),screens:[],off:[],active:false};
 const kitURL=new URL('./asterline/',document.baseURI);
 const roomButtonPresses=new Set();
+const HANGAR_MOVEMENT = {...WALK_MOVEMENT, speed:2.4, boost:4.2};
 
 // Authored terminals bake their bevels and icons into a shared carrier mesh.
 // Separate only the triangles inside each button's anchor bounds, once at load.
@@ -165,7 +166,8 @@ async function loadYardRoom(room){
   }
   batchRoomScenery(layout,room);
   for(const spec of layout.interaction){
-    room.screens.push({spec,mesh:yardNode(spec.id,room),anchor:yardNode(spec.anchor,room),owner:room.nodes.get(spec.assetInstance)});
+    const screen = spec.assetInstance === 'main-terminal' ? {...spec, station: 'ship_terminal'} : spec;
+    room.screens.push({spec:screen,mesh:yardNode(spec.id,room),anchor:yardNode(spec.anchor,room),owner:room.nodes.get(spec.assetInstance)});
   }
   for(const path of ['survey-hologram/PIVOT_DESTINATION_FALLBACK','upgrade-hologram/PIVOT_UPGRADE_FALLBACK'])yardNode(path,room).visible=false;
   room.root.add(new THREE.HemisphereLight(0xdceaff,layout.lighting.ambient.color,1.65));
@@ -205,9 +207,9 @@ function dockShip(){
   }
 }
 function roomTheme(){return SurveyGeography.themes[yardRoom.mode==='survey'?yardRoom.choice:byId('survey-world').selectedIndex];}
-const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Coming soon','open-upgrades':'Upgrades','open-survey':'Destination','launch-survey':'Mini-planet rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
-function roomLabel(spec){
-  const {mesh}=spec,command=terminalCommand(spec),r=yardRoom,p=partsById.get(previewUpgrade?.partId),theme=roomTheme();
+const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Coming soon','open-upgrades':'Ship & Gear','open-survey':'Survey a Planet','launch-survey':'Launch Rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
+function roomLabel(spec,command=terminalCommand(spec)){
+  const {mesh}=spec,r=yardRoom,p=partsById.get(previewUpgrade?.partId),theme=roomTheme();
   if(command==='use-ship')return 'Coming soon';
   if(command==='planetary-motion')return gearDisplay?.planetary?.clip || 'Play animation';
   if(command==='planetary-prev')return '<';
@@ -222,11 +224,12 @@ function roomLabel(spec){
   if(command==='yard-prev')return '<';
   if(command==='yard-next')return '>';
   if(command==='yard-use'){const o=yardOffer();return o.name+'\n'+(yardBusy?'Loading...':o.action)+(o.status?' · '+o.status:'');}
+  if(command==='return-terminal')return 'Back';
+  if(command==='survey-now')return 'Launch Survey';
+  if(r.mode==='survey' && spec.station==='ship_terminal' && mesh.endsWith('_HEADER'))return theme.name;
   if(r.environment){
     if(command==='path-prev'||command==='path-next')return (command.endsWith('prev')?'< ':'> ')+pathLabels[byId('upgrade-path').value];
     if(command==='variant-prev'||command==='variant-next')return (command.endsWith('prev')?'< ':'> ')+(byId('upgrade-variant').selectedOptions[0]?.textContent || 'Assembly');
-    if(command==='return-terminal')return 'Back';
-    if(command==='survey-now')return 'Launch survey';
     if(!command && /HEADER|TITLE/.test(mesh) && ['upgrade_terminal','crafting_terminal'].includes(spec.station))
       return pathLabels[byId('upgrade-path').value]+'  '+byId('upgrade-note').textContent;
     if(!command && /HEADER|TITLE/.test(mesh))return spec.station==='inventory_terminal'?byId('yard-inventory').textContent:spec.station==='ship_terminal'?draft.name:roomTheme().name;
@@ -262,7 +265,10 @@ function renderRoomPanels(){
   for(const row of r.screens){
     if(!row.owner.visible)continue;
     prepareRoomButton(row);
-    const text=roomLabel(row.spec);if(row.text===text)continue;row.text=text;
+    const command=terminalCommand(row.spec),text=roomLabel(row.spec,command);
+    const isLaunch=!tourHome && !r.launching && command===(r.mode==='survey'?'survey-now':'launch-survey');
+    if(row.text===text && row.isLaunch===isLaunch)continue;
+    row.text=text;row.isLaunch=isLaunch;
     if(!text){if(row.label)row.label.visible=false;continue;}
     const [w,h]=row.spec.sizeMeters;
     if(!row.label){
@@ -277,17 +283,18 @@ function renderRoomPanels(){
     const ctx=row.ctx,{width,height}=ctx.canvas,[l,t,rr,b]=row.spec.labelSafeNormalized || [.04,.05,.96,.95],lines=text.split('\n');
     ctx.clearRect(0,0,width,height);let px=Math.min(120,height*(b-t)*.74/lines.length);
     ctx.font='bold '+px+'px sans-serif';px*=Math.min(1,width*(rr-l)/Math.max(...lines.map(v=>ctx.measureText(v).width)));
-    ctx.font='bold '+px+'px sans-serif';ctx.fillStyle='#efffff';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='bold '+px+'px sans-serif';ctx.fillStyle=isLaunch ? '#ffe09a' : '#efffff';ctx.textAlign='center';ctx.textBaseline='middle';
     lines.forEach((s,i)=>ctx.fillText(s,width*(l+rr)/2,height*.5+(i-(lines.length-1)/2)*px*1.1));
     row.label.material.map.needsUpdate=true;
   }
 }
-function roomMode(mode){
+function roomMode(mode, showNearPanel = true){
   if(mode==='upgrade'){upgradeManifest?.open();return;}
   yardRoom.mode=mode;
-  if(!yardRoom.environment)yardRoom.nodes.get('near-upgrade-panel').visible=mode!=='desk';
+  const nearPanel=yardRoom.nodes.get('near-upgrade-panel');
+  if(nearPanel)nearPanel.visible=mode!=='desk' && showNearPanel;
   if(mode==='survey')yardRoom.choice=byId('survey-world').selectedIndex;
-  if(mode!=='desk')runYardClip('near-upgrade-panel','Upgrade_Details_Appear');
+  if(nearPanel?.visible)runYardClip('near-upgrade-panel','Upgrade_Details_Appear');
 }
 function cycleRoomChoice(step){
   if(yardRoom.mode==='survey'){
@@ -314,15 +321,20 @@ function roomAction(cmd,step){
   if(cmd.startsWith('gear-')){upgradeManifest?.open('ground');return;}
   if(cmd==='yard-prev'||cmd==='yard-next'){browseYard(cmd==='yard-prev'?-1:1);return;}
   if(cmd==='yard-use'){chooseYard(yardIds[yardCard]);return;}
-  if(cmd==='return-terminal'){roomMode('desk');return;}
-  if(cmd==='survey-now'){byId('survey-ship').click();return;}
+  if(cmd==='return-terminal'){roomMode('desk');renderRoomPanels();return;}
+  if(cmd==='survey-now'){
+    const launch=byId('survey-ship');
+    if(r.launching || launch.disabled)return;
+    if(r.mode==='survey')byId('survey-world').selectedIndex=r.choice;
+    launch.click();return;
+  }
   if(cmd.startsWith('path-')||cmd.startsWith('variant-')){roomMode('upgrade');roomAction(cmd.startsWith('path-')?'near-path':'near-choice',cmd.endsWith('prev')?-1:1);return;}
   if(r.launching){if(cmd==='launch-survey')cancelRoomLaunch();return;}
   const buttons={'generate-ship':'reroll','reroll-paint':'paint','use-ship':'use-ship','launch-survey':'play-ship'};
   runYardClip('main-terminal','Terminal_Confirm');
   if(buttons[cmd])byId(buttons[cmd]).click();
   else if(cmd==='open-upgrades'){roomMode('upgrade');selectUpgrade();}
-  else if(cmd==='open-survey')roomMode('survey');
+  else if(cmd==='open-survey')roomMode('survey',false);
   else if(cmd.startsWith('inspect-')){byId('upgrade-path').value=cmd.slice(8);listVariants();roomMode('upgrade');selectUpgrade();}
   else if(cmd==='near-path'){
     const select=byId('upgrade-path');select.selectedIndex=(select.selectedIndex+select.length+step)%select.length;
@@ -354,11 +366,41 @@ function roomFloor(x,z,level){
   }
   return floor;
 }
-function yardHeight(){world.camera.holder.object3D.position.y=yardRoom.floor+(world.scene.is('vr-mode')?0:yardRoom.layout.playerSpawn.standingEyeHeight-yardRoom.eyeOffset);}
+function yardHeight(){world.camera.holder.object3D.position.y=yardRoom.viewFloor+(world.scene.is('vr-mode')?0:yardRoom.layout.playerSpawn.standingEyeHeight-yardRoom.eyeOffset);}
 function moveInRoom(x,z,level){
-  const floor=roomFloor(x,z,level);if(floor===null)return;
+  const floor=roomFloor(x,z,level);if(floor===null)return false;
   const rig=world.camera.holder.object3D,eye=world.scene.camera.getWorldPosition(new THREE.Vector3());
-  rig.position.x+=x-eye.x;rig.position.z+=z-eye.z;yardRoom.floor=floor;yardHeight();
+  rig.position.x+=x-eye.x;rig.position.z+=z-eye.z;yardRoom.floor=floor;
+  return true;
+}
+function resetRoomWalk(){
+  yardRoom.walk.reset();
+  yardRoom.viewFloor=yardRoom.floor;
+  yardHeight();
+}
+function teleportInRoom(x,z,level){
+  if(moveInRoom(x,z,level))resetRoomWalk();
+}
+function walkInRoom(seconds){
+  const r=yardRoom,rig=world.camera.holder.object3D,camera=world.scene.camera;
+  const {yaw}=r.walk.update(seconds,HANGAR_MOVEMENT,world.scene.is('vr-mode'));
+  const eye=camera.getWorldPosition(new THREE.Vector3());
+  if(yaw){
+    // A room-scale headset may be offset from the rig's origin. Turn around the player.
+    rig.rotateY(yaw);
+    const turnedEye=camera.getWorldPosition(new THREE.Vector3());
+    rig.position.x+=eye.x-turnedEye.x;rig.position.z+=eye.z-turnedEye.z;
+  }
+  const forward=camera.getWorldDirection(new THREE.Vector3());
+  forward.y=0;
+  if(forward.lengthSq()<.001)forward.set(0,0,-1).applyQuaternion(rig.quaternion);
+  forward.normalize();
+  const right=new THREE.Vector3(-forward.z,0,forward.x);
+  r.walk.step(seconds,(ahead,side)=>moveInRoom(
+    eye.x+forward.x*ahead+right.x*side,eye.z+forward.z*ahead+right.z*side,r.floor
+  ));
+  r.viewFloor=easeWalkingHeight(r.viewFloor,r.floor,seconds);
+  yardHeight();
 }
 function pressRoomRay(ray){
   if(!yardRoom.active)return;
@@ -384,7 +426,7 @@ function pressRoomRay(ray){
     for(let distance=.15;distance<=12;distance+=.1){
       ray.ray.at(distance,point);
       const floor=roomFloor(point.x,point.z,point.y);
-      if(floor!==null && Math.abs(point.y-floor)<.11){moveInRoom(point.x,point.z,floor);return;}
+      if(floor!==null && Math.abs(point.y-floor)<.11){teleportInRoom(point.x,point.z,floor);return;}
     }
     return;
   }
@@ -392,7 +434,7 @@ function pressRoomRay(ray){
     const point=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-level),new THREE.Vector3());
     if(!point || point.distanceTo(ray.ray.origin)>12)continue;
     const floor=roomFloor(point.x,point.z,level);
-    if(floor!==null&&Math.abs(floor-level)<.36){moveInRoom(point.x,point.z,level);return;}
+    if(floor!==null&&Math.abs(floor-level)<.36){teleportInRoom(point.x,point.z,level);return;}
   }
 }
 function enterRoom(){
@@ -411,9 +453,10 @@ function enterRoom(){
     anchor.add(r.atlas.root);r.atlas.root.position.set(0,0,0);
     for(const a of r.environment.animations.filter(a=>a.loop))for(const [id,m] of r.motion)if(m.file===a.asset)runYardClip(id,a.clip,true);
   }
-  rig.position.fromArray(r.layout.playerSpawn.position);yardHeight();
+  r.walk=new MovementControls();
+  rig.position.fromArray(r.layout.playerSpawn.position);resetRoomWalk();
   function listen(el,event,fn){el.addEventListener(event,fn);r.off.push(()=>el.removeEventListener(event,fn));}
-  listen(world.scene,'enter-vr',yardHeight);listen(world.scene,'exit-vr',yardHeight);
+  listen(world.scene,'enter-vr',resetRoomWalk);listen(world.scene,'exit-vr',resetRoomWalk);
   for(const hand of [world.camera.leftHand,world.camera.rightHand]){
     listen(hand,'triggerdown',()=>{const ray=hand.components.raycaster?.raycaster;if(ray)pressRoomRay(ray);});
     listen(hand,'gripdown',()=>upgradeManifest?.grab(hand));
@@ -433,8 +476,11 @@ function enterRoom(){
     if(idle){runYardClip(id,idle.name,true);m.mixer.update(id.length%5*.24);}
   }
   vrPanel.visible=false;document.body.classList.add('in-hangar');dockShip();renderRoomPanels();
+  if (!world.scene.is('vr-mode')) showWelcomeBriefing();
 }
 function leaveRoom(keepRoom=false){
+  endShipyardTour();
+  rushBriefingSeen = true;
   upgradeManifest?.close();
   clearGearDisplay();
   const r=yardRoom;if(!r.active)return;
@@ -448,7 +494,29 @@ function leaveRoom(keepRoom=false){
 }
 function startRoomLaunch(direct){
   const r=yardRoom;if(tourHome||yardBusy||r.launching||buying||byId(direct?'survey-ship':'play-ship').disabled)return;
+    // Show flight instructions on the first guided flight
+  if (!direct && !rushBriefingSeen && !world.scene.is('vr-mode')) {
+
+    if (!rushBriefing.open) {
+
+      rushBriefing.returnValue = "";
+
+      tourArrow.hidden = true;
+      shipTerminalHint.hidden = true;
+
+      rushBriefing.showModal();
+
+    }
+
+    return;
+  }
+
+  endShipyardTour();
+
+  rushBriefingSeen = true;
+
   upgradeManifest?.close();
+  r.walk.reset();
   const p=r.layout.launchPolicy;r.direct=direct;r.launching=true;byId('shipyard').inert=true;roomMode('desk');
   if(r.environment){r.remaining=premiumClip(r,true);byId('cancel-launch').hidden=false;return;}
   r.motion.get(p.doorAssetInstance).mixer.stopAllAction();
@@ -465,6 +533,248 @@ function cancelRoomLaunch(){
   byId('cancel-launch').hidden=true;
   if(r.environment && !r.active){disposePremiumRoom(r);yardRoom=stockYard;}
 }
+
+// Find the 3D object for each tutorial step
+function getTourTarget(room, target) {
+
+  if (target === "ship") {
+
+    const terminal = room.screens.find(
+      row => row.spec.station === "ship_terminal"
+    );
+
+    return terminal?.anchor;
+
+  }
+
+
+  if (target === "atlas") {
+
+    return room.atlas?.screen || room.atlas?.root;
+
+  }
+
+
+  if (target === "survey") {
+
+    const surveyPanel = room.screens.find(
+      row =>
+        row.spec.mesh === "SCREEN_SURVEY_TITLE" ||
+        row.spec.station === "destination_terminal" ||
+        row.spec.station === "launch_terminal"
+    );
+
+    return surveyPanel?.anchor;
+
+  }
+
+
+  if (target === "yard") {
+
+    const yardPanel = room.screens.find(
+      row => row.spec.command === "yard-use"
+    );
+
+    return yardPanel?.anchor;
+
+  }
+
+  return null;
+
+}
+
+
+// Update tutorial arrow position
+function updateShipTerminalArrow(room) {
+
+  if (
+    !tourActive ||
+    room.launching ||
+    welcomeBriefing.open ||
+    rushBriefing.open ||
+    world.scene.is("vr-mode")
+  ) {
+
+    tourArrow.hidden = true;
+    shipTerminalHint.hidden = true;
+
+    return;
+  }
+
+
+  // Temporarily hide instructions behind other menus
+  if (
+    document.body.classList.contains("yard-menu") ||
+    upgradeManifest?.opened ||
+    !guidePanel.hidden ||
+    feedback?.dialog.open
+  ) {
+
+    tourArrow.hidden = true;
+    shipTerminalHint.hidden = true;
+
+    return;
+  }
+
+
+  shipTerminalHint.hidden = false;
+
+  const step = tourSteps[tourStep];
+
+
+  // Ship & Gear is a screen button
+  if (step.target === "gear") {
+
+    const gearButton =
+      document.getElementById("upgrade-manifest-open");
+
+    if (!gearButton) {
+
+      tourArrow.hidden = true;
+      return;
+
+    }
+
+    const bounds = gearButton.getBoundingClientRect();
+
+    tourArrow.style.left =
+      bounds.left + bounds.width / 2 + "px";
+
+    tourArrow.style.top =
+      bounds.bottom + 55 + "px";
+
+    tourArrow.style.setProperty("--arrow-angle", "-90deg");
+
+    tourArrow.hidden = false;
+
+    return;
+
+  }
+
+
+  // Find the current 3D station
+  const station = getTourTarget(room, step.target);
+
+  if (!station) {
+
+    tourArrow.hidden = true;
+    return;
+
+  }
+
+
+  const camera = world.scene.camera;
+
+  const target = station.getWorldPosition(
+    new THREE.Vector3()
+  );
+
+
+  // Adjust arrow height for each station
+  if (step.target === "ship") {
+
+    target.y += 0.8;
+
+  } else if (step.target === "atlas") {
+
+    target.y += room.atlas?.screen ? 0.55 : 1.8;
+
+  } else if (step.target === "survey") {
+
+    target.y += 0.45;
+
+  } else if (step.target === "yard") {
+
+    target.y += 0.95;
+
+  }
+
+
+  // Convert 3D position to screen coordinates
+  const relative = camera.worldToLocal(target.clone());
+
+  const projected = target.project(camera);
+
+  const canvas =
+    world.scene.canvas.getBoundingClientRect();
+
+  const margin = 55;
+
+
+  const onScreen =
+    relative.z < 0 &&
+    Math.abs(projected.x) < 0.88 &&
+    Math.abs(projected.y) < 0.82;
+
+
+  let x;
+  let y;
+  let angle;
+
+
+  if (onScreen) {
+
+    x = canvas.left +
+      (projected.x + 1) * canvas.width / 2;
+
+    y = canvas.top +
+      (1 - projected.y) * canvas.height / 2;
+
+    angle = 90;
+
+  } else {
+
+    // Point toward the station when it is off screen
+    const direction = Math.atan2(
+      relative.x,
+      -relative.z
+    );
+
+    if (relative.z < 0 && Math.abs(projected.x) < 0.88) {
+
+      x = canvas.left + canvas.width / 2;
+
+      if (projected.y > 0) {
+
+        y = canvas.top + margin;
+        angle = -90;
+
+      } else {
+
+        y = canvas.bottom - margin;
+        angle = 90;
+
+      }
+
+    } else if (direction >= 0) {
+
+      x = canvas.right - margin;
+      y = canvas.top + canvas.height / 2;
+      angle = 0;
+
+    } else {
+
+      x = canvas.left + margin;
+      y = canvas.top + canvas.height / 2;
+      angle = 180;
+
+    }
+
+  }
+
+
+  tourArrow.style.left = x + "px";
+  tourArrow.style.top = y + "px";
+
+  tourArrow.style.setProperty(
+    "--arrow-angle",
+    angle + "deg"
+  );
+
+  tourArrow.hidden = false;
+
+}
+
 function tickRoom(dt){
   const r=yardRoom;if(!r.active)return;
   r.atlas?.tick(dt);
@@ -477,15 +787,15 @@ function tickRoom(dt){
     }
     return;
   }
-  if(!world.scene.is('vr-mode')&&!document.body.classList.contains('yard-menu')){
-    const dx=Number(keyIsDown('KeyD'))-Number(keyIsDown('KeyA'));
-    const dz=Number(keyIsDown('KeyW'))-Number(keyIsDown('KeyS'));
-    if(dx||dz){
-      const eye=world.scene.camera.getWorldPosition(new THREE.Vector3()),f=world.scene.camera.getWorldDirection(new THREE.Vector3());f.y=0;f.normalize();
-      const right=f.clone().cross(new THREE.Vector3(0,1,0));f.multiplyScalar(dz).addScaledVector(right,dx).normalize().multiplyScalar(3*dt);
-      moveInRoom(eye.x+f.x,eye.z+f.z,r.floor);
-    }
+  if(document.body.classList.contains('yard-menu'))r.walk.reset();
+  else {
+    // Limit movement per step on slow frames when checking the floor and blockers.
+    const steps=Math.ceil(dt/.04);
+    for(let i=0;i<steps;i++)walkInRoom(dt/steps);
   }
+
+  updateShipTerminalArrow(r);
+
   if(r.part)r.part.rotation.y+=dt*.55;
   r.refresh=(r.refresh||0)-dt;if(r.refresh<=0){renderRoomPanels();r.refresh=.25;}
 }
