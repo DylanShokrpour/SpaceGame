@@ -1,0 +1,19 @@
+#quick-pack,.cargo .pack-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#quick-pack[hidden]{display:none}
+#quick-pack{position:fixed;bottom:clamp(8px,2vh,22px);left:50%;transform:translateX(-50%);width:min(56vw,600px);z-index:5;pointer-events:none}
+#quick-pack>div{grid-column:1/-1;justify-self:center;background:#07162ce6;color:#dcfaff;border-radius:8px;padding:4px 12px;font:600 13px system-ui}
+#quick-pack .pack-cell,.cargo .pack-cell{pointer-events:auto;position:relative;min-width:0;aspect-ratio:1;padding:0;display:grid;place-items:center;border-radius:8px;background:linear-gradient(155deg,#1a3752f5,#071225f5);border:1px solid #498095;color:white;cursor:pointer;font:600 clamp(14px,2vw,26px) system-ui}
+#quick-pack .chosen,.cargo .chosen,.cargo .pack-cell:hover,#quick-pack button:hover{border-color:#ffcf70;background:#195468;box-shadow:inset 0 0 0 2px #ffcf70,0 0 10px #fcb84045}
+.pack-cell img{width:75%;display:block;margin:auto}
+.pack-cell small,.pack-cell b{position:absolute;font:700 11px system-ui;text-shadow:0 1px 3px black}
+.pack-cell small{top:2px;left:5px;color:#a9dbe7}.pack-cell b{right:4px;bottom:2px}
+.cargo::backdrop{background:#030e21aa}
+.cargo .pack-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pack-actions strong{margin-right:auto}.cargo p{font-size:14px;color:#9acddd}
+.pack-actions button{color:#fff;background:#124663;padding:7px 12px;border:1px solid #4c8999;border-radius:7px;cursor:pointer}
+.pack-grid hr{grid-column:1/-1;width:100%;border:0;border-top:1px solid #396076}
+@media(max-width:920px){#quick-pack{width:min(94vw,510px);bottom:52px}.pack-cell small,.pack-cell b{font-size:9px}}
+body.exchange-fade:after{content:'';position:fixed;inset:0;z-index:1000;pointer-events:none;background:#070e1f;animation:exchange-arrive .45s forwards}
+@keyframes exchange-arrive{from{opacity:1}to{opacity:0}}
+@media(min-width:921px) and (max-width:1240px){body:not(.in-hangar) #quick-pack{width:calc(100vw - 635px)}}
+@media(max-width:920px){body:not(.in-hangar) #player-hud{bottom:130px}body:not(.in-hangar) #survey-hud{max-height:calc(100vh - 170px)}}

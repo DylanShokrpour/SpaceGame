@@ -72,8 +72,8 @@ function shopControls() {
   byId('play-ship').textContent = draftChanged ? launchLabel + ' (saved ship)' : launchLabel;
   byId('yard-balance').textContent = progress.totalCoins + ' coins'+(progress.finalVictory?' · Final victory':'');
   byId('yard-inventory').textContent=Object.entries(progress.materials||{}).filter(([,n])=>n>0).map(([id,n])=>resourceTypes[id][0]+' '+n).join(', ') || 'No materials collected';
-  byId('use-ship').disabled = true;
-  byId('use-ship').textContent = 'Coming soon';
+  byId('use-ship').disabled = buying;
+  byId('use-ship').textContent = 'Shop';
   byId('cancel-upgrade').disabled = !candidate || buying;
 }
 
@@ -154,6 +154,18 @@ function saveStarter() {
   savedStarter = structuredClone(draft);
 }
 
+// Hide only the transparent cockpit panes during flight.
+function clearFlightGlass(model) {
+  model.traverse(node => {
+    if (!node.isMesh) return;
+    for (const material of [].concat(node.material)) {
+      if (!material.transparent || !/^GLASS(?:__|$)/.test(material.name)) continue;
+      material.opacity = 0;
+      material.depthWrite = false;
+    }
+  });
+}
+
 async function playFromYard(directSurvey = false, doorsReady = false) {
   if(tourHome || yardBusy || byId('fleet-ship').disabled)return;
   if(yardRoom.active && !doorsReady){startRoomLaunch(directSurvey);return;}
@@ -168,6 +180,7 @@ async function playFromYard(directSurvey = false, doorsReady = false) {
     leaveRoom();
     if (shownShip) {
       flightModel = shownShip;
+      clearFlightGlass(flightModel);
       shownShip = null;
       flightModel.removeFromParent();
       const seat = flightModel.getObjectByName('SEAT_CAMERA_ANCHOR');
@@ -180,6 +193,7 @@ async function playFromYard(directSurvey = false, doorsReady = false) {
     }
     assemblyRequest?.abort();
     shipyardOpen = false;
+    showCosmicSky(true);
     byId('shipyard').hidden = true;
     restartRun(directSurvey);
   } catch (error) { byId('ship-status').textContent = error.message; }
@@ -187,9 +201,12 @@ async function playFromYard(directSurvey = false, doorsReady = false) {
 }
 
 async function openShipyard() {
+  if(!shipyardOpen && ship)await refreshStock();
+  battleOnly=false;
   stopFleetAbility(ship);
   resetPhenomena();
   shipyardOpen = true;
+  showCosmicSky(false);
   byId('survey-hud').hidden = true;
   rushGame?.restoreBank();
   rushGame?.clearCrossing();
@@ -201,7 +218,7 @@ async function openShipyard() {
   byId('yard-controls').setAttribute('aria-expanded', 'false');
   byId('yard-controls').onclick = () => toggleYardSettings();
   byId('close-yard-controls').onclick = () => toggleYardSettings(false);
-  byId('settings-upgrades').onclick = () => upgradeManifest.open();
+  byId('settings-upgrades').onclick = visitOutfitters;
   byId('shipyard').onkeydown = event => {
     if (event.key === 'Escape' && yardRoom.active) toggleYardSettings(false);
   };
@@ -229,7 +246,7 @@ async function openShipyard() {
       previewUpgrade = null;
       showDraft();
     };
-    byId('use-ship').onclick = () => notifySurvey('Coming soon');
+    byId('use-ship').onclick = ()=>{document.body.classList.remove('yard-menu');visitOutfitters();};
     try { await setupFleet(); } catch(error) { console.warn("Fleet unavailable",error); }
     await showDraft();
     try {

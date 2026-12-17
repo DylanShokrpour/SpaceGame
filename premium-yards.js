@@ -131,13 +131,13 @@ function addYardSelector(room){
   // Three physical buttons beside spawn also work with the desktop pointer.
   const panel=new THREE.Group(),p=room.layout.playerSpawn.position;
   panel.position.set(p[0]+1.1,p[1]+1.14,p[2]-1.5);panel.rotation.y=-.45;
-  room.root.add(panel);
+  room.root.add(panel);panel.visible=false;
   const preview=new THREE.Mesh(new THREE.PlaneGeometry(.96,.59),new THREE.MeshBasicMaterial({toneMapped:false}));
   preview.position.y=.44;preview.visible=false;panel.add(preview);room.shopPreview=preview;room.shopMeshes=[preview];
   // Put the equipment stand on the opposite side of the spawn aisle.
   room.gearPanel=new THREE.Group();
   room.gearPanel.position.set(p[0]-1.1,p[1]+1.14,p[2]-1.5);room.gearPanel.rotation.y=.45;
-  room.root.add(room.gearPanel);
+  room.root.add(room.gearPanel);installCargo(room);
   // Empty mount retained for existing model loaders; previews move into the manifest.
   ['yard-prev','yard-use','yard-next','yard-tour'].forEach((command,i)=>{
     const w=i===1 || i===3?1.04:.19,h=.24;
@@ -187,7 +187,7 @@ function premiumActions(role,surfaces){
   let commands=['generate-ship','reroll-paint','use-ship','open-upgrades','open-survey','launch-survey'];
   if(role==='launch_terminal'||role==='destination_terminal')commands=['previous-destination','next-destination','select-destination','survey-now','use-ship','launch-survey'];
   if(role==='crafting_terminal'||role==='upgrade_terminal')commands=['path-prev','path-next','variant-prev','variant-next','confirm-selected-upgrade','close-upgrade-details'];
-  if(role==='inventory_terminal')commands=['yard-prev','yard-next','yard-use','open-upgrades','open-survey','launch-survey'];
+  if(role==='inventory_terminal')commands=['bag-title','bag-tab','use-ship','open-upgrades','open-survey','launch-survey'];
   let i=0;return surfaces.map(s=>s.mesh.startsWith('SCREEN_ACTION_')?commands[i++]:({'SCREEN_AUX_CRAFT':'confirm-selected-upgrade','SCREEN_AUX_ATLAS':'path-next','SCREEN_AUX_SHIPYARD':'variant-next'})[s.mesh]);
 }
 function premiumClip(r,opening){

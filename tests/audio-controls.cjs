@@ -7,7 +7,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
 (async()=>{
  const t=await send('Target.createTarget',{url:'about:blank'}),s=(await send('Target.attachToTarget',{targetId:t.result.targetId,flatten:true})).result.sessionId;
  async function ev(code){const m=(await send('Runtime.evaluate',{expression:code,awaitPromise:true,returnByValue:true},s)).result;if(m.exceptionDetails)throw Error(m.exceptionDetails.exception?.description||m.exceptionDetails.text);return m.result.value;}
- await send('Runtime.enable',{},s);const url=(process.env.PLANET_TEST_URL || pathToFileURL(path.resolve(__dirname,'../../NYU-PlanetParade-Upload/PlanetParade/index.html')).href)+'?universeDev';
+ await send('Runtime.enable',{},s);const url=(process.env.PLANET_TEST_URL || pathToFileURL(path.resolve(__dirname,'../index.html')).href)+'?universeDev';
  await send('Page.navigate',{url},s);
  async function wait(expr){for(let i=0;i<240;i++){try{if(await ev(expr))return;}catch(e){if(i===239)throw e;}await new Promise(r=>setTimeout(r,150));}console.log(await ev('[document.title,document.body.innerText.slice(0,400),typeof yardRoom,typeof yardRoom===\u0022object\u0022 && yardRoom?.active]'));throw Error(expr);}
  await wait("typeof yardRoom!=='undefined' && !!yardRoom?.atlas?.screen");
@@ -55,16 +55,25 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    await clickOnce(()=>{playUIClick();byId('yard-controls').click();});
    document.body.classList.remove('yard-menu');
    const selected=progress.selectedFleetShip,starter=JSON.stringify(getItem(STARTER_KEY));
-   await clickOnce(()=>roomAction('use-ship'));
-   assert(roomLabel({mesh:'SCREEN_ACTION_3',command:'use-ship'})==='Coming soon','3D label');
-   assert(byId('use-ship').disabled && byId('use-ship').textContent==='Coming soon','HTML label');
-   assert(selected===progress.selectedFleetShip && starter===JSON.stringify(getItem(STARTER_KEY)),'Coming soon still changes ship');
+   yardRoom.mode='desk';await clickOnce(()=>roomAction('use-ship'));
+   assert(roomLabel({mesh:'SCREEN_ACTION_3',command:'use-ship'})==='Shop','3D label');
+   assert(!byId('use-ship').disabled && byId('use-ship').textContent==='Shop','HTML label');
+   assert(selected===progress.selectedFleetShip && starter===JSON.stringify(getItem(STARTER_KEY)),'Shop entry changed ship');
+   while(enteringStore)await new Promise(resolve=>setTimeout(resolve,50));
+   for(let visit=0;visit<2;visit++){
+     if(visit)await visitOutfitters();
+     gameAudio.tick();await gameAudio.playing;
+     assert(gameAudio.current==='exchange' && gameAudio.music.src.endsWith('/echobrainz-casino-funk-584685.mp3') &&
+       gameAudio.music.readyState>=2 && !gameAudio.music.paused && gameAudio.music.loop && !gameAudio.lobbySource,'Shop track');
+     exitOutfitters();gameAudio.tick();
+     assert(gameAudio.current==='lobby' && gameAudio.music.paused && gameAudio.lobbySource?.loop,'Shop exit music');
+   }
    yardRoom.mode=originalMode;
    assert(!achievementList.some(a=>a.id==='first-animal'),'Animal achievement still present');
    feedback.queue=[];feedback.floatQueue=[];
    showSavedFeedback([{category:'wildlife',id:'quiet-test',name:'Quiet creature',amount:5}],[]);
    assert(!feedback.queue.length && !feedback.floatQueue.length,'Bestiary is still spamming');
-   return {lobbySeconds:lobbyLength,loopEnd:gameAudio.lobbySource.loopEnd,clickSeconds:gameAudio.clickBuffer.duration,tracks,stormPeak:peak,htmlAnd3DClicks:true,noDuplicateClicks:true,comingSoon:true,quietBestiary:true};
+   return {lobbySeconds:lobbyLength,loopEnd:gameAudio.lobbySource.loopEnd,clickSeconds:gameAudio.clickBuffer.duration,tracks,stormPeak:peak,htmlAnd3DClicks:true,noDuplicateClicks:true,shopEntry:true,quietBestiary:true};
  }
  console.log(await ev('('+checkAudioControls.toString()+')()'));
  async function checkHitSound(){
@@ -72,9 +81,9 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    if(!gameAudio.hitBuffer || gameAudio.hitBuffer.duration<=0)throw Error('Hit recording did not decode');
    ship.shieldCharges=0;ship.cooldown=0;
    const hp=ship.health,count=gameAudio.hitCount || 0;
-   const asteroid=new Asteroid(ship.position.x,ship.position.y,ship.position.z);
+   const asteroid=new Asteroid('rock',ship.position.x,ship.position.y,ship.position.z);
    asteroids.push(asteroid);updateAsteroids(0);
-   if(ship.health!==hp-1 || gameAudio.hitCount!==count+1 || asteroids.includes(asteroid))throw Error('Asteroid impact did not sound once');
+   if(ship.health!==hp-1 || gameAudio.hitCount!==count+1 || !asteroid.hitShip)throw Error('Asteroid impact did not sound once');
    damageRushShip();
    if(gameAudio.hitCount!==count+1 || ship.health!==hp-1)throw Error('Cooldown repeated damage audio');
    ship.cooldown=0;ship.shieldCharges=1;

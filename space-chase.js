@@ -18,8 +18,8 @@ let WARNING_TIME = 2;           // seconds of "PIRATES INCOMING" before the chas
 let RAMP_TIME = 2;              // seconds to speed up / slow down
 let CHASE_BOOST = 10;           // extra forward speed in the middle of the chase (m/s)
 let MAX_PIRATES = 4;
-let CHARGE_TIME = 0.6;           // pirate nose glows this long before each shot
-let SHOT_SPEED = 22;            // pirate shot speed (m/s)
+let CHARGE_TIME = 0.95;           // pirate nose glows this long before each shot
+let SHOT_SPEED = 18;            // pirate shot speed (m/s)
 let FIRE_RATE = 0.12;           // shortest time between two shots (tap SPACE for each shot)
 let BOLT_SPEED = 80;            // blaster bolt speed (m/s)
 let ASTEROID_MIN_DISTANCE = 55;  // how far ahead new asteroids appear (m)
@@ -97,7 +97,7 @@ function startChase(pirateCount) {
   chaseTimer = 0;
 
   // physics: no gravity in space
-  if (physicsReady == false) {
+  if (!physicsReady && AFRAME.systems.physics) {
     world.setPhysics({ gravity: 0, debug: PHYSICS_DEBUG });
     physicsReady = true;
   }
@@ -180,6 +180,11 @@ function endChase(escaped) {
 
   cameraTarget = 0;
   if (escaped == true) {
+    if(battleOnly){
+      battleOnly=false;
+      moveCamera(-cameraAmount);
+      queueMicrotask(async()=>{await finishRun();if(!shipyardOpen)await openShipyard();});
+    }
     chaseBanner.html('ESCAPED!');
     setTimeout(hideChaseBanner, 2000);
     // the camera eases back in updateCamera()
@@ -403,7 +408,8 @@ function updateTarget() {
 
 function updateShooting(seconds) {
   shootCooldown -= seconds;
-  let spaceDown = keyIsDown('Space');
+  let spaceDown = keyIsDown('Space') || battleTrigger;
+  battleTrigger=false;
   // only fire on the moment SPACE goes down (tap to shoot, holding does nothing)
   if (spaceDown && spaceWasDown == false && shootCooldown <= 0) {
     shootCooldown = FIRE_RATE;
@@ -637,7 +643,8 @@ function breakRock(a) {
       let piece = new Asteroid('rock',
         a.getX() + dir.x * a.size * 0.5, a.getY() + dir.y * a.size * 0.5, a.getZ() + dir.z * a.size * 0.5,
         a.size * 0.35);
-      piece.shape.setVelocity(dir.x * 3, dir.y * 3, a.speed + dir.z * 3);
+      if(piece.drift)piece.drift.set(dir.x*3,dir.y*3,a.speed+dir.z*3);
+      else piece.shape.setVelocity(dir.x * 3, dir.y * 3, a.speed + dir.z * 3);
       asteroids.push(piece);
     }
     shakeStrength = max(shakeStrength, 0.12);
@@ -877,15 +884,16 @@ class Asteroid {
       x: x, y: y, z: z,
       radius: this.size,
       visible: false,
-      physics: 'dynamic',
+      physics: physicsReady?'dynamic':undefined,
       shape: 'sphere',      // a sphere collider is cheaper than the 12-sided shape
       mass: this.mass
     });
     world.add(this.shape);
     this.shape.owner = this;              // lets a collideFunction find this Asteroid later
-    this.shape.setVelocity(0, 0, this.speed);
+    if(!physicsReady)this.drift=new THREE.Vector3(0,0,this.speed);
+    else this.shape.setVelocity(0, 0, this.speed);
     // a small push to one side of the center sets it tumbling
-    this.shape.applyImpulse(0, random(-0.3, 0.3) * this.mass, 0, { x: x + this.size * 0.7, y: y, z: z });
+    if(physicsReady)this.shape.applyImpulse(0, random(-0.3, 0.3) * this.mass, 0, { x: x + this.size * 0.7, y: y, z: z });
 
     // what you see: a lumpy textured rock (a Three.js mesh) that follows the body
     let detail = 3;
@@ -908,6 +916,11 @@ class Asteroid {
 
   update(seconds) {
     this.age += seconds;
+    // The course physics CDN can be unavailable offline. Keep distance hits and drift.
+    if(this.drift){
+      this.shape.nudge(this.drift.x*seconds,this.drift.y*seconds,this.drift.z*seconds);
+      this.shape.tag.object3D.rotateX(.45*seconds);
+    }
     this.followBody();
     if (this.flashTime > 0) {
       this.flashTime -= seconds;
@@ -937,7 +950,8 @@ class Asteroid {
     let dy = this.getY() - y;
     let dz = this.getZ() - z;
     let d = max(sqrt(dx * dx + dy * dy + dz * dz), 0.01);
-    this.shape.applyImpulse(dx / d * impulse, dy / d * impulse, dz / d * impulse);
+    if(this.drift)this.drift.addScaledVector(new THREE.Vector3(dx,dy,dz),impulse/(d*this.mass));
+    else this.shape.applyImpulse(dx / d * impulse, dy / d * impulse, dz / d * impulse);
   }
 
   hitsShip() {
@@ -1183,12 +1197,12 @@ class Pirate {
     this.side = side;                 // -1 = left, 1 = right
     this.health = 3;
     this.flashTime = 0;
-    this.fireTimer = WARNING_TIME + random(0.5, 1.5);
+    this.fireTimer = WARNING_TIME + 1.2 + number * 0.48 + random(0, 0.35);
     this.offsetX = side * random(5, 7);
     this.offsetY = random(-2, 3);
     this.offsetZ = -12 - number * 4;  // how far ahead of the player it settles
     this.lookAhead = random(3, 14);   // how early it notices a rock in its way: short-sighted pirates crash
-    this.dodgeSpeed = random(2, 4);   // how quickly it slides out of the way
+    this.dodgeSpeed = random(1.5, 2.6);   // how quickly it slides out of the way
     this.pebbleHits = 0;
     this.rocksHit = [];               // rocks that already hit it
 
@@ -1240,7 +1254,7 @@ class Pirate {
     }
 
     // dodge: slide to the nearer side of a rock in the way, far enough to clear it
-    let sideSpeed = 2;
+    let sideSpeed = 1.15;
     let rock = this.rockAhead();
     if (rock != null) {
       let side = 1;
@@ -1253,7 +1267,7 @@ class Pirate {
 
     // move a little toward the target every frame (smooth follow)
     let newX = lerp(this.getX(), targetX, sideSpeed * seconds);
-    let newY = lerp(this.getY(), targetY, 2 * seconds);
+    let newY = lerp(this.getY(), targetY, 1.15 * seconds);
     let newZ = lerp(this.getZ(), targetZ, 1.5 * seconds);
     this.body.setPosition(newX, newY, newZ);
 
@@ -1335,7 +1349,7 @@ class Pirate {
     let caughtUp = this.getZ() < ship.position.z;
     let notEnding = chaseTimer < CHASE_LENGTH - RAMP_TIME - 1;
     if (caughtUp && notEnding && this.fireTimer <= 0) {
-      this.fireTimer = random(1.5, 2.5);
+      this.fireTimer = random(3.1, 4.3);
       return true;
     }
     return false;
@@ -1355,9 +1369,12 @@ class PirateShot {
     // aim a little ahead of the ship, because the ship keeps flying forward
     let distance = dist(x, y, z, ship.position.x, ship.position.y, ship.position.z);
     let travelTime = distance / SHOT_SPEED;
-    let aimX = ship.position.x;
-    let aimY = ship.position.y;
-    let aimZ = ship.position.z - shipSpeed() * travelTime;
+    // Pick one error at launch. Longer shots spread farther and never home in.
+    const angle = random(TWO_PI);
+    const error = Math.sqrt(random()) * Math.min(3.6, 1.15 + distance * 0.09);
+    let aimX = ship.position.x + Math.cos(angle) * error;
+    let aimY = ship.position.y + Math.sin(angle) * error;
+    let aimZ = ship.position.z - shipSpeed() * travelTime * 0.8;
 
     // direction from the pirate to the aim point, with length SHOT_SPEED
     let direction = createVector(aimX - x, aimY - y, aimZ - z);

@@ -69,19 +69,19 @@ const tourSteps = [
   },
 
   {
-    title: "SHIPYARD ENVIRONMENTS",
+    title: "IMPERIAL EXCHANGE",
 
     description:
-      "Your Shipyard can change as you progress. Use this display to browse other environments, preview them, and see which ones you can unlock.",
+      "Choose Shop on the terminal. Each pedestal offers one item. Play and return for new stock, including shipyard environments.",
 
     target: "yard"
   },
 
   {
-    title: "SHIP & GEAR",
+    title: "PIRATE BATTLE",
 
     description:
-      "The coins and materials you collect can help you prepare for future journeys. Open Ship & Gear to choose your active ship, upgrade its parts, and browse equipment for exploring planets.",
+      "Start a pirate chase directly. Tap Space or the right trigger to fire. Survive the chase to return to the hangar.",
 
     target: "gear"
   },
@@ -207,7 +207,7 @@ function displayTourStep() {
   content.classList.add("tour-step-animation");
 
 
-  // Highlight the Ship & Gear button
+  // Highlight the Pirate Battle button
   const gearButton =
     document.getElementById("upgrade-manifest-open");
 

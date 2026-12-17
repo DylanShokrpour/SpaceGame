@@ -1,0 +1,1380 @@
+{
+  "id": "uplink-outfitters",
+  "newDisplayName": "Imperial Exchange",
+  "replacementAsset": "PP_Imperial_Exchange.glb",
+  "axis": {
+    "units": "meters",
+    "up": "+Y",
+    "roomFront": "+Z",
+    "initialLookDirection": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "legacyStation": [
+    {
+      "id": "engine",
+      "label": "ENGINES",
+      "modelAnchor": "display_engine",
+      "promptAnchor": "prompt_engine",
+      "modelAnchorMeters": [
+        -9.0,
+        1.105,
+        11.0
+      ],
+      "promptAnchorMeters": [
+        -7.41,
+        1.3,
+        11.0
+      ],
+      "facingUnit": [
+        1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_engine",
+      "priceAnchorMeters": [
+        -7.63,
+        1.06,
+        11.0
+      ]
+    },
+    {
+      "id": "stability",
+      "label": "STABILITY",
+      "modelAnchor": "display_stability",
+      "promptAnchor": "prompt_stability",
+      "modelAnchorMeters": [
+        -9.0,
+        1.105,
+        6.4
+      ],
+      "promptAnchorMeters": [
+        -7.41,
+        1.3,
+        6.4
+      ],
+      "facingUnit": [
+        1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_stability",
+      "priceAnchorMeters": [
+        -7.63,
+        1.06,
+        6.4
+      ]
+    },
+    {
+      "id": "maneuver",
+      "label": "THRUSTERS",
+      "modelAnchor": "display_maneuver",
+      "promptAnchor": "prompt_maneuver",
+      "modelAnchorMeters": [
+        -9.0,
+        1.105,
+        1.8
+      ],
+      "promptAnchorMeters": [
+        -7.41,
+        1.3,
+        1.8
+      ],
+      "facingUnit": [
+        1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_maneuver",
+      "priceAnchorMeters": [
+        -7.63,
+        1.06,
+        1.8
+      ]
+    },
+    {
+      "id": "hull",
+      "label": "HULL",
+      "modelAnchor": "display_hull",
+      "promptAnchor": "prompt_hull",
+      "modelAnchorMeters": [
+        -9.0,
+        1.105,
+        -2.8
+      ],
+      "promptAnchorMeters": [
+        -7.41,
+        1.3,
+        -2.8
+      ],
+      "facingUnit": [
+        1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_hull",
+      "priceAnchorMeters": [
+        -7.63,
+        1.06,
+        -2.8
+      ]
+    },
+    {
+      "id": "defense",
+      "label": "SHIELDS",
+      "modelAnchor": "display_defense",
+      "promptAnchor": "prompt_defense",
+      "modelAnchorMeters": [
+        9.0,
+        1.105,
+        11.0
+      ],
+      "promptAnchorMeters": [
+        7.41,
+        1.3,
+        11.0
+      ],
+      "facingUnit": [
+        -1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_defense",
+      "priceAnchorMeters": [
+        7.63,
+        1.06,
+        11.0
+      ]
+    },
+    {
+      "id": "cargo",
+      "label": "CARGO",
+      "modelAnchor": "display_cargo",
+      "promptAnchor": "prompt_cargo",
+      "modelAnchorMeters": [
+        9.0,
+        1.105,
+        6.4
+      ],
+      "promptAnchorMeters": [
+        7.41,
+        1.3,
+        6.4
+      ],
+      "facingUnit": [
+        -1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_cargo",
+      "priceAnchorMeters": [
+        7.63,
+        1.06,
+        6.4
+      ]
+    },
+    {
+      "id": "cockpit",
+      "label": "AVIONICS",
+      "modelAnchor": "display_cockpit",
+      "promptAnchor": "prompt_cockpit",
+      "modelAnchorMeters": [
+        9.0,
+        1.105,
+        1.8
+      ],
+      "promptAnchorMeters": [
+        7.41,
+        1.3,
+        1.8
+      ],
+      "facingUnit": [
+        -1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_cockpit",
+      "priceAnchorMeters": [
+        7.63,
+        1.06,
+        1.8
+      ]
+    },
+    {
+      "id": "traversal",
+      "label": "TRAVERSAL",
+      "modelAnchor": "display_traversal",
+      "promptAnchor": "prompt_traversal",
+      "modelAnchorMeters": [
+        9.0,
+        1.105,
+        -2.8
+      ],
+      "promptAnchorMeters": [
+        7.41,
+        1.3,
+        -2.8
+      ],
+      "facingUnit": [
+        -1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_traversal",
+      "priceAnchorMeters": [
+        7.63,
+        1.06,
+        -2.8
+      ]
+    },
+    {
+      "id": "equipment",
+      "label": "EQUIPMENT",
+      "modelAnchor": "display_equipment",
+      "promptAnchor": "prompt_equipment",
+      "modelAnchorMeters": [
+        -5.25,
+        1.105,
+        -8.4
+      ],
+      "promptAnchorMeters": [
+        -5.25,
+        1.3,
+        -6.81
+      ],
+      "facingUnit": [
+        0.0,
+        0,
+        1.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_equipment",
+      "priceAnchorMeters": [
+        -5.25,
+        1.06,
+        -7.03
+      ]
+    },
+    {
+      "id": "featured",
+      "label": "SPECIAL UPGRADES",
+      "modelAnchor": "display_featured",
+      "promptAnchor": "prompt_featured",
+      "modelAnchorMeters": [
+        0.0,
+        1.105,
+        -9.7
+      ],
+      "promptAnchorMeters": [
+        0.0,
+        1.3,
+        -8.11
+      ],
+      "facingUnit": [
+        0.0,
+        0,
+        1.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_featured",
+      "priceAnchorMeters": [
+        0.0,
+        1.06,
+        -8.33
+      ]
+    },
+    {
+      "id": "armory",
+      "label": "ARMORY",
+      "modelAnchor": "display_armory",
+      "promptAnchor": "prompt_armory",
+      "modelAnchorMeters": [
+        5.25,
+        1.105,
+        -8.4
+      ],
+      "promptAnchorMeters": [
+        5.25,
+        1.3,
+        -6.81
+      ],
+      "facingUnit": [
+        0.0,
+        0,
+        1.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_armory",
+      "priceAnchorMeters": [
+        5.25,
+        1.06,
+        -7.03
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "id": "engine",
+      "label": "ENGINES",
+      "modelAnchor": "display_engine",
+      "promptAnchor": "prompt_engine",
+      "modelAnchorMeters": [
+        -9.0,
+        1.105,
+        11.0
+      ],
+      "promptAnchorMeters": [
+        -7.41,
+        1.3,
+        11.0
+      ],
+      "facingUnit": [
+        1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_engine",
+      "priceAnchorMeters": [
+        -7.63,
+        1.06,
+        11.0
+      ]
+    },
+    {
+      "id": "stability",
+      "label": "STABILITY",
+      "modelAnchor": "display_stability",
+      "promptAnchor": "prompt_stability",
+      "modelAnchorMeters": [
+        -9.0,
+        1.105,
+        6.4
+      ],
+      "promptAnchorMeters": [
+        -7.41,
+        1.3,
+        6.4
+      ],
+      "facingUnit": [
+        1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_stability",
+      "priceAnchorMeters": [
+        -7.63,
+        1.06,
+        6.4
+      ]
+    },
+    {
+      "id": "maneuver",
+      "label": "THRUSTERS",
+      "modelAnchor": "display_maneuver",
+      "promptAnchor": "prompt_maneuver",
+      "modelAnchorMeters": [
+        -9.0,
+        1.105,
+        1.8
+      ],
+      "promptAnchorMeters": [
+        -7.41,
+        1.3,
+        1.8
+      ],
+      "facingUnit": [
+        1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_maneuver",
+      "priceAnchorMeters": [
+        -7.63,
+        1.06,
+        1.8
+      ]
+    },
+    {
+      "id": "hull",
+      "label": "HULL",
+      "modelAnchor": "display_hull",
+      "promptAnchor": "prompt_hull",
+      "modelAnchorMeters": [
+        -9.0,
+        1.105,
+        -2.8
+      ],
+      "promptAnchorMeters": [
+        -7.41,
+        1.3,
+        -2.8
+      ],
+      "facingUnit": [
+        1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_hull",
+      "priceAnchorMeters": [
+        -7.63,
+        1.06,
+        -2.8
+      ]
+    },
+    {
+      "id": "defense",
+      "label": "SHIELDS",
+      "modelAnchor": "display_defense",
+      "promptAnchor": "prompt_defense",
+      "modelAnchorMeters": [
+        9.0,
+        1.105,
+        11.0
+      ],
+      "promptAnchorMeters": [
+        7.41,
+        1.3,
+        11.0
+      ],
+      "facingUnit": [
+        -1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_defense",
+      "priceAnchorMeters": [
+        7.63,
+        1.06,
+        11.0
+      ]
+    },
+    {
+      "id": "cargo",
+      "label": "CARGO",
+      "modelAnchor": "display_cargo",
+      "promptAnchor": "prompt_cargo",
+      "modelAnchorMeters": [
+        9.0,
+        1.105,
+        6.4
+      ],
+      "promptAnchorMeters": [
+        7.41,
+        1.3,
+        6.4
+      ],
+      "facingUnit": [
+        -1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_cargo",
+      "priceAnchorMeters": [
+        7.63,
+        1.06,
+        6.4
+      ]
+    },
+    {
+      "id": "cockpit",
+      "label": "AVIONICS",
+      "modelAnchor": "display_cockpit",
+      "promptAnchor": "prompt_cockpit",
+      "modelAnchorMeters": [
+        9.0,
+        1.105,
+        1.8
+      ],
+      "promptAnchorMeters": [
+        7.41,
+        1.3,
+        1.8
+      ],
+      "facingUnit": [
+        -1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_cockpit",
+      "priceAnchorMeters": [
+        7.63,
+        1.06,
+        1.8
+      ]
+    },
+    {
+      "id": "traversal",
+      "label": "TRAVERSAL",
+      "modelAnchor": "display_traversal",
+      "promptAnchor": "prompt_traversal",
+      "modelAnchorMeters": [
+        9.0,
+        1.105,
+        -2.8
+      ],
+      "promptAnchorMeters": [
+        7.41,
+        1.3,
+        -2.8
+      ],
+      "facingUnit": [
+        -1.0,
+        0,
+        0.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_traversal",
+      "priceAnchorMeters": [
+        7.63,
+        1.06,
+        -2.8
+      ]
+    },
+    {
+      "id": "equipment",
+      "label": "EQUIPMENT",
+      "modelAnchor": "display_equipment",
+      "promptAnchor": "prompt_equipment",
+      "modelAnchorMeters": [
+        -5.25,
+        1.105,
+        -8.4
+      ],
+      "promptAnchorMeters": [
+        -5.25,
+        1.3,
+        -6.81
+      ],
+      "facingUnit": [
+        0.0,
+        0,
+        1.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_equipment",
+      "priceAnchorMeters": [
+        -5.25,
+        1.06,
+        -7.03
+      ]
+    },
+    {
+      "id": "featured",
+      "label": "SPECIAL UPGRADES",
+      "modelAnchor": "display_featured",
+      "promptAnchor": "prompt_featured",
+      "modelAnchorMeters": [
+        0.0,
+        1.105,
+        -9.7
+      ],
+      "promptAnchorMeters": [
+        0.0,
+        1.3,
+        -8.11
+      ],
+      "facingUnit": [
+        0.0,
+        0,
+        1.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_featured",
+      "priceAnchorMeters": [
+        0.0,
+        1.06,
+        -8.33
+      ]
+    },
+    {
+      "id": "armory",
+      "label": "ARMORY",
+      "modelAnchor": "display_armory",
+      "promptAnchor": "prompt_armory",
+      "modelAnchorMeters": [
+        5.25,
+        1.105,
+        -8.4
+      ],
+      "promptAnchorMeters": [
+        5.25,
+        1.3,
+        -6.81
+      ],
+      "facingUnit": [
+        0.0,
+        0,
+        1.0
+      ],
+      "usableDisplayDiameterM": 2.16,
+      "deckTopM": 0,
+      "priceAnchor": "price_armory",
+      "priceAnchorMeters": [
+        5.25,
+        1.06,
+        -7.03
+      ]
+    }
+  ],
+  "entryAnchor": "entry_shop",
+  "shopSpawn": {
+    "anchor": "shop_spawn",
+    "localPosition": [
+      0.0,
+      0.035,
+      15.55
+    ],
+    "lookDirection": [
+      0,
+      0,
+      -1
+    ]
+  },
+  "returnToHangar": {
+    "anchor": "return_hangar",
+    "localPosition": [
+      0.0,
+      1.23,
+      16.12
+    ],
+    "action": "reuse exitOutfitters"
+  },
+  "centralStage": {
+    "displayAnchor": "display_ship",
+    "mountMeters": [
+      0.0,
+      1.2,
+      1.0
+    ],
+    "promptAnchor": "prompt_customize",
+    "anchorPositions": {
+      "control_customize": [
+        0.0,
+        1.13,
+        4.755
+      ],
+      "control_engines": [
+        -0.65205,
+        1.13,
+        4.69795
+      ],
+      "control_hull": [
+        -1.28429,
+        1.13,
+        4.52855
+      ],
+      "control_next": [
+        1.8775,
+        1.13,
+        4.25193
+      ],
+      "control_paint": [
+        1.28429,
+        1.13,
+        4.52855
+      ],
+      "control_previous": [
+        -1.8775,
+        1.13,
+        4.25193
+      ],
+      "control_wings": [
+        0.65205,
+        1.13,
+        4.69795
+      ],
+      "display_ship": [
+        0.0,
+        1.2,
+        1.0
+      ],
+      "prompt_customize": [
+        0.0,
+        1.46,
+        5.63
+      ]
+    },
+    "shipPreviewFit": "Scale an assembled display clone to min(1,6.8/hypot(width,depth)); align XZ bounds center and min Y; never scale the flight model."
+  },
+  "navigation": {
+    "outerMainFloor": {
+      "xMin": -14.2,
+      "xMax": 14.2,
+      "zMin": -16.9,
+      "zMax": 17.0,
+      "topY": 0.035
+    },
+    "circularProxies": [
+      {
+        "id": "ship-stage",
+        "centerXZ": [
+          0.0,
+          1.0
+        ],
+        "radius": 4.35,
+        "height": 1.12
+      },
+      {
+        "id": "engine",
+        "centerXZ": [
+          -9.0,
+          11.0
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "stability",
+        "centerXZ": [
+          -9.0,
+          6.4
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "maneuver",
+        "centerXZ": [
+          -9.0,
+          1.8
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "hull",
+        "centerXZ": [
+          -9.0,
+          -2.8
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "defense",
+        "centerXZ": [
+          9.0,
+          11.0
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "cargo",
+        "centerXZ": [
+          9.0,
+          6.4
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "cockpit",
+        "centerXZ": [
+          9.0,
+          1.8
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "traversal",
+        "centerXZ": [
+          9.0,
+          -2.8
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "equipment",
+        "centerXZ": [
+          -5.25,
+          -8.4
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "featured",
+        "centerXZ": [
+          0.0,
+          -9.7
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "armory",
+        "centerXZ": [
+          5.25,
+          -8.4
+        ],
+        "radius": 1.38,
+        "height": 1.11
+      },
+      {
+        "id": "entry arch pier",
+        "centerXZ": [
+          -7.12,
+          16.64
+        ],
+        "radius": 1.0,
+        "height": 12.0
+      },
+      {
+        "id": "entry arch pier",
+        "centerXZ": [
+          7.12,
+          16.64
+        ],
+        "radius": 1.0,
+        "height": 12.0
+      },
+      {
+        "id": "urn",
+        "centerXZ": [
+          -12.35,
+          13.9
+        ],
+        "radius": 0.67,
+        "height": 2.04
+      },
+      {
+        "id": "urn",
+        "centerXZ": [
+          -12.35,
+          5.8
+        ],
+        "radius": 0.67,
+        "height": 2.04
+      },
+      {
+        "id": "urn",
+        "centerXZ": [
+          -12.35,
+          -4.4
+        ],
+        "radius": 0.67,
+        "height": 2.04
+      },
+      {
+        "id": "urn",
+        "centerXZ": [
+          12.35,
+          13.9
+        ],
+        "radius": 0.67,
+        "height": 2.04
+      },
+      {
+        "id": "urn",
+        "centerXZ": [
+          12.35,
+          5.8
+        ],
+        "radius": 0.67,
+        "height": 2.04
+      },
+      {
+        "id": "urn",
+        "centerXZ": [
+          12.35,
+          -4.4
+        ],
+        "radius": 0.67,
+        "height": 2.04
+      }
+    ],
+    "perimeterProxies": [
+      {
+        "id": "back-wall",
+        "centerXZ": [
+          0,
+          -17.0
+        ],
+        "halfSizeXZ": [
+          14.15,
+          0.2
+        ]
+      },
+      {
+        "id": "west-edge",
+        "centerXZ": [
+          -14.05,
+          0
+        ],
+        "halfSizeXZ": [
+          0.3,
+          16.95
+        ]
+      },
+      {
+        "id": "east-edge",
+        "centerXZ": [
+          14.05,
+          0
+        ],
+        "halfSizeXZ": [
+          0.3,
+          16.95
+        ]
+      }
+    ],
+    "mainFloorRoutes": {
+      "engine": {
+        "approachXZ": [
+          -7.0,
+          11.0
+        ],
+        "gridRouteMeters": 11.6
+      },
+      "stability": {
+        "approachXZ": [
+          -7.0,
+          6.4
+        ],
+        "gridRouteMeters": 16.2
+      },
+      "maneuver": {
+        "approachXZ": [
+          -7.0,
+          1.8
+        ],
+        "gridRouteMeters": 20.8
+      },
+      "hull": {
+        "approachXZ": [
+          -7.0,
+          -2.8000000000000003
+        ],
+        "gridRouteMeters": 25.4
+      },
+      "defense": {
+        "approachXZ": [
+          7.0,
+          11.0
+        ],
+        "gridRouteMeters": 11.6
+      },
+      "cargo": {
+        "approachXZ": [
+          7.0,
+          6.4
+        ],
+        "gridRouteMeters": 16.2
+      },
+      "cockpit": {
+        "approachXZ": [
+          7.0,
+          1.8
+        ],
+        "gridRouteMeters": 20.8
+      },
+      "traversal": {
+        "approachXZ": [
+          7.0,
+          -2.8000000000000003
+        ],
+        "gridRouteMeters": 25.4
+      },
+      "equipment": {
+        "approachXZ": [
+          -5.2,
+          -6.4
+        ],
+        "gridRouteMeters": 27.2
+      },
+      "featured": {
+        "approachXZ": [
+          0.0,
+          -7.6000000000000005
+        ],
+        "gridRouteMeters": 32.8
+      },
+      "armory": {
+        "approachXZ": [
+          5.2,
+          -6.4
+        ],
+        "gridRouteMeters": 27.2
+      },
+      "customize": {
+        "approachXZ": [
+          0.0,
+          6.2
+        ],
+        "gridRouteMeters": 9.4
+      }
+    },
+    "validationScope": "2D main floor circle proxy test, player radius 0.36 m and grid spacing 0.20 m; upstairs and VR untested.",
+    "upperArchitecture": {
+      "recommendedStairRamp": {
+        "centerX": [
+          -8.26,
+          8.26
+        ],
+        "width": 2.44,
+        "bottomZ": -10.4,
+        "topZ": -14.24,
+        "topY": 2.16,
+        "risePerTread": 0.18,
+        "runPerTread": 0.32
+      },
+      "rearLanding": {
+        "xMin": -10.74,
+        "xMax": 10.74,
+        "zMin": -16.92,
+        "zMax": -14.2,
+        "topY": 2.16
+      },
+      "integration": "Level-aware collider guidance only; enable upper travel after testing."
+    },
+    "note": "Add rack/column proxies at side walls and solid backing; use supplied rear stair ramp or explicit step colliders before enabling upper walkable area. Do not use the full GLB as one BVH, AABB, or ground fit calculation. Exclude all pp_vista* meshes, orrery and ornament."
+  },
+  "materialAndPerformance": {
+    "geometry": {
+      "bytes": 17557852,
+      "sha256": "9fc8572a5c0206bddfb8ff6a11c96c3fa14b84b4545e00d39e905e0ce5b0532b",
+      "triangles": 311258,
+      "degenerateTriangles": 0,
+      "drawPrimitives": 42,
+      "materials": [
+        "Palace_BurnishedBronze",
+        "Palace_PolishedGold",
+        "Palace_Electrum",
+        "Palace_AmberLamps",
+        "Palace_CyanInlay",
+        "Palace_NightCeramic",
+        "Palace_GarnetVelvet",
+        "Palace_DeepGarnet",
+        "Palace_CrimsonSilk",
+        "Palace_IndigoVault",
+        "Palace_PetrolGlass",
+        "Imperial gold | antique recess",
+        "Imperial gold | champagne edges",
+        "Midnight navy | enamel",
+        "Cyan | functional trim",
+        "Imperial gold | mirror",
+        "Orrery sun | polished amber",
+        "Warm engraved light",
+        "Crimson | delicate medallion",
+        "Crimson | lacquer",
+        "Cyan | hollow emitter",
+        "Midnight navy | polished floor",
+        "Midnight navy | alternating inset",
+        "Crimson | velvet",
+        "RoyalGold_ChampagneEdge",
+        "RoyalGold_Polished",
+        "JadeGlass_Accent",
+        "MidnightBlue_Deck",
+        "HoloCyan_Emitter",
+        "RoyalGold_DeepBronze",
+        "MidnightBlack_Trim",
+        "RubyEnamel_Fascia",
+        "RoyalGold_WarmLine",
+        "MidnightBlue_Inset",
+        "RubyEnamel_Inlay",
+        "PP Space • baked planetary light",
+        "PP Space • navy atlas"
+      ],
+      "textures": 1,
+      "boundsMeters": {
+        "min": [
+          -114.0,
+          -110.0,
+          -114.0
+        ],
+        "max": [
+          114.0,
+          118.0,
+          114.0
+        ],
+        "size": [
+          228.0,
+          228.0,
+          228.0
+        ]
+      },
+      "animations": [],
+      "extensionsUsed": [
+        "KHR_materials_emissive_strength",
+        "KHR_materials_unlit"
+      ]
+    },
+    "rimLights": "Self-emitting cyan and warm inlays; no model lights or postprocess included. Use hub environment/reflection lighting."
+  },
+  "optionalAssets": {
+    "centralStageModule": "PP_Royal_Ship_Customization_Stage.glb",
+    "retailPlinthModule": "PP_Royal_Retail_Plinth.glb"
+  },
+  "source": "PP_Imperial_Exchange.blend",
+  "namedMetadata": {
+    "stair_rear_right": [
+      8.26,
+      0.0,
+      -10.35
+    ],
+    "stair_rear_left": [
+      -8.26,
+      0.0,
+      -10.35
+    ],
+    "ceiling_orrery_axis": [
+      0.0,
+      15.16,
+      1.0
+    ],
+    "arch_west_4": [
+      -14.62,
+      7.43,
+      -9.4
+    ],
+    "arch_west_3": [
+      -14.62,
+      7.43,
+      -2.2
+    ],
+    "arch_west_2": [
+      -14.62,
+      7.43,
+      5.0
+    ],
+    "arch_west_1": [
+      -14.62,
+      7.43,
+      12.2
+    ],
+    "arch_exchange_wall": [
+      0.0,
+      7.48,
+      -16.27
+    ],
+    "arch_east_4": [
+      14.62,
+      7.43,
+      -9.4
+    ],
+    "arch_east_3": [
+      14.62,
+      7.43,
+      -2.2
+    ],
+    "arch_east_2": [
+      14.62,
+      7.43,
+      5.0
+    ],
+    "arch_east_1": [
+      14.62,
+      7.43,
+      12.2
+    ]
+  },
+  "architectureGuidance": {
+    "id": "palace-architecture",
+    "boundsMetres": {
+      "min": [
+        -14.746726036071777,
+        -0.028765663504600525,
+        -17.506027221679688
+      ],
+      "max": [
+        14.746726036071777,
+        15.885000228881836,
+        17.643999099731445
+      ]
+    },
+    "nearDisplayDeckHeight": 0.0,
+    "daisHeight": 2.16,
+    "daisBoundsBlenderXY": [
+      [
+        -10.74,
+        14.2
+      ],
+      [
+        10.74,
+        16.92
+      ]
+    ],
+    "mainStair": {
+      "spacesBlender": {
+        "xCenters": [
+          -8.26,
+          8.26
+        ],
+        "yStart": 10.4,
+        "yEnd": 14.24
+      },
+      "treadCount": 12,
+      "treadDepth": 0.32,
+      "treadRise": 0.18,
+      "oneStairWidth": 2.44
+    },
+    "windowApertures": {
+      "quantity": 8,
+      "worldX": [
+        -14.62,
+        14.62
+      ],
+      "blenderYcentres": [
+        -12.2,
+        -5.0,
+        2.2,
+        9.4
+      ],
+      "clearWidth": 5.54,
+      "sillZ": 3.67,
+      "archSpringZ": 7.56,
+      "archCrownZ": 11.39
+    },
+    "archInterface": {
+      "signPlaneBlenderY": 16.27,
+      "clearX": [
+        -6,
+        6
+      ],
+      "clearZ": [
+        5.02,
+        9.98
+      ],
+      "orreryMountBlender": [
+        0,
+        -1,
+        15.16
+      ]
+    },
+    "movementNotes": "Use authored blocking primitives rather than mesh collider. The staircase envelope is amenable to ramp proxies (0.18 m up per 0.32 m forward); route upward from Blender Y+10.4. Railings and window outlines are static visual geometry. Entrance from Blender y=-17 opens onto shell-free floor.",
+    "verification": {
+      "triangles": 137792,
+      "materialPrimitives": 11,
+      "materials": [
+        "Palace_NightCeramic",
+        "Palace_Electrum",
+        "Palace_PolishedGold",
+        "Palace_BurnishedBronze",
+        "Palace_PetrolGlass",
+        "Palace_CyanInlay",
+        "Palace_AmberLamps",
+        "Palace_IndigoVault",
+        "Palace_DeepGarnet",
+        "Palace_GarnetVelvet",
+        "Palace_CrimsonSilk"
+      ],
+      "bytes": 7174076,
+      "textures": 0,
+      "clearanceIntersections": {
+        "aisle": 0,
+        "entry": 0,
+        "sign": 0
+      },
+      "degenerateTrianglesRemoved": 0,
+      "rendered": "No game/headset run. Bounds tests refer to shell geometry only."
+    },
+    "anchorsGltf": {
+      "arch_exchange_wall": [
+        0,
+        7.480000019073486,
+        -16.270000457763672
+      ],
+      "dais_landing": [
+        0,
+        2.1600000858306885,
+        -15.359999656677246
+      ],
+      "stair_rear_left": [
+        -8.260000228881836,
+        0,
+        -10.350000381469727
+      ],
+      "stair_rear_right": [
+        8.260000228881836,
+        0,
+        -10.350000381469727
+      ],
+      "ceiling_orrery_axis": [
+        0,
+        15.15999984741211,
+        1
+      ],
+      "arch_west_1": [
+        -14.619999885559082,
+        7.429999828338623,
+        12.199999809265137
+      ],
+      "arch_west_2": [
+        -14.619999885559082,
+        7.429999828338623,
+        5
+      ],
+      "arch_west_3": [
+        -14.619999885559082,
+        7.429999828338623,
+        -2.200000047683716
+      ],
+      "arch_west_4": [
+        -14.619999885559082,
+        7.429999828338623,
+        -9.399999618530273
+      ],
+      "arch_east_1": [
+        14.619999885559082,
+        7.429999828338623,
+        12.199999809265137
+      ],
+      "arch_east_2": [
+        14.619999885559082,
+        7.429999828338623,
+        5
+      ],
+      "arch_east_3": [
+        14.619999885559082,
+        7.429999828338623,
+        -2.200000047683716
+      ],
+      "arch_east_4": [
+        14.619999885559082,
+        7.429999828338623,
+        -9.399999618530273
+      ]
+    }
+  }
+}

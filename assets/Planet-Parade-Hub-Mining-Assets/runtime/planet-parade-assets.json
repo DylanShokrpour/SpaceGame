@@ -1,0 +1,1805 @@
+{
+  "schemaVersion": 1,
+  "units": "meters",
+  "axes": {
+    "up": "+Y",
+    "defaultFront": "+Z"
+  },
+  "models": [
+    {
+      "id": "living-vines",
+      "label": "Living Vines",
+      "kind": "collectibles",
+      "glb": "collectibles/living-vines.glb",
+      "boundsMeters": {
+        "min": [
+          -0.1917,
+          0.0,
+          -0.1241
+        ],
+        "max": [
+          0.1917,
+          0.19149,
+          0.1241
+        ],
+        "size": [
+          0.38339,
+          0.19149,
+          0.2482
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.09,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Vine / jade stem",
+        "Vine / young green",
+        "Leaf / waxed lime",
+        "Leaf / luminous veins",
+        "Bud / warm green"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 86480,
+        "sha256": "e7861d9ed89d6fbab7641601b444eb8632e8a6558d94c7d2b33f6de8489d6751",
+        "triangles": 3492,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 5,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "Interlaced jade shoots with glowing veins, swept wet-look leaves and small living buds.",
+      "source": "../blender-source/collectibles/living-vines.blend",
+      "worldId": "LushForest",
+      "resourceId": "livingVine"
+    },
+    {
+      "id": "reef-pearls",
+      "label": "Reef Pearls",
+      "kind": "collectibles",
+      "glb": "collectibles/reef-pearls.glb",
+      "boundsMeters": {
+        "min": [
+          -0.1882,
+          0.0,
+          -0.17868
+        ],
+        "max": [
+          0.1882,
+          0.243,
+          0.17868
+        ],
+        "size": [
+          0.3764,
+          0.243,
+          0.35736
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.11421,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Scallop / reef-blue exterior",
+        "Nacre / powder aqua",
+        "Nacre / mauve wash",
+        "Scallop / satin ivory rim",
+        "Pearl / warm moon",
+        "Pearl / rose nacre",
+        "Pearl / opal mint"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 92080,
+        "sha256": "861bef641c4b090c1ed7660eb0856bc9a19615329f1053fb955d8033b70fcfa9",
+        "triangles": 2480,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 7,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "An open, scalloped iridescent shell with warm white, rose and mint nacre pearls.",
+      "source": "../blender-source/collectibles/reef-pearls.blend",
+      "worldId": "TropicalCoast",
+      "resourceId": "reefPearl"
+    },
+    {
+      "id": "lumen-spores",
+      "label": "Lumen Spores",
+      "kind": "collectibles",
+      "glb": "collectibles/lumen-spores.glb",
+      "boundsMeters": {
+        "min": [
+          -0.17477,
+          0.0,
+          -0.13594
+        ],
+        "max": [
+          0.17477,
+          0.35604,
+          0.13594
+        ],
+        "size": [
+          0.34954,
+          0.35604,
+          0.27187
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.16734,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Fungal root / midnight plum",
+        "Stalk / opaline lilac",
+        "Cap / ultramarine violet",
+        "Cap / magenta facets",
+        "Spore / electric mint",
+        "Cap / cellular marks"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 135036,
+        "sha256": "c8497e70873bf66e5653833eaad2d588c93d2e93bb4c621a1ff487158beb677e",
+        "triangles": 3658,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 6,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "Violet fungal lanterns on curved stems with mint spore lights in the gills.",
+      "source": "../blender-source/collectibles/lumen-spores.blend",
+      "worldId": "BioluminescentForest",
+      "resourceId": "lumenSpore"
+    },
+    {
+      "id": "petal-resin",
+      "label": "Petal Resin",
+      "kind": "collectibles",
+      "glb": "collectibles/petal-resin.glb",
+      "boundsMeters": {
+        "min": [
+          -0.15122,
+          0.0,
+          -0.14614
+        ],
+        "max": [
+          0.15122,
+          0.282,
+          0.14614
+        ],
+        "size": [
+          0.30244,
+          0.282,
+          0.29227
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.13254,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Petal / burgundy underside",
+        "Petal / raspberry silk",
+        "Petal / sunset blush",
+        "Petal / coral rib",
+        "Resin / saturated amber",
+        "Resin / bezel sunlight",
+        "Resin / bright inclusions"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 49852,
+        "sha256": "05402ca211dfd0b541fe77b8d310d06486f0ed120f15f17af28fa991a7e0c9a2",
+        "triangles": 968,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 7,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "An asymmetric amber sap drop cradled in layered blush and raspberry petals.",
+      "source": "../blender-source/collectibles/petal-resin.blend",
+      "worldId": "RomanticHaven",
+      "resourceId": "petalResin"
+    },
+    {
+      "id": "ancient-minerals",
+      "label": "Ancient Minerals",
+      "kind": "collectibles",
+      "glb": "collectibles/ancient-minerals.glb",
+      "boundsMeters": {
+        "min": [
+          -0.18401,
+          0.0,
+          -0.13962
+        ],
+        "max": [
+          0.18401,
+          0.20674,
+          0.13962
+        ],
+        "size": [
+          0.36802,
+          0.20674,
+          0.27924
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.09717,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Ancient minerals / ultramarine rind",
+        "Ancient minerals / malachite band",
+        "Ancient minerals / limestone band",
+        "Ancient minerals / oxidized copper",
+        "Ancient minerals / honey calcite"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 78736,
+        "sha256": "046f12a90c7c22b43a91e0d9ff5c07265ac03612a2a04482b99bc04f64769c76",
+        "triangles": 1408,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 5,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "A weathered flat nodule with exposed malachite and ochre rings; distinct from sharp mined ore fragments.",
+      "source": "../blender-source/collectibles/ancient-minerals.blend",
+      "worldId": "AlienWilderness",
+      "resourceId": "ancientMineral"
+    },
+    {
+      "id": "star-sap",
+      "label": "Star Sap",
+      "kind": "collectibles",
+      "glb": "collectibles/star_sap.glb",
+      "boundsMeters": {
+        "min": [
+          -0.23803,
+          0.0,
+          -0.22832
+        ],
+        "max": [
+          0.24154,
+          0.47209,
+          0.20498
+        ],
+        "size": [
+          0.47957,
+          0.47209,
+          0.4333
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.22,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Pickup • matte pigment",
+        "Sap • honey amber",
+        "Sap • glazed peach",
+        "Sap • champagne sugar vein"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 102644,
+        "sha256": "f22646fcf1df0e0637898077e67f8a6cea02a08b7ea75878f120e36d79fcdcb5",
+        "triangles": 1224,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 4,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "Candy-pod petals cradle a cut, honey-amber star with a sugar spiral. The lapel-like star silhouette differentiates it from mined fragments.",
+      "source": "../blender-source/collectibles/star_sap.blend",
+      "worldId": "StorybookSweetlands",
+      "resourceId": "starSap"
+    },
+    {
+      "id": "stormglass",
+      "label": "Stormglass",
+      "kind": "collectibles",
+      "glb": "collectibles/stormglass.glb",
+      "boundsMeters": {
+        "min": [
+          -0.19632,
+          0.0,
+          -0.11968
+        ],
+        "max": [
+          0.24405,
+          0.494,
+          0.13251
+        ],
+        "size": [
+          0.44036,
+          0.494,
+          0.25219
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.24,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Pickup • matte pigment",
+        "Pickup • satin pigment",
+        "Stormglass • violet glass",
+        "Stormglass • charged arc",
+        "Stormglass • ion white"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 52516,
+        "sha256": "58c43773ac4400e61a26f3ccc235ae3d970e6ba24c0618aa5dfc94ad6ed0acdc",
+        "triangles": 724,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 5,
+        "textures": 0,
+        "extensionsUsed": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "description": "A thin bolt-shaped violet fulgurite plate with bright branching current on both faces; not a cluster of crystals.",
+      "source": "../blender-source/collectibles/stormglass.blend",
+      "worldId": "Stormlands",
+      "resourceId": "stormglass"
+    },
+    {
+      "id": "rainbloom-nectar",
+      "label": "Rainbloom Nectar",
+      "kind": "collectibles",
+      "glb": "collectibles/rainbloom_nectar.glb",
+      "boundsMeters": {
+        "min": [
+          -0.2783,
+          0.0,
+          -0.26765
+        ],
+        "max": [
+          0.28398,
+          0.407,
+          0.28804
+        ],
+        "size": [
+          0.56228,
+          0.407,
+          0.55568
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.2,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Pickup • matte pigment",
+        "Pickup • satin pigment",
+        "Nectar • pool blue glaze",
+        "Nectar • opal seafoam facet",
+        "Nectar • pearl glint"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 142804,
+        "sha256": "2fbd78d112cb013f05872205cc1121424b62e6400cbff6e4d86aecad0e47b6b5",
+        "triangles": 1730,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 5,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "A luminous pear-shaped dew bead in cupped orchid petals, with a seven-leaf green rosette and warm pollen.",
+      "source": "../blender-source/collectibles/rainbloom_nectar.blend",
+      "worldId": "GardenAfterRain",
+      "resourceId": "rainNectar"
+    },
+    {
+      "id": "ember-cores",
+      "label": "Ember Cores",
+      "kind": "collectibles",
+      "glb": "collectibles/ember_cores.glb",
+      "boundsMeters": {
+        "min": [
+          -0.19056,
+          0.0,
+          -0.17925
+        ],
+        "max": [
+          0.22404,
+          0.37633,
+          0.1774
+        ],
+        "size": [
+          0.4146,
+          0.37633,
+          0.35665
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.19,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Pickup • matte pigment",
+        "Ember • molten apricot",
+        "Ember • hot yellow",
+        "Ember • cooling magma"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 83948,
+        "sha256": "023b234444b2567857e18f6bfb4c0c3bfa1940496eaebf955f8767cdacaad6ab",
+        "triangles": 882,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 4,
+        "textures": 0,
+        "extensionsUsed": [
+          "KHR_materials_emissive_strength"
+        ]
+      },
+      "description": "A rounded incandescent seed partly enclosed in five split dark cinder valves; visually reads as a heart of lava, not red ore.",
+      "source": "../blender-source/collectibles/ember_cores.blend",
+      "worldId": "VolcanicBadlands",
+      "resourceId": "emberCore"
+    },
+    {
+      "id": "tidal-glass",
+      "label": "Tidal Glass",
+      "kind": "collectibles",
+      "glb": "collectibles/tidal_glass.glb",
+      "boundsMeters": {
+        "min": [
+          -0.12719,
+          0.0,
+          -0.12441
+        ],
+        "max": [
+          0.22562,
+          0.46388,
+          0.15009
+        ],
+        "size": [
+          0.35281,
+          0.46388,
+          0.2745
+        ]
+      },
+      "anchors": {
+        "pickup_anchor": [
+          0.0,
+          0.20193,
+          0.0
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Pickup • matte pigment",
+        "Pickup • satin pigment",
+        "Tidal Glass • pale worn edge"
+      ],
+      "recolorableMaterials": [],
+      "stats": {
+        "bytes": 86344,
+        "sha256": "382e68869d647e009dab81c621f236216610b39d50fdf6cf28eb0bcfd9e4c1a8",
+        "triangles": 1436,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 3,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "A wave-curled, flat teal sea-glass fossil with a visible open center, frosted waterlines and a sand-worn heel.",
+      "source": "../blender-source/collectibles/tidal_glass.blend",
+      "worldId": "DrownedKingdom",
+      "resourceId": "tidalGlass"
+    },
+    {
+      "id": "pulsebore-pickaxe",
+      "label": "Pulsebore Pickaxe",
+      "kind": "tools",
+      "glb": "tools/PP_Pulsebore_Pickaxe.glb",
+      "boundsMeters": {
+        "min": [
+          -0.247,
+          -0.326,
+          -0.087
+        ],
+        "max": [
+          0.358,
+          0.637,
+          0.087
+        ],
+        "size": [
+          0.605,
+          0.963,
+          0.174
+        ]
+      },
+      "anchors": {
+        "Grip_R": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Grip_L": [
+          0.0,
+          -0.217,
+          0.0
+        ],
+        "InventoryPivot": [
+          0.045,
+          0.162,
+          0.0
+        ],
+        "PickupAnchor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Mine_Hit": [
+          0.354,
+          0.403,
+          0.0
+        ],
+        "HeadCenter": [
+          0.0,
+          0.555,
+          0.0
+        ]
+      },
+      "animations": [
+        {
+          "name": "Mine_Swing",
+          "durationSeconds": 0.81,
+          "channelCount": 1
+        }
+      ],
+      "materialNames": [
+        "ToolFrame",
+        "CarbonGrip",
+        "GripRibs",
+        "SafetySaffron",
+        "AquaCircuit",
+        "CopperRecess",
+        "BladeCeramic",
+        "Fastener",
+        "BladeEdge"
+      ],
+      "recolorableMaterials": [
+        "SafetySaffron",
+        "AquaCircuit",
+        "BladeCeramic"
+      ],
+      "stats": {
+        "bytes": 186260,
+        "sha256": "0f626ab6e87a78c5b1bd6cc7d83ce901f2baef7aeb74b2a6058782460e60eb8f",
+        "triangles": 3472,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 9,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "mining tool; not an upgrade or weapon",
+      "source": "../blender-source/tools/PP_Pulsebore_Pickaxe.blend",
+      "inventoryIcon": "tools/PP_Pulsebore_Pickaxe_Icon.png",
+      "orientation": {
+        "up": "+Y",
+        "frontFace": "+Z",
+        "workTip": "+X from yoke"
+      },
+      "origin": "Grip_R, dominant hand at [0,0,0]. Model imported at 1x.",
+      "animatedAttachments": [
+        "Mine_Hit",
+        "HeadCenter"
+      ],
+      "animationGuidance": [
+        {
+          "name": "Mine_Swing",
+          "durationSeconds": 0.81,
+          "loop": false,
+          "suggestedImpactCueSeconds": 0.365,
+          "pivot": "DesktopSwingPivot",
+          "guidance": "Play once in desktop view. In VR, keep the clip stopped and sweep the previous-to-current Mine_Hit world position while the controller drives the tool. A stationary grip anchor should not be parented under the animated mesh."
+        }
+      ]
+    },
+    {
+      "id": "uplink-outfitters",
+      "label": "Uplink Outfitters",
+      "kind": "hub",
+      "glb": "hub/PP_Hub_UplinkOutfitters.glb",
+      "boundsMeters": {
+        "min": [
+          -6.95,
+          -0.29,
+          -7.25
+        ],
+        "max": [
+          6.95,
+          5.2866,
+          7.25
+        ],
+        "size": [
+          13.9,
+          5.5766,
+          14.5
+        ]
+      },
+      "anchors": {
+        "entry_shop": [
+          0.0,
+          0.0,
+          7.15
+        ],
+        "display_engine": [
+          -4.41,
+          0.973,
+          4.6
+        ],
+        "prompt_engine": [
+          -3.324,
+          1.26,
+          4.6
+        ],
+        "display_stability": [
+          -4.41,
+          0.973,
+          1.75
+        ],
+        "prompt_stability": [
+          -3.324,
+          1.26,
+          1.75
+        ],
+        "display_maneuver": [
+          -4.41,
+          0.973,
+          -1.1
+        ],
+        "prompt_maneuver": [
+          -3.324,
+          1.26,
+          -1.1
+        ],
+        "display_hull": [
+          -4.41,
+          0.973,
+          -3.95
+        ],
+        "prompt_hull": [
+          -3.324,
+          1.26,
+          -3.95
+        ],
+        "display_defense": [
+          4.41,
+          0.973,
+          4.6
+        ],
+        "prompt_defense": [
+          3.324,
+          1.26,
+          4.6
+        ],
+        "display_cargo": [
+          4.41,
+          0.973,
+          1.75
+        ],
+        "prompt_cargo": [
+          3.324,
+          1.26,
+          1.75
+        ],
+        "display_cockpit": [
+          4.41,
+          0.973,
+          -1.1
+        ],
+        "prompt_cockpit": [
+          3.324,
+          1.26,
+          -1.1
+        ],
+        "display_traversal": [
+          4.41,
+          0.973,
+          -3.95
+        ],
+        "prompt_traversal": [
+          3.324,
+          1.26,
+          -3.95
+        ],
+        "display_equipment": [
+          -2.96,
+          0.973,
+          -5.53
+        ],
+        "prompt_equipment": [
+          -2.96,
+          1.26,
+          -4.513
+        ],
+        "display_featured": [
+          0.0,
+          0.973,
+          -5.53
+        ],
+        "prompt_featured": [
+          0.0,
+          1.26,
+          -4.352
+        ],
+        "display_armory": [
+          2.96,
+          0.973,
+          -5.53
+        ],
+        "prompt_armory": [
+          2.96,
+          1.26,
+          -4.513
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "Hull_MidnightPetrol",
+        "Enamel_Jade",
+        "Deck_Slate",
+        "Beacon_Marigold",
+        "Ceramic_Oat",
+        "Enamel_Tangerine",
+        "Hull_Peacock",
+        "Guide_Seafoam",
+        "Enamel_Orchid"
+      ],
+      "recolorableMaterials": [
+        "Enamel_Jade",
+        "Enamel_Tangerine",
+        "Enamel_Orchid",
+        "Hull_Peacock"
+      ],
+      "stats": {
+        "bytes": 1061036,
+        "sha256": "cb421ed2006f35dbf9b68650b5f7c469ba5882db8e8fe75364f0bfea1b9c5c24",
+        "triangles": 17714,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 9,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "description": "Main hub open-air upgrade showroom with an entry arch, two lit arcades and a rear exchange counter.",
+      "source": "../blender-source/hub/PP_Hub_UplinkOutfitters.blend",
+      "stations": [
+        {
+          "id": "engine",
+          "label": "ENGINE",
+          "modelAnchor": "display_engine",
+          "promptAnchor": "prompt_engine",
+          "modelAnchorMeters": [
+            -4.41,
+            0.973,
+            4.6
+          ],
+          "promptAnchorMeters": [
+            -3.324,
+            1.26,
+            4.6
+          ],
+          "facingUnit": [
+            1.0,
+            0,
+            0.0
+          ],
+          "usableDisplayDiameterM": 1.43,
+          "deckTopM": 0
+        },
+        {
+          "id": "stability",
+          "label": "STABILITY",
+          "modelAnchor": "display_stability",
+          "promptAnchor": "prompt_stability",
+          "modelAnchorMeters": [
+            -4.41,
+            0.973,
+            1.75
+          ],
+          "promptAnchorMeters": [
+            -3.324,
+            1.26,
+            1.75
+          ],
+          "facingUnit": [
+            1.0,
+            0,
+            0.0
+          ],
+          "usableDisplayDiameterM": 1.43,
+          "deckTopM": 0
+        },
+        {
+          "id": "maneuver",
+          "label": "THRUSTERS",
+          "modelAnchor": "display_maneuver",
+          "promptAnchor": "prompt_maneuver",
+          "modelAnchorMeters": [
+            -4.41,
+            0.973,
+            -1.1
+          ],
+          "promptAnchorMeters": [
+            -3.324,
+            1.26,
+            -1.1
+          ],
+          "facingUnit": [
+            1.0,
+            0,
+            0.0
+          ],
+          "usableDisplayDiameterM": 1.43,
+          "deckTopM": 0
+        },
+        {
+          "id": "hull",
+          "label": "HULL",
+          "modelAnchor": "display_hull",
+          "promptAnchor": "prompt_hull",
+          "modelAnchorMeters": [
+            -4.41,
+            0.973,
+            -3.95
+          ],
+          "promptAnchorMeters": [
+            -3.324,
+            1.26,
+            -3.95
+          ],
+          "facingUnit": [
+            1.0,
+            0,
+            0.0
+          ],
+          "usableDisplayDiameterM": 1.43,
+          "deckTopM": 0
+        },
+        {
+          "id": "defense",
+          "label": "SHIELDS",
+          "modelAnchor": "display_defense",
+          "promptAnchor": "prompt_defense",
+          "modelAnchorMeters": [
+            4.41,
+            0.973,
+            4.6
+          ],
+          "promptAnchorMeters": [
+            3.324,
+            1.26,
+            4.6
+          ],
+          "facingUnit": [
+            -1.0,
+            0,
+            0.0
+          ],
+          "usableDisplayDiameterM": 1.43,
+          "deckTopM": 0
+        },
+        {
+          "id": "cargo",
+          "label": "CARGO",
+          "modelAnchor": "display_cargo",
+          "promptAnchor": "prompt_cargo",
+          "modelAnchorMeters": [
+            4.41,
+            0.973,
+            1.75
+          ],
+          "promptAnchorMeters": [
+            3.324,
+            1.26,
+            1.75
+          ],
+          "facingUnit": [
+            -1.0,
+            0,
+            0.0
+          ],
+          "usableDisplayDiameterM": 1.43,
+          "deckTopM": 0
+        },
+        {
+          "id": "cockpit",
+          "label": "AVIONICS",
+          "modelAnchor": "display_cockpit",
+          "promptAnchor": "prompt_cockpit",
+          "modelAnchorMeters": [
+            4.41,
+            0.973,
+            -1.1
+          ],
+          "promptAnchorMeters": [
+            3.324,
+            1.26,
+            -1.1
+          ],
+          "facingUnit": [
+            -1.0,
+            0,
+            0.0
+          ],
+          "usableDisplayDiameterM": 1.43,
+          "deckTopM": 0
+        },
+        {
+          "id": "traversal",
+          "label": "TRAVERSAL",
+          "modelAnchor": "display_traversal",
+          "promptAnchor": "prompt_traversal",
+          "modelAnchorMeters": [
+            4.41,
+            0.973,
+            -3.95
+          ],
+          "promptAnchorMeters": [
+            3.324,
+            1.26,
+            -3.95
+          ],
+          "facingUnit": [
+            -1.0,
+            0,
+            0.0
+          ],
+          "usableDisplayDiameterM": 1.43,
+          "deckTopM": 0
+        },
+        {
+          "id": "equipment",
+          "label": "EQUIPMENT",
+          "modelAnchor": "display_equipment",
+          "promptAnchor": "prompt_equipment",
+          "modelAnchorMeters": [
+            -2.96,
+            0.973,
+            -5.53
+          ],
+          "promptAnchorMeters": [
+            -2.96,
+            1.26,
+            -4.513
+          ],
+          "facingUnit": [
+            0.0,
+            0,
+            1.0
+          ],
+          "usableDisplayDiameterM": 1.33,
+          "deckTopM": 0
+        },
+        {
+          "id": "featured",
+          "label": "FEATURED",
+          "modelAnchor": "display_featured",
+          "promptAnchor": "prompt_featured",
+          "modelAnchorMeters": [
+            0.0,
+            0.973,
+            -5.53
+          ],
+          "promptAnchorMeters": [
+            0.0,
+            1.26,
+            -4.352
+          ],
+          "facingUnit": [
+            0.0,
+            0,
+            1.0
+          ],
+          "usableDisplayDiameterM": 1.56,
+          "deckTopM": 0
+        },
+        {
+          "id": "armory",
+          "label": "ARMORY",
+          "modelAnchor": "display_armory",
+          "promptAnchor": "prompt_armory",
+          "modelAnchorMeters": [
+            2.96,
+            0.973,
+            -5.53
+          ],
+          "promptAnchorMeters": [
+            2.96,
+            1.26,
+            -4.513
+          ],
+          "facingUnit": [
+            0.0,
+            0,
+            1.0
+          ],
+          "usableDisplayDiameterM": 1.33,
+          "deckTopM": 0
+        }
+      ],
+      "layout": {
+        "suggestedPrimaryWalkLane": {
+          "xMin": -1.9,
+          "xMax": 1.9,
+          "zMin": -3.98,
+          "zMax": 6.18,
+          "minWidthM": 3.8
+        },
+        "deckPlan": "13.84 x 14.44 m chamfered deck, with 0.90 m corner cuts. Floor is y=0; the 29 cm skirt goes below that, not above it. 2.85 m between side stations. Aisles open to the front; route to rear stations from the central lane.",
+        "collisions": "Asset has no physics or colliders. Use the host floor at y=0 and simple blockers for columns/walls/pedestal bases (max radius 1.08 m). Do not collide against decorative deck stripes."
+      },
+      "attachmentPolicy": "No duplicate merchandise meshes included: parent existing display model to corresponding display_* node, align base to anchor and normalize its horizontal footprint to usableDisplayDiameterM. Anchor-local +Y up, +Z points toward viewer. For long weapons use diagonal or scaled display poses only; never scale the in-hand original instance. Each station may cycle variants by replacing its display child. Parent a billboard to prompt_* for interaction.",
+      "lighting": "Emissive materials are visible without bloom; no glTF punctual lights or shadows required. Use the hub ambient/hemisphere and key lights.",
+      "entryAnchor": "entry_shop"
+    },
+    {
+      "id": "ore-deposit-rift-spire",
+      "label": "Rift Spire",
+      "kind": "ore",
+      "glb": "ore/ore_deposit_rift_spire.glb",
+      "boundsMeters": {
+        "min": [
+          -0.50426,
+          0.0,
+          -0.39225
+        ],
+        "max": [
+          0.45512,
+          1.12788,
+          0.34995
+        ],
+        "size": [
+          0.95939,
+          1.12788,
+          0.74219
+        ]
+      },
+      "anchors": {
+        "GroundAnchor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "MineHit": [
+          -0.027,
+          0.68,
+          0.19
+        ],
+        "OreDrop": [
+          -0.03,
+          0.6,
+          0.08
+        ]
+      },
+      "animations": [
+        {
+          "name": "MineHit",
+          "durationSeconds": 0.4167,
+          "channelCount": 3
+        },
+        {
+          "name": "MineBreak",
+          "durationSeconds": 1.0,
+          "channelCount": 15
+        }
+      ],
+      "materialNames": [
+        "OreStone",
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "recolorableMaterials": [
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "stats": {
+        "bytes": 150728,
+        "sha256": "ca245fe05206c6c3a343710cb1cc151cc90abdd1a0a2982bd82bf3bb4780ffa3",
+        "triangles": 1412,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 16,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "source": "../blender-source/ore/ore_deposit_rift_spire.blend"
+    },
+    {
+      "id": "ore-deposit-shelf-pocket",
+      "label": "Shelf Pocket",
+      "kind": "ore",
+      "glb": "ore/ore_deposit_shelf_pocket.glb",
+      "boundsMeters": {
+        "min": [
+          -0.75298,
+          0.0,
+          -0.5139
+        ],
+        "max": [
+          0.76419,
+          0.64918,
+          0.43373
+        ],
+        "size": [
+          1.51717,
+          0.64918,
+          0.94763
+        ]
+      },
+      "anchors": {
+        "GroundAnchor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "MineHit": [
+          0.15,
+          0.44,
+          0.135
+        ],
+        "OreDrop": [
+          0.09,
+          0.39,
+          0.02
+        ]
+      },
+      "animations": [
+        {
+          "name": "MineHit",
+          "durationSeconds": 0.4167,
+          "channelCount": 3
+        },
+        {
+          "name": "MineBreak",
+          "durationSeconds": 1.0,
+          "channelCount": 15
+        }
+      ],
+      "materialNames": [
+        "OreStone",
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "recolorableMaterials": [
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "stats": {
+        "bytes": 150860,
+        "sha256": "560e9fa3260fb2660ef8a0b0bae7d67ecc1b88aed9dc900b6056fa673eeda197",
+        "triangles": 1412,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 16,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "source": "../blender-source/ore/ore_deposit_shelf_pocket.blend"
+    },
+    {
+      "id": "ore-deposit-split-seam",
+      "label": "Split Seam",
+      "kind": "ore",
+      "glb": "ore/ore_deposit_split_seam.glb",
+      "boundsMeters": {
+        "min": [
+          -0.65229,
+          0.0,
+          -0.47805
+        ],
+        "max": [
+          0.64388,
+          0.90485,
+          0.46997
+        ],
+        "size": [
+          1.29617,
+          0.90485,
+          0.94803
+        ]
+      },
+      "anchors": {
+        "GroundAnchor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "MineHit": [
+          0.22,
+          0.54,
+          0.19
+        ],
+        "OreDrop": [
+          0.16,
+          0.47,
+          0.07
+        ]
+      },
+      "animations": [
+        {
+          "name": "MineHit",
+          "durationSeconds": 0.4167,
+          "channelCount": 3
+        },
+        {
+          "name": "MineBreak",
+          "durationSeconds": 1.0,
+          "channelCount": 15
+        }
+      ],
+      "materialNames": [
+        "OreStone",
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "recolorableMaterials": [
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "stats": {
+        "bytes": 150704,
+        "sha256": "e85e17d564fd46ef9773456191abe70d366fb985cc3836e5a70afae14e298f4a",
+        "triangles": 1412,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 16,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "source": "../blender-source/ore/ore_deposit_split_seam.blend"
+    },
+    {
+      "id": "ore-fragment-ore-plate",
+      "label": "Ore Plate",
+      "kind": "ore",
+      "glb": "ore/ore_fragment_ore_plate.glb",
+      "boundsMeters": {
+        "min": [
+          -0.18444,
+          0.0,
+          -0.11591
+        ],
+        "max": [
+          0.16086,
+          0.15087,
+          0.10801
+        ],
+        "size": [
+          0.3453,
+          0.15087,
+          0.22393
+        ]
+      },
+      "anchors": {
+        "GroundAnchor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "PickupAnchor": [
+          0.002,
+          0.087,
+          0.004
+        ],
+        "InspectAnchor": [
+          0.002,
+          0.07134,
+          0.004
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "OreStone",
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "recolorableMaterials": [
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "stats": {
+        "bytes": 26564,
+        "sha256": "280723868d02c934169bf2a366eb5508229c0dc37b5ab807b24d09b97fb0f947",
+        "triangles": 281,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 3,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "source": "../blender-source/ore/ore_fragment_ore_plate.blend"
+    },
+    {
+      "id": "ore-fragment-prism-chunk",
+      "label": "Prism Chunk",
+      "kind": "ore",
+      "glb": "ore/ore_fragment_prism_chunk.glb",
+      "boundsMeters": {
+        "min": [
+          -0.15532,
+          0.0,
+          -0.12664
+        ],
+        "max": [
+          0.16503,
+          0.28413,
+          0.143
+        ],
+        "size": [
+          0.32035,
+          0.28413,
+          0.26965
+        ]
+      },
+      "anchors": {
+        "GroundAnchor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "PickupAnchor": [
+          0.001,
+          0.136,
+          -0.004
+        ],
+        "InspectAnchor": [
+          0.001,
+          0.11152,
+          -0.004
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "OreStone",
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "recolorableMaterials": [
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "stats": {
+        "bytes": 26572,
+        "sha256": "8b39969af4aafb0a6143178805feb64c3b42c85e2ec70f269860ccdd5e000877",
+        "triangles": 281,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 3,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "source": "../blender-source/ore/ore_fragment_prism_chunk.blend"
+    },
+    {
+      "id": "ore-fragment-vein-nodule",
+      "label": "Vein Nodule",
+      "kind": "ore",
+      "glb": "ore/ore_fragment_vein_nodule.glb",
+      "boundsMeters": {
+        "min": [
+          -0.15716,
+          0.0,
+          -0.10478
+        ],
+        "max": [
+          0.14442,
+          0.25591,
+          0.09415
+        ],
+        "size": [
+          0.30158,
+          0.25591,
+          0.19893
+        ]
+      },
+      "anchors": {
+        "GroundAnchor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "PickupAnchor": [
+          0.03,
+          0.152,
+          -0.02
+        ],
+        "InspectAnchor": [
+          0.03,
+          0.12464,
+          -0.02
+        ]
+      },
+      "animations": [],
+      "materialNames": [
+        "OreStone",
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "recolorableMaterials": [
+        "MineralFace",
+        "MineralGlow"
+      ],
+      "stats": {
+        "bytes": 26568,
+        "sha256": "8950d1c432f95fe03346b994c90cd38adfe3e1fef1f50dbdc328975c9da14423",
+        "triangles": 281,
+        "degenerateTriangles": 0,
+        "drawPrimitives": 3,
+        "textures": 0,
+        "extensionsUsed": []
+      },
+      "source": "../blender-source/ore/ore_fragment_vein_nodule.blend"
+    }
+  ],
+  "worlds": [
+    {
+      "id": "LushForest",
+      "label": "Lush Forest",
+      "directPickup": {
+        "resourceId": "livingVine",
+        "label": "Living Vines",
+        "modelId": "living-vines",
+        "policy": "optional purpose-built inventory pickup; current game already borrows a scenery model",
+        "existingSceneryGlb": "planet-art/nocturne/DreamscapeAssets/GLB/Nature/hanging_veil_vines.glb"
+      },
+      "orePaletteId": "LushForest"
+    },
+    {
+      "id": "TropicalCoast",
+      "label": "Tropical Coast",
+      "directPickup": {
+        "resourceId": "reefPearl",
+        "label": "Reef Pearls",
+        "modelId": "reef-pearls"
+      },
+      "orePaletteId": "TropicalCoast"
+    },
+    {
+      "id": "BioluminescentForest",
+      "label": "Bioluminescent Forest",
+      "directPickup": {
+        "resourceId": "lumenSpore",
+        "label": "Lumen Spores",
+        "modelId": "lumen-spores"
+      },
+      "orePaletteId": "BioluminescentForest"
+    },
+    {
+      "id": "RomanticHaven",
+      "label": "Romantic Haven",
+      "directPickup": {
+        "resourceId": "petalResin",
+        "label": "Petal Resin",
+        "modelId": "petal-resin"
+      },
+      "orePaletteId": "RomanticHaven"
+    },
+    {
+      "id": "AlienWilderness",
+      "label": "Alien Wilderness",
+      "directPickup": {
+        "resourceId": "ancientMineral",
+        "label": "Ancient Minerals",
+        "modelId": "ancient-minerals"
+      },
+      "orePaletteId": "AlienWilderness"
+    },
+    {
+      "id": "StorybookSweetlands",
+      "label": "Storybook Sweetlands",
+      "directPickup": {
+        "resourceId": "starSap",
+        "label": "Star Sap",
+        "modelId": "star-sap"
+      },
+      "orePaletteId": "StorybookSweetlands"
+    },
+    {
+      "id": "Stormlands",
+      "label": "Stormlands",
+      "directPickup": {
+        "resourceId": "stormglass",
+        "label": "Stormglass",
+        "modelId": "stormglass"
+      },
+      "orePaletteId": "Stormlands"
+    },
+    {
+      "id": "GardenAfterRain",
+      "label": "Garden After Rain",
+      "directPickup": {
+        "resourceId": "rainNectar",
+        "label": "Rainbloom Nectar",
+        "modelId": "rainbloom-nectar"
+      },
+      "orePaletteId": "GardenAfterRain"
+    },
+    {
+      "id": "VolcanicBadlands",
+      "label": "Volcanic Badlands",
+      "directPickup": {
+        "resourceId": "emberCore",
+        "label": "Ember Cores",
+        "modelId": "ember-cores",
+        "policy": "optional purpose-built inventory pickup; current game already borrows a scenery model",
+        "existingSceneryGlb": "planet-art/original/public/assets/models/VolcanicBadlands/vb_ember_spall.glb"
+      },
+      "orePaletteId": "VolcanicBadlands"
+    },
+    {
+      "id": "DrownedKingdom",
+      "label": "Drowned Kingdom",
+      "directPickup": {
+        "resourceId": "tidalGlass",
+        "label": "Tidal Glass",
+        "modelId": "tidal-glass"
+      },
+      "orePaletteId": "DrownedKingdom"
+    }
+  ],
+  "ore": {
+    "depositModelIds": [
+      "ore-deposit-rift-spire",
+      "ore-deposit-shelf-pocket",
+      "ore-deposit-split-seam"
+    ],
+    "fragmentModelIds": [
+      "ore-fragment-ore-plate",
+      "ore-fragment-prism-chunk",
+      "ore-fragment-vein-nodule"
+    ],
+    "paletteMaterials": [
+      "MineralFace",
+      "MineralGlow"
+    ],
+    "appearanceByWorld": {
+      "LushForest": {
+        "suggestedOreDisplayName": "Moss Quartz",
+        "mineralFace": "#68B748",
+        "mineralGlow": "#DBFD91",
+        "glowEmissive": "#367128",
+        "contrastToDirectPickup": "No curled strands or vine silhouettes: hard green block faces embedded in charcoal stone."
+      },
+      "TropicalCoast": {
+        "suggestedOreDisplayName": "Sunreef Calcite",
+        "mineralFace": "#26C5B3",
+        "mineralGlow": "#A6F5EB",
+        "glowEmissive": "#168179",
+        "contrastToDirectPickup": "Angular aquamarine seams with dark matrix, not round opaque pearls."
+      },
+      "BioluminescentForest": {
+        "suggestedOreDisplayName": "Phosphor Ore",
+        "mineralFace": "#755AE0",
+        "mineralGlow": "#B1FDFF",
+        "glowEmissive": "#19BEEB",
+        "contrastToDirectPickup": "Rigid violet and cyan facets, not organic spore caps or stems."
+      },
+      "RomanticHaven": {
+        "suggestedOreDisplayName": "Rose Dolomite",
+        "mineralFace": "#DE578C",
+        "mineralGlow": "#FFB8CE",
+        "glowEmissive": "#AC3159",
+        "contrastToDirectPickup": "Opaque block minerals with dark stone, not soft resin drops or petals."
+      },
+      "AlienWilderness": {
+        "suggestedOreDisplayName": "Xenite Vein",
+        "mineralFace": "#B3AA48",
+        "mineralGlow": "#F6D88F",
+        "glowEmissive": "#908112",
+        "contrastToDirectPickup": "Repeated cut-face mineral stratum and broken dark matrix; no loose relic silhouette."
+      },
+      "StorybookSweetlands": {
+        "suggestedOreDisplayName": "Candied Feldspar",
+        "mineralFace": "#EF7088",
+        "mineralGlow": "#FFDF9E",
+        "glowEmissive": "#AE3C58",
+        "contrastToDirectPickup": "Blocky stone shards with squared yellow glints, not star-shaped sap."
+      },
+      "Stormlands": {
+        "suggestedOreDisplayName": "Fulgur Quartz",
+        "mineralFace": "#5465EF",
+        "mineralGlow": "#C3D2FF",
+        "glowEmissive": "#445FFF",
+        "contrastToDirectPickup": "Matte basalt backing and stepped violet cleavage, not a standalone charged glass pickup."
+      },
+      "GardenAfterRain": {
+        "suggestedOreDisplayName": "Rain Jade",
+        "mineralFace": "#319E7C",
+        "mineralGlow": "#BBFFCB",
+        "glowEmissive": "#307F5B",
+        "contrastToDirectPickup": "Opaque green-teal cleavage with host stone, not a flower or nectar vessel."
+      },
+      "VolcanicBadlands": {
+        "suggestedOreDisplayName": "Cinderite",
+        "mineralFace": "#F05A30",
+        "mineralGlow": "#FFCE6D",
+        "glowEmissive": "#DF3F12",
+        "contrastToDirectPickup": "Scattered orange-red vein patches lodged in stone, not a single floating ember core."
+      },
+      "DrownedKingdom": {
+        "suggestedOreDisplayName": "Abyss Calcite",
+        "mineralFace": "#2194A0",
+        "mineralGlow": "#7DF7D9",
+        "glowEmissive": "#156A79",
+        "contrastToDirectPickup": "Solid blue-green block clusters with dark matrix, not a glass-like tide collectible."
+      }
+    },
+    "defaultEmissiveIntensity": 0.59,
+    "animationNotes": {
+      "MineHit": "One-shot brief impact recoil, returns to rest at the end. Ignore replay while MineBreak is active.",
+      "MineBreak": "One-shot crest and vein slabs split, breakaway stone/mineral debris scatter; use OreDrop for independently collectable fragments. Bedrock remains until game removes it or swaps it for a depleted state. Do not loop.",
+      "performance": "Keep Spall1, Spall2, Spall3 invisible until MineBreak (tiny default scale does not skip draw calls). Do not tick mixers for inactive deposits. Reuse source geometry and cache recolored materials per palette; static fragments need no mixer."
+    },
+    "integrationNotes": {
+      "hit": "Use a simple collider from boundsMeters or slightly inset sphere, not triangle mesh. MineHit is a contact/FX anchor.",
+      "fragment": "Use OreDrop’s world transform; select one or more of the three fragment shapes. Position the grab collider around PickupAnchor. No weapon/player controller logic is part of the GLBs.",
+      "inventory": "The fragment resource ID depends on world, not shape. Do not reuse the separate direct-collectible ID.",
+      "recolor": "Clone source materials before changing a color so different worlds do not modify shared GLB materials."
+    }
+  },
+  "existingAssetsNotes": "../EXISTING-ASSETS.md",
+  "existingAssets": {
+    "storageChest": {
+      "status": "reuse-existing-game-asset",
+      "id": "hub-storage-chest",
+      "displayModel": "Radiant Cipher Casket",
+      "projectRelativeGlb": "outposts/models/security/loot-blueprint-casket.glb",
+      "manifest": "outposts/outpost-loot-art.json",
+      "originalAssetId": "loot-blueprint-casket",
+      "bytes": 197440,
+      "sha256": "28373b8f6503667d325d52a6e99126bd98fb0d20c4dc5d3972f7d0faac5ac582",
+      "axes": {
+        "units": "meters",
+        "up": "+Y",
+        "interactionFront": "+Z"
+      },
+      "footprintMeters": [
+        1.35,
+        0.91
+      ],
+      "restBoundsMeters": [
+        [
+          -0.669,
+          0,
+          -0.441194
+        ],
+        [
+          0.669,
+          1.007,
+          0.472462
+        ]
+      ],
+      "anchors": {
+        "MOUNT_BASE": {
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "purpose": "Floor-aligned placement"
+        },
+        "INTERACT_FRONT": {
+          "translation": [
+            0,
+            0.91,
+            1.198
+          ],
+          "purpose": "Prompt and interaction placement"
+        },
+        "HINGE_LID": {
+          "translation": [
+            0,
+            0.72,
+            -0.30016
+          ],
+          "purpose": "Animated back hinge, local X axis"
+        },
+        "SOCKET_REWARD": {
+          "translation": [
+            0,
+            0.88,
+            0
+          ],
+          "purpose": "Optional display only"
+        }
+      },
+      "animationClips": [
+        {
+          "name": "Open",
+          "loop": false,
+          "durationSeconds": 1.133333
+        },
+        {
+          "name": "Close",
+          "loop": false,
+          "durationSeconds": 1.133333
+        },
+        {
+          "name": "ClosedIdle",
+          "loop": true,
+          "durationSeconds": 1.633333
+        },
+        {
+          "name": "OpenIdle",
+          "loop": true,
+          "durationSeconds": 2.2
+        },
+        {
+          "name": "Unlock",
+          "loop": false,
+          "durationSeconds": 0.533333,
+          "optional": true
+        },
+        {
+          "name": "Reveal",
+          "loop": false,
+          "durationSeconds": 1.466667,
+          "optional": true
+        }
+      ],
+      "minimumClearanceMeters": {
+        "front": 0.75,
+        "behindHinge": 0.48
+      },
+      "gameplay": "Use separate hub inventory state and leave authored outpost loot instances unchanged. Do not include another copy of this GLB."
+    },
+    "groundEquipmentManifest": "ground-equipment/ground-equipment-art.json",
+    "planetaryUpgradeManifest": "planetary-upgrades-v1/planetary-upgrades-art.json",
+    "shipUpgradeManifest": "shipyard-assets/ship-parts.json",
+    "specializedPlayerShipManifest": "specialized-ships/specialized-ships.json",
+    "factionOutpostManifest": "outposts/faction-outposts.json",
+    "unlocated": [
+      {
+        "id": "planetary-colossi",
+        "previousArchive": "Planet-Parade-Planetary-Colossi.zip",
+        "status": "Archive not accessible; not located in audited project"
+      },
+      {
+        "id": "separate-faction-fleet",
+        "status": "Not located in the audited project; faction blueprint art is present, not flyable hulls"
+      }
+    ]
+  }
+}

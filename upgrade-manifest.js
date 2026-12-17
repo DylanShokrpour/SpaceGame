@@ -85,9 +85,12 @@ class UpgradeManifest {
     this.addButton('motion', 'Play animation', 776, 388, 212, 48, () => {playPlanetaryMotion(); this.render();});
     this.addButton('action', 'Select an item', 550, 720, 665, 62, () => this.purchase());
     this.addButton('handle', 'GRIP TO HOLD  /  RELEASE TO FOLLOW', 340, 831, 600, 42, () => {});
-    this.launcher = createButton('Ship & Gear').id('upgrade-manifest-open').elt;
+    this.launcher = createButton('Pirate Battle').id('upgrade-manifest-open').elt;
     byId('hangar-tools').insertBefore(this.launcher, byId('yard-controls'));
-    this.launcher.onclick = () => this.open();
+    this.launcher.onclick = pirateBattle;
+    this.storeButton=createButton('Return to hangar').id('visit-outfitters').elt;
+    this.storeButton.hidden=true;this.launcher.after(this.storeButton);
+    this.storeButton.onclick=()=>storeVisit?exitOutfitters():visitOutfitters();
     window.addEventListener('keydown', event => {
       if (this.opened && event.key === 'Escape') {event.preventDefault(); this.close();}
     });
@@ -259,6 +262,9 @@ class UpgradeManifest {
     }
     if (row.kind === 'ground') {
       const item = row.item, recipe = gearRecipe(item), owned = progress.groundOwned?.[item.id];
+      if(progress.chest?.groundOwned[item.id])return {label:'In storage',lines:['Retrieve this item from the hub chest.'],enabled:false};
+      if(!owned && !gearFits(progress,recipe))
+        return {label:'Inventory full',lines:['Store a stack in the hub chest first.'],enabled:false};
       const equipped = progress.groundSlots?.[gearSlot(item)] === item.id;
       const balance = progress.materials[recipe.resource] || 0;
       return {label:equipped?'Equipped':owned?'Equip':'Craft and equip',
@@ -321,7 +327,9 @@ class UpgradeManifest {
   }
   tick(dt) {
     this.launcher.disabled = !yardRoom.active || !!tourHome || yardRoom.launching;
-    this.launcher.hidden = world.scene.is('vr-mode');
+    this.launcher.hidden = world.scene.is('vr-mode') || !!storeVisit;
+    this.storeButton.hidden=!storeVisit || world.scene.is('vr-mode');
+    this.storeButton.disabled=this.launcher.disabled || yardBusy || !!storeVisit?.busy;
     if (!this.opened) return;
     if (!shipyardOpen || !yardRoom.active || yardRoom.launching || tourHome) {this.close(); return;}
     this.follow(1-Math.exp(-dt*10));

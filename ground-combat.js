@@ -13,9 +13,10 @@ class GroundCombat {
   async mount(side,id,vr){
     if(side==='right'){this.swing=null;this.charge=null;}
     else {this.block=false;this.shieldPhase=null;}
-    const previous=this.hands[side];if(previous?.model)this.releaseHand(previous);
+    const previous=this.hands[side];if(previous?.tool)releaseAssembly(previous.tool);if(previous?.model)this.releaseHand(previous);
     const hand={id,vr};this.hands[side]=hand;
     if(!id)return;
+    if(id==='pickaxe')return miningTool(hand,vr);
     try{
       const data=await loadGear(),item=data.items.find(i=>i.id===id);
       if(!item || gearSlot(item)!==side)return;
@@ -159,7 +160,9 @@ class GroundCombat {
     h.base=a;h.tip=b;
   }
   trigger(down){
-    const h=this.hands.right;if(!h?.model)return;
+    const h=this.hands.right;
+    if(h?.tool && down && this.flight.resources.nearest?.id.startsWith('ore'))this.flight.resources.harvest();
+    if(!h?.model)return;
     if(down){if(this.time>=this.nextAttack && this.charge==null){this.charge=this.time;gearClip(h.model,'Charge');}return;}
     if(this.charge==null)return;
     const charged=this.time-this.charge>.48;this.charge=null;
@@ -309,6 +312,7 @@ class GroundCombat {
       h?.model?.mixer.update(dt);
     }
     const right=this.hands.right,left=this.hands.left;
+    tickMining(right,dt);
     if(right?.model && right.item.category==='sword')this.sword(right,dt);
     if(left?.model && this.shieldPhase && this.time>=this.phaseAt){
       const phase=this.shieldPhase;
@@ -351,6 +355,7 @@ class GroundCombat {
   }
   close(){
     this.active=false;
+    if(this.hands.right?.tool)releaseAssembly(this.hands.right.tool);
     this.guardFeedback.close();
     for(const h of Object.values(this.hands))if(h.model)this.releaseHand(h);
     for(const e of this.effects)if(e.model)removeWildlifeModel(e.model);
@@ -369,7 +374,7 @@ function updateGroundCombat(dt){
 }
 function groundInputs(){
   const right=world.camera.rightHand,left=world.camera.leftHand;
-  const active=()=>groundCombat?.flight===survey && survey?.mode==='walk' && !gamePaused && !warp && !shipyardOpen ? groundCombat : null;
+  const active=()=>!document.querySelector('dialog.cargo[open]') && groundCombat?.flight===survey && survey?.mode==='walk' && !gamePaused && !warp && !shipyardOpen ? groundCombat : null;
   const releaseAttack=()=>{
     const combat=active();
     if(combat)combat.trigger(false);
@@ -390,17 +395,6 @@ function groundInputs(){
   });
   window.addEventListener('blur',()=>{if(groundCombat){groundCombat.charge=null;groundCombat.guard(false);}});
   world.scene.canvas.addEventListener('contextmenu',e=>{if(groundCombat)e.preventDefault();});
-  async function cycle(side){
-    const combat=active();
-    if(!combat)return;
-    const data=await loadGear(),owned=data.items.filter(i=>gearSlot(i)===side && progress.groundOwned?.[i.id]);
-    if(active()!==combat || !owned.length)return;
-    const index=owned.findIndex(i=>i.id===progress.groundSlots?.[side]);
-    const item=owned[(index+1)%owned.length];
-    await changeProgress(s=>{if(!s.groundOwned?.[item.id])return false;s.groundSlots??={};s.groundSlots[side]=item.id;});
-    notifySurvey(item.name);
-  }
-  right.addEventListener('gripdown',()=>cycle('right'));left.addEventListener('gripdown',()=>cycle('left'));
   window.addEventListener('keydown',e=>{
     if(e.code==='Space'){
       const combat=active();
@@ -409,6 +403,6 @@ function groundInputs(){
       if(!e.repeat && combat.charge==null){combat.trigger(true);combat.trigger(false);}
       return;
     }
-    if(!e.repeat && (e.code==='Digit1'||e.code==='Digit2'))cycle(e.code==='Digit1'?'right':'left');
+
   });
 }

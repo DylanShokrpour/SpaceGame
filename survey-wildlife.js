@@ -176,6 +176,8 @@ class SurveyWildlife {
     this.flight = flight;
     this.globe = flight.globe;
     this.animals = new Map();
+    const giant=fieldArt.giants[this.globe.theme.id];
+    if(giant?.url)this.giant=new ColossalEncounter(flight,giant);
     this.rosterKey='planet-parade-species-v2/'+this.globe.theme.id+'/'+this.globe.code;
     try{this.roster=getItem(this.rosterKey) || {};}catch{this.roster={};}
     this.nextScan = 0;
@@ -314,6 +316,7 @@ class SurveyWildlife {
     } finally {animal.pending=null;this.loadingModels--;}
   }
   blocksStep(from,to,footHeight){
+    if(this.giant?.blocks(from,to,footHeight))return true;
     for(const animal of this.animals.values()){
       if(!animal.model)continue;
       const position=animal.group.position;
@@ -517,6 +520,7 @@ class SurveyWildlife {
   update(dt) {
     this.time+=dt;
     if (this.flight.altitude>75) {this.clear();return;}
+    this.giant?.update(dt);
     if (!this.catalog) {
       if (!this.loading && this.time>=this.nextScan) {
         this.loading=true;
@@ -535,6 +539,7 @@ class SurveyWildlife {
     removeWildlifeModel(animal.model);
   }
   clear() {
+    if(this.giant){this.giant.closed=true;this.giant.clear();this.giant=new ColossalEncounter(this.flight,this.giant.spec);}
     for (const animal of this.animals.values()) this.remove(animal);
     this.nextScan=0;
   }

@@ -40,9 +40,11 @@ function prepareSurveyChart() {
   const walk=()=>{if(surveyControlsAvailable()) survey.disembark();};
   const depart=()=>{if(surveyControlsAvailable()) survey.depart();};
   byId('survey-action').onclick=act;
+  byId('survey-pack').onclick=openCargo;
   byId('survey-foot').onclick=walk;
   byId('survey-exit').onclick=depart;
   world.camera.rightHand.addEventListener('abuttondown',act);
+  world.camera.rightHand.addEventListener('triggerdown',()=>{if(chaseActive)battleTrigger=true;else patrol?.fire();});
   world.camera.rightHand.addEventListener('bbuttondown',depart);
   world.camera.leftHand.addEventListener('ybuttondown',useFleetAbility);
   world.camera.leftHand.addEventListener('xbuttondown',walk);
@@ -101,7 +103,9 @@ const surveyIntroductions = {
 };
 
 function surveyMaterials(theme) {
-  return (materialsByPlanet[theme] || []).map(id=>[resourceTypes[id][0],progress.materials?.[id] || 0]);
+  const ids=[...(materialsByPlanet[theme] || [])];
+  if(ores[theme])ids.push('ore'+theme);
+  return ids.map(id=>[resourceTypes[id][0],progress.materials?.[id] || 0]);
 }
 
 function paintSurveyMaterials(list, materials) {
@@ -191,6 +195,7 @@ function surveyReadout() {
     parked:'Landed',walk:'On foot',liftoff:'Taking off',departure:'Leaving atmosphere'}[mode] || '';
   const [material,introduction='']=surveyIntroductions[g.theme.id] || [];
   const onFoot=mode==='walk',parked=mode==='parked',objective=onFoot || parked ? fieldObjective(survey) : '';
+  byId('survey-pack').hidden=!onFoot;
   const post=survey.outpost,scan=fieldScanReady(survey),harvest=onFoot && survey.resources.nearest;
   const savingScan=onFoot && survey.fieldScanBusy && !post.near;
   const boardTooFar=onFoot && !post.near && !scan && !harvest && survey.normal.distanceTo(survey.parkNormal)*g.radius>13;
@@ -201,7 +206,7 @@ function surveyReadout() {
     if(post.near)label=post.label;
     else if(savingScan)label='Saving scan';
     else if(scan)label='Scan site';
-    else if(harvest)label='Gather '+resourceTypes[harvest.id][0];
+    else if(harvest)label=(harvest.id.startsWith('ore')?'Mine • pickaxe '+(harvest.hits||0)+'/3 ':'Gather ')+resourceTypes[harvest.id][0];
   }
 
   const metrics=[];

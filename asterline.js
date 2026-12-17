@@ -207,10 +207,13 @@ function dockShip(){
   }
 }
 function roomTheme(){return SurveyGeography.themes[yardRoom.mode==='survey'?yardRoom.choice:byId('survey-world').selectedIndex];}
-const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Coming soon','open-upgrades':'Ship & Gear','open-survey':'Survey a Planet','launch-survey':'Launch Rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
+const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Shop','open-upgrades':'Pirate Battle','open-survey':'Survey a Planet','launch-survey':'Launch Rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
 function roomLabel(spec,command=terminalCommand(spec)){
+  if(command==='store-return')return 'Return to hangar';
+  if(command?.startsWith('store-'))return exchangeLabel(command);
+  if(command?.startsWith('bag-'))return chestLabel(command);
   const {mesh}=spec,r=yardRoom,p=partsById.get(previewUpgrade?.partId),theme=roomTheme();
-  if(command==='use-ship')return 'Coming soon';
+  if(command==='use-ship')return 'Shop';
   if(command==='planetary-motion')return gearDisplay?.planetary?.clip || 'Play animation';
   if(command==='planetary-prev')return '<';
   if(command==='planetary-next')return '>';
@@ -289,7 +292,7 @@ function renderRoomPanels(){
   }
 }
 function roomMode(mode, showNearPanel = true){
-  if(mode==='upgrade'){upgradeManifest?.open();return;}
+  if(mode==='upgrade'){visitOutfitters();return;}
   yardRoom.mode=mode;
   const nearPanel=yardRoom.nodes.get('near-upgrade-panel');
   if(nearPanel)nearPanel.visible=mode!=='desk' && showNearPanel;
@@ -307,18 +310,14 @@ function cycleRoomChoice(step){
 function roomAction(cmd,step){
   const r=yardRoom;
   if(!r.active || buying || r.departing || yardBusy)return;
+  if(cmd==='store-return')return !storeVisit?.busy && exitOutfitters();
+  if(cmd.startsWith('store-'))return exchangeAction(cmd);
+  if(cmd.startsWith('bag-'))return chestAction(cmd);
   if(cmd==='yard-tour'){tourYard();return;}
   if(tourHome)return;
   playUIClick();
-  if(cmd==='open-upgrades' || cmd.startsWith('inspect-') || cmd.startsWith('path-') || cmd.startsWith('variant-') || cmd==='confirm-selected-upgrade' && r.mode!=='survey'){
-    upgradeManifest?.open('ship',cmd.startsWith('inspect-')?cmd.slice(8):undefined);return;
-  }
-  if(cmd==='use-ship'){notifySurvey('Coming soon');return;}
-  if(cmd==='planetary-motion'){playPlanetaryMotion();return;}
-  if(cmd.startsWith('planetary-')){
-    upgradeManifest?.open('ship');return;
-  }
-  if(cmd.startsWith('gear-')){upgradeManifest?.open('ground');return;}
+  if(cmd==='open-upgrades')return pirateBattle();
+  if(cmd==='use-ship'||cmd.startsWith('inspect-')||cmd.startsWith('gear-')||cmd.startsWith('planetary-')||cmd.startsWith('path-')||cmd.startsWith('variant-')||cmd==='confirm-selected-upgrade'&&r.mode!=='survey')return visitOutfitters();
   if(cmd==='yard-prev'||cmd==='yard-next'){browseYard(cmd==='yard-prev'?-1:1);return;}
   if(cmd==='yard-use'){chooseYard(yardIds[yardCard]);return;}
   if(cmd==='return-terminal'){roomMode('desk');renderRoomPanels();return;}
@@ -349,6 +348,7 @@ function roomAction(cmd,step){
   renderRoomPanels();
 }
 function roomFloor(x,z,level){
+  if(storeVisit)return shopFloor(x-storeX,z);
   if(yardRoom.environment)return premiumFloor(yardRoom,x,z,level);
   if(level<1 && Math.abs(x+1.1)<.9 && Math.abs(z-8.1)<.6)return null;
   const r=yardRoom,rect=r.layout.walkableAreas.filter(a=>a.type==='rect'&&x>=a.min[0]&&x<=a.max[0]&&z>=a.min[2]&&z<=a.max[2]&&a.min[1]<=level+.36);
@@ -405,9 +405,21 @@ function walkInRoom(seconds){
 function pressRoomRay(ray){
   if(!yardRoom.active)return;
   if(upgradeManifest?.press(ray))return;
-  const rows=yardRoom.screens.filter(r=>visibleUIObject(r.owner)&&(r.spec.command||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_DETAILS'||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_TITLE'&&yardRoom.mode==='upgrade'))));
+  const rows=(storeVisit?.screens||yardRoom.screens).filter(r=>visibleUIObject(r.owner)&&(r.spec.command||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_DETAILS'||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_TITLE'&&yardRoom.mode==='upgrade'))));
   const hit=ray.intersectObjects(rows.map(r=>r.mesh),true)[0];
-  const atlasHit=!tourHome && ray.intersectObjects(yardRoom.atlas?.targets || [],false)[0];
+  if(storeVisit){
+    const models=[...storeVisit.targets.values()].map(a=>a.holder);
+    const item=ray.intersectObjects(models,true)[0];
+    if(item && (!hit||item.distance<hit.distance)){
+      let obj=item.object;
+      while(obj && !obj.userData.command)obj=obj.parent;
+      if(obj && performance.now()-(yardRoom.lastPress||0)>300){
+        yardRoom.lastPress=performance.now();playUIClick();roomAction(obj.userData.command);
+      }
+      return;
+    }
+  }
+  const atlasHit=!storeVisit && !tourHome && ray.intersectObjects(yardRoom.atlas?.targets || [],false)[0];
   if(atlasHit && (!hit || atlasHit.distance<hit.distance)){
     if(performance.now()-(yardRoom.lastPress || 0)>250){yardRoom.lastPress=performance.now();pressUIButton(atlasHit.object);playUIClick();yardRoom.atlas.press(atlasHit);}
     return;
@@ -420,7 +432,7 @@ function pressRoomRay(ray){
     roomAction(terminalCommand(row.spec) || (row.spec.mesh.endsWith('_TITLE')?'near-path':'near-choice'),row.anchor.worldToLocal(hit.point.clone()).x<0?-1:1);return;
   }
   if(!world.scene.is('vr-mode')||yardRoom.launching||ray.ray.direction.y>=-.1)return;
-  if(yardRoom.environment){
+  if(storeVisit||yardRoom.environment){
     // Intersect the controller ray with the actual deck, including ramp heights.
     const point=new THREE.Vector3();
     for(let distance=.15;distance<=12;distance+=.1){
@@ -445,6 +457,7 @@ function enterRoom(){
   if(r.environment){const spawn=r.environment.anchors.player_spawn;
     rig.rotation.y=spawn.viewForwardGLTF?Math.atan2(-spawn.viewForwardGLTF[0],-spawn.viewForwardGLTF[2]):THREE.MathUtils.degToRad(spawn.yawDegrees||0);}
   r.atlas=new DiscoveryDesk(r);
+
   // Retire duplicate upgrade displays; every entrance opens the same manifest.
   if(r.nodes.has('upgrade-hologram'))r.nodes.get('upgrade-hologram').visible=false;
   for(const row of r.screens)if(['upgrade_terminal','crafting_terminal'].includes(row.spec.station))row.owner.visible=false;
@@ -479,12 +492,14 @@ function enterRoom(){
   if (!world.scene.is('vr-mode')) showWelcomeBriefing();
 }
 function leaveRoom(keepRoom=false){
+  exitOutfitters();
   endShipyardTour();
   rushBriefingSeen = true;
   upgradeManifest?.close();
   clearGearDisplay();
   const r=yardRoom;if(!r.active)return;
   for(const fn of r.off.splice(0))fn();for(const m of r.motion.values())m.mixer.stopAllAction();
+
   r.atlas?.close();r.atlas=null;
   r.active=false;r.root.visible=false;r.launching=false;r.doorOpen=false;dockShip();
   r.outside?.removeFromParent();r.outside=null;r.planet?.dispose();r.planet=null;r.planetKey='';
@@ -494,6 +509,7 @@ function leaveRoom(keepRoom=false){
 }
 function startRoomLaunch(direct){
   const r=yardRoom;if(tourHome||yardBusy||r.launching||buying||byId(direct?'survey-ship':'play-ship').disabled)return;
+  exitOutfitters();
     // Show flight instructions on the first guided flight
   if (!direct && !rushBriefingSeen && !world.scene.is('vr-mode')) {
 
@@ -572,7 +588,7 @@ function getTourTarget(room, target) {
   if (target === "yard") {
 
     const yardPanel = room.screens.find(
-      row => row.spec.command === "yard-use"
+      row => row.spec.command === "use-ship"
     );
 
     return yardPanel?.anchor;
@@ -622,7 +638,7 @@ function updateShipTerminalArrow(room) {
   const step = tourSteps[tourStep];
 
 
-  // Ship & Gear is a screen button
+  // Pirate Battle is a screen button
   if (step.target === "gear") {
 
     const gearButton =
@@ -777,6 +793,8 @@ function updateShipTerminalArrow(room) {
 
 function tickRoom(dt){
   const r=yardRoom;if(!r.active)return;
+  if(r.storagePanel)r.storagePanel.visible=world.scene.is('vr-mode');
+  r.chestArt?.userData.action?.getMixer().update(dt);
   r.atlas?.tick(dt);
   if(gearDisplay)tickGearDisplay(dt);
   for(const [id,m] of r.motion)if(r.nodes.get(id).visible)m.mixer.update(dt);
@@ -794,7 +812,7 @@ function tickRoom(dt){
     for(let i=0;i<steps;i++)walkInRoom(dt/steps);
   }
 
-  updateShipTerminalArrow(r);
+  if(storeVisit)tickExchange(dt);else updateShipTerminalArrow(r);
 
   if(r.part)r.part.rotation.y+=dt*.55;
   r.refresh=(r.refresh||0)-dt;if(r.refresh<=0){renderRoomPanels();r.refresh=.25;}

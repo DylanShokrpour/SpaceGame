@@ -201,10 +201,11 @@ class GameAudio {
     const level = !chaseActive && performance.now() < (this.duckUntil || 0) ? this.volume * 0.85 : this.volume;
     if(this.music.volume!==level)this.music.volume=level;
     const theme=typeof survey!=='undefined' && survey?.active ? survey.globe.theme.id : '';
-    const key=shipyardOpen?'lobby':worldMusic[theme] || 'space';
+    const key=shipyardOpen?(storeVisit?'exchange':'lobby'):worldMusic[theme] || 'space';
     if(this.current!==key) {
       this.stopLobby();this.music.pause();this.current=key;
-      if(key!=='lobby')this.music.src=key==='space'?'Space.mp3':`planet-art/original/public/music/${key}.mp3`;
+      if(key==='exchange')this.music.src='echobrainz-casino-funk-584685.mp3';
+      else if(key!=='lobby')this.music.src=key==='space'?'Space.mp3':`planet-art/original/public/music/${key}.mp3`;
     }
     if(!this.enabled || document.hidden || window.gamePaused) {this.stopLobby();this.music.pause();return;}
     if(key==='lobby') {this.music.pause();this.startLobby();}

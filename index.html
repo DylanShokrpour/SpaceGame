@@ -14,7 +14,7 @@
   <script src="./vendor/p5.min.js?v=20261209-physical-buttons"></script>
   <script src="./aframep5.js?v=20261209-physical-buttons"></script>
   <script src="./planet-registry.js?v=20261209-physical-buttons"></script>
-  <script src="./music.js?v=20261209-physical-buttons"></script>
+  <script src="./music.js?v=exchange"></script>
   <script src="./planet.js?v=rush-pace"></script>
   <script src="./planet-art/trees/tree-factory.js?v=20261209-physical-buttons"></script>
   <script src="./planet-art/flora/flora.js?v=20261209-physical-buttons"></script>
@@ -27,7 +27,14 @@
   <script src="./survey-terrain.js?v=20261209-physical-buttons"></script>
   <script src="./survey-dressing.js?v=20261209-physical-buttons"></script>
   <script src="./survey-lighting.js?v=20261209-physical-buttons"></script>
-  <script src="./exploration.js?v=outpost-feedback"></script>
+  <script src="./exploration.js?v=cargo"></script>
+  <script src="./cargo.js"></script>
+  <script src="./hotbar.js"></script>
+  <link rel="stylesheet" href="./hotbar.css">
+  <script src="./field-models.js"></script>
+  <script src="./exchange.js"></script>
+  <script src="./colossal.js"></script>
+  <script src="./orbital-patrol.js?v=cosmic-v2"></script>
   <script src="./modular-wildlife.js?v=20261209-physical-buttons"></script>
   <script src="./survey-wildlife.js?v=stable-wildlife-steering"></script>
   <script src="./survey-orbital-art.js?v=20261209-physical-buttons"></script>
@@ -41,7 +48,7 @@
   <script src="./wildlife-activity.js?v=20261209-physical-buttons"></script>
   <script src="./rush-crossing.js?v=rush-pace"></script>
   <script src="./rush-game.js?v=rush-pace"></script>
-  <script src="./sketch.js?v=outpost-feedback"></script>
+  <script src="./sketch.js?v=cosmic-v2"></script>
   <script src="./player-hud.js?v=field-survey"></script>
   <script src="./coin.js?v=rush-pace"></script>
   <script src="./coin-combo.js?v=20261209-physical-buttons"></script>
@@ -53,9 +60,9 @@
   <script src="./premium-yards.js?v=20261209-physical-buttons"></script>
   <script src="./asterline.js?v=hangar-pace"></script>
   <script src="./outposts.js?v=outpost-feedback"></script>
-  <script src="./shipyard.js?v=outpost-feedback"></script>
+  <script src="./shipyard.js?v=zero-glass"></script>
   <script src="./upgrade-manifest.js?v=ship-and-gear"></script>
-  <script src="./space-chase.js?v=rush-pace"></script>
+  <script src="./space-chase.js?v=cosmic-v2"></script>
   <script src="./pause-warp.js?v=outpost-feedback"></script>
   <link rel="stylesheet" href="./pilot-guide.css">
   <script src="./pilot-guide.js" defer></script>
@@ -278,11 +285,10 @@
           or preview a different ship design.
         </p>
 
-        <h3>Ship & Gear</h3>
+        <h3>Imperial Exchange</h3>
 
         <p>
-          Choose your active ship, preview upgrades and check
-          what materials you need to craft new equipment.
+          Select Shop at the terminal. Inspect a display, then confirm on the same sign. Stock changes after gameplay. Use I to organize your pack.
         </p>
 
         <h3>Discovery Atlas</h3>
@@ -313,18 +319,18 @@
 
   <main id="shipyard" hidden aria-labelledby="settings-title">
     <button id="close-yard-controls" type="button">Back to 3D hub</button>
-    <details><summary>Shipyard environments</summary><button id="yard-back" aria-label="Previous environment">Previous</button>
+    <details hidden><summary>Shipyard environments</summary><button id="yard-back" aria-label="Previous environment">Previous</button>
       <strong id="yard-name">Asterline</strong> <button id="yard-forward" aria-label="Next environment">Next</button>
       <img id="yard-preview" hidden width="248" alt="Selected shipyard preview"><span id="yard-price"></span>
       <button id="yard-tour" disabled>Preview shipyard</button> <button id="yard-equip">Use Asterline</button> <span id="yard-message" role="status"></span></details>
-    <button id="settings-upgrades" type="button">Open Ship &amp; Gear</button>
+    <button hidden id="settings-upgrades" type="button">Shop</button>
     <!-- Existing action bindings are shared with the manifest; they are not additional menus. -->
     <div hidden aria-hidden="true">
     <details><summary>Planetary upgrades</summary>
       <button id="planetary-prev">Previous</button> <button id="planetary-inspect">Inspect upgrade</button> <button id="planetary-next">Next</button>
       <button id="planetary-motion">Play next animation</button> <button id="planetary-host">Switch display ship</button> <span id="planetary-status" role="status"></span></details>
     <details><summary>Ground equipment</summary>
-      <p>On foot, left click to attack and hold right click to guard. Hold and release an attack to charge. Keys 1 and 2 cycle owned equipment. In VR, use the triggers and grip buttons.</p>
+      <p>On foot, left click to attack and hold right click to guard. Hold and release an attack to charge. Use 1–0 or the wheel to select a slot. Press I and select two slots to swap items. In VR, use the triggers and grip buttons.</p>
       <button id="gear-prev">Previous item</button> <button id="gear-show">Inspect in hangar</button> <button id="gear-next">Next item</button>
       <button id="gear-craft" disabled>Craft / equip</button> <button id="meteor-inspect">Inspect Meteor Bloom</button> <span id="gear-status" role="status"></span></details>
     </div>
@@ -342,9 +348,9 @@
         <ul>
           <li><strong>Generate another ship:</strong> Preview a new ship design.</li>
           <li><strong>Reroll paint:</strong> Try a different paint job.</li>
-          <li><strong>Coming soon.</strong> This is the save-design control.</li>
+          <li><strong>Shop.</strong> Visit the Imperial Exchange. Displays change after each run.</li>
           <li><strong>Active ship:</strong> Choose a ship from your fleet.</li>
-          <li><strong>Ship &amp; Gear.</strong> Choose an active ship or preview equipment and its cost.</li>
+          <li><strong>Pirate Battle.</strong> Enter a pirate chase directly.</li>
           <li><strong>Destination:</strong> Choose the type of planet to explore. You can leave Faction signal and World seed at their defaults for your first visit.</li>
         </ul>
       </details>
@@ -356,7 +362,7 @@
         <header><h2 id="ship-title">Atlas Courier</h2></header>
         <p id="ship-status" role="status">Loading shipyard…</p>
         <label>Active ship <select id="fleet-ship"></select></label>
-        <div class="yard-actions"><button id="reroll">Generate another ship</button><button id="paint">Reroll paint</button><button id="use-ship" disabled>Coming soon</button></div>
+        <div class="yard-actions"><button id="reroll">Generate another ship</button><button id="paint">Reroll paint</button><button id="use-ship">Shop</button></div>
         <fieldset class="survey-selection">
           <legend>Planet survey</legend>
           <label>Destination<select id="survey-world"></select></label>
@@ -397,6 +403,7 @@
     <p id="survey-warning" hidden></p>
     <div id="survey-buttons">
       <button id="survey-action" type="button" aria-keyshortcuts="E" data-shortcut="E"></button>
+      <button id="survey-pack" type="button" hidden aria-keyshortcuts="I" data-shortcut="I">Inventory</button>
       <button id="survey-foot" type="button" aria-keyshortcuts="F" data-shortcut="F">Explore on foot</button>
       <button id="survey-exit" type="button" aria-keyshortcuts="Q" data-shortcut="Q"></button>
     </div>

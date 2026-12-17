@@ -86,7 +86,7 @@ async function prepareRun() {
     changeProgress(()=>true).catch(console.warn); // Migrate achievement status, without retroactive rewards.
     createStars();
     prepareSurveyChart();
-    groundInputs();
+    groundInputs();setupBelt();
     byId('return-yard').onclick = openShipyard;
     gameReady = true;
     await openShipyard();
@@ -99,12 +99,15 @@ async function prepareRun() {
 
 function draw() {
   if (!gameReady) return; // setup may still be waiting for A-Frame or assets.
+  drawBelt();
   if (updatePauseAndWarp()) {
     byId('survey-hud').hidden = true;
     byId('flight-notices').hidden = true;
     vrPanel.visible = false;
     return;
   }
+  if(document.querySelector('dialog.cargo[open]'))return;
+  orbitalTick(Math.min(deltaTime/1000,.05));
   gameAudio?.tick();
   tickButtonPresses(Math.min(deltaTime/1000,.05));
   upgradeManifest?.tick(Math.min(deltaTime/1000,.05));
@@ -131,7 +134,7 @@ function draw() {
 }
 
 function keyPressed(event) {
-  if (shipyardOpen || !ship || event?.repeat) return;
+  if (shipyardOpen || !ship || event?.repeat || document.querySelector('dialog.cargo[open]')) return;
   if (gamePaused || warp) return; // Jack: no game keys while paused or jumping (Esc: see pause-warp.js)
   if (chaseActive) return; // Jack: no landing in the middle of a pirate chase
   if (key.toLowerCase() === 'p') testChase(); // Jack: P = start a pirate chase (testing)
@@ -169,9 +172,9 @@ function loadProgress() {
     clean.flowerSteps = Number(data.flowerSteps) || 0;
     clean.ownedUpgrades = data.ownedUpgrades || {};
     clean.equippedUpgrades = data.equippedUpgrades || {};
-    clean.groundOwned = {...data.groundOwned,[STARTER_SURVEY_WEAPON]:true};
-    clean.groundSlots = {...data.groundSlots,right:data.groundSlots?.right || STARTER_SURVEY_WEAPON};
-    return {...data,...clean};
+    clean.groundOwned = {...data.groundOwned};
+    clean.groundSlots = {...data.groundSlots};
+    return prepareCargo({...data,...clean});
   } catch {
     return { ...progress };
   }
@@ -403,6 +406,52 @@ function updateHud() {
     vrCanvas.rect(264,8,240*survey.playerHealth/SURVEY_SUIT_HEALTH,4);
   }
   vrPanel.material.map.needsUpdate = true;
+}
+
+// Draw behind the existing atmosphere and stars. Only the viewer's rotation
+// enters the transform, so neither eye can approach the panorama.
+let cosmicSky;
+function showCosmicSky(visible) {
+  if (!cosmicSky && visible) {
+    const scene = world.scene;
+    const lightweight = scene.is('vr-mode') || AFRAME.utils.device.isMobile() ||
+      AFRAME.utils.device.checkHeadsetConnected() || scene.renderer.capabilities.maxTextureSize < 4096;
+    const size = lightweight ? 2048 : 4096;
+    const texture = new THREE.TextureLoader().load(
+      './assets/Planet-Parade-Cosmic-Sky-' + size + '.webp',
+      () => { cosmicSky.visible = !shipyardOpen; },
+      undefined, error => console.warn('Using the star field alone', error)
+    );
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.ClampToEdgeWrapping;
+    const material = new THREE.ShaderMaterial({
+      uniforms: { panorama: { value: texture } },
+      side: THREE.BackSide, depthTest: false, depthWrite: false, toneMapped: false,
+      vertexShader: `
+        varying vec2 skyUV;
+        void main() {
+          skyUV = vec2(1.0 - uv.x, uv.y);
+          vec3 direction = vec3(position.z, position.y, -position.x);
+          vec4 clip = projectionMatrix * vec4(mat3(viewMatrix) * direction, 1.0);
+          gl_Position = clip.xyww;
+        }`,
+      fragmentShader: `
+        uniform sampler2D panorama;
+        varying vec2 skyUV;
+        void main() {
+          gl_FragColor = texture2D(panorama, skyUV);
+          #include <colorspace_fragment>
+        }`
+    });
+    cosmicSky = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), material);
+    cosmicSky.name = 'Cosmic Sky';
+    cosmicSky.frustumCulled = false;
+    cosmicSky.raycast = () => {};
+    cosmicSky.renderOrder = -2000;
+    scene.object3D.add(cosmicSky);
+  }
+  if (cosmicSky) cosmicSky.visible = visible && !!cosmicSky.material.uniforms.panorama.value.image;
 }
 
 function createStars() {

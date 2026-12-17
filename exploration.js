@@ -67,7 +67,8 @@ async function changeProgress(edit){
     const previousShips=new Set(Object.keys(saved.blueprintShips || {}));
     const won=!!saved.finalVictory;
     const result=edit(saved);
-    if(result===false) return false;
+    if(result===false || cargoRows(saved).length>cargoLimits.slots) return false;
+    syncPack(saved);
     const discoveries=rewardNewDiscoveries(saved,before);
     const achievements=unlockAchievements(saved);
     storeItem(SAVE_KEY,saved);
@@ -134,7 +135,8 @@ const resourceArtwork={
 };
 const resourceTemplates=new Map();
 function addResourceArt(marker,id){
-  const url=resourceArtwork[id];
+  const ore=id.startsWith('ore');
+  const url=ore?fieldArt.ore.url:fieldArt.collectibles[id]?.url || resourceArtwork[id];
   if(!url)return;
   if(!resourceTemplates.has(id))resourceTemplates.set(id,shipLoader.loadAsync(url).then(asset=>{
     const box=new THREE.Box3().setFromObject(asset.scene);
@@ -145,7 +147,23 @@ function addResourceArt(marker,id){
   }).catch(error=>{console.warn('Resource model unavailable',url,error);return null;}));
   resourceTemplates.get(id).then(template=>{
     if(!template || !marker.parent)return;
+    const spec=ore?fieldArt.ore:fieldArt.collectibles[id];
     marker.userData.art=template.clone(true);
+    if(spec){
+      marker.scale.setScalar(1);
+      marker.userData.art.position.fromArray(spec.position||[0,0,0]);
+      marker.userData.art.rotation.fromArray(spec.rotation||[0,0,0]);
+      marker.userData.art.scale.multiplyScalar(spec.scale||1);
+    }
+    if(ore){
+      marker.children.forEach(c=>c.visible=false);
+      marker.userData.art.traverse(o=>{
+        if(o.material && fieldArt.ore.mineral.test(o.material.name)){
+          o.material=o.material.clone();o.material.color.setHex(resourceTypes[id][2]);
+          o.userData.oreTint=true;
+        }
+      });
+    }
     marker.add(marker.userData.art);
     marker.material.visible=false;
   });
@@ -177,14 +195,20 @@ class SurveyResources {
       const key=[g.theme.id,g.code,side,i,j].join('/');
       if(progress.harvested[key] || wildlifeDraw(key,'density')>.48)continue;
       wanted.add(key);
-      if(this.nodes.has(key))continue;
+      const existing=this.nodes.get(key);
+      if(existing){
+        existing.mesh.position.setLength(g.radius+f.terrain.ground(existing.n)+.40);
+        continue;
+      }
       const n=SurveyGeography.onFace(side,coord(i,.15+.7*wildlifeDraw(key,'x')),coord(j,.15+.7*wildlifeDraw(key,'y')));
-      const sample=g.sample(n),id=resourceForSite(g,n,sample,wildlifeDraw(key,'kind'));
+      const sample=g.sample(n),id=oreSite(f,n,key)?'ore'+g.theme.id:resourceForSite(g,n,sample,wildlifeDraw(key,'kind'));
       if(!id)continue;
-      const mesh=resourceMesh(id);
+      const mesh=id.startsWith('ore')?oreRock(id):resourceMesh(id);
       mesh.position.copy(n).multiplyScalar(g.radius+f.terrain.ground(n)+.40);
       mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),n);
-      f.root.add(mesh);addResourceArt(mesh,id);this.nodes.set(key,{key,id,n,mesh});
+      f.root.add(mesh);
+      const node={key,id,n,mesh};this.nodes.set(key,node);
+      node.ready=fitFieldPickup(node).catch(console.warn);
     }
     for(const [key,node] of this.nodes)if(!wanted.has(key))this.remove(node);
   }
@@ -196,15 +220,26 @@ class SurveyResources {
     let range=4+equipmentTier('cockpit-tech');
     const floor=this.flight.floor(this.flight.normal);
     for(const node of this.nodes.values()){
+      node.mixer?.update(dt);
       const lateral=node.n.distanceTo(this.flight.normal)*this.flight.globe.radius;
       const height=node.mesh.position.length()-this.flight.globe.radius-floor;
       const distance=Math.hypot(lateral,height);
       if(distance<range){range=distance;this.nearest=node;}
     }
   }
-  async harvest(){
+  async harvest(contact=false){
     const node=this.nearest;
     if(!node || this.busy)return;
+    const mining=node.id.startsWith('ore');
+    const hand=groundCombat?.hands.right;
+    if(mining && !contact && hand?.tool?.userData.action && !hand.vr && progress.groundSlots.right==='pickaxe'){
+      if(hand.contact || performance.now()<hand.nextSwing)return;
+      const spec=fieldModels.get('pulsebore-pickaxe').animationGuidance[0];
+      hand.nextSwing=performance.now()+spec.durationSeconds*1000;
+      hand.contact={resources:this,node,time:spec.suggestedImpactCueSeconds};
+      playFieldClip(hand.tool);return;
+    }
+    if(mining && !strikeOre(node))return;
     this.busy=true;
     try{
       const gained=await changeProgress(saved=>{
@@ -215,16 +250,18 @@ class SurveyResources {
         records[node.id]??={id:node.id,name:resourceTypes[node.id][0],planet:id};
         const planet=saved.atlas.planet?.[id];
         if(planet && !planet.resources.includes(node.id))planet.resources.push(node.id);
-        const yieldCount=1+(saved.equippedUpgrades.cargo?.tier || 0);
+        const yieldCount=mining?2:1+(saved.equippedUpgrades.cargo?.tier || 0);
         saved.materials[node.id]=(saved.materials[node.id]||0)+yieldCount;
         return yieldCount;
       });
+      if(!gained && !progress.harvested[node.key]){notifySurvey('Inventory full • deposit items at the hub');return;}
+      if(gained && mining && node.mesh.parent)breakMineral(node);
       if(gained){this.flight.landedVisit=true;chaseCargo++;playPickup();notifySurvey('+'+gained+' '+resourceTypes[node.id][0]);}
       this.remove(node);
     }catch(e){notifySurvey('Collection could not be saved');}
     finally{this.busy=false;}
   }
-  remove(node){if(!this.nodes.delete(node.key))return;node.mesh.userData.art?.removeFromParent();releaseAssembly(node.mesh);if(this.nearest===node)this.nearest=null;}
+  remove(node){if(!this.nodes.delete(node.key))return;node.mesh.userData.art?.traverse(o=>{if(o.userData.oreTint)o.material.dispose();});node.mesh.userData.art?.removeFromParent();releaseAssembly(node.mesh);if(this.nearest===node)this.nearest=null;}
   clear(){for(const n of this.nodes.values())this.remove(n);this.timer=0;this.nearest=null;}
 }
 // A small socket-mounted botanical prototype until an authored Hullflower module is available.

@@ -79,9 +79,7 @@ class SurfaceOutpost {
     this.requestedFaction = byId('survey-faction')?.value || '';
     if(this.requestedFaction)this.key += '/faction/' + this.requestedFaction;
   }
-  async prepare() {
-    const [art, loot, soldiers, combat] = await readOutposts();
-    if (this.flight.closed) return;
+  chooseLayout(art) {
     const g = this.globe;
     // Preferred regions can be a named world family or a terrain type within one.
     const regions=new Set([g.theme.name]);
@@ -92,7 +90,13 @@ class SurfaceOutpost {
     if(g.theme.id==='AlienWilderness')regions.add('Crystal regions');
     const layouts=art.layouts.filter(l=>this.requestedFaction ? l.factionId===this.requestedFaction : l.terrain.preferredBiomes.some(b=>regions.has(b)));
     const storedLayout=progress.outpostLayouts?.[this.key];
-    this.layout=art.layouts.find(l=>l.id===storedLayout) || layouts[g.seed%layouts.length];
+    return art.layouts.find(l=>l.id===storedLayout) || layouts[g.seed%layouts.length];
+  }
+  async prepare() {
+    const [art, loot, soldiers, combat] = await readOutposts();
+    if (this.flight.closed) return;
+    const g=this.globe;
+    this.layout=this.chooseLayout(art);
     if(!this.layout)return;
     const legacySite=progress.outpostSites?.[this.key] && !progress.outpostVersions?.[this.key];
     if(!legacySite)this.layout=expandOutpost(this.layout,art.models,g.seed);
@@ -550,6 +554,7 @@ class SurfaceOutpost {
           reward=Object.keys(resourceTypes).find(k=>resourceTypes[k][1].includes(this.globe.theme.name.replace(/^The /,''))) || 'ancientMineral';
           count=payout.materials;
           save.materials[reward]=(save.materials[reward]||0)+count;
+          if(cargoRows(save).length>cargoLimits.slots)return false;
         }else{
           save.blueprintShips??={};
           const pool=this.loot.blueprints.filter(b=>b.shipId!=='celestial-sovereign' && !save.blueprintShips[b.shipId]);
@@ -562,7 +567,7 @@ class SurfaceOutpost {
         save.totalCoins+=payout.coins;
         return {reward,count,coins:payout.coins};
       });
-      if(!salvage){this.notice='Salvage already recovered';return;}
+      if(!salvage){this.notice=progress.outpostClaims?.[this.key]?'Salvage already recovered':'Check inventory space';return;}
       const {reward,count,coins,victory}=salvage;
       this.recovered=true;
       if(victory)this.victoryRun=false;

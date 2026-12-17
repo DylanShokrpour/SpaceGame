@@ -37,18 +37,22 @@ function gearLabel(){
 async function craftGround(){
   const item=gearData?.items[gearIndex];
   if(gearDisplay?.item!==item || !item || tourHome || yardBusy || !yardRoom.active || yardRoom.launching)return;
+  return purchaseGear(item);
+}
+async function purchaseGear(item){
   const {resource,count,price}=gearRecipe(item);
   const result=await changeProgress(save=>{
     save.groundOwned??={};save.groundSlots??={};
     if(!save.groundOwned[item.id]){
-      if(!resource || save.totalCoins<price || (save.materials[resource]||0)<count)return false;
+      if(save.chest.groundOwned[item.id] || !resource || save.totalCoins<price || (save.materials[resource]||0)<count)return false;
       save.totalCoins-=price;save.materials[resource]-=count;save.groundOwned[item.id]=true;
     }
-    save.groundSlots[gearSlot(item)]=item.id;return true;
+    if(cargoRows(save).length>cargoLimits.slots)return false;
+    return selectPack(save,packSlots(save).findIndex(r=>r?.id===item.id));
   });
-  gearNotice=result?'Equipped':'More coins or materials needed';
+  gearNotice=result?'Equipped':progress.chest.groundOwned[item.id]?'Retrieve from storage':'Check inventory space, coins and materials';
   byId('gear-status').textContent=result?'Equipped '+item.name:'More coins or materials needed';
-  shopControls();if(yardRoom.active)renderRoomPanels();
+  shopControls();if(yardRoom.active)renderRoomPanels();return result;
 }
 async function gearModel(row){
   const path=new URL(row.glb,gearBase).href;

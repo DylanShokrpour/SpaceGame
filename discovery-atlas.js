@@ -204,6 +204,11 @@ class DiscoveryDesk{
     this.texture.needsUpdate=true;
   }
   async previewSpecies(row,version){
+    if(row.appearance?.giant){
+      const spec=fieldArt.giants[row.appearance.giant];
+      if(spec)return this.previewCosmic({model:new URL(spec.url,document.baseURI).href,clip:spec.idle||spec.clip},version);
+      return;
+    }
     const catalog=await loadWildlifeCatalog();
     const species=row.appearance,rig=discoveryRig(catalog,species);
     if(!rig)throw Error("Unavailable saved wildlife "+species.profileId);
@@ -219,7 +224,7 @@ class DiscoveryDesk{
     const asset=await acquireWildlife(path);
     if(version!==this.version){releaseWildlife(path);return;}
     const model=wildlifeModel(asset,{parts:{}},{materialRegions:[]},{},1);
-    this.mountActor(model,path,'Idle');
+    this.mountActor(model,path,row.clip||'Idle');
   }
   mountActor(model,path,idle){
     model.path=path;this.animal=model;
