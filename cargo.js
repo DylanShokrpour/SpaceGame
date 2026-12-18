@@ -174,7 +174,11 @@ function miningTool(hand,vr){
     const part=new THREE.Mesh(new THREE.BoxGeometry(w,h,.04),new THREE.MeshStandardMaterial({color}));
     part.position.y=y;fallback.add(part);
   }
-  if(!vr)mount.position.set(.26,-.32,-.56);
+  if(!vr){
+    mount.scale.setScalar(.72);
+    mount.position.set(.32,-.38,-.59);
+    mount.rotation.set(-.26,-.24,-.15);
+  }
   (vr?world.camera.rightHand:world.camera.cameraEl).object3D.add(mount);
   fieldReady.then(()=>{if(mount.parent)attachFieldArt(mount,fieldArt.pickaxe,fallback);});
 }
@@ -183,7 +187,15 @@ function tickMining(h,dt){
   h.tool.userData.action?.getMixer().update(dt);
   if(h.vr){sweepPick(h,dt);return;}
   if(h.tool.userData.action){
-    h.tool.rotation.x=-.35;
+    const action=h.tool.userData.action;
+    const t=action.isRunning()?action.time:0;
+    // The GLB handles wrist rotation. Guide the grip in toward the reticle
+    // at impact, then ease it back out of the player's line of sight.
+    const arc=(a,b)=>THREE.MathUtils.smoothstep(t,a,b);
+    const wind=arc(0,.2)-arc(.2,.36);
+    const hit=arc(.2,.365)-arc(.4,.79);
+    h.tool.position.set(.32+.035*wind-.17*hit,-.38+.075*wind+.14*hit,-.59+.06*wind-.19*hit);
+    h.tool.rotation.set(-.26+.26*hit,-.24+.45*hit,-.15+.21*hit);
     if(h.contact && h.tool.userData.action.time>=h.contact.time){
       const {resources,node}=h.contact;h.contact=null;
       if(node===resources.nearest && progress.groundSlots.right==='pickaxe')resources.harvest(true);

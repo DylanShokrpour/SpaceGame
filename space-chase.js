@@ -4,9 +4,7 @@
 //   2. chase: planets and coins disappear, the ship speeds up through an asteroid field
 //      (shoot the rocks in your way or lose health), pirates catch up from behind,
 //      fly beside the ship and fire glowing shots at it.
-//      The closest asteroid ahead gets a red ring.
-//      Tap SPACE to fire a Star Wars style blaster bolt. Bolts aim at the ringed asteroid;
-//      with no ring they fly straight ahead. Bolts hit any asteroid or pirate they touch.
+//      Hold Space to fire the same forward cannon used on the main course.
 //   3. escape: the ship slows down, the camera eases back into the cockpit
 // More materials collected on planets = more pirates next time.
 // Shapes use Professor Kapp's aframep5 library (Box, Cone, Dodecahedron, ...) like in class.
@@ -21,8 +19,11 @@ let CHASE_BOOST = 10;           // extra forward speed in the middle of the chas
 let MAX_PIRATES = 4;
 let CHARGE_TIME = 0.95;           // pirate nose glows this long before each shot
 let SHOT_SPEED = 32;            // pirate shot speed (m/s), as the player sees it (on top of the ship's own speed)
-let FIRE_RATE = 0.12;           // seconds between two shots while SPACE is held down
-let BOLT_SPEED = 120;           // blaster bolt speed (m/s), as the player sees it (on top of the ship's own speed)
+// Jack: the chase keeps its own laser (red bolts + red ring). Dylan's forward cannon (flight-cannon.js)
+// uses FIRE_RATE and BOLT_SPEED below everywhere else.
+let CHASE_FIRE_RATE = 0.12;     // seconds between two chase shots while SPACE is held down
+let CHASE_BOLT_SPEED = 120;     // chase bolt speed (m/s), as the player sees it (on top of the ship's own speed)
+const FIRE_RATE=.17, BOLT_SPEED=110;
 let ASTEROID_MIN_DISTANCE = 55;  // how far ahead new asteroids appear (m)
 let ASTEROID_MAX_DISTANCE = 75;
 let FIRST_CHASE_MIN = 350;      // the first chase happens somewhere between these distances (m)
@@ -221,6 +222,7 @@ function startChase(pirateCount) {
   if (chaseActive == true) {
     return;
   }
+  cannon.clear(true);
   chaseActive = true;
   chaseTimer = 0;
 
@@ -257,9 +259,7 @@ function startChase(pirateCount) {
 // escaped = true when the player survived
 function endChase(escaped) {
   chaseActive = false;
-  for (let i = 0; i < bolts.length; i++) {
-    bolts[i].shape.remove();
-  }
+  cannon.clear(true);
   for (let i = 0; i < asteroids.length; i++) {
     asteroids[i].remove();
   }
@@ -278,7 +278,6 @@ function endChase(escaped) {
   }
   warningShots = [];
   piratesToCome = 0;
-  bolts = [];
   currentTarget = null;
   if (targetRing) {
     targetRing.hide();
@@ -321,6 +320,7 @@ function endChase(escaped) {
 // hide / show planets, coins and the nearby survey planet during the chase
 // game over / shipyard: stop everything and put the camera back in the cockpit right away
 function stopChaseNow() {
+  cannon.clear();
   if (chaseActive == true) {
     endChase(false);
   }
@@ -356,7 +356,7 @@ function makeChaseBanner() {
   }
   chaseBanner = createDiv('');
   chaseBanner.style('position', 'fixed');
-  chaseBanner.style('top', '60px');
+  chaseBanner.style('top', '88px');    // Dylan: moved down to make room for the new HUD
   chaseBanner.style('width', '100%');
   chaseBanner.style('text-align', 'center');
   chaseBanner.style('color', 'rgb(255, 90, 90)');
@@ -382,6 +382,7 @@ function updateChase(seconds) {
 
   if (chaseActive == false) {
     checkForChase();
+    if(!chaseActive)cannon.tick(seconds);
     return;
   }
 
@@ -416,10 +417,10 @@ function updateChase(seconds) {
   speedBoost(seconds);
   applyKnockback(seconds);
   updateShake(seconds);
-  updateShooting(seconds);
+  updateShooting(seconds);        // Jack: in the chase SPACE fires the red chase laser at the ringed target
   spawnAsteroids(seconds);
   updateTarget();
-  updateBolts(seconds);
+  updateChaseBolts(seconds);
   updateAsteroids(seconds);
   updatePirates(seconds);
   updateShots(seconds);
@@ -441,7 +442,8 @@ function checkForChase() {
     chaseRun = ship;
     nextChaseDistance = random(FIRST_CHASE_MIN, FIRST_CHASE_MAX);
   }
-  // wait if another space event is happening
+  // Avoid overlapping an active wildlife encounter.
+  if (patrol instanceof LeviathanEncounter && !patrol.closed) return;
   if (spaceEvent) {
     return;
   }
@@ -616,9 +618,9 @@ function updateShooting(seconds) {
   shootCooldown -= seconds;
   let spaceDown = keyIsDown('Space') || battleTrigger;
   battleTrigger=false;
-  // hold SPACE to keep firing: one shot every FIRE_RATE seconds
+  // hold SPACE to keep firing: one shot every CHASE_FIRE_RATE seconds
   if (spaceDown && shootCooldown <= 0) {
-    shootCooldown = FIRE_RATE;
+    shootCooldown = CHASE_FIRE_RATE;
     // bolts leave from the left and right cannon, one after the other
     let side = 0.6;
     if (bolts.length % 2 == 0) {
@@ -634,7 +636,7 @@ function updateShooting(seconds) {
     let aimZ = z - 60;
     if (currentTarget != null) {
       let d = dist(x, y, z, currentTarget.getX(), currentTarget.getY(), currentTarget.getZ());
-      let travelTime = d / BOLT_SPEED;
+      let travelTime = d / CHASE_BOLT_SPEED;
       aimX = currentTarget.getX();
       aimY = currentTarget.getY();
       // the bolt moves with the ship, so lead by how fast the target closes in on the ship
@@ -642,7 +644,7 @@ function updateShooting(seconds) {
       let closing = currentTarget instanceof Asteroid ? currentTarget.speed + shipSpeed() : 0;
       aimZ = currentTarget.getZ() + closing * travelTime;
     }
-    bolts.push(new Bolt(x, y, z, aimX, aimY, aimZ));
+    bolts.push(new ChaseBolt(x, y, z, aimX, aimY, aimZ));
     playLaser(1);   // Star Wars style laser sound (see playLaser)
   }
 }
@@ -650,7 +652,7 @@ function updateShooting(seconds) {
 // move bolts and check what they hit
 // bolts are fast, so each frame is split into 4 small steps (otherwise a bolt
 // could jump right over a small asteroid between two frames)
-function updateBolts(seconds) {
+function updateChaseBolts(seconds) {   // Jack: renamed, flight-cannon.js has its own updateBolts
   for (let i = bolts.length - 1; i >= 0; i--) {
     let b = bolts[i];
     let hit = false;
@@ -661,8 +663,7 @@ function updateBolts(seconds) {
       }
     }
     if (hit == true || b.isGone()) {
-      // TODO: small spark where it hit
-      b.shape.remove();
+      b.remove();
       bolts.splice(i, 1);
     }
   }
@@ -682,7 +683,8 @@ function boltHits(b) {
       // push along the bolt's path at the spot it hit, so the rock also spins;
       // the same push sends a pebble flying but barely moves a boulder
       let speed = sqrt(b.vx * b.vx + b.vy * b.vy + b.vz * b.vz);
-      a.shape.applyImpulse(b.vx / speed * BOLT_PUSH, b.vy / speed * BOLT_PUSH, b.vz / speed * BOLT_PUSH,
+      if(a.drift)a.drift.addScaledVector(b.velocity,BOLT_PUSH/(speed*a.mass));
+      else a.shape.applyImpulse(b.vx / speed * BOLT_PUSH, b.vy / speed * BOLT_PUSH, b.vz / speed * BOLT_PUSH,
                            { x: b.getX(), y: b.getY(), z: b.getZ() });
       return true;
     }
@@ -1006,14 +1008,15 @@ function updateShots(seconds) {
 // classes
 // =====================================================
 
-// the player's blaster bolt: a short glowing streak that flies in a straight line
-class Bolt {
+// the player's blaster bolt in the chase: a short red laser that flies in a straight line
+// (Jack: renamed from Bolt, because Dylan's flight-cannon.js has its own class Bolt)
+class ChaseBolt {
   constructor(x, y, z, aimX, aimY, aimZ) {
     this.life = 1.2;
     let direction = createVector(aimX - x, aimY - y, aimZ - z);
-    direction.setMag(BOLT_SPEED);
+    direction.setMag(CHASE_BOLT_SPEED);
     // fired from a moving ship, the bolt keeps the ship's forward speed too,
-    // so it always pulls away at BOLT_SPEED instead of looking slow next to the ship
+    // so it always pulls away at CHASE_BOLT_SPEED instead of looking slow next to the ship
     this.vx = direction.x;
     this.vy = direction.y;
     this.vz = direction.z - shipSpeed();
@@ -1032,6 +1035,11 @@ class Bolt {
 
   isGone() {
     return this.life <= 0;
+  }
+
+  // Dylan's cannon.clear() removes every bolt with remove()
+  remove() {
+    this.shape.remove();
   }
 }
 
@@ -1598,7 +1606,9 @@ class Pirate {
       this.enter(seconds);
     } else {
       // where the pirate wants to be: beside the player, a bit ahead
-      let targetX = ship.position.x + this.offsetX;
+      // Dylan: pirates cut across the forward guns before peeling back to the flank
+      let sweep = 0.6 + 0.52 * Math.cos(chaseTimer * 1.24 + this.offsetZ * 0.35);
+      let targetX = ship.position.x + this.offsetX * sweep;
       let targetY = ship.position.y + this.offsetY;
       let targetZ = ship.position.z + this.offsetZ;
 

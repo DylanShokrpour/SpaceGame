@@ -19,8 +19,15 @@ class SurveyFlight {
     this.resources=new SurveyResources(this);
     this.outpost=new SurfaceOutpost(this);
     this.encounterDistance=encounterDistance;
-    this.orbitScale=19/this.globe.radius;
-    this.orbitPosition=new THREE.Vector3(launchPosition.x+27,launchPosition.y+8,launchPosition.z-encounterDistance);
+    const orbitRadius=19;
+    this.orbitScale=orbitRadius/this.globe.radius;
+    // Reserve the whole lane before any GLBs load. Allow 20% for relief and
+    // clouds. Animated parts can extend another five metres beyond the
+    // initial model bounds, so leave that much again as an open gap.
+    const trackEdge=RUSH_BOUNDS.drift+RUSH_BOUNDS.maxRadius*RUSH_BOUNDS.maxModelFit;
+    const animationReach=5, clearGap=5;
+    const offset=trackEdge+orbitRadius*1.2+animationReach+clearGap;
+    this.orbitPosition=new THREE.Vector3(launchPosition.x+offset,launchPosition.y+8,launchPosition.z-encounterDistance);
     this.normal=this.globe.spawn.clone();
     this.forward=this.globe.forward.clone();
     this.orbitRotation=SurveyGeography.frame(this.normal,this.forward).invert()
@@ -61,6 +68,10 @@ class SurveyFlight {
     this.root.add(this.shell);
     this.sky=new THREE.Mesh(new THREE.SphereGeometry(500,32,20),new THREE.ShaderMaterial({
       side:THREE.BackSide,depthTest:false,depthWrite:false,
+      // Stay in the opaque render queue between the panorama and terrain.
+      // Fade the atmosphere over the active sky without covering foreground objects.
+      blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,
+      blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.OneFactor,
       uniforms:{night:{value:profile.night},haze:{value:new THREE.Color(profile.haze)},sunTint:{value:new THREE.Color(profile.sun)},sunDirection:{value:profile.direction.clone()},sky:{value:sky},air:{value:0},underwater:{value:0},water:{value:new THREE.Color(this.globe.palette.water)}},
       vertexShader:`varying vec3 direction;void main(){direction=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:`
@@ -77,7 +88,7 @@ class SurveyFlight {
           float star=step(.997,fract(sin(dot(starCell,vec3(12.989,38.23,71.39)))*43758.5));
           atmosphere+=vec3(.58,.74,1.)*star*night*smoothstep(.02,.4,d.y)*.6;
           vec3 submerged=mix(water*.15,water*1.25,max(d.y,0.));
-          gl_FragColor=vec4(mix(atmosphere*air,submerged,underwater),1.);
+          gl_FragColor=vec4(mix(atmosphere,submerged,underwater),max(air,underwater));
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`
@@ -150,6 +161,7 @@ class SurveyFlight {
   async begin() {
     if(this.active || !ship.health) return;
     if(spaceEvent){spaceEvent.close();spaceEvent=null;nextPhenomenon=ship.distance+eventCooldown.minimum;}
+    cannon.clear();
     this.mode='preparing';
     const eye=this.orbitalEye();
     const gaze=world.scene.camera.getWorldDirection(new THREE.Vector3()).applyQuaternion(this.orbitRotation.clone().invert());
@@ -165,6 +177,7 @@ class SurveyFlight {
     if(!this.closed && this.mode==='preparing') this.enterSurface();
   }
   enterSurface() {
+    this.wildlife.planClearing();
     this.mode='entry';
     this.resetMotion();
     recordSurvey(this,'Surveyed');
@@ -178,6 +191,8 @@ class SurveyFlight {
     this.oldFog=this.scene.fog;
     const p=this.lighting, renderer=world.scene.renderer;
     this.fog=new THREE.FogExp2(p.haze,p.fog);
+    this.sky.material.uniforms.air.value=0;
+    this.sky.material.uniforms.underwater.value=0;
     this.sky.visible=true;
     this.previousRender={tone:renderer.toneMapping,exposure:renderer.toneMappingExposure,
       shadows:renderer.shadowMap.enabled,type:renderer.shadowMap.type};

@@ -449,14 +449,60 @@ function pressRoomRay(ray){
     if(floor!==null&&Math.abs(floor-level)<.36){teleportInRoom(point.x,point.z,level);return;}
   }
 }
+function hangarRecords(room){
+  const header=room.layout.collisions.find(c=>c.role==='portalHeader' && c.assetInstance===room.layout.launchPolicy?.doorAssetInstance);
+  if(!header || room.environment)return;
+  const distance=Math.max(progress.bestDistance,progress.feedbackStats?.distance||0);
+  const rank=Math.min(rushStage(distance),RUSH_WORLDS.length-1);
+  const sky=rushWorld(rank);
+  if(!room.records){
+    const canvas=document.createElement('canvas');
+    canvas.width=1536;canvas.height=256;
+    const texture=new THREE.CanvasTexture(canvas);
+    texture.colorSpace=THREE.SRGBColorSpace;
+    const width=header.size[0]*.96;
+    const panel=new THREE.Mesh(new THREE.PlaneGeometry(width,width/6),
+      new THREE.MeshBasicMaterial({map:texture,toneMapped:false}));
+    panel.position.fromArray(header.center);
+    panel.position.y+=header.size[1]/2+width/12;
+    panel.position.z+=header.size[2]/2+.18;
+    room.root.add(panel);
+    room.records={texture,canvas};
+  }
+  const {texture,canvas}=room.records,c=canvas.getContext('2d');
+  const paint=image=>{
+    if(room.records.image!==image)return;
+    c.fillStyle='#071329';c.fillRect(0,0,1536,256);
+    if(image?.naturalWidth){c.globalAlpha=.56;c.drawImage(image,0,-256,1536,768);c.globalAlpha=1;}
+    c.strokeStyle='#58e7ed';c.lineWidth=6;c.strokeRect(4,4,1528,248);
+    c.fillStyle='#62c2d8';c.fillRect(562,40,3,176);
+    c.textAlign='center';
+    for(const [x,label,value,width] of [[282,'BEST SCORE',progress.highScore.toLocaleString(),495],
+      [1050,'FURTHEST WORLD   /   0'+(rank+1)+' OF 05',sky.name,870]]){
+      c.font='bold 48px sans-serif';c.fillStyle='#8af5ff';c.fillText(label,x,76);
+      c.font='bold 103px sans-serif';c.fillStyle=x===282?'#ffe08d':'#ffffff';c.fillText(value,x,193,width);
+    }
+    texture.needsUpdate=true;
+  };
+  const image=room.records.image=new Image();
+  paint(image);
+  image.onload=()=>paint(image);
+  image.src='./assets/Planet-Parade-'+sky.name.replaceAll(' ','-')+'-2048.webp';
+}
 function enterRoom(){
   const r=yardRoom;if(r.active)return;
+  // Keep the last flight outside the windows. On reload use the furthest world.
+  const best=Math.max(progress.bestDistance,progress.feedbackStats?.distance||0);
+  const vista=ship?Math.max(ship.distance,ship.peakDistance):
+    Math.min(best,(RUSH_WORLDS.length-1)*DISTANCE_MILESTONE);
+  showCosmicSky(!r.environment,vista);
   r.active=true;r.floor=r.layout.playerSpawn.position[1];r.root.visible=true;r.doorOpen=false;r.launching=false;roomMode('desk');
   const rig=world.camera.holder.object3D;r.previous=rig.position.clone();r.eyeOffset=world.camera.cameraEl.object3D.position.y;
   r.previousRotation=rig.quaternion.clone();
   if(r.environment){const spawn=r.environment.anchors.player_spawn;
     rig.rotation.y=spawn.viewForwardGLTF?Math.atan2(-spawn.viewForwardGLTF[0],-spawn.viewForwardGLTF[2]):THREE.MathUtils.degToRad(spawn.yawDegrees||0);}
   r.atlas=new DiscoveryDesk(r);
+  hangarRecords(r);
 
   // Retire duplicate upgrade displays; every entrance opens the same manifest.
   if(r.nodes.has('upgrade-hologram'))r.nodes.get('upgrade-hologram').visible=false;

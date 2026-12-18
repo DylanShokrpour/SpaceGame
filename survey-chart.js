@@ -44,7 +44,9 @@ function prepareSurveyChart() {
   byId('survey-foot').onclick=walk;
   byId('survey-exit').onclick=depart;
   world.camera.rightHand.addEventListener('abuttondown',act);
-  world.camera.rightHand.addEventListener('triggerdown',()=>{if(chaseActive)battleTrigger=true;else patrol?.fire();});
+  world.camera.rightHand.addEventListener('triggerdown',()=>{if(!shipyardOpen && !survey?.active && !gamePaused && !warp)battleTrigger=true;});
+  world.camera.rightHand.addEventListener('triggerup',()=>battleTrigger=false);
+  window.addEventListener('blur',()=>battleTrigger=false);
   world.camera.rightHand.addEventListener('bbuttondown',depart);
   world.camera.leftHand.addEventListener('ybuttondown',useFleetAbility);
   world.camera.leftHand.addEventListener('xbuttondown',walk);

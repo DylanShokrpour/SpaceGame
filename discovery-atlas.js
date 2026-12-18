@@ -66,7 +66,7 @@ function recordAnimal(animal, g) {
     habitat: animal.habitat,
     behavior: rig.ecologicalRole,
     appearance: species,
-    size: rig.generation?.sizeCategory
+    size: animal.landmark ? 'colossal' : rig.generation?.sizeCategory
       || (animal.clearance > 3 ? 'large' : animal.clearance < 0.6 ? 'small' : 'medium'),
     planet: g.theme.id + '/' + g.code
   }).then(added => {

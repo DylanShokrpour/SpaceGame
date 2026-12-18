@@ -81,7 +81,7 @@ const tourSteps = [
     title: "PIRATE BATTLE",
 
     description:
-      "Start a pirate chase directly. Tap Space or the right trigger to fire. Survive the chase to return to the hangar.",
+      "Start a pirate chase directly. Hold Space or the right trigger to fire. Survive the chase to return to the hangar.",
 
     target: "gear"
   },

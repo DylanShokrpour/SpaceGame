@@ -21,7 +21,9 @@ for name in dict.fromkeys(scripts + styles):
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(root / name, dest)
 
-for audio in [root / 'Space.mp3', root / 'audio/victory.mp3', root / 'audio/achievement.mp3', root / 'audio/lobby.mp3', root / 'audio/click.mp3', root / 'audio/hit.wav', *(root / 'planet-art/original/public/music').glob('*.mp3')]:
+shutil.copytree(root / 'assets', out / 'assets', dirs_exist_ok=True,
+                ignore=shutil.ignore_patterns('*.zip', '*.md'))
+for audio in [root / 'echobrainz-casino-funk-584685.mp3', root / 'Space.mp3', root / 'audio/victory.mp3', root / 'audio/achievement.mp3', root / 'audio/lobby.mp3', root / 'audio/click.mp3', root / 'audio/hit.wav', *(root / 'planet-art/original/public/music').glob('*.mp3')]:
     dest = out / audio.relative_to(root)
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(audio, dest)
@@ -136,7 +138,7 @@ loader = (root / 'tools/pack-loader.js').read_text(encoding='utf-8-sig')
 marker_match = re.search(r'<script src="\./vendor/aframe\.min\.js(?:\?[^\"]*)?">', html)
 assert marker_match, 'Missing A-Frame script in index.html'
 marker = marker_match.group(0)
-(out / 'index.html').write_text(html.replace(marker, '<script src="./pack-loader.js"></script>\n  ' + marker, 1), encoding='utf-8')
+(out / 'index.html').write_text(html.replace(marker, '<script src="./pack-loader.js?v=heat1"></script>\n  ' + marker, 1), encoding='utf-8')
 print('Smaller decoded GLBs:', color_models, 'models,', color_bytes_saved, 'bytes saved')
 print('Verified', len(index), 'asset URLs;', len(set(v[0] for v in index.values())), 'packs')
 print('Upload folder:', out)
