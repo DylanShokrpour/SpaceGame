@@ -101,7 +101,7 @@ class OrbitalPatrol{
         b.shape.setColor(...this.tint());
         if(b.hitsShip()){damageRushShip();b.life=0;}
       }
-      if(b.isGone()){world.remove(b.shape);this.rounds.splice(i,1);}
+      if(b.isGone()){b.shape.remove();this.rounds.splice(i,1);} // Jack: shots are LaserShapes now, not aframep5 boxes
     }
   }
   tint(){
@@ -109,7 +109,7 @@ class OrbitalPatrol{
   }
   close(){
     this.closed=true;releaseAssembly(this.root);
-    for(const b of this.rounds)world.remove(b.shape);
+    for(const b of this.rounds)b.shape.remove(); // Jack: LaserShape removes itself
     this.rounds=[];
   }
 }
