@@ -28,7 +28,7 @@ class GroundCombat {
       grip.updateWorldMatrix(true,false);
       model.scene.applyMatrix4(grip.matrixWorld.clone().invert());
       mount.rotation.y=Math.PI;
-      if(!vr)mount.position.set(side==='right'?.25:-.27,-.28,-.48);
+      if(!vr)mount.position.set(side==='right'?.29:-.31,-.32,-.52);
       const parent=vr?world.camera[side+'Hand'].object3D:world.camera.cameraEl.object3D;
       mount.add(model.scene);parent.add(mount);
       Object.assign(hand,{model,item,mount});gearClip(model,'Idle',true);
@@ -161,7 +161,10 @@ class GroundCombat {
   }
   trigger(down){
     const h=this.hands.right;
-    if(h?.tool && down && this.flight.resources.nearest?.id.startsWith('ore'))this.flight.resources.harvest();
+    if(h?.tool && down && !h.vr){
+      if(this.flight.resources.nearest?.id.startsWith('ore'))this.flight.resources.harvest();
+      else if(!h.tool.userData.action?.isRunning())playFieldClip(h.tool);
+    }
     if(!h?.model)return;
     if(down){if(this.time>=this.nextAttack && this.charge==null){this.charge=this.time;gearClip(h.model,'Charge');}return;}
     if(this.charge==null)return;

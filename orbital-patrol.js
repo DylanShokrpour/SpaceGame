@@ -21,6 +21,21 @@ async function orbitalOwner(post){
   });
 }
 class OrbitalPatrol{
+  paint(scene,palette){
+    // A GLB can share a material across dozens of panels. Tint it once.
+    const painted=new Set();
+    scene.traverse(o=>{
+      if(!o.isMesh)return;
+      for(const m of [].concat(o.material)){
+        if(!m.color || painted.has(m))continue;
+        painted.add(m);
+        const role=m.name.split('__')[0];
+        if(role==='BODY_PRIMARY')m.color.lerp(new THREE.Color(palette.Anatomy_Mantle),.22);
+        if(role==='BODY_SECONDARY')m.color.lerp(new THREE.Color(palette.Anatomy_Crest),.44);
+        if(role==='ACCENT')m.color.lerp(new THREE.Color(palette.Anatomy_Highlights),.55);
+      }
+    });
+  }
   constructor(f){
     this.flight=f;this.hp=3;this.phase='loading';this.rounds=[];this.velocity=new THREE.Vector3();
     this.cool=0;this.reload=1.4;this.time=0;
@@ -30,26 +45,19 @@ class OrbitalPatrol{
     if(!owner || this.closed)return;
     const hull=fleetList.find(s=>s.id===owner.hull && s.id!=='celestial-sovereign');
     if(!hull)return;
+    const [,,soldiers]=await readOutposts();
+    const palette=soldiers.factionRecords.find(f=>f.factionId===owner.faction)?.materialPaletteSRGB;
+    if(this.closed)return;
     const {scene}=await authoredModel(fleetBase,hull.glb);
     if(this.closed){releaseAssembly(scene);return;}
     const box=new THREE.Box3().setFromObject(scene);
     scene.position.sub(box.getCenter(new THREE.Vector3()));
-    scene.traverse(o=>{
-      if(o.isMesh)for(const m of [].concat(o.material))m.color?.lerp(new THREE.Color(owner.color),.38);
-    });
+    if(palette)this.paint(scene,palette);
     this.root=new THREE.Group();this.root.add(scene);
     const size=box.getSize(new THREE.Vector3());
-    this.root.scale.setScalar(5/Math.max(size.x,size.y,size.z));
+    this.root.scale.setScalar(3.4/Math.max(size.x,size.y,size.z));
     this.root.position.copy(this.flight.orbitPosition).add(new THREE.Vector3(-24,-5,0));
     world.scene.object3D.add(this.root);this.phase='patrol';
-  }
-  fire(){
-    if(!this.root || this.cool>0 || this.closed || !this.hp || this.flight.active || gamePaused || warp || chaseActive)return;
-    const p=ship.position,t=this.root.position;
-    if(t.z>p.z || p.z-t.z>80)return;
-    const aim=t.clone().addScaledVector(this.velocity,t.distanceTo(p)/BOLT_SPEED);
-    this.rounds.push(new Bolt(p.x,p.y-.2,p.z-1,aim.x,aim.y,aim.z));
-    this.cool=.24;gameAudio?.shoot();
   }
   hit(){
     if(!this.hp)return;
@@ -84,18 +92,14 @@ class OrbitalPatrol{
       this.velocity.lerp(desired,1-Math.exp(-response*dt));
       t.addScaledVector(this.velocity,dt);
       this.root.lookAt(t.clone().add(this.velocity));
-      if(keyIsDown(32))this.fire();
+
     }
     for(let i=this.rounds.length-1;i>=0;i--){
       const b=this.rounds[i];
       for(let j=0;j<4&&!b.isGone();j++){
         b.move(dt/4);
-        if(b.hostile){
-          b.shape.setColor(...this.tint());
-          if(b.hitsShip()){damageRushShip();b.life=0;}
-        }else if(this.root && this.root.position.distanceTo(new THREE.Vector3(b.getX(),b.getY(),b.getZ()))<2.25){
-          this.hit();b.life=0;
-        }
+        b.shape.setColor(...this.tint());
+        if(b.hitsShip()){damageRushShip();b.life=0;}
       }
       if(b.isGone()){world.remove(b.shape);this.rounds.splice(i,1);}
     }
@@ -115,7 +119,15 @@ function orbitalTick(dt){
   if(patrol && (!ready || patrol.flight!==survey)){patrol.close();patrol=null;}
   if(!ready)return;
   if(!patrol && !survey.patrolSent){
-    survey.patrolSent=true;patrol=new OrbitalPatrol(survey);patrol.spawn().catch(console.warn);
+    survey.patrolSent=true;
+    // Replace some patrols so the pilot never fights both at once.
+    patrol=surveyNumber%3===0 ? new OrbitalPatrol(survey) :
+      new LeviathanEncounter(survey,surveyNumber%3===1,Math.floor(surveyNumber/3));
+    const visitor=patrol;
+    visitor.spawn().catch(error=>{
+      visitor.close();
+      console.warn('Orbital encounter unavailable',error);
+    });
   }
   patrol?.tick(dt);
 }

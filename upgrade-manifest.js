@@ -268,9 +268,9 @@ class UpgradeManifest {
       const equipped = progress.groundSlots?.[gearSlot(item)] === item.id;
       const balance = progress.materials[recipe.resource] || 0;
       return {label:equipped?'Equipped':owned?'Equip':'Craft and equip',
-        lines:[groundRecipes[item.id].ability,owned?'Owned':recipe.price+' coins  +  '+item.crafting.resourceName+' '+balance+'/'+recipe.count,
+        lines:[groundRecipes[item.id].ability,owned?'Owned':FREE_LOADOUT?'Free to equip':recipe.price+' coins  +  '+item.crafting.resourceName+' '+balance+'/'+recipe.count,
           owned?'':resourceTypes[recipe.resource]?.[1] || '',equipped?'Ready for ground exploration':''],
-        enabled:!equipped && !!gearDisplay?.item && (owned || (progress.totalCoins>=recipe.price && balance>=recipe.count))};
+        enabled:!equipped && !!gearDisplay?.item && (owned || FREE_LOADOUT || (progress.totalCoins>=recipe.price && balance>=recipe.count))};
     }
     return {label:'Preview only',lines:[(row.item.worlds || []).join(' / '),
       'Artwork and animation preview.','Crafting and gameplay are not available yet.'],enabled:false};

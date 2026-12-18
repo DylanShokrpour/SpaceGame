@@ -144,6 +144,15 @@ const SurveyGeography = (() => {
     sample(n) {
       const base=this.baseHeight(n);
       const sample=this.rivers ? this.rivers.sample(n,base) : {ground:base,water:0,bank:Infinity,flow:0};
+      const clearing=this.roamingGround;
+      if(clearing){
+        const d=n.distanceTo(clearing.normal)*this.radius;
+        if(d<clearing.radius+22){
+          const weight=1-smooth(clearing.radius,clearing.radius+22,d);
+          sample.ground=mix(sample.ground,clearing.height,weight);
+          sample.ashDepth=clearing.ash*weight;
+        }
+      }
       const site=this.outpostSite;
       if(site){
         const distance=n.distanceTo(site.normal)*this.radius;

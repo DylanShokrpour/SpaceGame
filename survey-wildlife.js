@@ -201,17 +201,25 @@ class SurveyWildlife {
   // Probe the footprint in metres on the same sphere used by terrain and decoration.
   fitsSite(rig,n,scale){
     const g=this.globe, rule=rig.generation || {},size=(rule.minClearanceDiameterMeters || 1.2)*scale/2;
-    if(rule.minSubstrateDepthMeters)return false; // The terrain has no measured subsurface layer.
+    if(rule.requireVerifiedClearance && this.flight.outpost.site){
+      const site=this.flight.outpost.site;
+      if(site.normal.distanceTo(n)*g.radius<size+site.radius)return false;
+    }
     const north=SurveyGeography.northAt(n),east=north.clone().cross(n);
     const center=g.sample(n);
     const depth=center.water-center.ground;
+    if(rule.placementMedium==='ground' && depth>(rule.maxAllowedShallowsMeters || 0))return false;
+    if(rule.minSubstrateDepthMeters && this.ashDepth(center)<rule.minSubstrateDepthMeters)return false;
     if(rule.requiredWaterDepthMeters && depth<rule.requiredWaterDepthMeters*scale)return false;
     for(const axis of [north,east])for(const sign of [-1,1]){
       const probe=n.clone().addScaledVector(axis,sign*size/g.radius).normalize(),s=g.sample(probe);
+      if(rule.minSubstrateDepthMeters && this.ashDepth(s)<rule.minSubstrateDepthMeters)return false;
       if(rule.requiredWaterDepthMeters && s.water-s.ground<rule.requiredWaterDepthMeters*scale)return false;
       if(rule.placementMedium==='ground' && s.water-s.ground>(rule.maxAllowedShallowsMeters || 0))return false;
       if(rule.placementMedium!=='air' && Math.abs(s.ground-center.ground)>size*Math.tan((rule.maxSlopeDegrees ?? 32)*Math.PI/180))return false;
-      if(rule.requireVerifiedClearance){
+      // Reserved ground excludes rocks and canopy even in cells still loading.
+      const reserved=this.clearing && probe.distanceTo(this.clearing.normal)*g.radius<this.clearing.radius;
+      if(rule.requireVerifiedClearance && !reserved){
         const [f,u,v]=SurveyGeography.chart(probe);
         if(!this.flight.art.cells.has([f,Math.min(127,Math.floor((u+1)*64)),Math.min(127,Math.floor((v+1)*64))].join('/')))return false;
       }
@@ -222,6 +230,74 @@ class SurveyWildlife {
       if(o.normal.distanceToSquared(n)<((size+o.radius)/g.radius)**2)return false;
     if(g.landmarks.some(site=>site.normal.distanceTo(n)*g.radius<size+site.height*.6))return false;
     return true;
+  }
+  // Reserve one walking area before near terrain and trees stream in. Prefer
+  // a gentle site in view, away from water, the touchdown spot and outposts.
+  planClearing(){
+    const f=this.flight,g=this.globe;
+    if(g.roamingGround || this.giant)return;
+    const volcanic=g.theme.id==='VolcanicBadlands';
+    const radius=volcanic?49:27;
+    const north=SurveyGeography.northAt(f.normal);
+    let best=Infinity;
+    for(let i=0;i<32;i++){
+      const angle=(i%2?1:-1)*Math.ceil(i/2)*Math.PI/16;
+      const dir=f.forward.clone().applyAxisAngle(f.normal,angle);
+      const n=f.normal.clone().addScaledVector(dir,(radius+33)/g.radius).normalize();
+      const site=g.outpostSite;
+      if(site && site.normal.distanceTo(n)*g.radius<site.radius+radius+40)continue;
+      if(g.landmarks.some(s=>s.normal.distanceTo(n)*g.radius<radius+s.height))continue;
+      const center=g.sample(n);
+      if(center.ground<center.water+3)continue;
+      let relief=0;
+      for(let j=0;j<8;j++){
+        const edge=n.clone().addScaledVector(north.clone().applyAxisAngle(n,j*Math.PI/4),radius/g.radius).normalize();
+        const s=g.sample(edge);
+        if(s.ground<s.water+2 || center.ground<s.water+2){relief=Infinity;break;}
+        relief=Math.max(relief,Math.abs(s.ground-center.ground));
+      }
+      const score=relief+Math.abs(angle)*6;
+      if(relief>radius*.65 || score>=best)continue;
+      best=score;
+      this.clearing={normal:n,radius,height:center.ground,ash:volcanic?8:0};
+    }
+    g.roamingGround=this.clearing;
+  }
+  ashDepth(sample){
+    return sample.ashDepth || 0;
+  }
+  roamingSite(player){
+    if(this.giant)return;
+    const g=this.globe,key=g.seed+'/encounter/roamer';
+    const current=this.animals.get(key);
+    if(current && current.normal.distanceTo(player)*g.radius<125)return current;
+    if(current)this.remove(current);
+    if(this.defeated?.has(key))return;
+    if(this.time<(this.nextSearch||0))return;
+    this.nextSearch=this.time+1.8;
+    const north=SurveyGeography.northAt(player);
+    // Search nearby streamed terrain instead of requiring a single distant landmark.
+    const start=this.time*.62;
+    for(let i=0;i<32;i++){
+      const dir=north.clone().applyAxisAngle(player,start+i*2.4);
+      const reserved=i===0 && this.clearing && this.clearing.normal.distanceTo(player)*g.radius<105;
+      const home=reserved?this.clearing.normal:player.clone().addScaledVector(dir,(32+i%5*10)/g.radius).normalize();
+      const s=g.sample(home),dry=s.ground>s.water;
+      if(!dry && (g.theme.id==='VolcanicBadlands' || s.water-s.ground<10))continue;
+      const habitat=!dry?'deep ocean':g.theme.id==='VolcanicBadlands'?
+        (this.ashDepth(s)>=6 && i%3!==2?'deep volcanic ash':'basalt valleys'):
+        /Forest|Garden/.test(g.theme.id)?'forest floor':'open grassland';
+      const region=wildlifeRegion(g.theme.id,habitat,s.ground);
+      this.roamingSpecies??=new Map();
+      const variant=habitat+'/'+region+'/'+(i%2);
+      if(!this.roamingSpecies.has(variant))
+        this.roamingSpecies.set(variant,wildlifeSpecies(this.catalog,g.seed,habitat,i%2,region,true,g.theme.id));
+      const species=this.roamingSpecies.get(variant);
+      if(!species)continue;
+      const rig=discoveryRig(this.catalog,species);
+      if(!rig || rig.generation.minClearanceDiameterMeters*species.scale/2+6>home.distanceTo(player)*g.radius)continue;
+      if(this.fitsSite(rig,home,species.scale))return {key,home,habitat,species,landmark:true};
+    }
   }
   scan(player) {
     const {chart,onFace} = SurveyGeography;
@@ -238,13 +314,8 @@ class SurveyWildlife {
     }
     // A blocked site costs no population slot. Try the next clearing within range.
     const nearest=[...sites.values()].sort((a,b)=>a.distance-b.distance);
-    // Each charted landmark gets one fixed candidate clearing, outside its scenery.
-    for(const site of this.globe.landmarks){
-      const home=site.normal.clone().addScaledVector(SurveyGeography.northAt(site.normal),(site.height+52)/this.globe.radius).normalize();
-      if(home.distanceTo(player)*this.globe.radius<72){
-        nearest.push({home,key:this.globe.seed+'/encounter/'+site.seed,landmark:true});break;
-      }
-    }
+    const roamer=this.roamingSite(player);
+    if(roamer)nearest.unshift(roamer);
     for (const [key,animal] of this.animals) {
       if (!animal.testEncounter && !nearest.some(s=>s.key===key)) this.remove(animal);
     }
@@ -254,20 +325,19 @@ class SurveyWildlife {
       if(!landmark && ordinaryCount>=(this.globe.landscape?.animals ?? 8))continue;
       const sample=this.globe.sample(home);
       sample.ground=this.flight.terrain.ground(home);
-      const habitat=this.habitat(sample,key);
+      const habitat=landmark?roamer.habitat:this.habitat(sample,key);
       if (!habitat) continue;
       const region=wildlifeRegion(this.globe.theme.id,habitat,sample.ground);
       const index=Math.floor(wildlifeDraw(key,'species')*32);
       const rosterId=[region,habitat,index,landmark].join('/');
-      const species=this.roster[rosterId] || wildlifeSpecies(this.catalog,this.globe.seed,habitat,index,region,landmark,this.globe.theme.id);
+      const species=landmark?roamer.species:this.roster[rosterId] || wildlifeSpecies(this.catalog,this.globe.seed,habitat,index,region,false,this.globe.theme.id);
       if (!species) continue;
       const rig=discoveryRig(this.catalog,species);
       if(!rig)continue;
       const group=new THREE.Group();
-      const scale=species.scale*(.965+.07*wildlifeDraw(key,'size'));
+      const scale=landmark?species.scale:species.scale*(.965+.07*wildlifeDraw(key,'size'));
       if(!this.fitsSite(rig,home,scale))continue;
-      if(landmark && this.globe.landmarks.findIndex(s=>key.endsWith('/'+s.seed))!==SurveyGeography.hash(this.globe.seed+'/'+rig.id)%this.globe.landmarks.length)continue;
-      if(!this.roster[rosterId]){
+      if(!landmark && !this.roster[rosterId]){
         this.roster[rosterId]=species;
         try{storeItem(this.rosterKey,this.roster);}catch{ /* Seed still reproduces this session. */ }
       }
@@ -276,7 +346,7 @@ class SurveyWildlife {
       const bounds=rig.collision[0];
       const radii=rig.profile?.collision?.bodyRadiiGLTFByTorso?.[species.parts.torso] || bounds.radiiGLTF || bounds.radiiXYZMeters || bounds.radiiGLTFMeters;
       const clearance=scale*(radii ? Math.max(...radii) : (bounds.radius || Math.max(...(bounds.halfExtents || (bounds.dimensionsGltfMeters || [1]).map(d=>d/2)))));
-      this.animals.set(key,{key,home,normal:home.clone(),species,rig,group,scale,clearance,habitat,
+      this.animals.set(key,{key,home,normal:home.clone(),species,rig,group,scale,clearance,habitat,landmark,
         heading:wildlifeDraw(key,'heading')*Math.PI*2,phase:wildlifeDraw(key,'phase')*25});
       if(!landmark)ordinaryCount++;
     }
@@ -306,9 +376,17 @@ class SurveyWildlife {
         if(idle)model.action=model.mixer.clipAction(idle).play();
       }
       model.mixer.update(0);
+      if(animal.landmark){
+        animal.arrival??=this.time;
+        fadeCreature(model,old?.fadeAmount??0);
+      }
       animal.group.add(model.scene);
       animal.model=model;
       removeWildlifeModel(old);
+      if(animal.landmark && !old && !this.announced){
+        this.announced=true;
+        notifySurvey(fieldDirection(this.flight,animal.normal,animal.rig.displayName));
+      }
     } catch (error) {
       releaseWildlife(path);
       animal.failed=path;
@@ -357,6 +435,11 @@ class SurveyWildlife {
     const path=far && !usingBerth && rig.distantVariant ? rig.distantVariant.glb : animal.failed===near?rig.glb:near;
     if (this.loadingModels<2 && !animal.pending && model?.path!==path && animal.failed!==path) this.detail(animal,path);
     if (!model) return;
+    if(animal.landmark){
+      const ease=THREE.MathUtils.smoothstep;
+      fadeCreature(model,ease(this.time-animal.arrival,0,1.45)*
+        (1-ease(distance,92,122))*(1-ease(this.flight.altitude,55,74)));
+    }
     const north=SurveyGeography.northAt(normal), t=this.time+animal.phase;
     let desired=north.clone().applyAxisAngle(normal,animal.heading+.32*Math.sin(t*.23));
     let goal=null,arrival=0;
@@ -401,7 +484,7 @@ class SurveyWildlife {
     const homeRange=normal.distanceTo(home)*radius;
     // Turn back toward the interior before resuming the patrol, so the boundary
     // cannot send an animal in opposite directions on consecutive frames.
-    animal.returningHome=homeRange>(animal.returningHome?WILDLIFE_STEERING.leashEnd:WILDLIFE_STEERING.leashStart);
+    animal.returningHome=homeRange>(animal.landmark?3:1)*(animal.returningHome?WILDLIFE_STEERING.leashEnd:WILDLIFE_STEERING.leashStart);
     if(close && shy){
       goal=null;
       desired=normal.clone().sub(player);
@@ -417,7 +500,7 @@ class SurveyWildlife {
     const idle=rig.animations[0];
     const hop=rig.motionProfile?.hop;
     const gait=hop && !rig.locomotionSpeedsMps.Hop ? 'Walk' : rig.generation?.primaryLocomotion || rig.animations.find(c=>rig.locomotionSpeedsMps[c]>0);
-    if(distance<25 && Math.abs(group.position.length()-radius-this.eyeHeight)<20)recordAnimal(animal,this.globe);
+    if(distance<(animal.landmark?85:25) && Math.abs(group.position.length()-radius-this.eyeHeight)<(animal.landmark?65:20))recordAnimal(animal,this.globe);
     let clipName=wary || (!close && Math.sin(t*.35)<-.65) ? idle : gait;
     if (close && shy) clipName=['Flee','Run','Bound','Jet'].find(c=>rig.animations.includes(c)) || gait;
     const attack=close && hunter && inTerritory && this.flight.mode==='walk'

@@ -3,10 +3,12 @@ const planetLoader = new THREE.GLTFLoader();
 const ZERO_CENTER = [0, 0, 0];
 
 class Planet {
-  constructor(model, x, y, z) {
+  constructor(model, x, y, z, radius) {
     this.model = model;
     this.position = createVector(x, y, z);
-    this.radius = random(2.2, 3.2);
+    this.id = rushId(model);
+    this.radius = radius ?? hazardRadius(this.id, launchPosition.z - z);
+    this.hp=this.maxHp=Math.ceil(this.radius*.82)+Math.min(4,rushStage(launchPosition.z-z))+2;
     this.damagedShip = false;
     this.passed = false;
     this.request = new AbortController();
@@ -30,15 +32,20 @@ class Planet {
       const bounds = new THREE.Box3().setFromObject(this.mesh);
       const extent = Math.max(this.model.radius, ...bounds.min.toArray().map(Math.abs),
         ...bounds.max.toArray().map(Math.abs));
-      this.scale = this.radius / extent;
+      // Cap compensation for far-off satellites. A long ornament should not
+      // shrink a whole world, and a small core must still leave room to pass.
+      const fit = this.model.body ? 1 : Math.min(RUSH_BOUNDS.maxModelFit,extent*.85/this.model.radius);
+      this.scale = this.radius * fit / extent;
       this.mesh.scale.setScalar(this.scale);
       this.mesh.position.copy(this.position);
+      this.mesh.visible = !chaseActive && !survey?.active;
       cacheFixedHazardTransforms(this.mesh, gltf.animations);
       world.scene.object3D.add(this.mesh);
       this.bodyGroups = this.bindBodyShapes();
       this.encounter = new RushEncounter(this);
       this.mixer = new THREE.AnimationMixer(this.mesh);
       if (gltf.animations.length) this.mixer.clipAction(gltf.animations[0]).play();
+      this.ability = new RushAbility(this, gltf.animations[0]?.duration || 1);
       if (ship.health > 0) spawnCoinRoutes(this);
     } catch (error) {
       if (!this.request.signal.aborted) {
@@ -63,20 +70,77 @@ class Planet {
     return groups;
   }
 
+  shellMeshes(){
+    const result=[];
+    this.mesh.updateMatrixWorld(true);
+    const visit=node=>{
+      if(!node.visible || node===this.ability.fx || node===this.healthBar)return;
+      if(node.isMesh && !/^COL_|^TRIGGER_/i.test(node.name) &&
+        node.material.visible!==false && !(node.material.opacity<.3))result.push(node);
+      for(const child of node.children)visit(child);
+    };
+    visit(this.mesh);
+    return result;
+  }
+  takeShot(){
+    this.hp--;
+    if(!this.hp)return;
+    if(!this.healthBar){
+      const bar=this.healthBar=new THREE.Group();
+      const strip=color=>new THREE.Mesh(new THREE.PlaneGeometry(1,1),
+        new THREE.MeshBasicMaterial({color,toneMapped:false,side:THREE.DoubleSide}));
+      const back=strip(0x101a33);
+      back.scale.set(1.06,1.7,1);
+      this.fill=strip(0x58f9ec);
+      this.fill.position.z=.02;
+      bar.add(back,this.fill);
+      const width=Math.max(3,this.radius*.95);
+      bar.scale.set(width/this.scale,width*.055/this.scale,1/this.scale);
+      bar.position.set(0,this.radius*1.12/this.scale,0);
+      this.mesh.add(bar);
+      this.pigments=new Map();
+      for(const mesh of this.shellMeshes())for(const m of [].concat(mesh.material)){
+        if(m.emissive && !this.pigments.has(m))this.pigments.set(m,m.emissive.clone());
+      }
+    }
+    this.healthBar.visible=true;
+    const fraction=this.hp/this.maxHp;
+    this.fill.scale.x=fraction;
+    this.fill.position.x=(fraction-1)/2;
+    this.fill.material.color.set(fraction>.33?0x58f9ec:0xff714a);
+    this.hitTime=0;
+    for(const m of this.pigments.keys())m.emissive.setHex(0x933519);
+  }
+
   update(seconds) {
     this.passed = ship.position.z < this.position.z - this.radius;
-    if (this.mixer) this.mixer.update(seconds);
-    if (this.encounter && this.encounter.near(ship)) this.encounter.update(ship);
+    if (!this.ability) return;
+    if(this.healthBar?.visible){
+      this.hitTime+=seconds;
+      if(this.hitTime<.16)for(const [m,base] of this.pigments)
+        m.emissive.setHex(0x933519).lerp(base,Math.min(1,this.hitTime/.09));
+      if(this.hitTime>1.6)this.healthBar.visible=false;
+    }
+    this.encounter.hit = false;
+    this.ability.update(seconds);
+    if (this.encounter.near(ship)) this.encounter.update(ship);
   }
 
   touchesShip() {
     if (!this.mesh || this.damagedShip) return false;
+    if (this.ability?.hit) return true;
     const p = ship.position;
     const reach = this.encounter.reach;
     if (Math.abs(p.z - this.position.z) > reach ||
         Math.abs(p.x - this.position.x) > reach ||
         Math.abs(p.y - this.position.y) > reach) return false;
     if (this.encounter.hit) return true;
+    if (this.id===82 && this.encounter.step>0) {
+      const start=this.encounter.triggers.find(t=>t.name==='TunnelEntry').node.getWorldPosition(this.localPoint);
+      const end=this.encounter.triggers.find(t=>t.name==='PassageReward').node.getWorldPosition(this.nodeScale);
+      const axis=new THREE.Line3(start,end);
+      if(axis.closestPointToPoint(p,true,new THREE.Vector3()).distanceTo(p)<1.1)return false;
+    }
     if (!this.model.body) {
       if (this.encounter.hasBody) return false;
       const contactDistance = this.model.radius * this.scale + SHIP_RADIUS;
@@ -99,6 +163,8 @@ class Planet {
   remove() {
     this.request.abort();
     if (!this.mesh) return;
+    this.ability?.dispose();
+    this.ability = null;
     this.mixer?.stopAllAction();
     this.mesh.removeFromParent();
     const materials = new Set();
@@ -202,12 +268,19 @@ class RushEncounter {
     this.size = new THREE.Vector3();
     this.triangle = new THREE.Triangle();
     this.closest = new THREE.Vector3();
-    if (planet.model.body) return; // The registry already has exact multipart colliders.
+    const extra = MOVING_PARTS[planet.id];
+    if (planet.model.body && !extra) return;
     const selected = new Set();
     planet.mesh.traverse(node => {
       const name = node.userData.name || node.name;
+      if (planet.model.body && !extra.test(name)) return;
       const data = node.userData;
       const type = data.shape || data.collisionShape;
+      if (planet.id === 74 && name.startsWith('COL_phase')) return;
+      if (planet.id === 17 && /^Arm_.*__Contact_/.test(name) ||
+          planet.id === 43 && /^Breaker .*lip volume/.test(name)) {
+        this.contacts.push({node, name, shape:{type:'sphere',radius:.105}, effect:'damage'});
+      }
       if (name.startsWith('COL_') && ['sphere','box','capsule'].includes(type)) {
         const shape = {type, radius: data.localRadius ?? data.radius, half: data.half,
           start: data.startYUp || data.start, end: data.endYUp || data.end};
@@ -224,12 +297,13 @@ class RushEncounter {
       const effect = rushTrigger(name);
       if (effect) this.triggers.push({node, name, effect});
       for (const [response, pattern] of Object.entries(RUSH_PARTS)) {
-        if (!pattern.test(name)) continue;
+        if (!pattern.test(name) && !(response === 'damage' && extra?.test(name))) continue;
+        if (planet.id === 68 && response === 'pull' || planet.id === 17 || planet.id === 43) continue;
         node.traverse(part => {
           if (!part.isMesh || selected.has(part)) return;
           selected.add(part);
           if (!part.geometry.boundingBox) part.geometry.computeBoundingBox();
-          this.contacts.push({node:part, effect:response, name});
+          this.contacts.push({node:part, effect:response, name, graceUntilExit:planet.id===74});
         });
       }
     });
@@ -240,14 +314,15 @@ class RushEncounter {
   }
 
   update(pilot) {
-    this.hit = false;
     if (!this.triggers.length && !this.contacts.length) return;
     for (const trigger of this.triggers) {
-      if (trigger.used) continue;
+      if (trigger.used || this.expired) continue;
       trigger.node.getWorldScale(this.size);
       if (this.size.length() < this.planet.scale * 0.025) continue;
-      trigger.node.getWorldPosition(this.point);
-      const radius = SHIP_RADIUS + this.planet.scale * (trigger.effect === 'signal' ? 1.6 : 0.18);
+      if(trigger.route)this.point.copy(trigger.route);
+      else trigger.node.getWorldPosition(this.point);
+      const radius = trigger.route ? .98 : trigger.effect === 'heal' ? 1.1 :
+        SHIP_RADIUS + this.planet.scale * (trigger.effect === 'signal' ? 2 : .29);
       if (this.point.distanceToSquared(pilot.position) <= radius * radius) {
         this.activate(trigger, pilot);
       }
@@ -255,6 +330,10 @@ class RushEncounter {
     for (const part of this.contacts) {
       if (this.paid && part.name?.startsWith('TollLeaf_')) continue;
       if (part.name === 'Membrane_' + this.sigil) continue;
+      if (this.planet.ability?.ignore(part)) {
+        if(this.planet.id===74)part.inactive=true;
+        continue;
+      }
       const overlaps = this.touches(part, pilot.position);
       if (part.graceUntilExit) {
         // A shutter that reappears around the pilot is safe until they leave it.
@@ -264,7 +343,8 @@ class RushEncounter {
         if (part.grace) continue;
       }
       if (!overlaps) continue;
-      if (part.effect === 'damage') this.hit = true;
+      if (this.planet.id === 96 || this.planet.id === 35) pilot.snaredUntil = pilot.distance + 12;
+      else if (part.effect === 'damage' || this.planet.id === 29 || this.planet.id === 66) this.hit = true;
       else this.applyField(part.effect, pilot, part.node);
     }
   }
@@ -308,7 +388,14 @@ class RushEncounter {
     const {effect, name, node} = trigger;
     if (effect === 'coin') { pilot.coinsCollected++; node.visible = false; playPickup(); }
     if (effect === 'heal') pilot.health = Math.min(pilot.maxHealth, pilot.health + 1);
-    if (effect === 'shield') pilot.shieldCharges++;
+    if (effect === 'shield') {
+      if (pilot.coinsCollected < 2) return;
+      pilot.coinsCollected -= 2;
+      pilot.shieldCharges++;
+      this.planet.damagedShip = true;
+    }
+    if (effect === 'coin' && this.planet.id === 97) this.countdown ??= 1.4;
+    if (effect === 'coin' && this.planet.id === 98) this.planet.mixer.timeScale = Math.min(2.3,this.planet.mixer.timeScale+.4);
     if (effect === 'tune') this.planet.mixer.timeScale = name === 'COL_FastSwitch' ? 1.5 : 0.65;
     if (effect === 'boost' || effect === 'brake') this.applyField(effect,pilot,node);
     if (effect === 'sigil') {

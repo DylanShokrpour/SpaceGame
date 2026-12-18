@@ -6,7 +6,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
 (async()=>{
  const t=await send('Target.createTarget',{url:'about:blank'}),s=(await send('Target.attachToTarget',{targetId:t.result.targetId,flatten:true})).result.sessionId;
  async function ev(code){const m=(await send('Runtime.evaluate',{expression:code,awaitPromise:true,returnByValue:true},s)).result;if(m.exceptionDetails)throw Error(m.exceptionDetails.exception?.description||m.exceptionDetails.text);return m.result.value;}
- await send('Runtime.enable',{},s);const url=(process.env.PLANET_TEST_URL || pathToFileURL(path.resolve(__dirname,'../../NYU-PlanetParade-Upload/PlanetParade/index.html')).href)+'?universeDev';
+ await send('Runtime.enable',{},s);const url=(process.env.PLANET_TEST_URL || pathToFileURL(path.resolve(__dirname,'../index.html')).href)+'?universeDev';
  await send('Page.navigate',{url},s);
  async function wait(expr){for(let i=0;i<240;i++){try{if(await ev(expr))return;}catch(e){if(i===239)throw e;}await new Promise(r=>setTimeout(r,150));}console.log(await ev('[document.title,document.body.innerText.slice(0,400),typeof yardRoom,typeof yardRoom===\u0022object\u0022 && yardRoom?.active]'));throw Error(expr);}
  await wait("typeof yardRoom!=='undefined' && !!yardRoom?.atlas?.screen");
@@ -47,8 +47,21 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    assert(feedback.floats.length===1,'Floating reward missing');
    feedback.tick(2.2);assert(feedback.floats.length===0 && byId('reward-floats').children.length===0,'Floating reward cleanup');
    await playFromYard(false,true);noLoop();
-   ship.distance=499;feedback.tick(.05);assert(feedback.target===500 && feedback.fraction>.99,'Initial milestone progress');
-   ship.distance=500;feedback.tick(.05);assert(feedback.target===1000 && feedback.fraction===0,'Next milestone');
+   const skies=['Cosmic Sky','Ember Rift','Cobalt Starfall','Gilded Cradle','Obsidian Eclipse','Cosmic Sky'];
+   for(const [i,name] of skies.entries()){
+     const at=i*1000;
+     updateRushSky(at);
+     for(let j=0;j<500 && cosmicSky.name!==name;j++)await new Promise(r=>setTimeout(r,10));
+     assert(cosmicSky.visible && cosmicSky.name===name,'Sky at '+at);
+     if(i>0 && i<5){
+       assert(rushCruiseSpeed(at)>rushCruiseSpeed(at-1),'Cruise speed at '+at);
+       assert(rushDifficulty(at).gap<rushDifficulty(at-1).gap,'Planet spacing at '+at);
+     }
+   }
+   assert(rushDifficulty(5000)===rushDifficulty(4999),'Endless difficulty');
+   ship.distance=999;feedback.tick(.05);assert(feedback.target===1000 && feedback.fraction>.99,'Initial milestone progress');
+   assert(byId('flight-progress-bar').max===1000 && feedback.worldName===skies[0],'World HUD');
+   ship.distance=1000;feedback.tick(.05);assert(feedback.target===2000 && feedback.fraction===0,'Next milestone');
    const milestones=feedback.queue.filter(n=>n.type==='milestone').length;
    feedback.tick(.05);assert(feedback.queue.filter(n=>n.type==='milestone').length===milestones,'Repeated milestone');
    ship.distance=1000;feedback.tick(.05);await changeProgress(()=>true);
@@ -88,7 +101,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    const victorySource=feedback.activeSound;feedback.clock++;feedback.playSound('victory');
    assert(feedback.activeSound===victorySource,'Repeated victory bypassed cooldown');
    await openShipyard();feedback.tick(.05);feedback.button.click();
-   assert(feedback.dialog.open && byId('achievement-list').children.length===7,'Achievements menu');
+   assert(feedback.dialog.open && byId('achievement-list').children.length===achievementList.length,'Achievements menu');
    feedback.dialog.close();
    return {wallet:progress.totalCoins,achievements:Object.keys(progress.achievements).length,audio:{achievementDuration:sound.buffer.duration,victoryDuration:victory.buffer.duration,peak:sound.peak,gain:sound.gain,headroom:.8,separateRecordings:true},queue:true,rewardOnce:true,floats:true,milestones:true,waypoint:true,vrTexture:true};
  }

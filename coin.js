@@ -82,7 +82,9 @@ function spawnCoinRoutes(planet) {
   // Both trails fit in a 12-meter stretch. Neighboring planets are at least 22 meters apart.
   const center = planet.position;
   const side = center.x >= launchPosition.x ? 1 : -1;
-  const safeX = launchPosition.x - side * (FLIGHT_HALF_WIDTH - 0.6);
+  // Leave a trail past the actual silhouette, instead of always rewarding the wall.
+  const safeX = launchPosition.x + constrain(center.x-launchPosition.x-side*(planet.radius+2),
+    -FLIGHT_HALF_WIDTH+.6, FLIGHT_HALF_WIDTH-.6);
   if (canReachTrail(safeX, center.y, center.z + 4)) {
     for (let i = -1; i <= 1; i++) coins.push(new Coin(safeX, center.y, center.z - i * 4));
   }
@@ -90,7 +92,7 @@ function spawnCoinRoutes(planet) {
   // Skim the solid core of round worlds. For moving compound shapes, skirt the outer extent.
   const bodyWidth = planet.model.body ? planet.radius : planet.scale * planet.model.radius;
   const closeX = center.x + side * (bodyWidth + SHIP_RADIUS + COIN_RADIUS + 0.1);
-  if (!canReachTrail(closeX, center.y, center.z + 6)) return;
+  if (Math.abs(closeX-launchPosition.x)>FLIGHT_HALF_WIDTH-.4 || !canReachTrail(closeX, center.y, center.z + 6)) return;
   const bonus = random() < 0.2;
   const count = bonus ? 7 : 5;
   for (let i = 0; i < count; i++) {

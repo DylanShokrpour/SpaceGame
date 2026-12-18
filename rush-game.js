@@ -4,13 +4,27 @@
 // Shared ship/planets/coins bindings remain available to the survey and shipyard.
 const RUSH_STEERING = {acceleration:15, braking:28, softEdge:1.5, bankAngle:8*Math.PI/180, bankResponse:11};
 const RUSH_BANK_AXIS = new THREE.Vector3(0,0,1);
-const DISTANCE_MILESTONE = 500;
-const RUSH_PACE = {speedBonusLimit:.30, remainingBonusPerMilestone:.86};
+const DISTANCE_MILESTONE = 1000;
+// The route loops visually. Keep the final challenge in endless flight.
+const RUSH_WORLDS = [
+  {name:'Cosmic Sky',      pace:1,    gap:54, seconds:4.1, spread:6.3, giant:.08, gentle:.70, charge:1.05},
+  {name:'Ember Rift',      pace:1.06, gap:49, seconds:3.7, spread:5.9, giant:.12, gentle:.50, charge:.98},
+  {name:'Cobalt Starfall', pace:1.12, gap:44, seconds:3.2, spread:5.5, giant:.16, gentle:.30, charge:.91},
+  {name:'Gilded Cradle',   pace:1.18, gap:39, seconds:2.8, spread:5.1, giant:.20, gentle:.15, charge:.84},
+  {name:'Obsidian Eclipse',pace:1.24, gap:35, seconds:2.4, spread:4.7, giant:.24, gentle:0,   charge:.77}
+];
+function rushStage(distance){
+  return Math.floor(Math.max(0,distance)/DISTANCE_MILESTONE);
+}
+function rushDifficulty(distance){
+  return RUSH_WORLDS[Math.min(rushStage(distance),RUSH_WORLDS.length-1)];
+}
+function rushWorld(stage){
+  return RUSH_WORLDS[stage%RUSH_WORLDS.length];
+}
 
 function rushCruiseSpeed(distance) {
-  const completed=Math.floor(Math.max(0,distance) / DISTANCE_MILESTONE);
-  const bonus=RUSH_PACE.speedBonusLimit * (1 - RUSH_PACE.remainingBonusPerMilestone ** completed);
-  return FORWARD_SPEED * (1 + bonus);
+  return FORWARD_SPEED*rushDifficulty(distance).pace;
 }
 
 function rushWarningDistance(distance) {
@@ -46,9 +60,10 @@ function moveRushCamera(step) {
 
 class RushGame {
   update(seconds) {
-    updatePhenomena(seconds, !this.crossing);
+    updatePhenomena(seconds, !this.crossing && !(patrol instanceof LeviathanEncounter && !patrol.closed));
     if (!ship.health) return;
     if (survey?.active) {
+      updateRushSky(Math.max(ship.distance,ship.peakDistance),seconds);
       this.restoreBank();
       this.setCrossingVisible(false);
       advanceSurvey(seconds);
@@ -57,6 +72,7 @@ class RushGame {
     tickFleetAbility(ship, seconds);
     ship.update(seconds);
     updateChase(seconds); // Chase flight/combat runs once, after normal ship movement.
+    updateRushSky(Math.max(ship.distance,ship.peakDistance),seconds);
     recycleStars();
     if (!ship.health) {
       stopChaseNow();
@@ -97,15 +113,14 @@ class RushGame {
       world.camera.nudgePosition(-ship.x, -ship.y, ship.distance);
       recycleStars(true);
     }
-    for (const planet of planets) planet.remove();
-    for (const coin of coins) coin.remove();
-    coins.length = 0;
-    planets = [];
+    this.clearPlanets();
     recentModels = [];
+    this.deck = new EncounterDeck();
     nextPlanetDistance = FIRST_PLANET_DISTANCE;
     this.nextCrossingDistance = RUSH_CROSSING.firstDistance;
     this.crossingSide = random([-1, 1]);
     ship = new Spaceship();
+    if(!shipyardOpen)updateRushSky(0);
     startSurveyChart(directSurvey);
     recordMessage = '';
     document.getElementById('game-over').hidden = true;
@@ -150,6 +165,13 @@ class RushGame {
     for (const coin of this.crossing.trail) coin.mesh.visible = visible;
   }
 
+  clearPlanets() {
+    for (const planet of planets) planet.remove();
+    for (const coin of coins) coin.remove();
+    coins.length = 0;
+    planets = [];
+  }
+
   clearCrossing() {
     this.crossing?.remove();
     this.crossing = null;
@@ -157,17 +179,25 @@ class RushGame {
 
   updatePlanets(seconds) {
     while (nextPlanetDistance <= ship.distance + LOOK_AHEAD) {
+      let clearance = 0;
       if (!this.crossing && !spaceEvent && nextPlanetDistance >= this.nextCrossingDistance
           && nextPlanetDistance >= ship.distance + rushWarningDistance(Math.max(ship.peakDistance,ship.distance)) + RUSH_CROSSING.spacing / 4) {
         this.crossing = new RushCrossing(nextPlanetDistance, this.crossingSide);
         this.crossingSide *= -1;
         nextPlanetDistance = this.crossing.lastDistance;
         this.nextCrossingDistance = nextPlanetDistance + RUSH_CROSSING.repeatGap;
+        nextPlanetDistance+=24;
+        continue;
       } else {
-        this.spawnPlanet(nextPlanetDistance);
+        clearance = this.spawnPlanet(nextPlanetDistance) || 0;
       }
-      const difficulty = constrain(ship.distance / FULL_DIFFICULTY_DISTANCE, 0, 1);
-      nextPlanetDistance += lerp(START_GAP, MIN_GAP, difficulty);
+      // Schedule by track position, including planets loaded ahead of the pilot.
+      let gap=Math.max(clearance,rushDifficulty(nextPlanetDistance).gap);
+      if(!this.crossing && !spaceEvent && nextPlanetDistance+gap>=this.nextCrossingDistance){
+        gap=Math.max(26,(planets.at(-1)?.radius||0)*3.2);
+        this.nextCrossingDistance=nextPlanetDistance+gap;
+      }
+      nextPlanetDistance+=gap;
     }
     for (let i = planets.length - 1; i >= 0; i--) {
       const planet = planets[i];
@@ -177,7 +207,7 @@ class RushGame {
         if(!planet.passed && gap>0 && gap<1.5)planet.nearMiss=true;
         if(planet.passed && planet.nearMiss){ship.slipstreamCharge=1;planet.nearMiss=false;}
       }
-      if (planet.request.signal.aborted || (planet.passed && ship.position.z < planet.position.z - 12)) {
+      if (planet.request.signal.aborted || (planet.passed && ship.position.z < planet.position.z - Math.max(12, planet.radius * 2.5))) {
         planet.remove();
         planets.splice(i, 1);
       } else if (ship.cooldown === 0 && planet.touchesShip()) {
@@ -192,12 +222,14 @@ class RushGame {
     let choices = PLANET_MODELS.filter(model => !unavailableModels.has(model) && !recentModels.includes(model));
     if (!choices.length) choices = PLANET_MODELS.filter(model => !unavailableModels.has(model));
     if (!choices.length) return;
-    const model = random(choices);
+    const model = this.deck.pick(choices,distance);
     recentModels.push(model);
     if (recentModels.length > 8) recentModels.shift();
-    // Centers stay within four meters of the middle. Either outer edge stays clear.
-    planets.push(new Planet(model, launchPosition.x + random(-4, 4),
-      launchPosition.y + random(-2.8, 2.8), launchPosition.z - distance));
+    const planet = this.deck.place(model,distance);
+    planets.push(planet);
+    const tier=rushDifficulty(distance);
+    const safeSeconds=tier.seconds+(planet.radius>9 ? .9 : 0);
+    return Math.max(planet.radius*tier.spread,ship.forwardSpeed(distance)*safeSeconds);
   }
 
   damageShip(){
@@ -274,7 +306,7 @@ class Spaceship {
 
   // Integrate authoritative p5 state; the A-Frame camera follows the resulting step.
   update(seconds, direction = this.readInput()) {
-    const steeringSpeed = (fleetPhase(this,"arc-dash",["Dash"])?2:1) * STEERING_SPEED * (1+.16*equipmentTier('maneuverability'));
+    const steeringSpeed = (this.distance < this.snaredUntil ? 0.5 : 1) * (fleetPhase(this,"arc-dash",["Dash"])?2:1) * STEERING_SPEED * (1+.16*equipmentTier('maneuverability'));
     this.fieldTime = Math.max(0, this.fieldTime - seconds);
     if (!this.fieldTime) {
       this.fieldX = this.fieldY = 0;
@@ -286,7 +318,7 @@ class Spaceship {
     this.steeringVelocity.set(x.velocity,y.velocity);
     const speed=this.forwardSpeed();
     const paceDistance=Math.max(this.distance,this.peakDistance);
-    const nextMilestone=(Math.floor(paceDistance / DISTANCE_MILESTONE)+1)*DISTANCE_MILESTONE;
+    const nextMilestone=(rushStage(paceDistance)+1)*DISTANCE_MILESTONE;
     const toMilestone=nextMilestone-this.distance;
     const timeToMilestone=toMilestone/speed;
     const forwardStep=seconds<=timeToMilestone ? speed*seconds

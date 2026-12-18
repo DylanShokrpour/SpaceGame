@@ -196,6 +196,8 @@ class SurveyDressing {
         const habitat=depth>.4?'submerged':sample.bank<5 || Math.abs(depth)<1.2?'shore':'ground';
         // Keep the touchdown spot open while leaving canopy on either side.
         if(layer==='canopy' && n.distanceTo(g.spawn)*g.radius<8) continue;
+        if(g.roamingGround && (layer==='canopy' || layer==='rock') &&
+          n.distanceTo(g.roamingGround.normal)*g.radius<g.roamingGround.radius+3)continue;
         const kind=layer==='rock'?'rock':'vegetation';
         if(layer==='understory' && foodPatches.length<36)foodPatches.push({n:n.clone(),mesh:group});
         if(layer==='canopy' || layer==='rock')obstacles.push({normal:n.clone(),radius:layer==='canopy'?3:1.5});

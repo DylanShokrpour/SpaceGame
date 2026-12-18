@@ -1,8 +1,8 @@
 // AI-assisted example for the first flight checkpoint, November 25, 2026.
 const FORWARD_SPEED = 12; // meters per second
 const STEERING_SPEED = 6;
-const FLIGHT_HALF_WIDTH = 8;
-const FLIGHT_HALF_HEIGHT = 5;
+const FLIGHT_HALF_WIDTH = 15;
+const FLIGHT_HALF_HEIGHT = 9;
 const STARFIELD_DEPTH = 90;
 const SHIP_RADIUS = 0.35;
 const MAX_HEALTH = 3;
@@ -15,11 +15,8 @@ let progress = { totalCoins: 0, highScore: 0, bestDistance: 0,
 let savingRun = false;
 let recordMessage = '';
 const FIRST_PLANET_DISTANCE = 55;
-const LOOK_AHEAD = 105;
+const LOOK_AHEAD = 138;
 const MIN_WARNING_DISTANCE = 28;
-const START_GAP = 48; // meters between planet centers
-const MIN_GAP = 22;
-const FULL_DIFFICULTY_DISTANCE = 1800;
 
 let world;
 let ship;
@@ -411,47 +408,139 @@ function updateHud() {
 // Draw behind the existing atmosphere and stars. Only the viewer's rotation
 // enters the transform, so neither eye can approach the panorama.
 let cosmicSky;
-function showCosmicSky(visible) {
+// Keep only the displayed sky and one incoming panorama. A delayed download
+// cannot take over after a restart or a return to the hangar.
+class RushSky {
+  constructor(mesh,size){
+    this.mesh=mesh;
+    this.size=size;
+    this.loader=new THREE.TextureLoader();
+  }
+  hide(){
+    this.active=false;
+    this.finishBlend();
+    this.mesh.visible=false;
+    this.pending?.texture.dispose();
+    this.pending=null;
+    this.failed=null;
+  }
+  request(name){
+    if(this.pending?.name===name || this.failed===name)return;
+    this.pending?.texture.dispose();
+    const job=this.pending={name};
+    const file=name.replaceAll(' ','-');
+    const texture=job.texture=this.loader.load(
+      './assets/Planet-Parade-'+file+'-'+this.size+'.webp',
+      loaded=>{
+        if(this.pending!==job){loaded.dispose();return;}
+        job.ready=true;
+        if(this.wanted===name)this.display(job);
+      },undefined,error=>{
+        if(this.pending!==job)return;
+        this.failed=name;
+        this.pending=null;
+        texture.dispose();
+        console.warn('Sky unavailable',name,error);
+      });
+    texture.colorSpace=THREE.SRGBColorSpace;
+    texture.wrapS=THREE.RepeatWrapping;
+    texture.wrapT=THREE.ClampToEdgeWrapping;
+  }
+  display(job){
+    this.finishBlend();
+    const u=this.mesh.material.uniforms,uniform=u.panorama;
+    if(this.mesh.visible && uniform.value){
+      u.departing.value=uniform.value;
+      u.travel.value=0;
+    }else uniform.value?.dispose();
+    uniform.value=job.texture;
+    this.mesh.name=job.name;
+    this.mesh.visible=true;
+    this.pending=null;
+    this.failed=null;
+  }
+  finishBlend(){
+    const u=this.mesh.material.uniforms;
+    u.departing.value?.dispose();
+    u.departing.value=null;
+    u.travel.value=1;
+  }
+  update(distance,dt){
+    if(!this.active)return;
+    const u=this.mesh.material.uniforms;
+    if(u.travel.value<1){
+      u.travel.value+=dt/2.4;
+      if(u.travel.value>=1)this.finishBlend();
+    }
+    const stage=rushStage(distance);
+    this.wanted=rushWorld(stage).name;
+    if(this.mesh.name!==this.wanted){
+      this.request(this.wanted);
+      if(this.pending?.ready && this.pending.name===this.wanted)this.display(this.pending);
+    }else{
+      this.mesh.visible=true;
+      if(distance% DISTANCE_MILESTONE>=DISTANCE_MILESTONE*.8)this.request(rushWorld(stage+1).name);
+    }
+  }
+}
+let rushSky;
+function updateRushSky(distance,dt=0){
+  if(!shipyardOpen)rushSky?.update(distance,dt);
+}
+function showCosmicSky(visible,distance=0) {
   if (!cosmicSky && visible) {
     const scene = world.scene;
     const lightweight = scene.is('vr-mode') || AFRAME.utils.device.isMobile() ||
       AFRAME.utils.device.checkHeadsetConnected() || scene.renderer.capabilities.maxTextureSize < 4096;
     const size = lightweight ? 2048 : 4096;
-    const texture = new THREE.TextureLoader().load(
-      './assets/Planet-Parade-Cosmic-Sky-' + size + '.webp',
-      () => { cosmicSky.visible = !shipyardOpen; },
-      undefined, error => console.warn('Using the star field alone', error)
-    );
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.wrapS = THREE.RepeatWrapping;
-    texture.wrapT = THREE.ClampToEdgeWrapping;
     const material = new THREE.ShaderMaterial({
-      uniforms: { panorama: { value: texture } },
+      uniforms: { panorama: {value:null},departing:{value:null},travel:{value:1} },
       side: THREE.BackSide, depthTest: false, depthWrite: false, toneMapped: false,
       vertexShader: `
         varying vec2 skyUV;
+        varying vec3 course;
         void main() {
           skyUV = vec2(1.0 - uv.x, uv.y);
           vec3 direction = vec3(position.z, position.y, -position.x);
+          course=direction;
           vec4 clip = projectionMatrix * vec4(mat3(viewMatrix) * direction, 1.0);
           gl_Position = clip.xyww;
         }`,
       fragmentShader: `
         uniform sampler2D panorama;
+        uniform sampler2D departing;
+        uniform float travel;
+        varying vec3 course;
         varying vec2 skyUV;
         void main() {
           gl_FragColor = texture2D(panorama, skyUV);
+          if(travel<1.0){
+            // A soft front of starlight sweeps from the nose to the wake.
+            vec3 d=normalize(course);
+            float radius=acos(clamp(-d.z,-1.0,1.0))/3.14159265;
+            float front=travel*1.5-.25-radius;
+            float blend=smoothstep(-.24,.24,front);
+            vec3 light=mix(vec3(.04,.19,.33),vec3(.29,.09,.38),radius);
+            float streak=pow(abs(sin(atan(d.y,d.x)*87.0)),18.0);
+            gl_FragColor.rgb=mix(texture2D(departing,skyUV).rgb,gl_FragColor.rgb,blend)
+              +light*(.28+streak*.45)*sin(blend*3.14159265);
+          }
           #include <colorspace_fragment>
         }`
     });
     cosmicSky = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), material);
-    cosmicSky.name = 'Cosmic Sky';
+    cosmicSky.visible=false;
+    rushSky=new RushSky(cosmicSky,size);
     cosmicSky.frustumCulled = false;
     cosmicSky.raycast = () => {};
     cosmicSky.renderOrder = -2000;
     scene.object3D.add(cosmicSky);
   }
-  if (cosmicSky) cosmicSky.visible = visible && !!cosmicSky.material.uniforms.panorama.value.image;
+  if(visible){
+    rushSky.active=true;
+    rushSky.update(distance);
+  }
+  else rushSky?.hide();
 }
 
 function createStars() {

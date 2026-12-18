@@ -49,11 +49,14 @@ function craftRecipe(path,tier){
   };
   return {price:base*tier,materials,effect:effects[path] || (tier===2?'Restore 1 HP per distinct landing visit':'Restore 1 HP every 2 distinct landing visits')};
 }
+// Temporary playtest switch. Owned items still use the normal save and slots.
+const FREE_LOADOUT=true;
 function craftProblem(save,item){
   const {path,tier}=item;
   if(save.ownedUpgrades[path+'/'+tier]) return '';
   if(tier>1 && !save.ownedUpgrades[path+'/'+(tier-1)]) return 'Craft the preceding tier first';
   const recipe=craftRecipe(path,tier);
+  if(FREE_LOADOUT)return '';
   if(save.totalCoins<recipe.price) return 'More coins required';
   for(const [id,count] of Object.entries(recipe.materials))
     if((save.materials[id] || 0)<count) return 'Gather '+resourceTypes[id][0]+' in '+resourceTypes[id][1];
@@ -89,8 +92,10 @@ function craftEquipment(saved,item){
   const key=item.path+'/'+item.tier;
   if(!saved.ownedUpgrades[key]){
     const recipe=craftRecipe(item.path,item.tier);
-    saved.totalCoins-=recipe.price;
-    for(const [id,count] of Object.entries(recipe.materials)) saved.materials[id]-=count;
+    if(!FREE_LOADOUT){
+      saved.totalCoins-=recipe.price;
+      for(const [id,count] of Object.entries(recipe.materials)) saved.materials[id]-=count;
+    }
     saved.ownedUpgrades[key]={designs:{}};
   }
   saved.ownedUpgrades[key].designs[item.partId]=item;
@@ -233,7 +238,7 @@ class SurveyResources {
     const mining=node.id.startsWith('ore');
     const hand=groundCombat?.hands.right;
     if(mining && !contact && hand?.tool?.userData.action && !hand.vr && progress.groundSlots.right==='pickaxe'){
-      if(hand.contact || performance.now()<hand.nextSwing)return;
+      if(hand.contact || hand.tool.userData.action.isRunning() || performance.now()<hand.nextSwing)return;
       const spec=fieldModels.get('pulsebore-pickaxe').animationGuidance[0];
       hand.nextSwing=performance.now()+spec.durationSeconds*1000;
       hand.contact={resources:this,node,time:spec.suggestedImpactCueSeconds};

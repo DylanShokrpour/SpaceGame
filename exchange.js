@@ -57,10 +57,10 @@ function offerText(a){
   if(a.gear){
     const g=a.gear,r=gearRecipe(g);
     return groundRecipes[g.id].ability+'\n'+(progress.chest.groundOwned[g.id]?'In storage':progress.groundOwned[g.id]?'Owned • Equip':
-      r.price+' coins + '+r.count+' '+g.crafting.resourceName);
+      FREE_LOADOUT?'Free to equip':r.price+' coins + '+r.count+' '+g.crafting.resourceName);
   }
   const r=craftRecipe(a.path,a.tier);
-  return r.effect+'\n'+(progress.ownedUpgrades[a.path+'/'+a.tier]?'Owned • Install':r.price+' coins + '+Object.entries(r.materials).map(([id,n])=>n+' '+resourceTypes[id][0]).join(', '));
+  return r.effect+'\n'+(progress.ownedUpgrades[a.path+'/'+a.tier]?'Owned • Install':FREE_LOADOUT?'Free to equip':r.price+' coins + '+Object.entries(r.materials).map(([id,n])=>n+' '+resourceTypes[id][0]).join(', '));
 }
 function exchangeLabel(cmd){
   const v=storeVisit;if(!v)return '';

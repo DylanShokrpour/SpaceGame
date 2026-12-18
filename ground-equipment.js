@@ -32,6 +32,7 @@ function gearLabel(){
   const recipe=gearRecipe(item),slot=gearSlot(item);
   if(progress.groundSlots?.[slot]===item.id)return item.name+'\n'+groundRecipes[item.id].ability+' - Equipped';
   if(progress.groundOwned?.[item.id])return item.name+'\nEquip';
+  if(FREE_LOADOUT)return item.name+' - Free to equip';
   return item.name+' - '+groundRecipes[item.id].ability+'\n'+recipe.price+' coins + '+recipe.count+' '+item.crafting.resourceName;
 }
 async function craftGround(){
@@ -44,8 +45,12 @@ async function purchaseGear(item){
   const result=await changeProgress(save=>{
     save.groundOwned??={};save.groundSlots??={};
     if(!save.groundOwned[item.id]){
-      if(save.chest.groundOwned[item.id] || !resource || save.totalCoins<price || (save.materials[resource]||0)<count)return false;
-      save.totalCoins-=price;save.materials[resource]-=count;save.groundOwned[item.id]=true;
+      if(save.chest.groundOwned[item.id])return false;
+      if(!FREE_LOADOUT){
+        if(!resource || save.totalCoins<price || (save.materials[resource]||0)<count)return false;
+        save.totalCoins-=price;save.materials[resource]-=count;
+      }
+      save.groundOwned[item.id]=true;
     }
     if(cargoRows(save).length>cargoLimits.slots)return false;
     return selectPack(save,packSlots(save).findIndex(r=>r?.id===item.id));

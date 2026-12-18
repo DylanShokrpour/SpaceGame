@@ -6,7 +6,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
 (async()=>{
  const t=await send('Target.createTarget',{url:'about:blank'}),s=(await send('Target.attachToTarget',{targetId:t.result.targetId,flatten:true})).result.sessionId;
  async function ev(code){const m=(await send('Runtime.evaluate',{expression:code,awaitPromise:true,returnByValue:true},s)).result;if(m.exceptionDetails)throw Error(m.exceptionDetails.exception?.description||m.exceptionDetails.text);return m.result.value;}
- await send('Runtime.enable',{},s);const url=(process.env.PLANET_TEST_URL || pathToFileURL(path.resolve(__dirname,'../../NYU-PlanetParade-Upload/PlanetParade/index.html')).href)+'?universeDev';
+ await send('Runtime.enable',{},s);const url=(process.env.PLANET_TEST_URL || pathToFileURL(path.resolve(__dirname,'../index.html')).href)+'?universeDev';
  await send('Page.navigate',{url},s);
  async function wait(expr){for(let i=0;i<240;i++){try{if(await ev(expr))return;}catch(e){if(i===239)throw e;}await new Promise(r=>setTimeout(r,150));}console.log(await ev('[document.title,document.body.innerText.slice(0,400),typeof yardRoom,typeof yardRoom===\u0022object\u0022 && yardRoom?.active]'));throw Error(expr);}
  await wait("typeof yardRoom!=='undefined' && !!yardRoom?.atlas?.screen");
@@ -18,6 +18,7 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    assert(byId('startup').hidden && getComputedStyle(byId('shipyard')).display==='none','Old menu or loading screen obstructs the hub');
    assert(!byId('ship-view') && !byId('camera-view'),'Obsolete preview UI still exists');
    assert(document.querySelectorAll('canvas[data-engine]').length===1,'Hub should use only the A-Frame renderer');
+   assert(yardRoom.records?.texture.image.width>0,'Front gate record display missing');
    assert([...document.scripts].filter(s=>s.src).every(s=>new URL(s.src).searchParams.has('v')),'Scripts must bypass the old cached release');
    byId('yard-controls').click();
    assert(getComputedStyle(byId('shipyard')).display!=='none' && byId('yard-controls').getAttribute('aria-expanded')==='true','Settings do not open');
@@ -51,11 +52,45 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    }
    nextPhenomenon=1e9;chaseRun=ship;nextChaseDistance=1e9;
    const normal=frame({phenomena:1,chase:1,ship:1,stars:1,coins:1,planets:1,survey:1,hud:1});
+   const rocks=rushGame.crossing?.rocks;
+   if(rocks?.length!==3 || rocks[2].distance-rocks[0].distance>24)throw Error('Crossing spacing');
+   rushGame.clearPlanets();
+   const hazard=new Planet(PLANET_MODELS[0],ship.position.x,ship.position.y,ship.position.z-55,6);
+   planets.push(hazard);
+   for(let i=0;i<600 && !hazard.ability;i++)await new Promise(r=>setTimeout(r,10));
+   if(!hazard.ability)throw Error('Hazard did not load');
+   // With draw paused, refresh the crossing transforms before raycasting.
+   rushGame.crossing.root.updateMatrixWorld(true);
+   battleTrigger=true;
+   for(let i=0;i<100 && hazard.hp;i++)cannon.tick(1/30);
+   battleTrigger=false;
+   const debris=cannon.effects.find(e=>e instanceof PlanetBreak);
+   if(hazard.hp || planets.includes(hazard) || !(debris?.root.children.length>1))throw Error('Planet breakup failed');
+   cannon.clear();
+   function testHeat(){
+     battleTrigger=true;
+     for(let i=0;i<120 && !cannon.locked;i++)cannon.tick(1/60);
+     feedback.tick(.01);
+     if(!cannon.locked || cannon.heat!==10 || !byId('cannon-heat').textContent.includes('OVERHEATED'))throw Error('No heat lockout');
+     for(let i=0;i<180;i++)cannon.tick(1/60);
+     if(!cannon.locked || bolts.length)throw Error('Fired during cooldown');
+     for(let i=0;i<90;i++)cannon.tick(1/60);
+     if(cannon.locked || !cannon.releaseNeeded || bolts.length)throw Error('Held trigger bypassed rearm');
+     battleTrigger=false;cannon.tick(.02);
+     battleTrigger=true;cannon.tick(.02);
+     if(cannon.heat!==1 || bolts.length!==1)throw Error('Cannon did not rearm');
+     battleTrigger=false;
+     for(let i=0;i<60;i++)cannon.tick(1/60);
+     if(cannon.heat!==0)throw Error('Short burst did not cool');
+     cannon.clear();
+   }
+   testHeat();
    const coin=new Coin(ship.position.x,ship.position.y,ship.position.z);coins.push(coin);
    startChase(1);
    const pursuit=frame({phenomena:1,chase:1,ship:1,stars:1,coins:0,planets:0,survey:0,hud:1});
    if(coin.collected || coin.mesh.visible)throw Error('Normal coin did not pause/hide');
-   const rock=new Asteroid(ship.position.x,ship.position.y,ship.position.z-8);asteroids.push(rock);
+   testHeat();
+   const rock=new Asteroid('rock',ship.position.x,ship.position.y,ship.position.z-8);asteroids.push(rock);
    const bolt=new Bolt(rock.getX(),rock.getY(),rock.getZ(),rock.getX(),rock.getY(),rock.getZ()-10);
    bolts.push(bolt);const rockHP=rock.health;updateBolts(0);
    if(rock.health!==rockHP-1)throw Error('Player blaster did not damage asteroid');
@@ -86,6 +121,8 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
  }
  console.log(await ev('('+checkMergedFlow.toString()+')()'));
  // A missing p5 script fails before the body exists: preserve that error until DOM readiness.
+ await send('Page.navigate',{url:'about:blank'},s);
+ await wait("location.href==='about:blank'");
  await send('Fetch.enable',{patterns:[{urlPattern:'*vendor/p5.min.js*',requestStage:'Request'}]},s);
  await send('Page.navigate',{url},s);
  await wait("document.getElementById('startup')?.dataset.failed==='true' && !document.getElementById('startup-retry').hidden");

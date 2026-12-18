@@ -118,7 +118,10 @@ class GameFeedback {
     this.maxDistance=0;this.milestoneRun=null;this.audioReady=false;
     this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.root=createDiv('').id('feedback-layer').elt;
-    this.root.innerHTML='<div id="flight-progress" hidden><div><span id="flight-meters"></span><span id="flight-target"></span></div><progress id="flight-progress-bar" max="500" value="0" aria-label="Distance to next milestone"></progress></div><article id="announcement" hidden role="status" aria-live="polite"><span id="announcement-icon" aria-hidden="true"></span><div><p id="announcement-title"></p><h2 id="announcement-name"></h2><p id="announcement-detail"></p></div></article><div id="reward-floats" aria-hidden="true"></div><div id="ship-waypoint" hidden><span aria-hidden="true">🚀</span><span id="ship-waypoint-arrow" aria-hidden="true">↑</span><span id="ship-waypoint-label"></span></div>';
+    this.root.innerHTML='<div id="flight-progress" hidden><div><span id="flight-meters"></span><span id="flight-target"></span></div><progress id="flight-progress-bar" max="'+DISTANCE_MILESTONE+'" value="0" aria-label="Distance to next milestone"></progress></div><article id="announcement" hidden role="status" aria-live="polite"><span id="announcement-icon" aria-hidden="true"></span><div><p id="announcement-title"></p><h2 id="announcement-name"></h2><p id="announcement-detail"></p></div></article><div id="reward-floats" aria-hidden="true"></div><div id="ship-waypoint" hidden><span aria-hidden="true">🚀</span><span id="ship-waypoint-arrow" aria-hidden="true">↑</span><span id="ship-waypoint-label"></span></div>';
+    byId('flight-progress').insertAdjacentHTML('beforeend',
+      '<div id="cannon-heat"><strong></strong><span><i></i></span></div>');
+    this.heatPanel=byId('cannon-heat');
     this.card=byId('announcement');
     this.button=createButton('Achievements').id('achievements-open').elt;
     byId('hangar-tools').append(this.button);
@@ -247,23 +250,27 @@ class GameFeedback {
     this.flightProgress=flying;
     if(flying) {
       if(this.milestoneRun!==ship){this.milestoneRun=ship;this.maxDistance=0;}
-      const reached=Math.floor(Math.max(ship.distance,ship.peakDistance)/DISTANCE_MILESTONE);
+      const reached=rushStage(Math.max(ship.distance,ship.peakDistance));
       if(reached>this.maxDistance) {
         for(let i=this.maxDistance+1;i<=reached;i++){
           const distance=i*DISTANCE_MILESTONE;
-          announce({type:'milestone',title:'Distance milestone',name:`${distance.toLocaleString()} metres`,
-            detail:`Rush cruise speed increased · ${rushCruiseSpeed(distance).toFixed(2)} m/s`});
+          announce({type:'milestone',title:'World '+(i%RUSH_WORLDS.length+1)+' · '+distance.toLocaleString()+' m',name:rushWorld(i).name,
+            detail:(i>=RUSH_WORLDS.length?'Maximum difficulty':'Faster flight · Denser hazards')+' · '+rushCruiseSpeed(distance).toFixed(2)+' m/s'});
         }
         this.maxDistance=reached;
         const distance=ship.distance;
         changeProgress(save=>{save.feedbackStats ??= {};save.feedbackStats.distance=Math.max(save.feedbackStats.distance || 0,distance);return true;}).catch(console.warn);
       }
+      this.worldName=rushWorld(reached).name;
       this.target=(reached+1)*DISTANCE_MILESTONE;
       this.distance=Math.floor(ship.distance);
       this.fraction=Math.max(0,1-(this.target-ship.distance)/DISTANCE_MILESTONE);
-      byId('flight-meters').textContent=`${this.distance.toLocaleString()} m`;
+      byId('flight-meters').textContent=`${this.worldName} · ${this.distance.toLocaleString()} m`;
       byId('flight-target').textContent=`Next: ${this.target.toLocaleString()} m`;
       byId('flight-progress-bar').value=this.fraction*DISTANCE_MILESTONE;
+      this.heatPanel.style.color=cannon.heatColor;
+      this.heatPanel.firstElementChild.textContent=cannon.heatLabel;
+      this.heatPanel.querySelector('i').style.width=(100*cannon.heatFraction)+'%';
     }
     byId('flight-progress').hidden=!flying;
     this.waypoint=!shipyardOpen && ship?.health>0 ? shipWaypoint(survey) : null;
@@ -279,8 +286,11 @@ class GameFeedback {
     const g=this.vrCanvas;g.clear();g.noStroke();g.textAlign(LEFT,TOP);
     if(this.flightProgress) {
       g.fill(9,22,39,220);g.rect(80,0,864,45,12);
-      g.fill('#daeaff');g.textSize(22);g.text(`${this.distance} m    →    Next: ${this.target} m`,100,6);
+      g.fill('#daeaff');g.textSize(22);g.text(`${this.worldName}    ${this.distance} m    →    Next: ${this.target} m`,100,6);
       g.fill('#66e3cd');g.rect(100,36,824*this.fraction,4);
+      g.fill(cannon.heatColor);g.textSize(18);g.text(cannon.heatLabel,582,8);
+      g.fill('#3b4858');g.rect(770,14,154,10,3);
+      g.fill(cannon.heatColor);g.rect(770,14,154*cannon.heatFraction,10,3);
     }
     if(this.current) {
       g.fill(9,22,39,230*fade);g.rect(80,58,864,140,16);

@@ -54,14 +54,14 @@ function shopControls() {
   const button=byId('buy-upgrade');
   button.hidden=!candidate;
   const problem=candidate?craftProblem(progress,candidate):'';
-  button.textContent=installed?'Equipped':owned?'Equip':'Craft and equip';
+  button.textContent=installed?'Equipped':owned?'Equip':FREE_LOADOUT?'Install free':'Craft and equip';
   button.disabled=buying || !shownShip || installed || draftChanged || !!problem;
   let note='Choose equipment to preview';
   if(candidate){
     const recipe=craftRecipe(candidate.path,candidate.tier);
     const costs=Object.entries(recipe.materials).map(([id,n])=>resourceTypes[id][0]+' '+(progress.materials[id]||0)+'/'+n);
-    note=recipe.effect+'\n'+(owned?'Owned':recipe.price+' coins + '+costs.join(', '));
-    if(!owned)for(const [id,n] of Object.entries(recipe.materials)){
+    note=recipe.effect+'\n'+(owned?'Owned':FREE_LOADOUT?'Free to install':recipe.price+' coins + '+costs.join(', '));
+    if(!owned && !FREE_LOADOUT)for(const [id,n] of Object.entries(recipe.materials)){
       if((progress.materials[id] || 0)<n)note+='\n'+resourceTypes[id][0]+' - '+resourceTypes[id][1];
     }
     if(candidate.path==='hullflower')note+='\nVisits toward healing: '+progress.flowerSteps;
@@ -193,6 +193,7 @@ async function playFromYard(directSurvey = false, doorsReady = false) {
     }
     assemblyRequest?.abort();
     shipyardOpen = false;
+    starField.visible=true;
     showCosmicSky(true);
     byId('shipyard').hidden = true;
     restartRun(directSurvey);
@@ -206,10 +207,14 @@ async function openShipyard() {
   stopFleetAbility(ship);
   resetPhenomena();
   shipyardOpen = true;
+  survey?.dispose();
+  survey=null;
+  starField.visible=false;
   showCosmicSky(false);
   byId('survey-hud').hidden = true;
   rushGame?.restoreBank();
   rushGame?.clearCrossing();
+  rushGame?.clearPlanets();
   releaseAssembly(flightModel);
   flightModel = null;
   byId('shipyard').hidden = false; // Only displayed when the Settings panel is opened.

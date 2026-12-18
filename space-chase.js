@@ -4,9 +4,7 @@
 //   2. chase: planets and coins disappear, the ship speeds up through an asteroid field
 //      (shoot the rocks in your way or lose health), pirates catch up from behind,
 //      fly beside the ship and fire glowing shots at it.
-//      The closest asteroid ahead gets a red ring.
-//      Tap SPACE to fire a Star Wars style blaster bolt. Bolts aim at the ringed asteroid;
-//      with no ring they fly straight ahead. Bolts hit any asteroid or pirate they touch.
+//      Hold Space to fire the same forward cannon used on the main course.
 //   3. escape: the ship slows down, the camera eases back into the cockpit
 // More materials collected on planets = more pirates next time.
 // Shapes use Professor Kapp's aframep5 library (Box, Cone, Dodecahedron, ...) like in class.
@@ -20,8 +18,7 @@ let CHASE_BOOST = 10;           // extra forward speed in the middle of the chas
 let MAX_PIRATES = 4;
 let CHARGE_TIME = 0.95;           // pirate nose glows this long before each shot
 let SHOT_SPEED = 18;            // pirate shot speed (m/s)
-let FIRE_RATE = 0.12;           // shortest time between two shots (tap SPACE for each shot)
-let BOLT_SPEED = 80;            // blaster bolt speed (m/s)
+const FIRE_RATE=.17, BOLT_SPEED=110;
 let ASTEROID_MIN_DISTANCE = 55;  // how far ahead new asteroids appear (m)
 let ASTEROID_MAX_DISTANCE = 75;
 let FIRST_CHASE_MIN = 350;      // the first chase happens somewhere between these distances (m)
@@ -41,9 +38,6 @@ let nextChaseDistance = 0;
 let chaseRun = null;            // which run the schedule belongs to
 
 let bolts = [];                 // player blaster bolts
-let spaceWasDown = false;       // to fire once per key press
-let currentTarget = null;       // what the red ring is on
-let targetRing;                 // the red ring
 let asteroids = [];
 let pirates = [];
 let shots = [];                 // pirate shots
@@ -93,6 +87,7 @@ function startChase(pirateCount) {
   if (chaseActive == true) {
     return;
   }
+  cannon.clear(true);
   chaseActive = true;
   chaseTimer = 0;
 
@@ -119,7 +114,7 @@ function startChase(pirateCount) {
   if (!chaseBanner) {
     chaseBanner = createDiv('');
     chaseBanner.style('position', 'fixed');
-    chaseBanner.style('top', '60px');
+    chaseBanner.style('top', '88px');
     chaseBanner.style('width', '100%');
     chaseBanner.style('text-align', 'center');
     chaseBanner.style('color', 'rgb(255, 90, 90)');
@@ -139,9 +134,7 @@ function startChase(pirateCount) {
 // escaped = true when the player survived
 function endChase(escaped) {
   chaseActive = false;
-  for (let i = 0; i < bolts.length; i++) {
-    world.remove(bolts[i].shape);
-  }
+  cannon.clear(true);
   for (let i = 0; i < asteroids.length; i++) {
     asteroids[i].remove();
   }
@@ -154,11 +147,6 @@ function endChase(escaped) {
   }
   for (let i = 0; i < shots.length; i++) {
     world.remove(shots[i].shape);
-  }
-  bolts = [];
-  currentTarget = null;
-  if (targetRing) {
-    targetRing.hide();
   }
   asteroids = [];
   pirates = [];
@@ -212,6 +200,7 @@ function showNormalSpace(visible) {
 
 // game over / shipyard: stop everything and put the camera back in the cockpit right away
 function stopChaseNow() {
+  cannon.clear();
   if (chaseActive == true) {
     endChase(false);
   }
@@ -234,6 +223,7 @@ function updateChase(seconds) {
 
   if (chaseActive == false) {
     checkForChase();
+    if(!chaseActive)cannon.tick(seconds);
     return;
   }
 
@@ -251,11 +241,8 @@ function updateChase(seconds) {
   updateBanner();
   speedBoost(seconds);
   applyKnockback(seconds);
-  updateShake(seconds);
-  updateShooting(seconds);
   spawnAsteroids(seconds);
-  updateTarget();
-  updateBolts(seconds);
+  cannon.tick(seconds);
   updateAsteroids(seconds);
   updatePirates(seconds);
   updateShots(seconds);
@@ -277,7 +264,8 @@ function checkForChase() {
     chaseRun = ship;
     nextChaseDistance = random(FIRST_CHASE_MIN, FIRST_CHASE_MAX);
   }
-  // wait if another space event is happening
+  // Avoid overlapping an active wildlife encounter.
+  if (patrol instanceof LeviathanEncounter && !patrol.closed) return;
   if (spaceEvent) {
     return;
   }
@@ -360,106 +348,6 @@ function easeInOut(t) {
 
 
 // =====================================================
-// targeting + laser (SPACE)
-// =====================================================
-
-// closest asteroid in front of the ship, or null if there is none (pirates are aimed by hand)
-function findTarget() {
-  let best = null;
-  let bestDistance = 90;     // ignore targets further than this
-  for (let i = 0; i < asteroids.length; i++) {
-    let a = asteroids[i];
-    if (a.getZ() < ship.position.z - 3) {
-      let d = dist(ship.position.x, ship.position.y, ship.position.z, a.getX(), a.getY(), a.getZ());
-      if (d < bestDistance) {
-        bestDistance = d;
-        best = a;
-      }
-    }
-  }
-  return best;
-}
-
-// put the red ring on the closest asteroid
-function updateTarget() {
-  if (!targetRing) {
-    targetRing = new AFrameP5.Ring({
-      x: 0, y: 0, z: 0,
-      radiusInner: 0.9, radiusOuter: 1,
-      red: 255, green: 40, blue: 40,
-      side: 'double'
-    });
-    world.add(targetRing);
-  }
-
-  currentTarget = findTarget();
-  if (currentTarget == null) {
-    targetRing.hide();
-    return;
-  }
-  targetRing.show();
-  targetRing.setPosition(currentTarget.getX(), currentTarget.getY(), currentTarget.getZ());
-  let size = currentTarget.ringSize();
-  // small pulse so it is easy to notice
-  size = size * (1 + sin(frameCount * 0.3) * 0.08);
-  targetRing.setScale(size, size, size);
-  targetRing.lookAtUser();
-}
-
-function updateShooting(seconds) {
-  shootCooldown -= seconds;
-  let spaceDown = keyIsDown('Space') || battleTrigger;
-  battleTrigger=false;
-  // only fire on the moment SPACE goes down (tap to shoot, holding does nothing)
-  if (spaceDown && spaceWasDown == false && shootCooldown <= 0) {
-    shootCooldown = FIRE_RATE;
-    // bolts leave from the left and right cannon, one after the other
-    let side = 0.6;
-    if (bolts.length % 2 == 0) {
-      side = -0.6;
-    }
-    let x = ship.position.x + side;
-    let y = ship.position.y - 0.3;
-    let z = ship.position.z - 1.5;
-
-    // aim: at the ringed asteroid (with a little lead), or straight ahead
-    let aimX = x;
-    let aimY = y;
-    let aimZ = z - 60;
-    if (currentTarget != null) {
-      let d = dist(x, y, z, currentTarget.getX(), currentTarget.getY(), currentTarget.getZ());
-      let travelTime = d / BOLT_SPEED;
-      aimX = currentTarget.getX();
-      aimY = currentTarget.getY();
-      aimZ = currentTarget.getZ() + currentTarget.speed * travelTime;
-    }
-    bolts.push(new Bolt(x, y, z, aimX, aimY, aimZ));
-    gameAudio?.shoot();
-  }
-  spaceWasDown = spaceDown;
-}
-
-// move bolts and check what they hit
-// bolts are fast, so each frame is split into 4 small steps (otherwise a bolt
-// could jump right over a small asteroid between two frames)
-function updateBolts(seconds) {
-  for (let i = bolts.length - 1; i >= 0; i--) {
-    let b = bolts[i];
-    let hit = false;
-    for (let step = 0; step < 4; step++) {
-      if (hit == false) {
-        b.move(seconds / 4);
-        hit = boltHits(b);
-      }
-    }
-    if (hit == true || b.isGone()) {
-      // TODO: small spark where it hit
-      world.remove(b.shape);
-      bolts.splice(i, 1);
-    }
-  }
-}
-
 // damage the first asteroid or pirate the bolt touches, true if it hit something
 function boltHits(b) {
   for (let j = 0; j < asteroids.length; j++) {
@@ -474,7 +362,8 @@ function boltHits(b) {
       // push along the bolt's path at the spot it hit, so the rock also spins;
       // the same push sends a pebble flying but barely moves a boulder
       let speed = sqrt(b.vx * b.vx + b.vy * b.vy + b.vz * b.vz);
-      a.shape.applyImpulse(b.vx / speed * BOLT_PUSH, b.vy / speed * BOLT_PUSH, b.vz / speed * BOLT_PUSH,
+      if(a.drift)a.drift.addScaledVector(b.velocity,BOLT_PUSH/(speed*a.mass));
+      else a.shape.applyImpulse(b.vx / speed * BOLT_PUSH, b.vy / speed * BOLT_PUSH, b.vz / speed * BOLT_PUSH,
                            { x: b.getX(), y: b.getY(), z: b.getZ() });
       return true;
     }
@@ -791,49 +680,6 @@ function updateShots(seconds) {
 // =====================================================
 // classes
 // =====================================================
-
-// the player's blaster bolt: a short glowing streak that flies in a straight line
-class Bolt {
-  constructor(x, y, z, aimX, aimY, aimZ) {
-    this.life = 1.2;
-    let direction = createVector(aimX - x, aimY - y, aimZ - z);
-    direction.setMag(BOLT_SPEED);
-    this.vx = direction.x;
-    this.vy = direction.y;
-    this.vz = direction.z;
-    // angles that turn the box's long side (z) along the flight direction
-    let turnY = degrees(atan2(this.vx, this.vz));
-    let turnX = -degrees(atan2(this.vy, sqrt(this.vx * this.vx + this.vz * this.vz)));
-    this.shape = new AFrameP5.Box({
-      x: x, y: y, z: z,
-      rotationX: turnX, rotationY: turnY,
-      width: 0.07, height: 0.07, depth: 1.6,
-      red: 255, green: 230, blue: 230
-    });
-    let glow = new AFrameP5.Box({
-      x: 0, y: 0, z: 0,
-      width: 0.25, height: 0.25, depth: 1.8,
-      red: 255, green: 40, blue: 40,
-      opacity: 0.45, transparent: true
-    });
-    this.shape.addChild(glow);
-    world.add(this.shape);
-  }
-
-  move(seconds) {
-    this.shape.nudge(this.vx * seconds, this.vy * seconds, this.vz * seconds);
-    this.life -= seconds;
-  }
-
-  getX() { return this.shape.getX(); }
-  getY() { return this.shape.getY(); }
-  getZ() { return this.shape.getZ(); }
-
-  isGone() {
-    return this.life <= 0;
-  }
-}
-
 
 // rock that drifts toward the ship; physics moves and turns it after the first push
 class Asteroid {
@@ -1244,7 +1090,9 @@ class Pirate {
 
   update(seconds) {
     // where the pirate wants to be: beside the player, a bit ahead
-    let targetX = ship.position.x + this.offsetX;
+    // Pirates cut across the forward guns before peeling back to the flank.
+    const sweep=.6+.52*Math.cos(chaseTimer*1.24+this.offsetZ*.35);
+    let targetX = ship.position.x + this.offsetX*sweep;
     let targetY = ship.position.y + this.offsetY;
     let targetZ = ship.position.z + this.offsetZ;
 

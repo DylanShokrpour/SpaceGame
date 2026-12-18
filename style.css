@@ -13,6 +13,9 @@ button:active:not(:disabled),button.ui-pressed { transform:translateY(4px) scale
 #flight-progress { position:absolute;top:12px;left:50%;transform:translateX(-50%);width:min(340px,60vw);padding:8px 12px;border:1px solid #83b9d833;border-radius:12px;background:#091627dc;box-shadow:0 4px 24px #0003; }
 #flight-progress>div { display:flex;justify-content:space-between;gap:16px;font-size:11px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#d3e8f7; }
 #flight-progress progress { display:block;width:100%;height:4px;margin-top:7px;accent-color:#74e7cd;border:0; }
+#flight-progress #cannon-heat { align-items:center;gap:9px;margin-top:6px;font-size:10px;white-space:nowrap; }
+#cannon-heat span { flex:1;height:6px;background:#344358;border-radius:2px;overflow:hidden; }
+#cannon-heat i { display:block;height:100%;background:currentColor; }
 #announcement { --accent:#83e7d5;position:absolute;top:76px;right:22px;width:min(420px,90vw);box-sizing:border-box;display:flex;gap:18px;align-items:center;padding:19px 22px;border:1px solid #a6d8f137;border-left:3px solid var(--accent);border-radius:14px;background:linear-gradient(115deg,#142b40f5,#091626f5);box-shadow:0 12px 45px #0005;color:#edf7ff;will-change:transform,opacity; }
 #announcement[data-type=achievement],#announcement[data-type=victory] { --accent:#ffda89; }
 #announcement[data-type=faction] { --accent:#ffa2a2; }
