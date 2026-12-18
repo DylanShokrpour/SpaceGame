@@ -173,6 +173,7 @@ class SurveyFlight {
     this.forward.copy(gaze).addScaledVector(this.normal,-gaze.dot(this.normal));
     if(this.forward.lengthSq()<.0001) this.forward.copy(SurveyGeography.northAt(this.normal));
     this.forward.normalize();
+    centerCockpitView();
     await this.geographyReady;
     if(!this.closed && !this.outpost.site)try {await this.outpost.prepare();} catch(e){console.warn("Outpost site unavailable",e);}
     if(!this.closed && this.mode==='preparing') this.enterSurface();
@@ -321,18 +322,20 @@ class SurveyFlight {
     starField.visible=true;
     for(const planet of planets) if(planet.mesh) planet.mesh.visible=true;
     for(const coin of coins) coin.mesh.visible=true;
+    centerCockpitView();
   }
   depart() {
     if(this.mode==='preparing'){this.mode='orbit';return;}
     if(!this.active || this.mode==='departure') return;
     this.wildlife.clear();
     this.resources.clear();
+    if(this.mode==='walk') this.board(true);
+    else centerCockpitView();
     if(this.mode==='entry') {
       this.mode='departure';
       this.elapsed=7*(1-Math.min(1,this.elapsed/9));
       return;
     }
-    if(this.mode==='walk') this.board(true);
     this.mode='departure';
     this.elapsed=0;
     this.endRotation.copy(this.root.quaternion);
@@ -358,7 +361,7 @@ class SurveyFlight {
     this.parked.position.copy(this.normal).multiplyScalar(this.globe.radius+this.floor(this.normal)+1.85);
     this.parked.quaternion.copy(SurveyGeography.frame(this.normal,this.forward));
     this.root.add(this.parked);
-    if(flightModel) this.parked.add(flightModel);
+    if(flightModel) placeShipSeat(this.parked,new THREE.Vector3(),shipSeatRotation());
     const right=this.forward.clone().cross(this.normal).normalize();
     this.move(right,7);
     this.altitude=1.7;
@@ -367,7 +370,7 @@ class SurveyFlight {
   board(force) {
     if(this.mode!=='walk') return;
     if(!force && this.parkNormal.distanceTo(this.normal)*this.globe.radius>13) return;
-    if(flightModel) world.camera.holder.object3D.add(flightModel);
+    centerCockpitView();
     this.parked.removeFromParent();
     this.parked=null;
     this.normal.copy(this.parkNormal);
@@ -389,11 +392,40 @@ class SurveyFlight {
     this.motion.reset();
     this.verticalSpeed=0;
     this.walkHeight=null;
+    this.pilot=advancedFlight && this.mode==='flight' ? new ShipFlightMotion(SURFACE_PILOT) : null;
   }
+
+  steerShip(dt) {
+    const pilot=this.pilot, input=readShipPilot(pilot);
+    const yaw=pilot.turn(input,dt);
+    this.forward.applyAxisAngle(this.normal,yaw);
+    const frame=SurveyGeography.frame(this.normal,this.forward);
+    if(pilot.braking)pilot.throttle=0; // Release the brake into a hover.
+    const speed=pilot.throttle*SURFACE_PILOT.speed+Number(pilot.boosting)*SURFACE_PILOT.boostSpeed;
+    pilot.thrust(input.strafe,speed).applyQuaternion(frame);
+    const travel=pilot.integrate(dt);
+    const previousNormal=this.normal.clone();
+    const floor=this.floor(previousNormal);
+    const vertical=travel.dot(previousNormal);
+    travel.addScaledVector(previousNormal,-vertical);
+    this.move(travel.clone().normalize(),travel.length());
+
+    // Keep the inertial velocity tangent to the new local horizon as the
+    // planet curves. Maintain altitude above sea level until terrain limits it.
+    pilot.velocity.applyQuaternion(frame.setFromUnitVectors(previousNormal,this.normal));
+    const altitude=floor+this.altitude+vertical-this.floor(this.normal);
+    const {minClearance,maxClearance}=SURFACE_PILOT;
+    this.altitude=THREE.MathUtils.clamp(altitude,minClearance,maxClearance);
+    const radialSpeed=pilot.velocity.dot(this.normal);
+    if((this.altitude===minClearance && radialSpeed<0) || (this.altitude===maxClearance && radialSpeed>0))
+      pilot.velocity.addScaledVector(this.normal,-radialSpeed);
+  }
+
   steer(dt) {
     if(this.motionMode!==this.mode)this.resetMotion();
     const walking=this.mode==='walk';
     if(!walking && this.mode!=='flight') return;
+    if(this.pilot){this.steerShip(dt);return;}
     const tuning=walking ? WALK_MOVEMENT : SURVEY_MOVEMENT.flight;
     const {yaw,tilt}=this.motion.update(dt,tuning,walking && world.scene.is('vr-mode'));
     this.forward.applyAxisAngle(this.normal,yaw);
@@ -401,7 +433,7 @@ class SurveyFlight {
     // Flight follows the ship heading. On foot, movement still follows the player's view.
     const forward=this.forward.clone();
     if(walking){
-      const look=new THREE.Vector3(0,0,-1).applyQuaternion(world.camera.cameraEl.object3D.quaternion);
+      const look=world.scene.camera.getWorldDirection(new THREE.Vector3());
       if(Math.hypot(look.x,look.z)>.03){
         forward.multiplyScalar(-look.z).addScaledVector(this.forward.clone().cross(this.normal),look.x).normalize();
       }

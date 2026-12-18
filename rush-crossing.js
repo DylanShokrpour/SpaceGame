@@ -77,7 +77,7 @@ class RushCrossing {
       rock.mesh.position.copy(rock.position);
       rock.mesh.rotation.x += seconds * .35;
       rock.mesh.rotation.z += rock.direction * seconds * .25;
-      if (!rock.hit && rushDistanceSquared(ship.position, rock.position) <= contact) {
+      if (!rock.hit && rushShipDistanceSquared(rock.position) <= contact) {
         rock.hit = true;
         damageRushShip();
         if (!ship.health) return;

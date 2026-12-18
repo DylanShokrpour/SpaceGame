@@ -468,7 +468,8 @@ class RushAbility {
   update(dt) {
     this.dt=dt;
     this.hit=false;
-    const eta=(ship.position.z-this.center.z)/ship.forwardSpeed();
+    const ahead=ship.position.z-this.center.z, speed=ship.forwardSpeed();
+    const eta=speed>0 ? ahead/speed : ahead>0 ? Infinity : 0;
     if(this.mode==='approach' && eta<=this.window && eta>0)this.begin(eta);
     this.p.mixer.update(dt);
     if(this.mode==='approach')return;

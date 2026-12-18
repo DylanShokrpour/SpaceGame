@@ -235,18 +235,18 @@ function playWhoosh() {
 
 
 // =====================================================
-// red glow at the side of the screen when the ship is near the edge of the flight area, during a chase
+// Red edge glow for Advanced Flight and pirate chases.
 // =====================================================
 function updateEdgeGlow() {
   makePauseElements();
-  // only during a pirate chase (the flight edges matter most while dodging)
-  let show = chaseActive && !shipyardOpen && ship && ship.health > 0 && !survey?.active && !world.scene.is('vr-mode');
-  // 0 = far from the edge, 1 = touching it
-  let near = edge => show ? constrain(1 - edge / EDGE_WARNING, 0, 1) : 0;
-  edgeGlow.left.style('opacity', String(near(ship ? ship.x + FLIGHT_HALF_WIDTH : 99)));
-  edgeGlow.right.style('opacity', String(near(ship ? FLIGHT_HALF_WIDTH - ship.x : 99)));
-  edgeGlow.bottom.style('opacity', String(near(ship ? ship.y + FLIGHT_HALF_HEIGHT : 99)));
-  edgeGlow.top.style('opacity', String(near(ship ? FLIGHT_HALF_HEIGHT - ship.y : 99)));
+  const show = (chaseActive || ship?.pilot) && !shipyardOpen && ship?.health > 0 && !survey?.active && !world.scene.is('vr-mode');
+  const width = ship?.pilot ? FLIGHT_HALF_WIDTH * RUSH_PILOT.edgeZone : EDGE_WARNING;
+  const height = ship?.pilot ? FLIGHT_HALF_HEIGHT * RUSH_PILOT.edgeZone : EDGE_WARNING;
+  const near = (edge, margin) => show ? constrain(1 - edge / margin, 0, 1) : 0;
+  edgeGlow.left.style('opacity', String(near((ship?.x ?? 0) + FLIGHT_HALF_WIDTH, width)));
+  edgeGlow.right.style('opacity', String(near(FLIGHT_HALF_WIDTH - (ship?.x ?? 0), width)));
+  edgeGlow.bottom.style('opacity', String(near((ship?.y ?? 0) + FLIGHT_HALF_HEIGHT, height)));
+  edgeGlow.top.style('opacity', String(near(FLIGHT_HALF_HEIGHT - (ship?.y ?? 0), height)));
 }
 
 
@@ -272,6 +272,10 @@ function makePauseElements() {
   let resume = createButton('Resume · Esc').parent(panel);
   resume.addClass('pp-button');
   resume.mousePressed(resumeGame);
+  let center = createButton('Center view · T').parent(panel);
+  center.addClass('pp-button');
+  center.elt.setAttribute('aria-keyshortcuts','T');
+  center.mousePressed(() => { recenterView(); resumeGame(); });
   let home = createButton('Return to base').parent(panel);
   home.addClass('pp-button');
   home.mousePressed(returnToBase);

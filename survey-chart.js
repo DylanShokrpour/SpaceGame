@@ -194,7 +194,7 @@ const surveyLandingTips = {
 
 function paintSurveyGuide(mode, introduction, material) {
   const gatherRange=4+equipmentTier('cockpit-tech');
-  const key=[mode,introduction,material,gatherRange].join('|');
+  const key=[mode,introduction,material,gatherRange,advancedFlight].join('|');
   const guide=byId('survey-guide-text');
   if(guide.dataset.key===key)return;
   guide.dataset.key=key;
@@ -202,8 +202,8 @@ function paintSurveyGuide(mode, introduction, material) {
   const content=[];
   if(introduction)content.push([null,[introduction]]);
   if(mode==='walk')content.push(
-    ['Movement',['W / S to walk forward or back','A / D or arrow keys to turn','Z / X to sidestep','Shift to run',
-      'VR: Left stick to move, right stick to snap-turn']],
+    ['Movement',['W / S to walk forward or back','A / D or arrow keys to turn','Z / X to sidestep','Hold Shift while moving to sprint',
+      'VR: Move with the left stick and press it in while moving to sprint. Turn with the right stick.']],
     ['Defense',['Click or tap Space to attack. Hold right-click to block with an equipped shield.',
       'VR: Right trigger to fire, swing equipped blades, and left trigger to block.',
       'Board your ship to restore suit health.']],
@@ -214,7 +214,14 @@ function paintSurveyGuide(mode, introduction, material) {
       'You can fight hostile creatures or keep your distance.']],
     ['Return to the ship',['Follow the ship waypoint. Within about 13 m, press E or VR A when Board ship appears.']]
   );
-  if(mode==='flight')content.push(['Surface flight',['W / S for forward or reverse thrust','A / D or arrow keys to turn',
+  if(mode==='flight' && advancedFlight)content.push(['Advanced Flight',[
+    'W / S to pitch up or down, A / D to yaw, Left / Right arrows to roll',
+    'Z / X to strafe, R / C to raise or lower throttle',
+    'Tap Shift to boost. Hold B to brake into a hover.',
+    'Press T to center the cockpit view',
+    'Press E to land'
+  ]]);
+  else if(mode==='flight')content.push(['Surface flight',['W / S for forward or reverse thrust','A / D or arrow keys to turn',
     'Z / X to fly sideways','Space to climb, C to descend','Shift to boost',
     'VR: Left stick to move, right stick to turn or change altitude','E or VR A to land']]);
   if(mode==='parked')content.push(['After landing',[
@@ -305,9 +312,11 @@ function surveyReadout() {
 
   if(vr){
     const stage=objective || g.theme.name+' · '+heading;
-    const actions=[parked?'X: Exit ship':'',label && !boardTooFar && !savingScan?'A: '+label:'',
+    const actions=[parked?'X: Exit ship':'',label && !boardTooFar && !savingScan?'A: '+label:'',onFoot?'Hold left stick in: Sprint':'',
       showExit?'B: '+exitLabel:''].filter(Boolean).join(' · ');
-    const extra=warning || (onFoot && !survey.combatUsed?'Right trigger: Fire · Swing equipped blades':'') || (objective?'':outpostContact);
+    const pilotHint=mode==='flight' && advancedFlight
+      ? 'Right stick: Aim · Left stick: Throttle / strafe · Left trigger: Brake' : '';
+    const extra=warning || pilotHint || (onFoot && !survey.combatUsed?'Right trigger: Fire · Swing equipped blades':'') || (objective?'':outpostContact);
     return [stage,actions,materialsText,extra].join('\n');
   }
   paintSurveyMaterials(byId('survey-materials'),materials);

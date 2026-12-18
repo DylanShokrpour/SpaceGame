@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Planet Parade</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./style.css?v=heat1">
+  <link rel="stylesheet" href="./style.css?v=advanced-flight">
   <link rel="stylesheet" href="./player-hud.css?v=field-survey">
   <link rel="stylesheet" href="./pause-warp.css?v=outpost-feedback">
   <script src="./startup.js?v=20261209-physical-buttons"></script>
@@ -16,7 +16,7 @@
   <script src="./planet-registry.js?v=20261209-physical-buttons"></script>
   <script src="./music.js?v=fieldpulse5"></script>
   <script src="./rush-patterns.js?v=worlds4"></script>
-  <script src="./rush-abilities.js?v=worlds4"></script>
+  <script src="./rush-abilities.js?v=flight-recenter"></script>
   <script src="./planet.js?v=cannon1"></script>
   <script src="./planet-art/trees/tree-factory.js?v=20261209-physical-buttons"></script>
   <script src="./planet-art/flora/flora.js?v=20261209-physical-buttons"></script>
@@ -34,26 +34,28 @@
   <script src="./hotbar.js?v=editor1"></script>
   <link rel="stylesheet" href="./hotbar.css">
   <script src="./field-models.js?v=cannon1"></script>
-  <script src="./exchange.js?v=stage4"></script>
+  <script src="./exchange.js?v=flight-recenter"></script>
   <script src="./colossal.js?v=cannon1"></script>
   <script src="./leviathan.js?v=cannon1"></script>
   <script src="./orbital-patrol.js?v=merge-1218"></script>
   <script src="./modular-wildlife.js?v=20261209-physical-buttons"></script>
   <script src="./survey-wildlife.js?v=cannon1"></script>
   <script src="./survey-orbital-art.js?v=20261209-physical-buttons"></script>
-  <script src="./movement-controls.js?v=shared-walking"></script>
+  <script src="./movement-controls.js?v=sprint"></script>
+  <script src="./ship-flight.js?v=flight-recenter"></script>
+  <script src="./view-controls.js?v=flight-recenter"></script>
   <script src="./survey-objectives.js?v=outpost-feedback"></script>
-  <script src="./survey-flight.js?v=fieldpulse5"></script>
-  <script src="./survey-chart.js?v=surveyshop2"></script>
+  <script src="./survey-flight.js?v=flight-recenter"></script>
+  <script src="./survey-chart.js?v=sprint"></script>
   <script src="./space-events.js?v=asteroid-crossing"></script>
   <script src="./feedback.js?v=heat1"></script>
   <script src="./discovery-atlas.js?v=fauna3"></script>
   <script src="./wildlife-activity.js?v=20261209-physical-buttons"></script>
-  <script src="./rush-crossing.js?v=cannon1"></script>
-  <script src="./rush-game.js?v=orbit2"></script>
-  <script src="./sketch.js?v=fieldpulse5"></script>
+  <script src="./rush-crossing.js?v=advanced-flight"></script>
+  <script src="./rush-game.js?v=flight-recenter"></script>
+  <script src="./sketch.js?v=flight-recenter"></script>
   <script src="./player-hud.js?v=field-survey"></script>
-  <script src="./coin.js?v=patterns2"></script>
+  <script src="./coin.js?v=advanced-flight"></script>
   <script src="./coin-combo.js?v=20261209-physical-buttons"></script>
   <script src="./ship-assembly.js?v=20261209-physical-buttons"></script>
   <script src="./guard-feedback.js?v=guard-hits"></script>
@@ -61,14 +63,14 @@
   <script src="./ground-equipment.js?v=surveyshop2"></script>
   <script src="./planetary-upgrades.js?v=20261209-physical-buttons"></script>
   <script src="./premium-yards.js?v=stage4"></script>
-  <script src="./asterline.js?v=stage4"></script>
+  <script src="./asterline.js?v=sprint"></script>
   <script src="./outposts.js?v=outpost-feedback"></script>
-  <script src="./shipyard.js?v=surveyshop2"></script>
+  <script src="./shipyard.js?v=flight-recenter"></script>
   <script src="./upgrade-manifest.js?v=editor1"></script>
-  <script src="./space-chase.js?v=merge-1218"></script>
+  <script src="./space-chase.js?v=flight-recenter"></script>
   <script src="./wanted-board.js?v=merge-1218"></script>
   <script src="./flight-cannon.js?v=heat1"></script>
-  <script src="./pause-warp.js?v=merge-1218"></script>
+  <script src="./pause-warp.js?v=flight-recenter"></script>
   <link rel="stylesheet" href="./pilot-guide.css">
   <script src="./pilot-guide.js?v=cannon1" defer></script>
 </head>
@@ -166,7 +168,7 @@
 
         <div class="control-row">
           <kbd data-key="Shift">SHIFT</kbd>
-          <span>Move faster</span>
+          <span>Hold while moving to sprint</span>
         </div>
 
         <div class="control-row">
@@ -187,6 +189,7 @@
 
         <p>
           Move with the left stick and turn with the right stick.
+          Press and hold the left stick in while moving to sprint.
           Point and pull the trigger to use a terminal or teleport
           to the floor.
         </p>
@@ -368,6 +371,13 @@
         <p id="ship-status" role="status">Loading shipyard…</p>
         <label>Active ship <select id="fleet-ship"></select></label>
         <div class="yard-actions"><button id="reroll">Generate another ship</button><button id="paint">Reroll paint</button><button id="use-ship">Shop</button></div>
+        <details class="flight-controls">
+          <summary>Flight controls</summary>
+          <label><input id="advanced-flight" type="checkbox"> Enable Advanced Flight</label>
+          <p>Desktop uses W/S for pitch, A/D for yaw, Left/Right arrows to roll, Z/X to strafe, and R/C for throttle. Tap Shift for a boost. Hold B to brake.</p>
+          <p>VR uses the right stick for pitch and yaw, the left stick to strafe and adjust throttle, and left grip + right stick sideways to roll. Squeeze the right grip for a boost. Hold the left trigger to brake.</p>
+          <p>Center your view with T or by pressing the right stick in VR.</p>
+        </details>
         <fieldset class="survey-selection">
           <legend>Planet survey</legend>
           <label>Destination<select id="survey-world"></select></label>
@@ -854,12 +864,17 @@
   <dialog id="rush-briefing" class="flight-briefing"
           aria-labelledby="rush-briefing-title">
     <h2 id="rush-briefing-title">Flight Briefing</h2>
-    <p>Your ship flies forward automatically. Reach 1,000 m to enter Ember Rift.</p>
-    <ul>
+    <p>Reach 1,000 m to enter Ember Rift.</p>
+    <ul id="briefing-standard-controls">
+      <li>Your ship flies forward automatically.</li>
       <li><strong>W / S</strong> to move up and down.</li>
       <li><strong>A / D</strong> to steer left and right.</li>
-      <li>Fire in bursts with Space or the right trigger. Ten continuous shots overheat the cannon for 4 seconds.</li>
     </ul>
+    <ul id="briefing-advanced-controls" hidden>
+      <li><strong>W/S</strong> pitch, <strong>A/D</strong> yaw, <strong>Left/Right arrows</strong> roll.</li>
+      <li><strong>Z/X</strong> strafe, <strong>R/C</strong> throttle, tap <strong>Shift</strong> to boost, hold <strong>B</strong> to brake.</li>
+    </ul>
+    <p>Fire in bursts with Space or the right trigger. Ten continuous shots overheat the cannon for 4 seconds.</p>
     <form method="dialog">
       <button value="back" autofocus>Back</button>
       <button value="launch">Start Flight</button>

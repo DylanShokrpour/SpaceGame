@@ -486,7 +486,7 @@ function chaseStrength() {
 
 // speed up smoothly by moving the camera rig further forward
 function speedBoost(seconds) {
-  let extra = CHASE_BOOST * chaseStrength() * seconds;
+  const extra = chaseForwardBonus() * seconds;
   world.camera.nudgePosition(0, 0, -extra);
   ship.distance += extra;
   ship.peakDistance=Math.max(ship.peakDistance,ship.distance);
@@ -495,7 +495,24 @@ function speedBoost(seconds) {
 
 // current forward speed (used to aim pirate shots)
 function shipSpeed() {
-  return ship.forwardSpeed() + CHASE_BOOST * chaseStrength();
+  return ship.forwardSpeed() + chaseForwardBonus();
+}
+
+function chaseForwardBonus() {
+  const thrust = ship.pilot ? constrain(ship.forwardSpeed() / ship.cruiseSpeed(), 0, 1) : 1;
+  return CHASE_BOOST * chaseStrength() * thrust;
+}
+
+function centerChaseCamera() {
+  cameraTarget = 0;
+  if (chaseActive) cameraPulledBack = true;
+  shakeStrength = 0;
+  if (world.scene.is('vr-mode')) {
+    cameraAmount = shakeX = shakeY = 0;
+    return;
+  }
+  moveCamera(-cameraAmount);
+  updateShake(0);
 }
 
 
