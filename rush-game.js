@@ -164,7 +164,11 @@ class RushGame {
     if (pilot) {
       const scale = vr ? .35 : 1;
       const {x,y,z} = pilot.angles;
-      this.bankQuaternion.setFromEuler(this.bankEuler.set(x * scale, y * scale, z * scale));
+      // Keep the nose below the sightline. Only the cockpit gets this smaller
+      // pitch cue; thrust still follows the pilot's full flight angle.
+      const pitchLimit = THREE.MathUtils.degToRad(vr ? 2 : 4);
+      const cockpitPitch = THREE.MathUtils.clamp(x * scale * .18, -pitchLimit, pitchLimit);
+      this.bankQuaternion.setFromEuler(this.bankEuler.set(cockpitPitch, y * scale, z * scale));
       const rigRotation=flightModel.parent.quaternion;
       this.bankQuaternion.premultiply(this.bankFrame.copy(rigRotation).invert()).multiply(rigRotation);
     } else {
@@ -204,7 +208,9 @@ class RushGame {
   }
 
   updatePlanets(seconds) {
-    while (nextPlanetDistance <= ship.distance + LOOK_AHEAD) {
+    // Leave time to download upcoming planets even at upgraded boost speeds.
+    const ahead = ship.pilot ? Math.max(LOOK_AHEAD, rushWarningDistance(ship.distance) + 55) : LOOK_AHEAD;
+    while (nextPlanetDistance <= ship.distance + ahead) {
       let clearance = 0;
       if (!this.crossing && !spaceEvent && nextPlanetDistance >= this.nextCrossingDistance
           && nextPlanetDistance >= ship.distance + rushWarningDistance(Math.max(ship.peakDistance,ship.distance)) + RUSH_CROSSING.spacing / 4) {

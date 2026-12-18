@@ -108,6 +108,7 @@ async function prepareRun() {
 
 function draw() {
   if (!gameReady) return; // setup may still be waiting for A-Frame or assets.
+  updateBoostView(Math.min(deltaTime / 1000, .05));
   drawBelt();
   if (updatePauseAndWarp()) {
     byId('survey-hud').hidden = true;

@@ -119,6 +119,7 @@ function returnToBase() {
 // jump to lightspeed
 // =====================================================
 function startWarp() {
+  boostFovOffset = 0;
   let streaks = new THREE.InstancedMesh(
     new THREE.BoxGeometry(0.04, 0.04, 1),
     new THREE.MeshBasicMaterial({ color: 0xcfe4ff, transparent: true, opacity: 0.9,

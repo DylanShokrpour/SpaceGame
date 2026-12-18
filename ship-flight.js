@@ -1,16 +1,34 @@
 // Piloting uses a +X right, +Y up, -Z forward frame in both flight modes.
 const RUSH_PILOT = {
-  throttle: .8, pitchLimit: .42, yawLimit: .32, rollLimit: .46, turnRate: 1.5,
+  throttle: 1 / 1.75, pitchLimit: .42, yawLimit: .32, rollLimit: .46, turnRate: 1.5,
   response: 4.2, brakeResponse: 8, strafeSpeed: 6.8,
-  maxCruise: 1.25, boost: .55, edgeZone: .26, edgeReturn: 5
+  maxCruise: 1.75, boost: 1.25, edgeZone: .26, edgeReturn: 5
 };
 const SURFACE_PILOT = {
   throttle: 0, pitchLimit: .64, yawLimit: 0, rollLimit: .6, turnRate: 1.65,
   response: 2.9, brakeResponse: 7, strafeSpeed: 28,
-  speed: 78, boostSpeed: 44, minClearance: 3.5, maxClearance: 1100
+  speed: 105, boostSpeed: 85, minClearance: 3.5, maxClearance: 1100
 };
 const PILOT_BOOST_SECONDS = 2;
 const PILOT_BOOST_RECOVERY = 2.4;
+
+// Apply a temporary lens change without changing the player's A-Frame FOV
+// setting. Manual zoom and warp both read that setting as their baseline.
+let boostFovOffset = 0;
+function updateBoostView(seconds) {
+  if (warp) return;
+  const pilot = survey?.active ? (survey.mode === 'flight' && survey.pilot) : ship?.pilot;
+  const flying = pilot && ship?.health > 0 && !shipyardOpen && !world.scene.is('vr-mode');
+  const active = flying && pilot.boosting;
+  if (!active && !boostFovOffset) return;
+  boostFovOffset = flying
+    ? THREE.MathUtils.damp(boostFovOffset, active ? 15 : 0, active ? 12 : 8, seconds)
+    : 0;
+  if (!active && boostFovOffset < .02) boostFovOffset = 0;
+  const camera = world.scene.camera;
+  camera.fov = world.camera.cameraEl.getAttribute('camera').fov + boostFovOffset;
+  camera.updateProjectionMatrix();
+}
 
 const ADVANCED_FLIGHT_KEY = 'planet-parade-advanced-flight-v1';
 let advancedFlight = false;
