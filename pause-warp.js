@@ -42,6 +42,8 @@ let warp = null;             // the jump while it plays: { time, streaks, flash,
 // =====================================================
 function updatePauseAndWarp() {
   makePauseElements();
+  clearStaleAlarm();   // space-chase.js: no red alarm left on screen on a planet or in the shipyard
+  updateWantedBoard(min(deltaTime / 1000, 0.05));   // wanted-board.js: the bounty board in the shipyard
   let flying = !shipyardOpen && ship && ship.health > 0;
   pauseButton.style('display', flying && !warp ? 'block' : 'none');
   if (warp) {
