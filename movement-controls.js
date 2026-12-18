@@ -1,5 +1,5 @@
 const WALK_MOVEMENT = {
-  speed: 6, boost: 12, acceleration: 14, braking: 22, turnRate: 1.8, snapAngle: Math.PI / 6
+  speed: 6, boost: 12, vrSprintSpeed: 9, acceleration: 14, braking: 22, turnRate: 1.8, snapAngle: Math.PI / 6
 };
 
 class MovementControls {
@@ -16,8 +16,9 @@ class MovementControls {
   }
 
   update(seconds, tuning, snapTurns = false) {
-    const left = world.getControllerLeftThumbstickRawData() || {};
-    const right = world.getControllerRightThumbstickRawData() || {};
+    const vr = world.scene.is('vr-mode');
+    const left = vr ? world.getControllerLeftThumbstickRawData() || {} : {};
+    const right = vr ? world.getControllerRightThumbstickRawData() || {} : {};
     const axis = value => Math.abs(value || 0) > .15 ? value : 0;
     let turn = Number(keyIsDown('KeyA') || keyIsDown('ArrowLeft'))
       - Number(keyIsDown('KeyD') || keyIsDown('ArrowRight'));
@@ -37,8 +38,11 @@ class MovementControls {
 
     const ahead = Number(keyIsDown('KeyW')) - Number(keyIsDown('KeyS')) - axis(left.y);
     const side = Number(keyIsDown('KeyX')) - Number(keyIsDown('KeyZ')) + axis(left.x);
-    const fast = keyIsDown('ShiftLeft') || keyIsDown('ShiftRight');
-    this.target.set(ahead, side).clampLength(0, 1).multiplyScalar(fast ? tuning.boost : tuning.speed);
+    const shift = keyIsDown('Shift') || keyIsDown('ShiftLeft') || keyIsDown('ShiftRight');
+    const vrSprintSpeed = vr ? tuning.vrSprintSpeed : undefined;
+    const fast = shift || (vrSprintSpeed !== undefined && world.isControllerLeftThumbstickPressed());
+    const speed = fast ? (vrSprintSpeed ?? tuning.boost) : tuning.speed;
+    this.target.set(ahead, side).clampLength(0, 1).multiplyScalar(speed);
     const response = this.target.lengthSq() < this.velocity.lengthSq() ? tuning.braking : tuning.acceleration;
     this.velocity.lerp(this.target, 1 - Math.exp(-response * seconds));
     if (this.velocity.lengthSq() < .0001) this.velocity.set(0, 0);

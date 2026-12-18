@@ -77,7 +77,19 @@ async function prepareRun() {
     vrPanel.visible = false;
     world.camera.cameraEl.object3D.add(vrPanel);
     rushGame = new RushGame();
-    world.scene.addEventListener('enter-vr', () => rushGame.restoreBank());
+    world.scene.addEventListener('enter-vr', () => {
+      rushGame.restoreBank();
+      if (chaseActive) centerChaseCamera();
+    });
+    world.scene.addEventListener('exit-vr', () => {
+      requestAnimationFrame(() => {
+        if (!shipyardOpen && ship?.health && survey?.mode !== 'walk') centerCockpitView();
+      });
+    });
+    prepareViewControls();
+    const flightControls = byId('advanced-flight');
+    flightControls.onchange = () => setAdvancedFlight(flightControls.checked);
+    setAdvancedFlight(advancedFlight);
     feedback = new GameFeedback();
     upgradeManifest = new UpgradeManifest();
     changeProgress(()=>true).catch(console.warn); // Migrate achievement status, without retroactive rewards.
@@ -133,6 +145,8 @@ function draw() {
 function keyPressed(event) {
   if (shipyardOpen || !ship || event?.repeat || document.querySelector('dialog.cargo[open]')) return;
   if (gamePaused || warp) return; // Jack: no game keys while paused or jumping (Esc: see pause-warp.js)
+  if (ship.pilot && ship.health && (!survey?.active || survey.mode==='flight')
+      && (event?.code === 'ArrowLeft' || event?.code === 'ArrowRight')) event.preventDefault();
   if (chaseActive) return; // Jack: no landing in the middle of a pirate chase
   if (key.toLowerCase() === 'p') testChase(); // Jack: P = start a pirate chase (testing)
   if (ship.health === 0) {
@@ -342,6 +356,13 @@ function updateHud() {
   } else if (!onFoot && ship.cooldown > 0) message += '   ·   Hit';
   const statusLength=message.length;
   const surveyMessage=surveyReadout();
+  const pilot=survey?.active ? survey.mode==='flight' && survey.pilot : ship.pilot;
+  if (ship.health && pilot) {
+    const speed=survey?.active ? pilot.velocity.length() : chaseActive ? shipSpeed() : ship.forwardSpeed();
+    const course=!survey?.active && (Math.abs(ship.x)>FLIGHT_HALF_WIDTH*(1-RUSH_PILOT.edgeZone)
+      || Math.abs(ship.y)>FLIGHT_HALF_HEIGHT*(1-RUSH_PILOT.edgeZone));
+    message+='\n'+pilotReadout(pilot,speed)+(course?' · Course assist':'');
+  }
   if(flightModel?.userData.fleetId && !survey?.active && ship.health){
     message+='\n'+(ship.ability?.name || ('Ship ability · V / Y'+(ship.abilityCooldown>0?' · recharging':'')));
     if(flightModel.userData.fleetId==='rift-lance' && !ship.ability && !ship.slipstreamCharge)message+=' · Fly a near miss to charge';

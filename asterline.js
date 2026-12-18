@@ -2,7 +2,7 @@
 let yardRoom={root:new THREE.Group(),nodes:new Map(),motion:new Map(),screens:[],off:[],active:false};
 const kitURL=new URL('./asterline/',document.baseURI);
 const roomButtonPresses=new Set();
-const HANGAR_MOVEMENT = {...WALK_MOVEMENT, speed:2.4, boost:4.2};
+const HANGAR_MOVEMENT = {...WALK_MOVEMENT, speed:2.4, boost:4.2, vrSprintSpeed:3.6};
 
 // Authored terminals bake their bevels and icons into a shared carrier mesh.
 // Separate only the triangles inside each button's anchor bounds, once at load.
@@ -208,6 +208,10 @@ function dockShip(){
 }
 function roomTheme(){return SurveyGeography.themes[yardRoom.mode==='survey'?yardRoom.choice:byId('survey-world').selectedIndex];}
 const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Shop','open-upgrades':'Pirate Battle','open-survey':'Loadout Editor','launch-survey':'Launch Rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
+function isFlightControlsScreen(spec) {
+  return spec.station==='ship_terminal' && spec.mesh==='SCREEN_TERMINAL_HEADER'
+    && yardRoom.mode==='desk' && !yardRoom.launching && !tourHome;
+}
 function roomLabel(spec,command=terminalCommand(spec)){
   if(command==='store-return')return 'Return to hangar';
   if(command?.startsWith('store-'))return exchangeLabel(command);
@@ -230,6 +234,11 @@ function roomLabel(spec,command=terminalCommand(spec)){
   if(command==='return-terminal')return 'Back';
   if(command==='survey-now')return 'Launch Survey';
   if(r.mode==='survey' && spec.station==='ship_terminal' && mesh.endsWith('_HEADER'))return theme.name;
+  if(isFlightControlsScreen(spec)){
+    const mode=advancedFlight ? 'Advanced' : 'Standard';
+    const status=draft.name+'  ·  '+byId('yard-balance').textContent+(r.scale<1?'  ·  display scaled':'');
+    return status+'\nFlight controls  ‹ '+mode+' ›';
+  }
   if(r.environment){
     if(command==='path-prev'||command==='path-next')return (command.endsWith('prev')?'< ':'> ')+pathLabels[byId('upgrade-path').value];
     if(command==='variant-prev'||command==='variant-next')return (command.endsWith('prev')?'< ':'> ')+(byId('upgrade-variant').selectedOptions[0]?.textContent || 'Assembly');
@@ -329,6 +338,7 @@ function roomAction(cmd,step){
   }
   if(cmd.startsWith('path-')||cmd.startsWith('variant-')){roomMode('upgrade');roomAction(cmd.startsWith('path-')?'near-path':'near-choice',cmd.endsWith('prev')?-1:1);return;}
   if(r.launching){if(cmd==='launch-survey')cancelRoomLaunch();return;}
+  if(cmd==='flight-controls'){setAdvancedFlight(!advancedFlight);renderRoomPanels();return;}
   const buttons={'generate-ship':'reroll','reroll-paint':'paint','use-ship':'use-ship','launch-survey':'play-ship'};
   runYardClip('main-terminal','Terminal_Confirm');
   if(buttons[cmd])byId(buttons[cmd]).click();
@@ -405,7 +415,7 @@ function walkInRoom(seconds){
 function pressRoomRay(ray){
   if(!yardRoom.active)return;
   if(upgradeManifest?.opened){upgradeManifest.press(ray);return;}
-  const rows=(storeVisit?.screens||yardRoom.screens).filter(r=>visibleUIObject(r.owner)&&(r.spec.command||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_DETAILS'||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_TITLE'&&yardRoom.mode==='upgrade'))));
+  const rows=(storeVisit?.screens||yardRoom.screens).filter(r=>visibleUIObject(r.owner)&&(r.spec.command||isFlightControlsScreen(r.spec)||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_DETAILS'||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_TITLE'&&yardRoom.mode==='upgrade'))));
   const hit=ray.intersectObjects(rows.map(r=>r.mesh),true)[0];
   if(storeVisit){
     const models=[...storeVisit.targets.values()].map(a=>a.holder);
@@ -429,7 +439,8 @@ function pressRoomRay(ray){
     if(performance.now()-(yardRoom.lastPress || 0)<300)return;
     yardRoom.lastPress=performance.now();
     pressRoomButton(row);
-    roomAction(terminalCommand(row.spec) || (row.spec.mesh.endsWith('_TITLE')?'near-path':'near-choice'),row.anchor.worldToLocal(hit.point.clone()).x<0?-1:1);return;
+    const command=isFlightControlsScreen(row.spec) ? 'flight-controls' : terminalCommand(row.spec);
+    roomAction(command || (row.spec.mesh.endsWith('_TITLE')?'near-path':'near-choice'),row.anchor.worldToLocal(hit.point.clone()).x<0?-1:1);return;
   }
   if(!world.scene.is('vr-mode')||yardRoom.launching||ray.ray.direction.y>=-.1)return;
   if(storeVisit||yardRoom.environment){
@@ -500,8 +511,9 @@ function enterRoom(){
   r.active=true;r.floor=r.layout.playerSpawn.position[1];r.root.visible=true;r.doorOpen=false;r.launching=false;roomMode('desk');
   const rig=world.camera.holder.object3D;r.previous=rig.position.clone();r.eyeOffset=world.camera.cameraEl.object3D.position.y;
   r.previousRotation=rig.quaternion.clone();
-  if(r.environment){const spawn=r.environment.anchors.player_spawn;
-    rig.rotation.y=spawn.viewForwardGLTF?Math.atan2(-spawn.viewForwardGLTF[0],-spawn.viewForwardGLTF[2]):THREE.MathUtils.degToRad(spawn.yawDegrees||0);}
+  const spawn=r.environment?.anchors.player_spawn;
+  const facing=spawn?.viewForwardGLTF || r.layout.playerSpawn.defaultLook;
+  const heading=facing ? Math.atan2(-facing[0],-facing[2]) : THREE.MathUtils.degToRad(spawn?.yawDegrees || 0);
   r.atlas=new DiscoveryDesk(r);
   hangarRecords(r);
   syncOwnedYards(r);
@@ -516,6 +528,7 @@ function enterRoom(){
   }
   r.walk=new MovementControls();
   rig.position.fromArray(r.layout.playerSpawn.position);resetRoomWalk();
+  faceRoomSpawn(heading);
   function listen(el,event,fn){el.addEventListener(event,fn);r.off.push(()=>el.removeEventListener(event,fn));}
   listen(world.scene,'enter-vr',resetRoomWalk);listen(world.scene,'exit-vr',resetRoomWalk);
   for(const hand of [world.camera.leftHand,world.camera.rightHand]){

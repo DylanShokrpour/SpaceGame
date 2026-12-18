@@ -28,7 +28,8 @@ function rushCruiseSpeed(distance) {
 }
 
 function rushWarningDistance(distance) {
-  return MIN_WARNING_DISTANCE * rushCruiseSpeed(distance) / FORWARD_SPEED;
+  const speed = ship?.pilot ? ship.approachSpeed(distance) : rushCruiseSpeed(distance);
+  return MIN_WARNING_DISTANCE * speed / FORWARD_SPEED;
 }
 
 function steerRushAxis(position,velocity,input,drift,maxSpeed,limit,seconds) {
@@ -53,6 +54,18 @@ function rushDistanceSquared(a, b) {
 }
 function rushDistance(a, b) { return sqrt(rushDistanceSquared(a, b)); }
 
+function rushShipDistanceSquared(point) {
+  const {position, frameStep, pilot} = ship;
+  if (!pilot) return rushDistanceSquared(position, point);
+  const x=position.x-point.x, y=position.y-point.y, z=position.z-point.z;
+  const lengthSquared=frameStep.magSq();
+  if (!lengthSquared) return x*x+y*y+z*z;
+  // A fast ship can cross a small pickup between render frames.
+  const back=constrain((x*frameStep.x+y*frameStep.y+z*frameStep.z)/lengthSquared,0,1);
+  const dx=x-frameStep.x*back, dy=y-frameStep.y*back, dz=z-frameStep.z*back;
+  return dx*dx+dy*dy+dz*dz;
+}
+
 // Move the rig by the step computed by the p5 simulation.
 function moveRushCamera(step) {
   world.camera.nudgePosition(step.x, step.y, step.z);
@@ -64,9 +77,11 @@ class RushGame {
     if (!ship.health) return;
     if (survey?.active) {
       updateRushSky(Math.max(ship.distance,ship.peakDistance),seconds);
-      this.restoreBank();
+      if(survey.mode !== 'flight') this.restoreBank();
       this.setCrossingVisible(false);
       advanceSurvey(seconds);
+      if(survey?.mode === 'flight' && survey.pilot) this.updateBank(seconds, survey.pilot);
+      else this.restoreBank();
       return;
     }
     tickFleetAbility(ship, seconds);
@@ -81,7 +96,7 @@ class RushGame {
       byId('survey-hud').hidden = true;
       return;
     }
-    this.updateBank(seconds);
+    this.updateBank(seconds, ship.pilot);
     // Chases keep flight and the HUD moving, but pause normal pickups,
     // planet mechanics/spawning and approach-to-surface advancement.
     if (chaseActive) {
@@ -116,10 +131,10 @@ class RushGame {
     this.clearPlanets();
     recentModels = [];
     this.deck = new EncounterDeck();
-    nextPlanetDistance = FIRST_PLANET_DISTANCE;
     this.nextCrossingDistance = RUSH_CROSSING.firstDistance;
     this.crossingSide = random([-1, 1]);
     ship = new Spaceship();
+    nextPlanetDistance = ship.pilot ? Math.max(FIRST_PLANET_DISTANCE, rushWarningDistance(0) + 20) : FIRST_PLANET_DISTANCE;
     if(!shipyardOpen)updateRushSky(0);
     startSurveyChart(directSurvey);
     recordMessage = '';
@@ -127,8 +142,9 @@ class RushGame {
     updateHud();
   }
 
-  updateBank(seconds) {
-    if (!flightModel || world.scene.is('vr-mode')) {
+  updateBank(seconds, pilot) {
+    const vr = world.scene.is('vr-mode');
+    if (!flightModel || (vr && !pilot)) {
       this.restoreBank();
       return;
     }
@@ -141,13 +157,23 @@ class RushGame {
       this.bankPosition = flightModel.position.clone();
       this.bankRotation = flightModel.quaternion.clone();
       this.bankQuaternion = new THREE.Quaternion();
+      this.bankFrame = new THREE.Quaternion();
+      this.bankEuler = new THREE.Euler(0, 0, 0, 'YXZ');
       this.bankAngle = 0;
     }
-    const target = -constrain(ship.steeringVelocity.x / STEERING_SPEED, -1, 1) * RUSH_STEERING.bankAngle;
-    this.bankAngle = THREE.MathUtils.damp(this.bankAngle,target,RUSH_STEERING.bankResponse,seconds);
-    if (Math.abs(this.bankAngle) < .0001) this.bankAngle = 0;
-    this.bankQuaternion.setFromAxisAngle(RUSH_BANK_AXIS,this.bankAngle);
-    // Roll the model around the seat. The camera and tracked headset keep their own orientation.
+    if (pilot) {
+      const scale = vr ? .35 : 1;
+      const {x,y,z} = pilot.angles;
+      this.bankQuaternion.setFromEuler(this.bankEuler.set(x * scale, y * scale, z * scale));
+      const rigRotation=flightModel.parent.quaternion;
+      this.bankQuaternion.premultiply(this.bankFrame.copy(rigRotation).invert()).multiply(rigRotation);
+    } else {
+      const target = -constrain(ship.steeringVelocity.x / STEERING_SPEED, -1, 1) * RUSH_STEERING.bankAngle;
+      this.bankAngle = THREE.MathUtils.damp(this.bankAngle,target,RUSH_STEERING.bankResponse,seconds);
+      if (Math.abs(this.bankAngle) < .0001) this.bankAngle = 0;
+      this.bankQuaternion.setFromAxisAngle(RUSH_BANK_AXIS,this.bankAngle);
+    }
+    // Pivot the model around the seat without rotating the tracked camera.
     flightModel.position.copy(this.bankPosition).sub(this.bankCenter).applyQuaternion(this.bankQuaternion).add(this.bankCenter);
     flightModel.quaternion.copy(this.bankRotation).premultiply(this.bankQuaternion);
   }
@@ -229,7 +255,7 @@ class RushGame {
     planets.push(planet);
     const tier=rushDifficulty(distance);
     const safeSeconds=tier.seconds+(planet.radius>9 ? .9 : 0);
-    return Math.max(planet.radius*tier.spread,ship.forwardSpeed(distance)*safeSeconds);
+    return Math.max(planet.radius*tier.spread,ship.approachSpeed(distance)*safeSeconds);
   }
 
   damageShip(){
@@ -273,6 +299,7 @@ class Spaceship {
     this.steeringVelocity = createVector(0, 0);
     this.frameStep = createVector(0, 0, 0);
     this.direction = createVector(0, 0);
+    this.pilot = advancedFlight ? new ShipFlightMotion(RUSH_PILOT, this.cruiseSpeed()) : null;
   }
 
   get score() {
@@ -282,9 +309,19 @@ class Spaceship {
       + (this.comboBonus || 0);
   }
 
-  forwardSpeed(distance=this.distance) {
+  cruiseSpeed(distance=this.distance) {
     const boost=fleetPhase(this,'slipstream-surge',['Surge','Sustain'])?1.5:1;
     return rushCruiseSpeed(Math.max(distance,this.peakDistance)) * this.fieldSpeed * boost * (1+.12*equipmentTier('engine'));
+  }
+
+  forwardSpeed(distance) {
+    return this.pilot && distance === undefined ? -this.pilot.velocity.z : this.cruiseSpeed(distance);
+  }
+
+  approachSpeed(distance) {
+    const cruise = this.cruiseSpeed(distance);
+    // Leave time to react even if the player boosts after the contact appears.
+    return this.pilot ? cruise * (RUSH_PILOT.maxCruise + RUSH_PILOT.boost) : cruise;
   }
 
   readInput() {
@@ -305,7 +342,7 @@ class Spaceship {
   }
 
   // Integrate authoritative p5 state; the A-Frame camera follows the resulting step.
-  update(seconds, direction = this.readInput()) {
+  update(seconds, direction) {
     const steeringSpeed = (this.distance < this.snaredUntil ? 0.5 : 1) * (fleetPhase(this,"arc-dash",["Dash"])?2:1) * STEERING_SPEED * (1+.16*equipmentTier('maneuverability'));
     this.fieldTime = Math.max(0, this.fieldTime - seconds);
     if (!this.fieldTime) {
@@ -313,27 +350,59 @@ class Spaceship {
       this.fieldSpeed = 1;
     }
     const pull=spaceEvent?.pull();
-    const x = steerRushAxis(this.x,this.steeringVelocity.x,direction.x,(pull?.x || 0)+this.fieldX,steeringSpeed,FLIGHT_HALF_WIDTH,seconds);
-    const y = steerRushAxis(this.y,this.steeringVelocity.y,direction.y,(pull?.y || 0)+this.fieldY,steeringSpeed,FLIGHT_HALF_HEIGHT,seconds);
+    const driftX=(pull?.x || 0)+this.fieldX, driftY=(pull?.y || 0)+this.fieldY;
+    if(this.pilot && !direction) {
+      this.pilotStep(seconds, steeringSpeed, driftX, driftY);
+    } else {
+      this.standardStep(seconds, direction || this.readInput(), steeringSpeed, driftX, driftY);
+    }
+    this.velocity.set(seconds ? this.frameStep.x / seconds : 0,
+      seconds ? this.frameStep.y / seconds : 0, seconds ? this.frameStep.z / seconds : 0);
+    this.position.add(this.frameStep);
+    moveRushCamera(this.frameStep);
+    this.x += this.frameStep.x;
+    this.y += this.frameStep.y;
+    this.distance -= this.frameStep.z;
+    this.peakDistance=Math.max(this.distance,this.peakDistance);
+    this.cooldown = Math.max(0, this.cooldown - seconds);
+  }
+
+  standardStep(seconds, direction, steeringSpeed, driftX, driftY) {
+    const x = steerRushAxis(this.x,this.steeringVelocity.x,direction.x,driftX,steeringSpeed,FLIGHT_HALF_WIDTH,seconds);
+    const y = steerRushAxis(this.y,this.steeringVelocity.y,direction.y,driftY,steeringSpeed,FLIGHT_HALF_HEIGHT,seconds);
     this.steeringVelocity.set(x.velocity,y.velocity);
-    const speed=this.forwardSpeed();
+    const speed=this.cruiseSpeed();
     const paceDistance=Math.max(this.distance,this.peakDistance);
     const nextMilestone=(rushStage(paceDistance)+1)*DISTANCE_MILESTONE;
     const toMilestone=nextMilestone-this.distance;
     const timeToMilestone=toMilestone/speed;
     const forwardStep=seconds<=timeToMilestone ? speed*seconds
-      : toMilestone+this.forwardSpeed(nextMilestone)*(seconds-timeToMilestone);
+      : toMilestone+this.cruiseSpeed(nextMilestone)*(seconds-timeToMilestone);
     this.frameStep.set(x.position - this.x, y.position - this.y, -forwardStep);
-    this.velocity.set(seconds ? this.frameStep.x / seconds : 0,
-      seconds ? this.frameStep.y / seconds : 0, seconds ? -forwardStep / seconds : 0);
-    this.position.add(this.frameStep);
-    moveRushCamera(this.frameStep);
-    this.x = x.position;
-    this.y = y.position;
-    this.distance += forwardStep;
-    this.peakDistance=Math.max(this.distance,this.peakDistance);
+  }
 
-    this.cooldown = Math.max(0, this.cooldown - seconds);
+  pilotStep(seconds, steeringSpeed, driftX, driftY) {
+    const pilot = this.pilot;
+    const input = readShipPilot(pilot);
+    pilot.turn(input, seconds);
+    const cruise = this.cruiseSpeed();
+    const multiplier = pilot.braking ? 0 : pilot.throttle * RUSH_PILOT.maxCruise + Number(pilot.boosting) * RUSH_PILOT.boost;
+    const speed = cruise * multiplier;
+    const target = pilot.thrust(input.strafe, speed);
+    if(pilot.braking) target.set(0, 0, -speed);
+    const agility = steeringSpeed / STEERING_SPEED;
+    target.x = rushCourseVelocity(this.x, target.x * agility + driftX, FLIGHT_HALF_WIDTH);
+    target.y = rushCourseVelocity(this.y, target.y * agility + driftY, FLIGHT_HALF_HEIGHT);
+    // The route never reverses. Strafe and attitude changes still work at idle.
+    target.z = speed ? Math.min(0, target.z) : 0;
+    const travel = pilot.integrate(seconds);
+    const {clamp} = THREE.MathUtils;
+    const x = clamp(this.x + travel.x, -FLIGHT_HALF_WIDTH, FLIGHT_HALF_WIDTH);
+    const y = clamp(this.y + travel.y, -FLIGHT_HALF_HEIGHT, FLIGHT_HALF_HEIGHT);
+    if(x === Math.sign(pilot.velocity.x) * FLIGHT_HALF_WIDTH) pilot.velocity.x = 0;
+    if(y === Math.sign(pilot.velocity.y) * FLIGHT_HALF_HEIGHT) pilot.velocity.y = 0;
+    this.steeringVelocity.set(pilot.velocity.x, pilot.velocity.y);
+    this.frameStep.set(x - this.x, y - this.y, travel.z);
   }
 }
 

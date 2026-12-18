@@ -199,14 +199,8 @@ async function playFromYard(directSurvey = false, doorsReady = false) {
       flightModel = shownShip;
       clearFlightGlass(flightModel);
       shownShip = null;
-      flightModel.removeFromParent();
-      const seat = flightModel.getObjectByName('SEAT_CAMERA_ANCHOR');
-      const offset = seat.getWorldPosition(new THREE.Vector3());
-      // Offset the craft around the neutral eye point. The camera keeps its tracked pose.
-      const rig=world.camera.holder.object3D;
-      const eye=world.scene.camera.getWorldPosition(new THREE.Vector3());
-      flightModel.position.copy(rig.worldToLocal(eye)).sub(offset);
-      world.camera.holder.object3D.add(flightModel);
+      flightModel.userData.seatRotation = flightModel.quaternion.toArray();
+      centerCockpitView();
     }
     assemblyRequest?.abort();
     shipyardOpen = false;
@@ -223,6 +217,7 @@ async function openShipyard() {
   if(!shipyardOpen && ship)await refreshStock();
   battleOnly=false;
   stopFleetAbility(ship);
+  centerChaseCamera();
   resetPhenomena();
   shipyardOpen = true;
   survey?.dispose();

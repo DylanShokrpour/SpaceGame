@@ -168,7 +168,9 @@ async function visitOutfitters(){
     storeVisit={...store,room,position:rig.position.clone(),rotation:rig.quaternion.clone(),floor:room.floor};
     room.screens.push(...store.screens);world.scene.object3D.add(store.root);
     const [x,y,z]=store.spec.shopSpawn.localPosition;
-    rig.quaternion.identity();rig.position.set(storeX+x,y,z);room.floor=y;resetRoomWalk();
+    rig.position.set(storeX+x,y,z);room.floor=y;resetRoomWalk();
+    const [lookX,,lookZ]=store.spec.shopSpawn.lookDirection || [0,0,-1];
+    faceRoomSpawn(Math.atan2(-lookX,-lookZ));
     upgradeManifest.storeButton.textContent='Return to hangar';
     storeVisit.screens.find(r=>r.spec.command==='store-confirm').mesh.visible=false;
     displayShip();store.root.updateMatrixWorld(true);renderRoomPanels();exchangeFade();
@@ -183,6 +185,7 @@ function exitOutfitters(){
   room.screens=room.screens.filter(r=>!screens.includes(r));
   const rig=world.camera.holder.object3D;
   rig.position.copy(position);rig.quaternion.copy(rotation);room.floor=floor;resetRoomWalk();
+  centerViewHeading(rigHeading(),true);
   exchangeFade();
   if(previewUpgrade){previewUpgrade=null;showDraft();}
 }
