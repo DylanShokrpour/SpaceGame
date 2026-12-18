@@ -1,7 +1,50 @@
 const SURVEY_KEY='planet-parade-survey-v1';
 let survey=null, surveyNumber=0, surveyDirect=false;
-let chartTheme, chartCode;
+let rushDestinations;
+let surveyPreviewCode;
 let lastSurveyReadout='';
+
+function surveyCode(){
+  return byId('survey-seed').value.trim() || surveyPreviewCode;
+}
+
+// Roll once in the hangar so the hologram and the landing use the same world.
+function rollSurveyDestination(){
+  const control=byId('survey-world'),input=byId('survey-seed');
+  const choices=SurveyGeography.themes.filter(t=>t.id!==control.value);
+  if(!byId('survey-faction').value)control.value=random(choices).id;
+  surveyPreviewCode='Survey-'+freshSeed().toString(16).padStart(8,'0');
+  input.value='';
+  input.placeholder=surveyPreviewCode;
+  if(yardRoom?.mode==='survey')yardRoom.choice=control.selectedIndex;
+  updateDestinationMaterials();
+}
+
+// Deal all ten biomes before reshuffling. Keep Rush separate from saved surveys.
+class RushDestinations {
+  constructor(){
+    this.seed=freshSeed().toString(16).padStart(8,'0');
+    this.remaining=[];
+    this.number=0;
+    try {this.previous=getItem('planet-parade-last-rush-opener');} catch {}
+  }
+  next(){
+    if(!this.remaining.length){
+      this.remaining=shuffle(SurveyGeography.themes.slice());
+      if(this.remaining.length>1 && this.remaining[0].id===this.previous){
+        const i=1+Math.floor(random(this.remaining.length-1));
+        [this.remaining[0],this.remaining[i]]=[this.remaining[i],this.remaining[0]];
+      }
+    }
+    const theme=this.remaining.shift();
+    if(!this.number && !battleOnly){
+      try {storeItem('planet-parade-last-rush-opener',theme.id);} catch {}
+    }
+    this.previous=theme.id;
+    this.number++;
+    return {theme,code:'Rush-'+this.seed+'-'+this.number};
+  }
+}
 
 function destinationGlobe(theme,code) {
   const record=progress?.atlas?.planet?.[theme.id+'/'+code];
@@ -25,14 +68,26 @@ function prepareSurveyChart() {
       updateDestinationMaterials();
     };
   }).catch(console.warn);
+  const recall=byId('survey-recall');
   try {
     const saved=getItem(SURVEY_KEY);
-    if(SurveyGeography.themes.some(t=>t.id===saved?.theme)) control.value=saved.theme;
-    if(typeof saved?.code==='string'){
-      byId('survey-seed').value=saved.code.slice(0,32);
-      if(!saved.version) storeItem('survey-original-terrain',saved.code);
-    }
+    if(typeof saved?.code==='string' && !saved.version)storeItem('survey-original-terrain',saved.code);
+    control.value=saved?.theme || '';
+    recall.disabled=!saved?.code;
   } catch {}
+  byId('survey-random').onclick=()=>{
+    byId('survey-faction').value='';
+    rollSurveyDestination();
+  };
+  recall.onclick=()=>{
+    const saved=getItem(SURVEY_KEY);
+    if(!saved?.code)return;
+    byId('survey-faction').value='';
+    control.value=saved.theme;
+    byId('survey-seed').value=saved.code.slice(0,32);
+    if(yardRoom?.mode==='survey')yardRoom.choice=control.selectedIndex;
+    updateDestinationMaterials();
+  };
   control.addEventListener('change',updateDestinationMaterials);
   updateDestinationMaterials();
   byId('survey-ship').onclick=()=>playFromYard(true);
@@ -59,14 +114,20 @@ function surveyControlsAvailable() {
 
 function startSurveyChart(direct=false) {
   survey?.dispose();
-  chartTheme=SurveyGeography.themes.findIndex(t=>t.id===byId('survey-world').value);
-  chartCode=byId('survey-seed').value.trim() || 'Parade-01';
-  byId('survey-seed').value=chartCode;
-  try {storeItem(SURVEY_KEY,{version:2,theme:SurveyGeography.themes[chartTheme].id,code:chartCode});} catch {}
   surveyNumber=0;
   surveyDirect=direct;
-  survey=new SurveyFlight(SurveyGeography.themes[chartTheme],chartCode,95);
-  if(direct) survey.begin();
+  if(direct){
+    const theme=SurveyGeography.themes.find(t=>t.id===byId('survey-world').value);
+    const code=surveyCode();
+    try {storeItem(SURVEY_KEY,{version:2,theme:theme.id,code});} catch {}
+    byId('survey-recall').disabled=false;
+    survey=new SurveyFlight(theme,code,95);
+    survey.begin();
+  }else{
+    rushDestinations=new RushDestinations();
+    const {theme,code}=rushDestinations.next();
+    survey=new SurveyFlight(theme,code,95);
+  }
 }
 
 function advanceSurvey(seconds) {
@@ -80,14 +141,11 @@ function advanceSurvey(seconds) {
     openShipyard();
     return;
   }
-  if(!survey.active && ship.distance>survey.encounterDistance+45) {
+  if(!surveyDirect && !survey.active && ship.distance>survey.encounterDistance+45) {
     survey.dispose();
     surveyNumber++;
-    const themes=SurveyGeography.themes;
-    const theme=themes[(chartTheme+surveyNumber)%themes.length];
-    const cycle=Math.floor(surveyNumber/themes.length);
-    const suffix=cycle?'-'+cycle:'';
-    survey=new SurveyFlight(theme,chartCode.slice(0,32-suffix.length)+suffix,ship.distance+142);
+    const {theme,code}=rushDestinations.next();
+    survey=new SurveyFlight(theme,code,ship.distance+142);
   }
 }
 

@@ -86,9 +86,13 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    }
    testHeat();
    const coin=new Coin(ship.position.x,ship.position.y,ship.position.z);coins.push(coin);
+   // The coin under the ship can be collected on the first frame after escape.
+   const ahead=new Coin(ship.position.x,ship.position.y,ship.position.z-30);coins.push(ahead);
    startChase(1);
    const pursuit=frame({phenomena:1,chase:1,ship:1,stars:1,coins:0,planets:0,survey:0,hud:1});
+   updateSpaceFade(FADE_TIME);
    if(coin.collected || coin.mesh.visible)throw Error('Normal coin did not pause/hide');
+   chaseTimer=WARNING_TIME;updateChase(.01);
    testHeat();
    const rock=new Asteroid('rock',ship.position.x,ship.position.y,ship.position.z-8);asteroids.push(rock);
    const bolt=new Bolt(rock.getX(),rock.getY(),rock.getZ(),rock.getX(),rock.getY(),rock.getZ()-10);
@@ -98,12 +102,13 @@ function send(method,params={},sessionId){return new Promise(resolve=>{pending.s
    bolts.push(new Bolt(enemy.getX(),enemy.getY(),enemy.getZ(),enemy.getX(),enemy.getY(),enemy.getZ()-10));
    updateBolts(0);
    if(enemy.health!==enemyHP-1)throw Error('Player blaster did not damage pirate');
-   const shot=new PirateShot(enemy);shot.shape.setPosition(ship.position.x,ship.position.y,ship.position.z);shots.push(shot);
+   const shot=new PirateShot(enemy);shot.shape.group.position.copy(ship.position);shots.push(shot);
    const health=ship.health;ship.cooldown=0;updateShots(0);
    if(ship.health!==health-1)throw Error('Pirate shot did not damage ship');
    chaseTimer=CHASE_LENGTH+1;
    frame({chase:1,ship:1,stars:1,coins:1,planets:1,survey:1,hud:1});
-   if(chaseActive || !coin.mesh.visible)throw Error('Escape did not resume normal space');
+   updateSpaceFade(FADE_TIME);
+   if(chaseActive || !ahead.mesh.visible)throw Error('Escape did not resume normal space');
    await survey.begin();survey.update(9);
    const distance=ship.distance;
    const surface=frame({phenomena:1,chase:0,ship:0,stars:0,coins:0,planets:0,survey:1,hud:1});

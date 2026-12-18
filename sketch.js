@@ -503,7 +503,7 @@ function showCosmicSky(visible,distance=0) {
           skyUV = vec2(1.0 - uv.x, uv.y);
           vec3 direction = vec3(position.z, position.y, -position.x);
           course=direction;
-          vec4 clip = projectionMatrix * vec4(mat3(viewMatrix) * direction, 1.0);
+          vec4 clip = projectionMatrix * vec4(mat3(modelViewMatrix) * direction, 1.0);
           gl_Position = clip.xyww;
         }`,
       fragmentShader: `

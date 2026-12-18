@@ -1,3 +1,71 @@
+const groundRounds={
+  spore:{speed:112,color:0x58ffcd},
+  xeno:{speed:128,color:0xff66e5},
+  tide:{speed:94,color:0x48baff}
+};
+
+// The pulse uses local +Z as its flight axis. The tail extends back toward the barrel.
+class GroundPulse {
+  constructor(parent,shot,flash=false){
+    this.root=new THREE.Group();
+    this.root.position.copy(shot.pos);
+    this.root.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),shot.dir);
+    parent.add(this.root);
+    const color=groundRounds[shot.kind].color;
+    if(!GroundPulse.glow){
+      const canvas=document.createElement('canvas');canvas.width=canvas.height=64;
+      const ctx=canvas.getContext('2d'),g=ctx.createRadialGradient(32,32,0,32,32,32);
+      g.addColorStop(0,'white');g.addColorStop(.23,'rgba(255,255,255,.6)');
+      g.addColorStop(1,'rgba(255,255,255,0)');
+      ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
+      GroundPulse.glow=new THREE.CanvasTexture(canvas);
+    }
+    const light={transparent:true,depthWrite:false,toneMapped:false,fog:false,blending:THREE.AdditiveBlending};
+    this.halo=new THREE.Sprite(new THREE.SpriteMaterial({...light,color,map:GroundPulse.glow}));
+    this.halo.scale.setScalar(flash?.58:1.25);
+    this.root.add(this.halo);
+    // Keep a saturated rim and a white core even in bright daytime skies.
+    const rim=new THREE.Mesh(new THREE.SphereGeometry(flash?.083:.105,12,8),
+      new THREE.MeshBasicMaterial({...light,blending:THREE.NormalBlending,color}));
+    const core=new THREE.Sprite(new THREE.SpriteMaterial({...light,map:GroundPulse.glow,color:0xffffff}));
+    core.scale.setScalar(flash?.28:.35);
+    core.renderOrder=3;
+    this.root.add(rim,core);
+    if(flash){
+      const burst=new THREE.Group();
+      for(let i=0;i<8;i++){
+        const ray=new THREE.Mesh(new THREE.ConeGeometry(.019,i%2?.13:.21,4),
+          new THREE.MeshBasicMaterial({...light,color:i%2?color:0xffffff}));
+        ray.rotation.z=i*Math.PI/4;
+        ray.translateY(.09);
+        burst.add(ray);
+      }
+      this.root.add(burst);
+    }
+    this.trail=new THREE.Group();this.root.add(this.trail);
+    for(const [radius,tint,opacity] of [[.026,0xffffff,1],[.065,color,.65],[.118,color,.19]]){
+      const length=flash?.16:4.2;
+      const beam=new THREE.Mesh(new THREE.CylinderGeometry(radius,.002,length,8),
+        new THREE.MeshBasicMaterial({...light,color:tint,opacity}));
+      beam.rotation.x=Math.PI/2;
+      beam.position.z=flash?length*.5:-length*.5;
+      this.trail.add(beam);
+    }
+    this.trail.scale.z=flash?1:0;
+    if(shot.charged)this.root.scale.setScalar(1.24);
+  }
+  update(shot,life){
+    if(shot){
+      this.root.position.copy(shot.pos);
+      this.trail.scale.z=Math.min(1,shot.travel/5.3);
+    }else this.root.scale.setScalar(Math.sqrt(life/.15));
+  }
+  remove(){
+    for(const child of this.root.children)if(child.isSprite)child.material.dispose();
+    releaseAssembly(this.root);
+  }
+}
+
 // Combat positions use planet-local metres. The survey rotates the planet beneath the camera.
 class GroundCombat {
   constructor(flight){
@@ -28,11 +96,38 @@ class GroundCombat {
       grip.updateWorldMatrix(true,false);
       model.scene.applyMatrix4(grip.matrixWorld.clone().invert());
       mount.rotation.y=Math.PI;
-      if(!vr)mount.position.set(side==='right'?.29:-.31,-.32,-.52);
       const parent=vr?world.camera[side+'Hand'].object3D:world.camera.cameraEl.object3D;
       mount.add(model.scene);parent.add(mount);
       Object.assign(hand,{model,item,mount});gearClip(model,'Idle',true);
+      if(!vr)this.pose(hand,0);
     }catch(error){console.warn('Ground equipment unavailable',error);}
+  }
+  pose(h,dt){
+    const {mount,item}=h;
+    const bob=.004*Math.sin(this.time*2.6);
+    if(item.category==='shield'){
+      h.lift=THREE.MathUtils.damp(h.lift||0,this.block?1:0,24,dt);
+      const rest=1-h.lift;
+      mount.position.set(-.075-.36*rest,-.075-.355*rest+bob,-.52-.11*rest);
+      mount.rotation.set(.34*rest,Math.PI+.65*rest,.18*rest,'YXZ');
+    }else if(item.category==='sword'){
+      const t=this.swing?THREE.MathUtils.clamp(1-(this.swing.end-this.time)/.25,0,1):0;
+      const cut=THREE.MathUtils.smoothstep(t,.06,.66);
+      const returnStroke=THREE.MathUtils.smoothstep(t,.66,1);
+      const sweep=cut-returnStroke,reach=Math.sin(t*Math.PI);
+      mount.position.set(.36-.17*sweep,-.36+.045*reach+bob,-.59+.09*reach);
+      // The blade points up its local Y axis. Sweep it forward and across the sight.
+      mount.rotation.set(.56+.27*reach,Math.PI-.18+.64*sweep,.26-1.2*sweep,'YXZ');
+    }else{
+      const age=this.time-(h.firedAt??-1);
+      const kick=Math.exp(-age*17);
+      mount.position.set(.31+.012*kick*Math.sin(age*95),-.322+bob+.022*kick,-.61+.075*kick);
+      // Align the barrel with the same 12 m convergence point as the reticle.
+      const muzzleHeight=item.anchors.muzzle.position[1];
+      const range=12+mount.position.z;
+      mount.rotation.set(Math.atan2(mount.position.y+muzzleHeight,range)-.105*kick,
+        Math.PI+Math.atan2(mount.position.x,range),0,'YXZ');
+    }
   }
   releaseHand(h){h.mount.removeFromParent();removeWildlifeModel(h.model);}
   node(h,name){return h.model.scene.getObjectByName(name);}
@@ -84,10 +179,15 @@ class GroundCombat {
       const model=await gearModel(row);
       if(!this.active || !this.effects.includes(effect)){removeWildlifeModel(model);return;}
       effect.model=model;this.root.add(model.scene);model.scene.position.copy(effect.position);
+      if(follow?.dir){
+        model.scene.quaternion.setFromUnitVectors(new THREE.Vector3(...(row.localForward||[0,0,1])),follow.dir);
+        model.scene.position.copy(follow.pos);
+      }
       gearClip(model,model.clips[0]?.name,true);
     }catch(error){console.warn('Ground effect unavailable',id,error);}
   }
   strike(h,actor,charged,point){
+    gameAudio?.weapon('contact');
     this.flight.combatUsed=true;
     const id=h.id;
     if(id==='thornweaver-blade' && charged){
@@ -111,11 +211,21 @@ class GroundCombat {
   startSwing(h,charged){
     if(this.time<this.nextAttack)return;
     this.swing={end:this.time+.25,hits:new Set(),charged};
+    gameAudio?.weapon('slash',charged);
     this.nextAttack=this.time+({'cinder-cleaver':.85,'thornweaver-blade':.6,'stormglass-saber':.38}[h.id]);
-    if(h.id==='stormglass-saber')this.effect('fx-storm-swing-ribbon',this.point(this.node(h,'blade_end')),.25);
+  }
+  bladeTrail(h,a,b){
+    if(!h.tip || !h.base || b.distanceTo(h.tip)<.025)return;
+    // Trace the actual blade between frames, in the same space as the hit test.
+    const inner=h.base.clone().lerp(h.tip,.6),end=a.clone().lerp(b,.6);
+    const surface=new THREE.BufferGeometry().setFromPoints([inner,h.tip,b,inner,b,end]);
+    const tint={'stormglass-saber':0x52deff,'cinder-cleaver':0xff802c,'thornweaver-blade':0x77ff96};
+    const mesh=new THREE.Mesh(surface,new THREE.MeshBasicMaterial({color:tint[h.id],
+      blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+    this.root.add(mesh);
+    this.effects.push({life:.115,trail:mesh});
   }
   sword(h,dt){
-    if(!h.vr)h.mount.rotation.x=this.swing?-.9*Math.sin(Math.PI*(this.swing.end-this.time)/.25):0;
     const a=this.point(this.node(h,'blade_start')),b=this.point(this.node(h,'blade_end'));
     if(h.vr){
       // Measure the tracked hand relative to the rig so walking cannot swing a stationary sword.
@@ -131,6 +241,7 @@ class GroundCombat {
     const swing=this.swing;
     if(swing?.charged && h.id==='thornweaver-blade')b.addScaledVector(b.clone().sub(a).normalize(),.8);
     if(swing){
+      this.bladeTrail(h,a,b);
       const motion=Math.max(b.distanceTo(h.tip||b),a.distanceTo(h.base||a));
       const steps=Math.max(1,Math.min(16,Math.ceil(motion/.15)));
       for(let i=1;i<=steps;i++){
@@ -163,7 +274,7 @@ class GroundCombat {
     const h=this.hands.right;
     if(h?.tool && down && !h.vr){
       if(this.flight.resources.nearest?.id.startsWith('ore'))this.flight.resources.harvest();
-      else if(!h.tool.userData.action?.isRunning())playFieldClip(h.tool);
+      else if(!h.tool.userData.action?.isRunning()){playFieldClip(h.tool);gameAudio?.weapon('swing');}
     }
     if(!h?.model)return;
     if(down){if(this.time>=this.nextAttack && this.charge==null){this.charge=this.time;gearClip(h.model,'Charge');}return;}
@@ -176,16 +287,26 @@ class GroundCombat {
     const dir=h.vr ? this.aim(muzzle) : this.root.worldToLocal(camera.getWorldPosition(new THREE.Vector3())
       .addScaledVector(camera.getWorldDirection(new THREE.Vector3()),12)).sub(pos).normalize();
     const kind=h.id.split('-')[0].replace('sporelight','spore').replace('tideburst','tide');
-    const shot={pos,dir,kind,charged,life:1.8};this.shots.push(shot);
+    h.firedAt=this.time;
+    gameAudio?.weapon(kind,charged);
+    this.launch(pos,dir,kind,charged,39.6,muzzle);
     this.flight.combatUsed=true;
-    this.effect('fx-'+kind+'-bolt',pos,shot.life,shot);
-    if(kind!=='tide')this.effect(kind==='xeno'?'fx-xeno-fold':'fx-spore-muzzle',pos,.3);
     this.nextAttack=this.time+(kind==='tide'?.75:.36);gearClip(h.model,'Fire');
+  }
+  launch(pos,dir,kind,charged,range=39.6,muzzle=null){
+    const speed=groundRounds[kind].speed;
+    const shot={pos,dir,kind,charged,speed,travel:0,life:range/speed};
+    this.shots.push(shot);
+    this.effects.push({life:.15,pulse:new GroundPulse(this.root,shot,true),muzzle},
+      {life:shot.life,pulse:new GroundPulse(this.root,shot),follow:shot});
+
   }
   projectiles(dt){
     for(const shot of this.shots){
       const {pos,dir,kind,charged}=shot,from=pos.clone();
-      pos.addScaledVector(dir,dt*22);shot.life-=dt;
+      const step=Math.min(dt,shot.life)*(shot.speed||groundRounds[kind].speed);
+      shot.travel=(shot.travel||0)+step;
+      pos.addScaledVector(dir,step);shot.life-=dt;
       const line=new THREE.Line3(from,pos);
       let target=null,best=Infinity;
       for(const a of this.targets()){
@@ -212,7 +333,7 @@ class GroundCombat {
   guard(down){
     const h=this.hands.left;if(!h?.model || this.block===down || this.recover>this.time)return;
     this.block=down;this.raised=this.time;
-    if(!h.vr)h.mount.position.set(down?-.08:-.27,down?-.08:-.28,-.48);
+    if(down)gameAudio?.weapon('shield');
     const taffy=h.id==='taffy-bulwark';
     this.shieldPhase=down && taffy?'BarrierHold':'Idle';
     this.phaseAt=this.time+gearClip(h.model,taffy?(down?'Expand':'Collapse'):(down?'Activate':'Recharge'));
@@ -261,8 +382,7 @@ class GroundCombat {
       if(guard){
         const perfect=this.blockEffect(guard);
         if(perfect){
-          const reflected={pos:guard.hit.clone(),dir:bolt.dir.clone().reflect(guard.normal),kind:'xeno',charged:false,life:1.5};
-          this.shots.push(reflected);this.effect('fx-xeno-bolt',reflected.pos,1.5,reflected);
+          this.launch(guard.hit.clone(),bolt.dir.clone().reflect(guard.normal),'xeno',false,33);
         }
         bolt.life=0;continue;
       }
@@ -296,6 +416,7 @@ class GroundCombat {
     return {hit,normal};
   }
   blockEffect({hit,normal}){
+    gameAudio?.weapon('contact');
     const h=this.hands.left;
     if(h.id==='reefguard-buckler'){
       const perfect=this.time-this.raised<.35;
@@ -313,6 +434,7 @@ class GroundCombat {
       const id=progress.groundSlots?.[side],h=this.hands[side];
       if(h?.id!==id || h?.vr!==vr){this.mount(side,id,vr);continue;}
       h?.model?.mixer.update(dt);
+      if(h?.model && !vr)this.pose(h,dt);
     }
     const right=this.hands.right,left=this.hands.left;
     tickMining(right,dt);
@@ -340,9 +462,12 @@ class GroundCombat {
     this.projectiles(dt);
     this.guardFeedback.update(dt);
     for(const e of this.effects){
+      if(e.muzzle?.parent)e.pulse.root.position.copy(this.point(e.muzzle));
       e.life-=dt;
       if(e.follow?.life<=0 || e.follow?.isObject3D && !e.follow.parent)e.life=0;
-      if(e.life<=0){if(e.model)removeWildlifeModel(e.model);continue;}
+      if(e.life<=0){e.pulse?.remove();if(e.trail)releaseAssembly(e.trail);if(e.model)removeWildlifeModel(e.model);continue;}
+      if(e.trail)e.trail.material.opacity=e.life*4;
+      e.pulse?.update(e.follow,e.life);
       if(e.model){
         const mesh=e.model.scene;
         mesh.position.copy(e.follow?.isObject3D?this.point(e.follow):e.follow?.pos || e.position);
@@ -361,7 +486,7 @@ class GroundCombat {
     if(this.hands.right?.tool)releaseAssembly(this.hands.right.tool);
     this.guardFeedback.close();
     for(const h of Object.values(this.hands))if(h.model)this.releaseHand(h);
-    for(const e of this.effects)if(e.model)removeWildlifeModel(e.model);
+    for(const e of this.effects){e.pulse?.remove();if(e.trail)releaseAssembly(e.trail);if(e.model)removeWildlifeModel(e.model);}
     this.effects=[];
   }
 }

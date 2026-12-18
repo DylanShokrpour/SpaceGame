@@ -86,7 +86,7 @@ async function changeProgress(edit){
   };
   return navigator.locks ? navigator.locks.request(SAVE_KEY,commit) : commit();
 }
-function craftEquipment(saved,item){
+function craftEquipment(saved,item,install=true){
   const error=craftProblem(saved,item);
   if(error) throw Error(error);
   const key=item.path+'/'+item.tier;
@@ -99,7 +99,7 @@ function craftEquipment(saved,item){
     saved.ownedUpgrades[key]={designs:{}};
   }
   saved.ownedUpgrades[key].designs[item.partId]=item;
-  saved.equippedUpgrades[item.path]=item;
+  if(install)saved.equippedUpgrades[item.path]=item;
 }
 let surveyNotice='',noticeUntil=0;
 function notifySurvey(text){surveyNotice=text;noticeUntil=performance.now()+4500;}
@@ -242,7 +242,7 @@ class SurveyResources {
       const spec=fieldModels.get('pulsebore-pickaxe').animationGuidance[0];
       hand.nextSwing=performance.now()+spec.durationSeconds*1000;
       hand.contact={resources:this,node,time:spec.suggestedImpactCueSeconds};
-      playFieldClip(hand.tool);return;
+      playFieldClip(hand.tool);gameAudio?.weapon('swing');return;
     }
     if(mining && !strikeOre(node))return;
     this.busy=true;

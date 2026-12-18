@@ -90,6 +90,28 @@ class GameAudio {
     source.connect(gain).connect(this.context.destination);source.start();
     this.lobbySource=source;this.lobbyGain=gain;
   }
+  // A separate two-strike coin sound, independent of pickup and click cooldowns.
+  async purchase(){
+    try{
+      if(!window.AudioContext)return;
+      const ctx=this.context??=new AudioContext();
+      if(ctx.state!=='running')await ctx.resume();
+      const start=ctx.currentTime+.035;
+      for(const [delay,hz] of [[0,988],[.105,1480]]){
+        const at=start+delay;
+        for(const [ratio,level] of [[1,.19],[2.4,.045]]){
+          const tone=ctx.createOscillator(),gain=ctx.createGain();
+          tone.frequency.value=hz*ratio;
+          gain.gain.setValueAtTime(0,at);
+          gain.gain.linearRampToValueAtTime(level,at+.006);
+          gain.gain.exponentialRampToValueAtTime(.0001,at+.32);
+          tone.connect(gain).connect(ctx.destination);
+          tone.onended=()=>{tone.disconnect();gain.disconnect();};
+          tone.start(at);tone.stop(at+.33);
+        }
+      }
+    }catch(error){console.warn('Purchase sound unavailable',error);}
+  }
   async click() {
     const now=performance.now();
     // An in-world panel can forward to an HTML button: count that as one click.
@@ -104,6 +126,55 @@ class GameAudio {
       source.onended=()=>{source.disconnect();gain.disconnect();};
       this.clickCount=(this.clickCount || 0)+1;
     } catch(error){console.warn('UI click unavailable',error);}
+  }
+
+  async weapon(kind,charged=false){
+    if(!window.AudioContext)return;
+    try{
+      const ctx=this.context??=new AudioContext();
+      if(ctx.state!=='running')await ctx.resume();
+      const now=ctx.currentTime+.012;
+      const voice=(source,level,duration,peak=.009,filter=null)=>{
+        const gain=ctx.createGain();
+        gain.gain.setValueAtTime(0,now);
+        gain.gain.linearRampToValueAtTime(level,now+peak);
+        gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+        (filter?source.connect(filter):source).connect(gain).connect(ctx.destination);
+        source.onended=()=>{source.disconnect();filter?.disconnect();gain.disconnect();};
+        source.start(now);source.stop(now+duration);
+      };
+      const tone=(from,to,level,duration,type='sine')=>{
+        const osc=ctx.createOscillator();osc.type=type;
+        osc.frequency.setValueAtTime(from,now);
+        osc.frequency.exponentialRampToValueAtTime(to,now+duration*.72);
+        voice(osc,level,duration);
+      };
+      if(!this.weaponNoise){
+        this.weaponNoise=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.45),ctx.sampleRate);
+        const samples=this.weaponNoise.getChannelData(0);
+        for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+      }
+      const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter();
+      noise.buffer=this.weaponNoise;filter.type='bandpass';filter.Q.value=.85;
+      const swing=kind==='slash'||kind==='swing';
+      filter.frequency.setValueAtTime(swing?550:4400,now);
+      if(swing)filter.frequency.exponentialRampToValueAtTime(kind==='slash'?3400:1650,now+.085);
+      filter.frequency.exponentialRampToValueAtTime(310,now+(swing?.24:.12));
+      voice(noise,swing?.85:.58,swing?.38:.23,swing?.085:.005,filter);
+      if(swing){
+        tone(330,75,.09,.23);
+        if(kind==='slash')tone(1750,870,.042,.28,'triangle');
+      }else if(kind==='contact'){
+        tone(1800,1350,.12,.24);tone(355,80,.18,.14);
+      }else if(kind==='shield'){
+        tone(210,820,.13,.28,'triangle');
+      }else{
+        const pitch={spore:1190,xeno:1650,tide:690}[kind];
+        tone(pitch,pitch*.13,.38,charged?.43:.31,'triangle');
+        tone(charged?225:168,55,.35,kind==='tide'?.43:.31);
+        tone(pitch*.54,115,.16,.18,'sawtooth');
+      }
+    }catch(error){console.warn('Weapon audio unavailable',error);}
   }
 
   // Generate a short sci-fi shooting sound

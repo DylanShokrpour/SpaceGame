@@ -46,7 +46,7 @@ function swapPack(s,a,b){
   return true;
 }
 function selectQuick(i){return changeProgress(s=>selectPack(s,i));}
-function packActive(){return gameReady&&!gamePaused&&!warp&&!document.querySelector('dialog[open]') &&
+function packActive(){return gameReady&&!upgradeManifest?.opened&&!gamePaused&&!warp&&!document.querySelector('dialog[open]') &&
   (shipyardOpen?yardRoom?.active&&!storeVisit&&!yardRoom.launching&&!tourHome&&!document.body.classList.contains('yard-menu'):survey?.mode==='walk');}
 let belt,vrBelt,beltKey='',wheelTime=0;
 function stepQuick(step){

@@ -8,9 +8,16 @@ let shipyardOpen = true;
 let draft, savedStarter, previewUpgrade, shownShip, flightModel, assemblyRequest;
 let buying = false;
 
-function designParts() {
-  const selected = draft.components.map(id => partsById.get(id));
+function designParts(design=draft) {
+  const selected = design.components.map(id => partsById.get(id));
   return { hull: selected.find(p => p.category === 'hull'), cabin: selected.find(p => p.category === 'cockpit-shell') };
+}
+
+function canMountUpgrade(item,design=draft){
+  if(activeFleetShip() || !design)return false;
+  if(item.path==='hullflower')return true;
+  const part=partsById.get(item.partId),{hull,cabin}=designParts(design);
+  return !!part && fits(part,hull.id,cabin.id);
 }
 
 function fillSelect(id, entries) {
@@ -54,8 +61,11 @@ function shopControls() {
   const button=byId('buy-upgrade');
   button.hidden=!candidate;
   const problem=candidate?craftProblem(progress,candidate):'';
-  button.textContent=installed?'Equipped':owned?'Equip':FREE_LOADOUT?'Install free':'Craft and equip';
-  button.disabled=buying || !shownShip || installed || draftChanged || !!problem;
+  const install=candidate && canMountUpgrade(candidate) && canMountUpgrade(candidate,savedStarter);
+  const collected=owned?.designs?.[candidate?.partId];
+  button.textContent=installed?'Equipped':!install?(collected?'In Loadout Editor':'Add to collection'):
+    collected?'Equip':FREE_LOADOUT?'Install free':'Craft and equip';
+  button.disabled=buying || installed || (!install && !!collected) || !!problem;
   let note='Choose equipment to preview';
   if(candidate){
     const recipe=craftRecipe(candidate.path,candidate.tier);
@@ -65,7 +75,7 @@ function shopControls() {
       if((progress.materials[id] || 0)<n)note+='\n'+resourceTypes[id][0]+' - '+resourceTypes[id][1];
     }
     if(candidate.path==='hullflower')note+='\nVisits toward healing: '+progress.flowerSteps;
-    if(problem || draftChanged)note+='\n'+(draftChanged?'Save this ship first':problem);
+    if(problem)note+='\n'+problem;
   }
   byId('upgrade-note').textContent=note;
   const launchLabel = yardCommands['launch-survey'];
@@ -90,7 +100,7 @@ async function showDraft() {
   byId('survey-ship').disabled = true;
   try {
     const equipment = { ...progress.equippedUpgrades };
-    if (previewUpgrade) equipment[previewUpgrade.path] = previewUpgrade;
+    if (previewUpgrade && canMountUpgrade(previewUpgrade)) equipment[previewUpgrade.path] = previewUpgrade;
     const special=activeFleetShip();
     let model;
     if(special){
@@ -131,20 +141,27 @@ function selectUpgrade() {
 }
 
 async function buyUpgrade() {
-  if (buying || !shownShip || !previewUpgrade) return;
+  if (buying || !previewUpgrade) return;
   const item = { ...previewUpgrade };
   if (!craftPaths[item.path]) return;
-  if (JSON.stringify(draft) !== JSON.stringify(savedStarter)) return;
-  const part=partsById.get(item.partId),{hull,cabin}=designParts();
+  const part=partsById.get(item.partId);
   if(item.path==='hullflower'){
     if(![1,2].includes(item.tier) || item.partId!=='hullflower-'+item.tier)return;
-  }else if(!part || part.upgradePath!==item.path || part.tier!==item.tier || !fits(part,hull.id,cabin.id))return;
+  }else if(!part || part.upgradePath!==item.path || part.tier!==item.tier)return;
+  // Buying never commits an unrelated paint or hull preview.
+  const install=canMountUpgrade(item) && canMountUpgrade(item,savedStarter);
   buying = true;
   byId('shipyard').inert = true;
   try {
-    await changeProgress(saved=>craftEquipment(saved,item));
+    const saved=await changeProgress(s=>{
+      craftEquipment(s,item,install);
+      return true;
+    });
+    if(!saved)return;
+    gameAudio?.purchase();
     previewUpgrade = null;
     await showDraft();
+    return install?'Installed':'Added to Loadout Editor';
   } catch (error) { byId('ship-status').textContent = error.message; }
   finally { buying = false; byId('shipyard').inert = false; shopControls(); }
 }
@@ -202,6 +219,7 @@ async function playFromYard(directSurvey = false, doorsReady = false) {
 }
 
 async function openShipyard() {
+  rollSurveyDestination();
   if(!shipyardOpen && ship)await refreshStock();
   battleOnly=false;
   stopFleetAbility(ship);

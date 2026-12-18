@@ -66,9 +66,15 @@ function exchangeLabel(cmd){
   const v=storeVisit;if(!v)return '';
   const a=v.targets.get(cmd);
   if(a)return a.name+'\n'+offerText(a)+'\n'+(v.selected===cmd?v.message:'Inspect');
-  const labels={'store-save':'Save design','store-paint':'Paint','store-form':'Generate','store-fleet':'Owned ships','store-home':'Owned yards','store-tool':'Pickaxe','store-kit':'Owned gear','store-module':'Owned parts'};
-  if(cmd==='store-status')return (activeFleetShip()?.displayName||draft.name)+'   /   '+progress.totalCoins+' coins\n'+(v.status||'Customize your ship');
-  return labels[cmd]||'';
+  const selected=v.targets.get(v.selected);
+  if(cmd==='store-editor')return 'Loadout Editor';
+  if(cmd==='store-confirm')return v.message||'Choose a display';
+  if(cmd==='store-status'){
+    const balance='Balance: '+progress.totalCoins+' coins';
+    return selected?selected.name+'   /   '+balance+'\n'+offerText(selected)
+      :'Imperial Exchange   /   '+balance+'\nSelect an item on a pedestal to preview it';
+  }
+  return '';
 }
 async function buildOutfitters(){
   const spec=await fetch(exchangeURL).then(r=>r.json());
@@ -76,7 +82,8 @@ async function buildOutfitters(){
   root.position.set(storeX,0,0);
   const screens=[];
   function sign(parent,command,w,h,x=0,y=0,z=0,angle=0){
-    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,.022),new THREE.MeshBasicMaterial({color:command==='store-status'?0x291425:0x621925}));
+    const color=command==='store-status'?0x291425:command==='store-confirm'?0x006256:0x621925;
+    const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,.022),new THREE.MeshBasicMaterial({color}));
     mesh.position.set(x,y,z);mesh.rotation.y=angle;parent.add(mesh);
     const trim=new THREE.Mesh(new THREE.BoxGeometry(w+.035,h+.035,.016),new THREE.MeshBasicMaterial({color:0xe8b652}));
     trim.position.z=-.012;mesh.add(trim);
@@ -84,11 +91,11 @@ async function buildOutfitters(){
   }
   for(const s of spec.stations)sign(root.getObjectByName(s.promptAnchor),'store-'+s.id,2.05,.64);
   const center=root.getObjectByName(spec.centralStage.promptAnchor);
-  sign(center,'store-status',3.16,.4,0,.19,.12);
-  ['form','paint','save','fleet','module','kit','tool','home'].forEach((name,i)=>
-    sign(center,'store-'+name,.77,.23,(i%4-1.5)*.8,-.16-.27*Math.floor(i/4),.12));
+  sign(center,'store-status',3.1,.48,0,.1,.12);
+  sign(center,'store-confirm',3.1,.24,0,-.305,.12);
+  sign(center,'store-editor',1.51,.21,-.795,-.58,.12);
+  sign(center,'store-return',1.51,.21,.795,-.58,.12);
   sign(root.getObjectByName(spec.returnToHangar.anchor),'store-return',2.1,.4,0,.3,.4,Math.PI);
-  sign(center,'store-return',1.45,.21,0,-.7,.12);
   return {root,screens,spec,targets:new Map(),models:[]};
 }
 async function loadStock(store){
@@ -118,10 +125,21 @@ async function loadStock(store){
   store.stock=progress.exchangeSeed;
 }
 function displayShip(){
-  if(!storeVisit||!shownShip)return;
-  const mount=storeVisit.root.getObjectByName('display_ship');
+  const v=storeVisit,selected=v.targets.get(v.selected);
+  const mount=v.root.getObjectByName(v.spec.centralStage.displayAnchor);
   mount.clear();
-  if(storeVisit.gearPreview){mount.add(storeVisit.gearHolder);return;}
+  mount.rotation.y=0;
+  // Borrow the loaded display's meshes and materials. Only the shelf owns them.
+  if(selected && (selected.gear || selected.yard || !shownShip || activeFleetShip())){
+    const item=selected.holder.clone(true);
+    item.rotation.y=0;
+    item.position.y=1.95;
+    if(selected.gear?.category==='sword')item.rotation.z=-.65;
+    item.scale.multiplyScalar(selected.yard?1.95:1.85);
+    mount.add(item);
+    return;
+  }
+  if(!shownShip)return;
   const model=shownShip.clone(true),box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3());
   const center=box.getCenter(new THREE.Vector3());center.y=box.min.y;
   model.position.sub(center);
@@ -130,7 +148,9 @@ function displayShip(){
 }
 function tickExchange(dt){
   for(const a of storeVisit.targets.values())if(!a.yard)a.holder.rotation.y+=dt*.58;
-  storeVisit.root.getObjectByName('display_ship').rotation.y+=dt*.15;
+  const selected=storeVisit.targets.get(storeVisit.selected);
+  const mount=storeVisit.root.getObjectByName(storeVisit.spec.centralStage.displayAnchor);
+  if(!selected?.yard)mount.rotation.y+=dt*(selected?.gear ? .55 : .22);
 }
 function exchangeFade(){
   document.body.classList.remove('exchange-fade');
@@ -150,6 +170,7 @@ async function visitOutfitters(){
     const [x,y,z]=store.spec.shopSpawn.localPosition;
     rig.quaternion.identity();rig.position.set(storeX+x,y,z);room.floor=y;resetRoomWalk();
     upgradeManifest.storeButton.textContent='Return to hangar';
+    storeVisit.screens.find(r=>r.spec.command==='store-confirm').mesh.visible=false;
     displayShip();store.root.updateMatrixWorld(true);renderRoomPanels();exchangeFade();
   }catch(e){storeBuild=null;console.warn('Exchange unavailable',e);notifySurvey('Shop unavailable');}
   finally{enteringStore=false;}
@@ -157,7 +178,7 @@ async function visitOutfitters(){
 function exitOutfitters(){
   if(!storeVisit)return;
   const {room,position,rotation,floor,root,screens}=storeVisit;
-  if(storeVisit.gearPreview)removeWildlifeModel(storeVisit.gearPreview);
+  root.getObjectByName(storeVisit.spec.centralStage.displayAnchor).clear();
   storeVisit=null;root.removeFromParent();
   room.screens=room.screens.filter(r=>!screens.includes(r));
   const rig=world.camera.holder.object3D;
@@ -182,97 +203,46 @@ function shopFloor(x,z){
 function stageDesign(a){
   return {path:a.path,tier:a.tier,partId:a.partId,seed:progress.ownedUpgrades[a.path+'/'+a.tier]?.designs?.[a.partId]?.seed??freshSeed(),palette:draft.palette,paintPattern:draft.paintPattern};
 }
-async function stageControls(v,cmd){
-  previewUpgrade=null;v.selected=null;
-  if(cmd==='store-home'){
-    const ids=['asterline',...yardIds.filter(id=>progress.ownedYards?.[id])];
-    const next=ids[(ids.indexOf(yardRoom.environment?.id||'asterline')+1)%ids.length];
-    if(ids.length===1){v.status='Only Asterline owned';return;}
-    await chooseYard(next);return;
-  }
-  if(cmd==='store-fleet'){
-    const ids=['',...fleetList.filter(s=>progress.blueprintShips?.[s.id]).map(s=>s.id)];
-    await selectFleetShip(ids[(ids.indexOf(activeFleetShip()?.id||'')+1)%ids.length]);
-    v.status=ids.length===1?'Recover fleet blueprints from outposts':'Active ship changed';return;
-  }
-  if(cmd==='store-tool'||cmd==='store-kit'){
-    const ids=Object.keys(progress.groundOwned).filter(id=>progress.groundOwned[id]);
-    if(cmd==='store-kit')v.kit=((v.kit??-1)+1)%ids.length;
-    const id=cmd==='store-tool'?'pickaxe':ids[v.kit];
-    if(!id||!progress.groundOwned[id]){v.status='Retrieve from hub storage';return;}
-    await changeProgress(s=>selectPack(s,packSlots(s).findIndex(r=>r?.id===id)));
-    const item=gearData.items.find(i=>i.id===id)||{id,glb:new URL(fieldArt.pickaxe.url,document.baseURI).href};
-    const model=await gearModel(item);
-    if(v!==storeVisit){removeWildlifeModel(model);return;}
-    v.gearPreview=model;
-    const bounds=new THREE.Box3().setFromObject(model.scene);
-    model.scene.position.sub(bounds.getCenter(new THREE.Vector3()));
-    const holder=new THREE.Group();holder.position.y=1.3;
-    holder.scale.setScalar(2.2/Math.max(...bounds.getSize(new THREE.Vector3()).toArray()));
-    holder.add(model.scene);v.gearHolder=holder;
-    v.status=slotName({id,gear:true,n:1})+' equipped';return;
-  }
-  if(activeFleetShip()){v.status='Select the modular starter first';return;}
-  if(cmd==='store-form')draft=rollStarter();
-  if(cmd==='store-paint'){
-    const seed=freshSeed();draft=paintDesign({...draft,paintSeed:seed},cosmeticPicker(seed));
-  }
-  if(cmd==='store-module'){
-    const {hull,cabin}=designParts();
-    const owned=Object.values(progress.ownedUpgrades).flatMap(o=>Object.values(o.designs||{}))
-      .filter(a=>a.path==='hullflower'||partsById.has(a.partId)&&fits(partsById.get(a.partId),hull.id,cabin.id));
-    if(!owned.length){v.status='No compatible owned modules';return;}
-    v.module=((v.module??-1)+1)%owned.length;previewUpgrade=owned[v.module];
-  }
-  await showDraft();
-  if(!shownShip){v.status='Assembly unavailable';return;}
-  if(cmd==='store-save'){
-    saveStarter();shopControls();v.status='Design saved';
-  }else v.status=previewUpgrade?'Preview • '+pathLabels[previewUpgrade.path]+' • Save to install':'Preview • Save design to keep';
-}
 async function exchangeAction(cmd){
   const v=storeVisit;
   if(!v||v.busy||yardBusy||cmd==='store-status')return;
+  if(cmd==='store-editor'){
+    const category=v.targets.get(v.selected)?.path?'ship':'ground';
+    exitOutfitters();
+    return upgradeManifest.open(category);
+  }
+  if(cmd==='store-confirm')cmd=v.selected;
+  const a=v.targets.get(cmd);
+  if(!a)return;
   v.busy=true;
-  if(v.gearPreview){removeWildlifeModel(v.gearPreview);v.gearPreview=null;v.gearHolder=null;}
   try{
-    const a=v.targets.get(cmd);
-    if(!a){
-      if(cmd==='store-save'&&v.ownedPreview){
-        await changeProgress(s=>{if(!s.ownedUpgrades[v.ownedPreview.path+'/'+v.ownedPreview.tier])return false;craftEquipment(s,v.ownedPreview);return true;});
-      }
-      await stageControls(v,cmd);
-      v.ownedPreview=cmd==='store-module'?previewUpgrade:null;
-    }else if(v.selected!==cmd){
-      v.ownedPreview=null;
-      v.selected=cmd;v.message='Confirm purchase';
+    if(v.selected!==cmd){
+      v.selected=cmd;v.message=FREE_LOADOUT?'Equip':'Confirm purchase';
       if((a.gear||a.yard)&&previewUpgrade){previewUpgrade=null;await showDraft();}
       if(a.gear){
         if(progress.groundOwned[a.gear.id])v.message='Equip';
-        if(progress.chest.groundOwned[a.gear.id])v.message='Retrieve from storage';
+        if(progress.chest.groundOwned[a.gear.id])v.message='Retrieve from hangar chest';
       }else if(a.yard){
-        yardCard=yardIds.indexOf(a.yard.id);
-        v.message=yardOffer().available?'Confirm and use':'More materials needed';
+        v.message=yardOffer(yardIds.indexOf(a.yard.id)).available?'Confirm and use':'More materials needed';
       }else{
-        const {hull,cabin}=designParts();
-        if(activeFleetShip() || a.path!=='hullflower'&&!fits(partsById.get(a.partId),hull.id,cabin.id)){
-          v.selected=null;v.status='Requires compatible starter';notifySurvey(v.status);return;
-        }
         previewUpgrade=stageDesign(a);await showDraft();
         v.message=craftProblem(progress,a)||byId('buy-upgrade').textContent;
-        if(JSON.stringify(draft)!==JSON.stringify(savedStarter))v.message='Save design first';
       }
     }else if(a.yard){
-      if(yardOffer().available)await chooseYard(a.yard.id);
+      if(yardOffer(yardIds.indexOf(a.yard.id)).available)await chooseYard(a.yard.id);
     }else if(a.gear){
-      await purchaseGear(a.gear);v.message=gearNotice;
+      const equipped=await purchaseGear(a.gear);
+      v.message=equipped?'Hotbar '+((progress.activeSlot+1)%10)+' / I for full pack':gearNotice;
     }else if(previewUpgrade?.partId===a.partId && !byId('buy-upgrade').disabled){
-      await buyUpgrade();v.message=previewUpgrade?'Check requirements':'Installed';
+      v.message=await buyUpgrade()||'Check requirements';
     }
-  }catch(e){v.message=v.status=e.message;console.warn(e);}
+  }catch(e){v.message=e.message;console.warn(e);}
   finally{
     v.busy=false;
-    if(storeVisit===v){displayShip();renderRoomPanels();}
+    if(storeVisit===v){
+      v.screens.find(r=>r.spec.command==='store-confirm').mesh.visible=true;
+      displayShip();renderRoomPanels();
+    }
   }
 }
 

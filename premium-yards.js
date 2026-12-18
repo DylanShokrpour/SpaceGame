@@ -15,15 +15,17 @@ function yardResource(e){
   const ids=Object.keys(resourceTypes).filter(id=>resourceTypes[id][0]===e.unlock.resourceName);
   return ids.length===1?ids[0]:null;
 }
-function yardOffer(){
-  const e=yardCatalog?.environments.find(e=>e.id===yardIds[yardCard]),s=loadProgress();
+function yardOffer(index=yardCard){
+  const e=yardCatalog?.environments.find(e=>e.id===yardIds[index]),s=loadProgress();
   if(!e)return {name:'Asterline',action:'Use Asterline',available:true};
   const id=yardResource(e),balance=s.materials[id] || 0,owned=s.ownedYards?.[e.id]===true;
   return {name:e.name,image:e.preview.image,action:owned?'Use shipyard':'Unlock - '+e.unlock.quantity+' '+e.unlock.resourceName,
     status:owned?'Owned':balance+' / '+e.unlock.quantity+' '+e.unlock.resourceName,available:owned || (!!id && balance>=e.unlock.quantity)};
 }
 function browseYard(step){
-  yardCard=(yardCard+step+yardIds.length)%yardIds.length;
+  const owned=yardIds.filter(id=>id==='asterline'||progress.ownedYards?.[id]);
+  const current=owned.indexOf(yardIds[yardCard]);
+  yardCard=yardIds.indexOf(owned[(Math.max(0,current)+step+owned.length)%owned.length]);
   refreshYardShop();
   const offer=yardOffer(),plane=yardRoom.shopPreview;
   if(!plane)return;
@@ -108,16 +110,19 @@ async function chooseYard(id,restore=false){
     next=e?await buildPremiumRoom(e,catalog):await readyStockYard();
     if(!shipyardOpen || previous.launching || previous!==yardRoom)return;
     leaveRoom();yardRoom=next;next=null;enterRoom();
-    const saved=await changeProgress(s=>{
+      let purchased=false;
+      const saved=await changeProgress(s=>{
       if(!eligible(s))return false;
       s.ownedYards??={};
-      if(e && !s.ownedYards[id]){s.materials[resource]-=e.unlock.quantity;s.ownedYards[id]=true;}
+        if(e && !s.ownedYards[id]){s.materials[resource]-=e.unlock.quantity;s.ownedYards[id]=true;purchased=true;}
       s.selectedYard=id;return true;
     });
     if(!saved)throw Error('Inventory changed while loading');
+    syncOwnedYards(yardRoom);
+    if(purchased)gameAudio?.purchase();
     shopControls();byId('yard-message').textContent='';
   }catch(error){if(yardRoom!==previous && yardRoom.environment){leaveRoom();yardRoom=await readyStockYard();enterRoom();}byId('yard-message').textContent='Shipyard unavailable: '+error.message;console.warn(error);}
-  finally{if(next?.environment)disposePremiumRoom(next);yardBusy=false;refreshYardShop();}
+  finally{if(next?.environment)disposePremiumRoom(next);yardBusy=false;refreshYardShop();renderRoomPanels();}
 }
 
 function disposePremiumRoom(r){
@@ -127,11 +132,18 @@ function disposePremiumRoom(r){
   for(const obj of r.shopMeshes || []){obj.geometry.dispose();obj.material.map?.dispose();obj.material.dispose();}
   for(const path of r.files)releaseWildlife(path);
 }
+function syncOwnedYards(room){
+  if(!room.yardSelector)return;
+  yardCard=yardIds.indexOf(room.environment?.id||'asterline');
+  room.screens.find(r=>r.spec.command==='yard-tour').mesh.visible=!!tourHome;
+  room.yardSelector.visible=!!tourHome || yardIds.some(id=>progress.ownedYards?.[id]);
+  if(room.yardSelector.visible && !tourHome)browseYard(0);
+}
 function addYardSelector(room){
   // Three physical buttons beside spawn also work with the desktop pointer.
   const panel=new THREE.Group(),p=room.layout.playerSpawn.position;
   panel.position.set(p[0]+1.1,p[1]+1.14,p[2]-1.5);panel.rotation.y=-.45;
-  room.root.add(panel);panel.visible=false;
+  room.root.add(panel);room.yardSelector=panel;panel.visible=false;
   const preview=new THREE.Mesh(new THREE.PlaneGeometry(.96,.59),new THREE.MeshBasicMaterial({toneMapped:false}));
   preview.position.y=.44;preview.visible=false;panel.add(preview);room.shopPreview=preview;room.shopMeshes=[preview];
   // Put the equipment stand on the opposite side of the spawn aisle.

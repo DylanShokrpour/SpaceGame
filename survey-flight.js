@@ -72,11 +72,12 @@ class SurveyFlight {
       // Fade the atmosphere over the active sky without covering foreground objects.
       blending:THREE.CustomBlending,blendSrc:THREE.SrcAlphaFactor,
       blendDst:THREE.OneMinusSrcAlphaFactor,blendSrcAlpha:THREE.OneFactor,
-      uniforms:{night:{value:profile.night},haze:{value:new THREE.Color(profile.haze)},sunTint:{value:new THREE.Color(profile.sun)},sunDirection:{value:profile.direction.clone()},sky:{value:sky},air:{value:0},underwater:{value:0},water:{value:new THREE.Color(this.globe.palette.water)}},
+      uniforms:{starFrame:{value:new THREE.Matrix3()},night:{value:profile.night},haze:{value:new THREE.Color(profile.haze)},sunTint:{value:new THREE.Color(profile.sun)},sunDirection:{value:profile.direction.clone()},sky:{value:sky},air:{value:0},underwater:{value:0},water:{value:new THREE.Color(this.globe.palette.water)}},
       vertexShader:`varying vec3 direction;void main(){direction=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:`
         uniform vec3 sky,water,haze,sunTint,sunDirection;
         uniform float air,underwater,night;
+        uniform mat3 starFrame;
         varying vec3 direction;
         void main(){
           vec3 d=normalize(direction);
@@ -84,7 +85,7 @@ class SurveyFlight {
           vec3 atmosphere=mix(mix(haze,sky,gradient),sky*.62,smoothstep(.28,.96,d.y));
           float sun=max(0.,dot(d,sunDirection));
           atmosphere+=sunTint*(.11*pow(sun,9.)+.33*pow(sun,52.)+.65*pow(sun,380.))*(1.-night*.66);
-          vec3 starCell=floor(d*420.);
+          vec3 starCell=floor((starFrame*d)*420.);
           float star=step(.997,fract(sin(dot(starCell,vec3(12.989,38.23,71.39)))*43758.5));
           atmosphere+=vec3(.58,.74,1.)*star*night*smoothstep(.02,.4,d.y)*.6;
           vec3 submerged=mix(water*.15,water*1.25,max(d.y,0.));
@@ -254,6 +255,13 @@ class SurveyFlight {
       }
     }
     const submerged=this.globe.theme.id==='DrownedKingdom' ? 1-SurveyGeography.smooth(-6,0,seaAltitude):0;
+    // Steering rotates the terrain instead of the camera. Carry the distant
+    // sky through that same rotation relative to the orbital entry frame.
+    if(cosmicSky){
+      cosmicSky.quaternion.copy(this.root.quaternion).multiply(this.orbitRotation.clone().invert());
+      cosmicSky.updateMatrix();
+      this.sky.material.uniforms.starFrame.value.setFromMatrix4(cosmicSky.matrix).transpose();
+    }
     this.sky.position.copy(this.eye());
     this.sky.material.uniforms.air.value=air;
     this.sky.material.uniforms.underwater.value=submerged;
@@ -292,6 +300,7 @@ class SurveyFlight {
     this.fieldPlan=null;
     this.orbitalPose();
     this.sky.visible=false;
+    cosmicSky?.quaternion.identity();
     this.shell.visible=true;
     this.scene.fog=this.oldFog;
     this.light?.removeFromParent();

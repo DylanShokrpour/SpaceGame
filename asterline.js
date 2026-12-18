@@ -207,7 +207,7 @@ function dockShip(){
   }
 }
 function roomTheme(){return SurveyGeography.themes[yardRoom.mode==='survey'?yardRoom.choice:byId('survey-world').selectedIndex];}
-const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Shop','open-upgrades':'Pirate Battle','open-survey':'Survey a Planet','launch-survey':'Launch Rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
+const yardCommands={'generate-ship':'Generate ship','reroll-paint':'Reroll paint','use-ship':'Shop','open-upgrades':'Pirate Battle','open-survey':'Loadout Editor','launch-survey':'Launch Rush','previous-destination':'Previous','next-destination':'Next','select-destination':'Set course','close-upgrade-details':'Cancel'};
 function roomLabel(spec,command=terminalCommand(spec)){
   if(command==='store-return')return 'Return to hangar';
   if(command?.startsWith('store-'))return exchangeLabel(command);
@@ -246,7 +246,7 @@ function roomLabel(spec,command=terminalCommand(spec)){
   if(mesh==='SCREEN_NEAR_UPGRADE_TITLE')return r.mode==='survey'?'Survey destination':'<  '+pathLabels[byId('upgrade-path').value]+'  >';
   if(mesh==='SCREEN_NEAR_UPGRADE_DETAILS')return r.mode==='survey'?'<  '+theme.name+'  >':'<  '+(p?.displayName || (previewUpgrade?.path==='hullflower'?'Hullflower '+previewUpgrade.tier:'Choose path'))+'  >\n'+byId('upgrade-note').textContent;
   if(mesh==='SCREEN_SURVEY_TITLE')return 'Survey destination';
-  if(mesh==='SCREEN_SURVEY_DETAILS')return [theme.name,byId('survey-seed').value || 'Parade-01',r.weather?.(theme).mode].filter(Boolean).join('\n');
+  if(mesh==='SCREEN_SURVEY_DETAILS')return [theme.name,surveyCode(),r.weather?.(theme).mode].filter(Boolean).join('\n');
   if(mesh==='SCREEN_UPGRADE_TITLE')return 'Upgrades';
   if(mesh.endsWith('_COMPONENT_NAME'))return p?.displayName || (previewUpgrade?.path==='hullflower'?'Hullflower '+previewUpgrade.tier:'Choose an upgrade path');
   if(mesh.endsWith('_STATS'))return previewUpgrade?byId('upgrade-note').textContent:'';
@@ -255,7 +255,7 @@ function roomLabel(spec,command=terminalCommand(spec)){
   return '';
 }
 function renderRoomPanels(){
-  const r=yardRoom,theme=roomTheme(),code=byId('survey-seed').value.trim() || 'Parade-01';
+  const r=yardRoom,theme=roomTheme(),code=surveyCode();
   if(!r.environment && r.planetKey!==theme.id+'/'+code){
     r.outside?.removeFromParent();r.planet?.dispose();
     const globe=destinationGlobe(theme,code);
@@ -318,8 +318,8 @@ function roomAction(cmd,step){
   playUIClick();
   if(cmd==='open-upgrades')return pirateBattle();
   if(cmd==='use-ship'||cmd.startsWith('inspect-')||cmd.startsWith('gear-')||cmd.startsWith('planetary-')||cmd.startsWith('path-')||cmd.startsWith('variant-')||cmd==='confirm-selected-upgrade'&&r.mode!=='survey')return visitOutfitters();
-  if(cmd==='yard-prev'||cmd==='yard-next'){browseYard(cmd==='yard-prev'?-1:1);return;}
-  if(cmd==='yard-use'){chooseYard(yardIds[yardCard]);return;}
+  if(cmd==='yard-prev'||cmd==='yard-next'){browseYard(cmd==='yard-prev'?-1:1);renderRoomPanels();return;}
+  if(cmd==='yard-use')return chooseYard(yardIds[yardCard]);
   if(cmd==='return-terminal'){roomMode('desk');renderRoomPanels();return;}
   if(cmd==='survey-now'){
     const launch=byId('survey-ship');
@@ -333,7 +333,7 @@ function roomAction(cmd,step){
   runYardClip('main-terminal','Terminal_Confirm');
   if(buttons[cmd])byId(buttons[cmd]).click();
   else if(cmd==='open-upgrades'){roomMode('upgrade');selectUpgrade();}
-  else if(cmd==='open-survey')roomMode('survey',false);
+  else if(cmd==='open-survey')return upgradeManifest.open();
   else if(cmd.startsWith('inspect-')){byId('upgrade-path').value=cmd.slice(8);listVariants();roomMode('upgrade');selectUpgrade();}
   else if(cmd==='near-path'){
     const select=byId('upgrade-path');select.selectedIndex=(select.selectedIndex+select.length+step)%select.length;
@@ -404,7 +404,7 @@ function walkInRoom(seconds){
 }
 function pressRoomRay(ray){
   if(!yardRoom.active)return;
-  if(upgradeManifest?.press(ray))return;
+  if(upgradeManifest?.opened){upgradeManifest.press(ray);return;}
   const rows=(storeVisit?.screens||yardRoom.screens).filter(r=>visibleUIObject(r.owner)&&(r.spec.command||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_DETAILS'||(r.spec.mesh==='SCREEN_NEAR_UPGRADE_TITLE'&&yardRoom.mode==='upgrade'))));
   const hit=ray.intersectObjects(rows.map(r=>r.mesh),true)[0];
   if(storeVisit){
@@ -450,8 +450,9 @@ function pressRoomRay(ray){
   }
 }
 function hangarRecords(room){
+  if(room.environment)return;
   const header=room.layout.collisions.find(c=>c.role==='portalHeader' && c.assetInstance===room.layout.launchPolicy?.doorAssetInstance);
-  if(!header || room.environment)return;
+  if(!header)return;
   const distance=Math.max(progress.bestDistance,progress.feedbackStats?.distance||0);
   const rank=Math.min(rushStage(distance),RUSH_WORLDS.length-1);
   const sky=rushWorld(rank);
@@ -503,6 +504,7 @@ function enterRoom(){
     rig.rotation.y=spawn.viewForwardGLTF?Math.atan2(-spawn.viewForwardGLTF[0],-spawn.viewForwardGLTF[2]):THREE.MathUtils.degToRad(spawn.yawDegrees||0);}
   r.atlas=new DiscoveryDesk(r);
   hangarRecords(r);
+  syncOwnedYards(r);
 
   // Retire duplicate upgrade displays; every entrance opens the same manifest.
   if(r.nodes.has('upgrade-hologram'))r.nodes.get('upgrade-hologram').visible=false;
@@ -851,7 +853,7 @@ function tickRoom(dt){
     }
     return;
   }
-  if(document.body.classList.contains('yard-menu'))r.walk.reset();
+  if(upgradeManifest?.opened || document.body.classList.contains('yard-menu'))r.walk.reset();
   else {
     // Limit movement per step on slow frames when checking the floor and blockers.
     const steps=Math.ceil(dt/.04);

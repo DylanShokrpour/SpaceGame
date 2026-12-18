@@ -11,7 +11,9 @@ root = Path(__file__).resolve().parents[1]
 out = root.parent / 'NYU-PlanetParade-Upload' / 'PlanetParade'
 packs = out / 'packs'
 packs.mkdir(parents=True, exist_ok=True)
-html = (root / 'index.html').read_text(encoding='utf-8')
+shutil.copyfile(root / 'index.html', out / 'index.html')
+shutil.copytree(root / 'landing', out / 'landing', dirs_exist_ok=True)
+html = (root / 'game.html').read_text(encoding='utf-8')
 scripts = [name.split('?', 1)[0] for name in re.findall(r'<script src="\./([^"]+)"', html)]
 styles = [name.split('?', 1)[0] for name in re.findall(r'<link rel="stylesheet" href="\./([^"]+)"', html)]
 scripts += ['survey-water-worker.js', 'planet-art/weather/weather-module.js',
@@ -136,9 +138,9 @@ for alias, canonical in duplicates.items():
 loader = (root / 'tools/pack-loader.js').read_text(encoding='utf-8-sig')
 (out / 'pack-loader.js').write_text(loader.replace('/* asset index */ {}', json.dumps(index, separators=(',', ':'))), encoding='utf-8')
 marker_match = re.search(r'<script src="\./vendor/aframe\.min\.js(?:\?[^\"]*)?">', html)
-assert marker_match, 'Missing A-Frame script in index.html'
+assert marker_match, 'Missing A-Frame script in game.html'
 marker = marker_match.group(0)
-(out / 'index.html').write_text(html.replace(marker, '<script src="./pack-loader.js?v=heat1"></script>\n  ' + marker, 1), encoding='utf-8')
+(out / 'game.html').write_text(html.replace(marker, '<script src="./pack-loader.js?v=heat1"></script>\n  ' + marker, 1), encoding='utf-8')
 print('Smaller decoded GLBs:', color_models, 'models,', color_bytes_saved, 'bytes saved')
 print('Verified', len(index), 'asset URLs;', len(set(v[0] for v in index.values())), 'packs')
 print('Upload folder:', out)

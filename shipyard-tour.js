@@ -45,7 +45,7 @@ const tourSteps = [
     title: "SHIP TERMINAL",
 
     description:
-      "This is where your flights begin. Walk toward the highlighted terminal using W and S. Turn with A and D, or drag to look around. Here you can preview a new ship, change its paint, or choose where to fly.",
+      "This is where your flights begin. Walk toward the highlighted terminal using W and S. Turn with A and D, or drag to look around. Open Loadout Editor to equip items, switch ships and install owned parts.",
 
     target: "ship"
   },
@@ -63,7 +63,7 @@ const tourSteps = [
     title: "SURVEY DESTINATION",
 
     description:
-      "Curious about a particular planet? Use the floating display to browse different worlds. Choose Set course to select a destination, or return to the Ship Terminal to launch a survey.",
+      "Curious about a particular planet? Use the floating display to browse different worlds. Choose Set course to select a destination, then choose Survey a planet in the Loadout Editor to launch a survey.",
 
     target: "survey"
   },
@@ -90,7 +90,7 @@ const tourSteps = [
     title: "READY FOR TAKEOFF",
 
     description:
-      "You're ready for your first flight. Return to the Ship Terminal and select Launch Rush to dodge planets and collect coins, or choose Survey a Planet to begin exploring.",
+      "You're ready for your first flight. Return to the Ship Terminal and select Launch Rush to dodge planets and collect coins, or open Loadout Editor to equip gear, install ship parts or start a survey.",
 
     target: "ship"
   }

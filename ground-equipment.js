@@ -55,6 +55,7 @@ async function purchaseGear(item){
     if(cargoRows(save).length>cargoLimits.slots)return false;
     return selectPack(save,packSlots(save).findIndex(r=>r?.id===item.id));
   });
+  if(result)gameAudio?.purchase();
   gearNotice=result?'Equipped':progress.chest.groundOwned[item.id]?'Retrieve from storage':'Check inventory space, coins and materials';
   byId('gear-status').textContent=result?'Equipped '+item.name:'More coins or materials needed';
   shopControls();if(yardRoom.active)renderRoomPanels();return result;
